@@ -12,6 +12,11 @@ function catalog(){
   if(!title||!url||seen.has(url))return;seen.add(url);
   entries.push({title:text(title),summary:short(description),type,url,text:text([title,description,extra].join(' ')),...(until?{until}:{} )});
  }
+ const pilot=fs.readFileSync(path.join(root,'anteprima-sportello/bisogni-vi.html'),'utf8');
+ for(const m of pilot.matchAll(/<article\b[^>]*id="(vi-[^"]+)"[^>]*>([\s\S]*?)<\/article>/g)){
+  const heading=m[2].match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1];
+  add(heading,text(m[2]),'/anteprima-sportello/#'+m[1],'Sportello Municipio VI',text(m[2]));
+ }
  const services=require('../anteprima-sportello/app/servizi');
  const ordinary=[...services.resources,...services.homeOperators,...services.technicalResources,...(services.sharedResources||[]),...(services.nursingResources||[])];
  const categoryIntros=new Set(['info-domicilio','info-socialita','info-consegne','info-mobilita']);
