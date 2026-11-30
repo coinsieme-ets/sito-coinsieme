@@ -41,7 +41,7 @@ window.CASA_PREVIEW_DATA = {
       limits: 'Non tutti i dispositivi accettano gli stessi codici e alcune funzioni avanzate possono mancare.',
       requirements: 'Verificare compatibilità, leggibilità e uso autonomo con la persona.',
       room: '#soggiorno',
-      image: 'assets/telecomando_demo.webp',
+      image: 'assets/ausili/telecomando-semplificato.webp',
       alt: 'Mano che utilizza un telecomando semplificato con pochi pulsanti grandi davanti a un televisore',
       imageNote: 'Illustrazione dimostrativa, non fotografia di un prodotto verificato'
     },
@@ -97,7 +97,7 @@ window.CASA_PREVIEW_DATA = {
       advantages: 'Riduce la necessità di cercare interruttori al buio e rende più visibili gli ostacoli.',
       limits: 'Sensori mal posizionati possono accendersi troppo tardi o generare attivazioni indesiderate.',
       requirements: 'Prevedere sempre un comando manuale e posizionare i sensori sui percorsi reali.',
-      room: '#tutta-la-casa',
+      room: '#sim-light',
       image: '../assets/domotica_sicurezza_notturna.jpg',
       alt: 'Percorso notturno illuminato a pavimento per rendere più sicuri gli spostamenti in casa'
     },
@@ -126,7 +126,7 @@ window.CASA_PREVIEW_DATA = {
       advantages: 'Riduce lo sforzo manuale e consente di gestire luce e privacy da una posizione comoda.',
       limits: 'Il motore deve poter essere gestito in caso di guasto o interruzione elettrica.',
       requirements: 'Verificare compatibilità meccanica, protezioni e uso anche in assenza di internet.',
-      room: '#tutta-la-casa',
+      room: '#sim-blind',
       image: '../assets/domotica_hero_autonomia.jpg',
       alt: 'Pannello domotico accessibile nel soggiorno'
     },
@@ -137,7 +137,7 @@ window.CASA_PREVIEW_DATA = {
       advantages: 'Può aiutare nella manutenzione quotidiana dei pavimenti e lasciare alla persona altre attività.',
       limits: 'Non riordina oggetti e cavi, non pulisce tutte le superfici e può incontrare difficoltà con soglie, tappeti o ostacoli. Non sostituisce l’assistenza personale.',
       requirements: 'Verificare accessibilità dei comandi, spazio per la base, manutenzione e manuale del modello. Non lasciare che robot, cavi o base creino ostacoli al passaggio. La simulazione non controlla dispositivi reali.',
-      room: '#prova-robot',
+      room: '#robot-demo',
       image: 'assets/robot-schema.svg',
       alt: 'Schema di un robot per la pulizia con spazzola laterale',
       imageNote: 'Simbolo illustrativo, non fotografia di un modello commerciale.'
@@ -150,8 +150,8 @@ window.CASA_PREVIEW_DATA = {
       limits: 'Non tutte le funzioni sono presenti su tutti i modelli. Drop In non è una funzione universale degli assistenti e non richiede di per sé IA generativa. Alexa+ può rendere il dialogo più naturale, ma può fraintendere e non è un servizio di emergenza.',
       requirements: 'Provare compatibilità e comprensione della voce, proteggere account e autorizzazioni, concordare i contatti e mantenere un comando fisico accessibile. Le spiegazioni e le fonti sono nelle schede qui sotto.',
       room: '#comandi-vocali',
-      secondaryLink: '#videocomunicazione',
-      secondaryLabel: 'Scopri videocomunicazione e Drop In',
+      secondaryLink: '#sim-call',
+      secondaryLabel: 'Prova a rispondere a una chiamata',
       image: 'assets/voce-schema.svg',
       alt: 'Schema di uno smart speaker: microfono, altoparlante e collegamento per comunicare',
       imageNote: 'Simbolo illustrativo, non fotografia di un modello commerciale.'
@@ -175,7 +175,7 @@ window.CASA_PREVIEW_DATA = {
       advantages: 'Rende più immediata la richiesta di aiuto quando il telefono non è raggiungibile.',
       limits: 'Non tutti i sistemi sono servizi di emergenza e nessun dispositivo garantisce da solo l’intervento. Un microfono non dimostra che basti gridare per avviare un SOS; non presumere rilevamento automatico delle cadute o ascolto continuo.',
       requirements: 'Chiarire chi risponde, tempi, copertura, batterie, costi e continuità del servizio. Per Verisure verificare modello, dotazione indossabile, modalità di pressione e contratto; il dispositivo specifico da portare al collo non è qui confermato. COINSIEME non gestisce allarmi o soccorsi.',
-      room: '#prova-aiuto'
+      room: '#sim-help'
     }
   },
   paths: {

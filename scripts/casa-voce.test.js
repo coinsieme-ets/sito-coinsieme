@@ -16,7 +16,7 @@ test('integrazione: nessuna scheda duplicata, titoli e simulazioni preservati',(
  assert.equal((html.match(/class="solution(?: featured)?"/g)||[]).length,37);
  for(const id of ['comandi-vocali','videocomunicazione'])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
  for(const title of ['Comandi vocali e pulsanti semplificati','Videocomunicazione semplificata'])assert.ok(html.includes(`<h3>${title}</h3>`));
- assert.ok(html.includes('href="#prova-aiuto"'));
+ assert.ok(html.includes('href="#sim-help"'));
 });
 test('pianta: nuovi punti collegati alle schede e SOS esistente senza duplicazione',()=>{
  const vm=require('node:vm'),context={window:{}};
@@ -27,7 +27,7 @@ test('pianta: nuovi punti collegati alle schede e SOS esistente senza duplicazio
   assert.equal((html.match(new RegExp(`data-solution="${id}"`,'g'))||[]).length,1);
   const s=data.solutions[id];assert.ok(s);assert.ok(html.includes('id="'+s.room.slice(1)+'"'));
  }
- assert.equal(data.solutions.voce.secondaryLink,'#videocomunicazione');
+ assert.equal(data.solutions.voce.secondaryLink,'#sim-call');
  assert.ok(data.solutions.telesoccorso.how.includes('Verisure'));
  assert.ok(data.solutions.videocamera.limits.includes('non garantisce'));
  for(const id of ['voce','videocamera'])assert.ok(fs.existsSync(path.join(__dirname,'../casa-che-si-prende-cura',data.solutions[id].image)));

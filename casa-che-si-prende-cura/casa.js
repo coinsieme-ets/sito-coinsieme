@@ -107,6 +107,7 @@
       requirements.textContent = solution.requirements;
       roomLink.href = solution.room;
       roomLink.hidden = false;
+      roomLink.textContent = ({'#sim-light':'Illumina il corridoio','#sim-help':'Simula un avviso','#sim-blind':'Apri la tapparella','#robot-demo':'Avvia il robot'})[solution.room] || 'Vai alle schede';
       if (articleLink) {
         const secondary = solution.article || solution.secondaryLink;
         articleLink.hidden = !secondary;
@@ -222,52 +223,45 @@
 
   clearPath?.addEventListener('click', resetPath);
 
-  const demos = [
-    { title: 'Luci accessibili e automatizzate', kind: 'light', label: 'Illuminazione intelligente', action: 'Accendi la luce', active: 'Spegni la luce', initial: 'Luce spenta', changed: 'Luce accesa' },
-    { title: 'Tapparelle elettriche e tende motorizzate', kind: 'blind', label: 'Tapparella motorizzata', action: 'Alza la tapparella', active: 'Abbassa la tapparella', initial: 'Tapparella abbassata', changed: 'Tapparella alzata' },
-    { title: 'Chiamata di aiuto e telesoccorso', kind: 'help', label: 'Chiamata di aiuto', action: 'Prova il pulsante di aiuto', active: 'Ripeti la simulazione', initial: 'Simulazione pronta. Nessuna richiesta inviata.', changed: 'Percorso illustrato: pulsante, collegamento, contatto designato. Nessuna richiesta inviata e nessun soccorso confermato.' }
-  ];
-  demos.forEach((demo) => {
-    const card = cards.find((item) => item.querySelector('h3')?.textContent.trim() === demo.title);
-    if (!card) return;
-    const panel = document.createElement('details');
-    panel.className = 'casa-demo';
-    const summary = document.createElement('summary');
-    summary.textContent = 'Prova: ' + demo.label;
-    const scene = document.createElement('div');
-    scene.className = 'demo-scene demo-' + demo.kind;
-    scene.setAttribute('aria-hidden', 'true');
-    scene.innerHTML = demo.kind === 'help'
-      ? '<span class="demo-step">Pulsante</span><span class="demo-step">Collegamento</span><span class="demo-step">Contatto designato</span>'
-      : '<div class="demo-window"><div class="demo-shutter"></div></div><div class="demo-lamp"></div><div class="demo-sofa"></div>';
-    const note = document.createElement('p');
-    note.className = 'demo-note';
-    note.textContent = 'Dimostrazione: non controlla dispositivi reali e non invia comunicazioni.';
-    const status = document.createElement('p');
-    status.className = 'demo-status';
-    status.setAttribute('role', 'status');
-    status.textContent = demo.initial;
-    const controls = document.createElement('div');
-    controls.className = 'demo-controls';
-    const action = document.createElement('button');
-    action.type = 'button';
-    const reset = document.createElement('button');
-    reset.type = 'button';
-    reset.textContent = 'Ripristina';
-    reset.setAttribute('aria-label', 'Ripristina: ' + demo.label);
-    let on = false;
-    const render = () => {
-      scene.classList.toggle('is-on', on);
-      status.textContent = on ? demo.changed : demo.initial;
-      action.textContent = on ? demo.active : demo.action;
-      action.setAttribute('aria-label', action.textContent + ': ' + demo.label);
-      if (demo.kind !== 'help') action.setAttribute('aria-pressed', String(on));
-    };
-    render();
-    action.addEventListener('click', () => { on = demo.kind === 'help' || !on; render(); });
-    reset.addEventListener('click', () => { on = false; render(); });
-    controls.append(action, reset);
-    panel.append(summary, scene, controls, status, note);
-    card.insertBefore(panel, card.querySelector('details'));
-  });
 })();
+
+
+for (const panel of document.querySelectorAll('[data-kind]')) {
+  const kind=panel.dataset.kind;
+  const status=panel.querySelector('[role=status]');
+  if (!status) continue;
+  const original=status.textContent;
+  const controls=panel.querySelectorAll('[data-cmd]');
+  let on=false;
+  function callState(state) {
+    const next={incoming:'answer', active:'end', ended:'retry'}[state];
+    for (const button of controls) button.disabled=button.dataset.cmd!==next;
+    return panel.querySelector('[data-cmd="'+next+'"]');
+  }
+  if(kind==='call') callState('incoming');
+  panel.querySelectorAll('.trial-controls').forEach(el=>el.hidden=false);
+  panel.addEventListener('click',event=>{
+    const button=event.target.closest('[data-cmd]');
+    if(!button) return;
+    const cmd=button.dataset.cmd;
+    if(kind==='call'){
+      const state={answer:'active',end:'ended',retry:'incoming'}[cmd];
+      status.textContent={incoming:original,active:'Chiamata simulata',ended:'Chiamata terminata'}[state];
+      callState(state).focus();
+    } else if(kind==='help'){
+      status.textContent={retry:original,event:'Avviso di prova destinato alla persona concordata. Nessun intervento confermato.',outside:'Fuori copertura: nessun avviso. Se possibile usa la chiamata manuale o segui il piano concordato.',unanswered:'Nessuna risposta. Segui il piano concordato, per esempio chiama il secondo contatto.'}[cmd];
+    } else {
+      on=cmd==='enter'||cmd==='up'||(cmd==='switch'&&!on);
+      panel.querySelector('.demo-scene').classList.toggle('is-on',on);
+      status.textContent=kind==='light'?(on?'Luce accesa.':'Luce spenta.'):(on?'Tapparella alzata. Entra luce.':'Tapparella abbassata.');
+    }
+  });
+}
+
+
+function openTrial(){
+ const panel=document.getElementById(location.hash.slice(1));
+ if(panel?.matches('details.trial,#robot-demo')){panel.open=true;panel.querySelector('summary').focus({preventScroll:true});panel.scrollIntoView({block:'start'});}
+}
+document.addEventListener('click',event=>{const a=event.target.closest('a');if(a && a.hash===location.hash && a.getAttribute('href')===a.hash)openTrial();});
+window.addEventListener('hashchange',openTrial);openTrial();

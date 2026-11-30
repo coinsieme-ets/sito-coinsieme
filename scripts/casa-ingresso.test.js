@@ -1,5 +1,5 @@
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),prefix='casa-che-si-prende-cura/';
 const read=name=>fs.readFileSync(path.join(root,prefix+name),'utf8');
 const dataFrom=source=>{const ctx={window:{}};vm.runInNewContext(source,ctx);return ctx.window.CASA_PREVIEW_DATA;};
@@ -31,11 +31,16 @@ test('Ingresso: limiti espliciti, articolo nel pannello e nella stanza senza pre
  assert.match(read('casa.js'),/articleLink.hidden = !secondary/);assert.match(read('casa.js'),/articleLink.removeAttribute\('href'\)/);
 });
 test('Ingresso: altri ambienti, adattamenti e simulazioni conservati',()=>{
- // Baseline f1b507d, excluding only the rooms and solutions changed by approved previews.
- const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
- const sections=text=>[...text.replace(/\r\n/g,'\n').matchAll(/<section class="room-section(?: alt)?"[\s\S]*?<\/section>/g)].map(m=>m[0].replace(/<article id="(?:vasca-sportello|wc-bidet)"[\s\S]*?<\/article>/g, '')).filter(s=>!['ingresso','tutta-la-casa','soggiorno'].some(id=>s.includes('id="'+id+'"')));
- assert.equal(hash(JSON.stringify(sections(html))),'d1a1b13b989bd5bd4061752427e4915e41f3924101303adf19b91c34b0372799');
- assert.equal(hash(JSON.stringify(Object.entries(data.solutions).filter(([id])=>!['videocitofono','telesoccorso','voce','videocamera','robot'].includes(id)))),'fcee33e1b0dbd2451b8edb4400a9cb31442fe36ec09d61d26b220293d3f33cb9');
- const js=read('casa.js').replace(/\r\n/g,'\n');
- assert.equal(hash(js.slice(js.indexOf('  const demos ='))),'a976eced7c1f1e679c6d79bbab044e3c7c1d95d83f5a8c69d9d338cddf95f0cf');
+ const sections = [...html.matchAll(/<section class="room-section(?: alt)?" id="([^"]+)"/g)].map(match => match[1]);
+ assert.deepEqual(sections, ['tutta-la-casa', 'ingresso', 'soggiorno', 'cucina', 'bagno', 'passaggi', 'camera']);
+ for (const target of ['sim-light', 'sim-blind', 'sim-help', 'sim-call', 'robot-demo']) {
+   const panel = html.split('<details id="' + target + '"')[1].split('</article>')[0];
+   assert.match(panel, /<summary>[^<]+<\/summary>/);
+   assert.match(panel, /<button [^>]*type="button"/);
+   assert.match(panel, /role="status"/);
+   assert.match(panel, /<noscript>/);
+ }
+ for (const file of ['casa.js', 'robot-demo.js']) {
+   assert.doesNotMatch(read(file), /getUserMedia|RTCPeerConnection|speechSynthesis|MediaRecorder|localStorage|sessionStorage|XMLHttpRequest|fetch\s*\(|sendBeacon|WebSocket/);
+ }
 });

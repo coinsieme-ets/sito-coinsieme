@@ -93,3 +93,20 @@
 #ingresso .solution-grid{align-items:start}
 #ingresso .solution{height:auto}
 @media(min-width:900px){#ingresso .solution-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.need-start {padding-inline-start:1.25rem}
+.need-start li {margin-block:.6em}
+.trial-controls[hidden] {display:none}
+.trial-controls button {min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.trial-controls svg {vertical-align:middle}
+.trial :focus-visible,.trial summary:focus-visible,.need-start a:focus-visible {outline:3px solid #174f52;outline-offset:3px}
+.trial p,.compare p {overflow-wrap:anywhere}
+.compare {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.compare h5 {font-size:1em;margin:.75em 0 0}
+.compare h4 {font-size:1.1em}
+.casa-page .compare section {padding:0;min-width:0}
+@media (prefers-reduced-motion:reduce) {
+  .trial *, .trial *::before, .trial *::after {transition:none!important;animation:none!important}
+}
+
+.trial,#robot-demo{scroll-margin-top:100px}.trial button,#robot-demo button{max-width:100%;white-space:normal}

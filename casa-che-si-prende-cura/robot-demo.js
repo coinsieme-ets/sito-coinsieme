@@ -58,7 +58,10 @@
     status.textContent = 'Il robottino percorre lo schema e mostra le zone attraversate: simulazione in corso.';
     frame = requestAnimationFrame(tick);
   });
-  pause.addEventListener('click', () => stop('Simulazione in pausa. Puoi riprendere o ripristinare.'));
+  pause.addEventListener('click', () => {
+    stop('Simulazione in pausa. Puoi riprendere o ripristinare.');
+    start.focus();
+  });
   step.addEventListener('click', oneStep);
   reset.addEventListener('click', restart);
   panel.addEventListener('toggle', () => { if (!panel.open && running) stop('Simulazione in pausa: pannello chiuso.'); });

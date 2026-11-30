@@ -29,12 +29,13 @@ test('2C: denominazioni coerenti con simulazione e percorso guidato', () => {
   assert.match(html, /<h3>Tapparelle elettriche e tende motorizzate<\/h3>/);
   assert.match(html, /<h3>Comandi vocali e pulsanti semplificati<\/h3>/);
   assert.equal(data.solutions.tapparelle.title, 'Tapparelle elettriche e tende motorizzate');
-  assert.ok(js.includes("title: '" + data.solutions.tapparelle.title + "', kind: 'blind'"));
+  assert.equal(data.solutions.tapparelle.room, '#sim-blind');
+  assert.match(html, /id="sim-blind"[^>]*data-kind="blind"/);
   assert.ok(data.paths.fatica.terms.includes('Comandi vocali'));
   assert.ok(data.paths.condivisione.terms.includes('Comandi vocali'));
   for (const title of Object.keys(data.assets.cardImages)) assert.ok(html.includes('<h3>' + title + '</h3>'), title);
   assert.equal((html.match(/class="solution(?: featured)?"/g) || []).length,37);
-  assert.equal((js.match(/kind: '(?:light|blind|help)'/g) || []).length, 3);
+  assert.equal((html.match(/data-kind="(?:light|blind|help|call)"/g) || []).length, 4);
 });
 
 test('2C: sbloccare e muovere la porta restano distinti, nessun servizio garantito', () => {
@@ -45,5 +46,5 @@ test('2C: sbloccare e muovere la porta restano distinti, nessun servizio garanti
   assert.match(html, /«Salvavita anziani» è un’espressione generica/);
   assert.match(html, /servono tasti fisici, privacy chiara e continuità operativa/);
   assert.match(html, /apertura manuale di emergenza e installazione qualificata/);
-  assert.match(js, /nessun soccorso confermato/);
+  assert.match(js, /Nessun intervento confermato/);
 });
