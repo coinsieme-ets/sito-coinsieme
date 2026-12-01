@@ -122,7 +122,7 @@ function validateAndNormalizeRecord(fields, recordId = '', rawRecord = {}) {
   const data_pubblicazione = normalizeDate(rawPubDate) || data_fonte;
 
   // Programmazione futura: non pubblicare se la data di pubblicazione è posteriore a oggi
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = require('./home-feature').todayRome();
   if (data_pubblicazione > todayIso) {
     console.log(`[Sync Rassegna] Notizia "${fields.titolo_editoriale || recordId}" posticipata: programmata per il ${data_pubblicazione}.`);
     return null;

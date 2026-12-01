@@ -96,6 +96,14 @@ test('production homepage validation allows pending news preparation without dup
     assert.equal(writes,1);
   } finally {fixture.cleanup();}
 });
+test('la Rassegna rispetta la mezzanotte di Roma per le notizie di oggi e domani', t => {
+  t.mock.timers.enable({apis:['Date'],now:new Date('2026-11-30T23:09:23Z')});
+  const {publicItem}=require('./publish-segnalazioni');
+  const fields={stato:'pubblica',data_fonte:'2026-12-01',data_pubblicazione:'2026-12-01',
+    titolo_editoriale:'Notizia di prova',url_fonte:'https://example.org/orario',fonte:'Fonte simulata'};
+  assert.equal(publicItem({id:'rec12345678901234',fields}).data_pubblicazione,'2026-12-01');
+  assert.throws(()=>publicItem({id:'rec12345678901234',fields:{...fields,data_pubblicazione:'2026-12-02'}}),/non pubblicabili/);
+});
 test('extracts source without changing stored url_articolo', () => {
   assert.equal(sourceUrl('La notizia https://www.example.org/a'),'https://www.example.org/a');
 });
