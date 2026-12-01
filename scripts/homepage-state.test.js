@@ -92,3 +92,13 @@ test('renderer produzione isolato: snapshot, privacy, dipendenze, copertina e ri
   assert.equal(fs.readFileSync(path.join(root,'index.html'),'utf8'),before);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });
+
+test('spalla riservata al gruppo secondario anche senza apertura',()=>{
+ const side=article('secondario',{posizione_home:'spalla',rilevanza_home:'solo_archivio'});
+ const lead=article('apertura',{rilevanza_home:'principale'});
+ for(const [items,expected] of [[[side],undefined],[[side,lead],'apertura'],[[side,{...lead,visible:false}],undefined]]){
+  const selection=state.publicState(items,[],'2026-10-25').selection;
+  assert.equal(selection.cover?.id,expected);
+  assert.equal(selection.articles[0].id,'secondario');
+ }
+});

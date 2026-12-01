@@ -68,3 +68,7 @@ Il sistema rende disponibili dati e controlli a ChatGPT, ma non crea da solo nuo
 Maurizio approva testi, immagini, date e consenso social. ChatGPT/Codex prepara i documenti privati, verifica la coerenza del calendario e mantiene il codice. GitHub Actions pubblica automaticamente i soli contenuti approvati e maturati. ChatGPT, nella regia social esistente, consulta il registro pubblico, verifica le autorizzazioni correnti e coordina Metricool.
 
 Verifica locale: `node --test scripts/editorial-calendar.test.js scripts/articles-editorial.test.js scripts/homepage-state.test.js`. Prima del rilascio eseguire anche la suite richiesta dai workflow e il controllo dell'artefatto `_site`.
+
+### Articolo di spalla
+
+Nel documento CMS privato impostare `posizione_home` a `spalla` e nel record impostare `rilevanza_home` a `solo_archivio`. La coppia riserva al contributo uno dei tre posti secondari. Le spalle sono ordinate dalla più recente e restano escluse dalla scelta della copertina. Per ritirare una spalla dalla home lasciandola in archivio, rimuovere la proprietà dal documento privato. Il calendario e il consenso social seguono le regole ordinarie.
