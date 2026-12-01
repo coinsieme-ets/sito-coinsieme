@@ -3170,7 +3170,7 @@
     "sintesi_editoriale": "Dal 3 al 6 dicembre, a Roma, la Compagnia Berardi Casolari porta in scena I figli della frettolosa, un progetto teatrale che coinvolge persone con e senza disabilità. In collaborazione con IRFA-ANMIL e A.T.C. Saltimbanco ETS, lo spettacolo trasforma esperienze, voci e vissuti in materia teatrale,...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3191,7 +3191,7 @@
     "sintesi_editoriale": "«Intendiamo accendere i riflettori su una realtà spesso ignorata dal dibattito pubblico e dalle stesse politiche di prevenzione che è la violenza contro le donne con disabilità le quali sono esposte a un rischio significativamente più alto di subire abusi fisici, psicologici, sessuali ed economic...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3212,7 +3212,7 @@
     "sintesi_editoriale": "Con l’avvicinarsi della chiusura dell’anno solare si ripresenta puntuale un fenomeno ben noto a chi si occupa di tutela dei diritti delle persone anziane, con disabilità o dei loro caregiver: la pressione commerciale legata alle scadenze fiscali. Ma la tutela dell’accessibilità domestica non può ...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3240,6 +3240,27 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recTVimtOf4XH9jQ7"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-11-30-81d8b3389e97cadf",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-11-30",
+    "data_pubblicazione": "2026-11-30",
+    "titolo_originale": "Disabilità, un contrassegno di parcheggio per tutta Europa. Ma in Italia basta cambiare Comune per rischiare una multa",
+    "titolo_editoriale": "Disabilità, un contrassegno di parcheggio per tutta Europa. Ma in Italia basta cambiare Comune per rischiare una multa",
+    "fonte": "Vita.it",
+    "url_fonte": "https://www.vita.it/contrassegno-disabili-ztl-novita-2028/",
+    "sintesi_editoriale": "Solo un Comune italiano su cinque aderisce alla piattaforma nazionale per il riconoscimento automatico dei contrassegni delle persone con disabilità. La riforma del Codice della strada e il nuovo contrassegno europeo potrebbero superare la frammentazione amministrativa, semplificando il diritto a...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recZ0iasMJht1fIkN"
     ]
   }
 ]
