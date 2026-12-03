@@ -3254,13 +3254,55 @@
     "sintesi_editoriale": "Solo un Comune italiano su cinque aderisce alla piattaforma nazionale per il riconoscimento automatico dei contrassegni delle persone con disabilità. La riforma del Codice della strada e il nuovo contrassegno europeo potrebbero superare la frammentazione amministrativa, semplificando il diritto a...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recZ0iasMJht1fIkN"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-03-82ebf56b2893e6fb",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-02",
+    "data_pubblicazione": "2026-12-02",
+    "titolo_originale": "Le lacune e le contraddizioni del sistema di raccolta delle informazioni sulla disabilità",
+    "titolo_editoriale": "Le lacune e le contraddizioni del sistema di raccolta delle informazioni sulla disabilità",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/02/le-lacune-e-le-contraddizioni-del-sistema-di-raccolta-delle-informazioni-sulla-disabilita/",
+    "sintesi_editoriale": "Il lavoro di acquisto, analisi e rielaborazione dei dati dell’INPS sulla condizione assistenziale delle persone con disabilità, voluto dalla Federazione FISH e realizzato dall’Associazione AICE, evidenzia con chiarezza tutte le lacune e le contraddizioni di un sistema di raccolta delle informazio...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recRNX3KGZnX48OjD"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-03-48b4c6594b8c1956",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-02",
+    "data_pubblicazione": "2026-12-02",
+    "titolo_originale": "L’intelligenza artificiale usata per aprire porte alle persone con disabilità, non per chiuderle",
+    "titolo_editoriale": "L’intelligenza artificiale usata per aprire porte alle persone con disabilità, non per chiuderle",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/02/lintelligenza-artificiale-usata-per-aprire-porte-alle-persone-con-disabilita-non-per-chiuderle/",
+    "sintesi_editoriale": "Usare l’intelligenza artificiale per aprire porte, non per chiuderle: è l’obiettivo con cui la Federazione FISH, in partnership con altre dieci organizzazioni, ha avviato il progetto “Intelligenza Artificiale e Inclusione: Percorsi di Empowerment e Lavoro per persone con Disabilità e in Condizion...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recoVd9MJ3nPUwovf"
     ]
   }
 ]
