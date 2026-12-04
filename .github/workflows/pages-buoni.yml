@@ -1,0 +1,56 @@
+name: Rilascio mirato Buoni Lazio 2027
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        required: true
+        default: false
+        description: Distribuisci il pacchetto dopo la verifica integrale
+permissions: {}
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verifica baseline e prepara il pacchetto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/pages-buoni-guard.sh
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15821049990/zip" > "$RUNNER_TEMP/base.zip"
+          python3 scripts/pages-buoni.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    if: inputs.publish
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ricontrolla produzione prima della distribuzione
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/pages-buoni-guard.sh
+      - uses: actions/deploy-pages@v4
