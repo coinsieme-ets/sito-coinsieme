@@ -1,0 +1,64 @@
+name: Rilascio manuale Sportello
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        required: true
+        default: false
+        description: Distribuisci il pacchetto dopo la verifica integrale
+permissions: {}
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    outputs:
+      home: ${{ steps.check.outputs.home }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: check
+        name: Verifica baseline e prepara il pacchetto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash scripts/pages-sportello-guard.sh
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15846162750/zip" > "$RUNNER_TEMP/base.zip"
+          python3 scripts/pages-sportello.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    if: inputs.publish
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ricontrolla produzione prima della distribuzione
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/pages-sportello-guard.sh
+      - uses: actions/deploy-pages@v4
+
+      - name: Verifica le pagine servite
+        env:
+          HOME_DIGEST: ${{ needs.prepare.outputs.home }}
+        run: bash scripts/pages-sportello-live.sh

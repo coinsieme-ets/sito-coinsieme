@@ -27,7 +27,21 @@
 <link rel="stylesheet" href="/anteprima-sportello/styles/presentazione.css">
 <script src="/anteprima-sportello/app/presentazione.js" defer></script>
 <link rel="stylesheet" href="/anteprima-sportello/styles/bisogni-vi.css">
-</head><body><p class="sp-preview-notice">Versione di collaudo: nessun servizio viene richiesto o attivato. Risorse e coperture da verificare presso gli operatori.</p><a href="#main-content" class="skip-link">Vai al contenuto principale</a><header class="site-header" role="banner">
+<style>
+.dp-ingressi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.dp-ingressi .btn{min-height:48px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+#dp-ufficio details{margin:.6rem 0}#dp-ufficio summary{cursor:pointer;padding:.55rem 0}
+#dp-ufficio select{max-width:100%;font:inherit}
+.dp-specifico,.dp-selettore{display:none}
+@supports selector(:has(option:checked)){
+.dp-selettore{display:block}
+#dp-casa:has(option[value="V"]:checked) .dp-v,
+#dp-casa:has(option[value="VI"]:checked) .dp-vi,
+#dp-casa:has(option[value="VII"]:checked) .dp-vii{display:block}
+#dp-casa:has(option:is([value="V"],[value="VI"],[value="VII"]):checked) .dp-generale{display:none}
+}
+@media(max-width:760px){main.sportello-shell{width:100%;min-width:0;box-sizing:border-box}.sp-home-hero>div{min-width:0}.dp-ingressi{grid-template-columns:1fr}}
+</style></head><body><p class="sp-preview-notice">Versione di collaudo: nessun servizio viene richiesto o attivato. Risorse e coperture da verificare presso gli operatori.</p><a href="#main-content" class="skip-link">Vai al contenuto principale</a><header class="site-header" role="banner">
   <nav class="navbar container" aria-label="Navigazione principale">
     <a href="/index.html" class="nav-logo" aria-label="COINSIEME Fondazione ETS — torna alla homepage">
       <img src="/assets/logo-symbol.png" class="logo-img" alt="" aria-hidden="true" width="44" height="39">
@@ -65,12 +79,28 @@
 <p class="sp-eyebrow">Sportello COINSIEME · Primo Ascolto e Orientamento</p>
 <h1 tabindex="-1">La tua casa, il tuo quartiere, i servizi per te</h1>
 <p class="sp-home-lead">Esplora le opportunità con lo Sportello COINSIEME. Senza racconti personali; l’ascolto resta facoltativo.</p>
+<section id="da-queste-parti" aria-labelledby="dp-titolo"><h2 id="dp-titolo">Da queste parti</h2>
+<nav class="dp-ingressi" aria-label="Scegli come orientarti"><a class="btn btn-primary" href="#esplora-servizi">Cerco un servizio vicino a me</a><a class="btn btn-primary" href="#dp-ufficio">Qual è l’ufficio giusto per me?</a></nav>
+<p>Nel catalogo trovi servizi da esplorare. Chiedi al gestore se raggiunge la tua zona, con quali disponibilità e costi.</p></section>
 <div class="sp-entry-actions"><a class="btn btn-primary" href="#bisogni-vi">Esplora i servizi</a><button hidden type="button" class="btn btn-secondary" data-action="inizia">Parliamo delle tue esigenze</button></div>
 <p class="sp-demo"><strong>Versione dimostrativa.</strong> Nessuna richiesta viene inviata e non si attiva un servizio di assistenza.</p>
 <aside class="sp-note sp-emergency" aria-labelledby="urgenza-sociale-titolo"><h2 id="urgenza-sociale-titolo">Se serve aiuto subito</h2><p>Pericolo immediato: <a href="tel:112"><strong>112</strong></a>. Urgenze sociali a Roma: <a href="tel:800440022"><strong>800 44 00 22</strong></a>, Sala Operativa Sociale, H24.</p><details><summary>Quando chiamare e a chi rivolgersi</summary><p>Per un’urgenza o un’emergenza sociale a Roma puoi contattare la Sala Operativa Sociale di Roma Capitale. La segnalazione può essere fatta anche da un vicino, un conoscente o un’altra persona del territorio.</p><p>Per un pericolo immediato per la persona o per l’abitazione chiama il 112. Per bisogni continuativi e non urgenti, il riferimento resta il Servizio Sociale / PUA del Municipio competente.</p></details></aside>
 </div>
 <img src="/anteprima-sportello/images/ascolto-960.webp" srcset="/anteprima-sportello/images/ascolto-480.webp 480w, /anteprima-sportello/images/ascolto-960.webp 960w" sizes="(max-width: 700px) calc(100vw - 36px), 48vw" width="960" height="720" alt="Una donna anziana racconta la sua situazione a un familiare nel soggiorno di casa." fetchpriority="high" decoding="async">
 </div>
+<section class="vi-pilot" id="dp-ufficio" aria-labelledby="dp-bisogno" tabindex="-1">
+<h2 id="dp-bisogno">Qual è l’ufficio giusto per me?</h2><p>Scegli il bisogno. Puoi cominciare anche senza conoscere il Municipio.</p>
+<details name="dp-bisogni" id="dp-casa"><summary>Cerco aiuto a casa</summary>
+<p>Chiedi al Segretariato sociale del Municipio di residenza un primo colloquio sugli aiuti a domicilio. Se vivi altrove, spiega dove abiti e chiedi quale sede segue la tua situazione.</p>
+<div class="dp-selettore"><label for="dp-mun">So già il Municipio</label> <select id="dp-mun"><option value="">Scegli, se vuoi</option><option value="I">I</option><option value="II">II</option><option value="III">III</option><option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option><option value="VII">VII</option><option value="VIII">VIII</option><option value="IX">IX</option><option value="X">X</option><option value="XI">XI</option><option value="XII">XII</option><option value="XIII">XIII</option><option value="XIV">XIV</option><option value="XV">XV</option></select></div>
+<div aria-live="polite"><p class="dp-generale"><a href="https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF87122">Cerca il tuo Municipio nell’elenco comunale</a></p>
+<p class="dp-specifico dp-v"><a href="https://www.comune.roma.it/web/it/municipio-v-uffici-e-contatti.page?contentId=UFF27762">Apri il Segretariato sociale del Municipio V</a></p>
+<p class="dp-specifico dp-vi"><a href="https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=PAG965835">Apri il Segretariato sociale del Municipio VI</a> · <a href="tel:062018165">06 2018165</a></p>
+<p class="dp-specifico dp-vii"><a href="https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF24521">Apri il Segretariato sociale del Municipio VII</a></p></div>
+<p><a href="https://www.comune.roma.it/web/it/mappa-dei-municipi.page">Non so il Municipio: consulta la mappa di Roma Capitale</a>. Cerca l’indirizzo sul sito del Comune, poi usa «Indietro» per tornare qui e scegliere il Municipio.</p></details>
+<details name="dp-bisogni"><summary>Cerco un servizio sanitario</summary><p>Per prenotare una visita specialistica o un esame, prepara la prescrizione se prevista e consulta <a href="https://salutelazio.it/it/servizi/prenotazioni">le prenotazioni di Salute Lazio</a>. Per cure a domicilio o altri bisogni sociosanitari, chiedi orientamento alla ASL presso cui sei iscritto, anche se il domicilio sanitario è diverso dalla residenza.</p></details>
+<details name="dp-bisogni"><summary>Mi serve aiuto con i Buoni Lazio</summary><p>I Buoni riguardano tutto il Lazio. La domanda per il 2027 si presenta su <a href="https://www.familylazio.it/">FamilyLazio</a> con SPID o CIE entro le 12:00 italiane del 30 dicembre 2026. Dopo quel termine la finestra è chiusa.</p><p><a href="#vi-buoni-lazio-2027">Controlla requisiti e aiuto in presenza nella guida Buoni Lazio (il supporto locale riguarda la compilazione)</a>.</p></details>
+</section>
 <!-- VI_START --><section class="vi-pilot" id="bisogni-vi" aria-labelledby="vi-titolo">
 
 <h2 id="vi-titolo">Di quale aiuto ho bisogno?</h2><p class="vi-meta">Municipio VI · <a href="#vi-altrove">Abiti altrove?</a></p><nav id="vi-scelte" aria-label="Scegli il tuo bisogno nel Municipio VI"><ul>
