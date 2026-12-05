@@ -13,6 +13,13 @@
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',area.icon==='health'?'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3':paths[area.icon]);svg.append(path);
     const copy=make('span');copy.append(make('strong',area.title),make('span',area.id==='abitare'&&window.SportelloCoabitazione?'Cohousing e coabitazione solidale.':area.text));label.append(input,svg,copy);choices.append(label);
   }
+  const publicChoice=choices.querySelector('#servizio-diritti');
+  const pathsNav=document.getElementById('dp-categoria');
+  const area=document.getElementById('dp-ufficio');
+  const home=document.createComment('Sede del percorso municipale');
+  area.before(home);
+  publicChoice.closest('label').after(pathsNav);
+  const general=document.getElementById('dp-catalogo');
   function selected(){return [...choices.querySelectorAll('input:checked')].map(input=>input.value);}
   const homeControls=make('fieldset',null,'sp-home-filters');
   homeControls.append(make('legend','Assistenza a domicilio: affina la ricerca'));
@@ -32,6 +39,14 @@
     const openGroups=new Set([...results.querySelectorAll('.sp-result-group[open]')].map(group=>group.dataset.group));
     searchLabel.hidden=homeKind.value==='fisioterapia';
     if(searchLabel.hidden)homeName.value='';
+    const showPaths=publicChoice.checked;
+    if(pathsNav.hidden===showPaths){
+      pathsNav.hidden=!showPaths;
+      if(showPaths) pathsNav.append(area);
+      else home.after(area);
+      general.open=!showPaths || location.hash.startsWith('#cerca=');
+      general.querySelector('summary').hidden=!showPaths;
+    }
     const ids=selected();homeControls.hidden=!ids.includes('domicilio');
     if(window.SportelloSocialita)window.SportelloSocialita.render(ids);
     const resources=engine.chooseHomeResources(ids,catalog,{kind:homeKind.value,territory:homeTerritory.value,name:homeName.value}).filter(r=>(r.category!=='socialita'||!window.SportelloSocialita?.available)&&(r.category!=='mobilita'||!window.SportelloMobilita)&&(r.category!=='consegne'||!window.SportelloConsegne)).filter(r=>!catalog.sharedResources?.some(shared=>shared.id===r.id)||!ids.includes('mobilita')||ids.includes('digitale')||!window.SportelloMobilita||window.SportelloMobilita.matchesShared(r));

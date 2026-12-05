@@ -32,8 +32,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/pages-sportello-guard.sh
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15846162750/zip" > "$RUNNER_TEMP/base.zip"
-          python3 scripts/pages-sportello.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/site"
+          python3 scripts/pages-sportello.py "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site
