@@ -1,0 +1,66 @@
+name: Rilascio isolato benvenuto
+on:
+  workflow_dispatch:
+    inputs:
+      blobs:
+        description: JSON percorso approvato → OID del blob Git
+        type: string
+        required: true
+      dry_run:
+        description: Vuoto per collaudo. ID del dry run riuscito per pubblicare.
+        type: string
+        required: false
+permissions: {}
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+env:
+  BLOBS: ${{ inputs.blobs }}
+  DRY_RUN: ${{ inputs.dry_run }}
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/pages-benvenuto.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+      - run: python3 scripts/pages-benvenuto.py inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+  deploy:
+    if: inputs.dry_run != ''
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      deployments: read
+      actions: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/pages-benvenuto.py recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/deploy-pages@v4
+      - run: python3 scripts/pages-benvenuto.py post
+        env:
+          GH_TOKEN: ${{ github.token }}
