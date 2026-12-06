@@ -49,7 +49,7 @@ after(()=>{if(workspace)cleanup(workspace);});
 test('build reale offline ripetuta: layout, rassegna, privacy e pagine protette',()=>{
  assert.ok(!fs.existsSync(path.join(workspace,'scratch/home-preview-publication.json')));
  const html=fs.readFileSync(path.join(workspace,'index.html'),'utf8');
- assert.match(buildLog,/Build CMS completata/);assert.match(html,/<h1\b[^>]*>Vivere meglio, insieme<\/h1>/);
+ assert.match(buildLog,/Build CMS completata/);assert.match(html,/<h1 id="titolo">Di quale aiuto hai bisogno\?<\/h1>/);
  assert.match(buildLog,/VERIFICHE RIGOROSE SUPERATE CON 0 ERRORI/);
  assert.match(buildLog,/Schede verificate prima del deploy/);
  assert.match(html,/Aggiornamento locale di collaudo/);assert.doesNotMatch(html,/id="top-news-live-clock"/);

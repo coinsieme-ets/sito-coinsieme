@@ -1,20 +1,10 @@
 'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const welcome=fs.readFileSync(path.join(__dirname,'benvenuto.html'),'utf8');
 function render({cover,coverImage,meta,external,escape,articleCards,news,searchMarkup,homeIcon,serviceIcon}){
-  const needs=[
-    ['/anteprima-sportello/#cerca=domicilio/ambito/domicilio','Aiuto a domicilio','Assistenza, infermieri e sostegno quotidiano'],
-    ['/anteprima-sportello/#cerca=mobilita/ambito/mobilita','Spostamenti e accompagnamento','Raggiungere visite, servizi e luoghi di incontro'],
-    ['/casa-che-si-prende-cura/','Autonomia e sicurezza in casa','Adattamenti, ausili e tecnologie semplici'],
-    ['/anteprima-sportello/#cerca=socialita/ambito/socialita','Incontri e vita di quartiere','Cultura, sport e occasioni per stare insieme']
-  ];
   const newsItems=news.map(x=>`<li>${meta(x)}<h4><a href="${escape(x.url)}"${external(x)}>${escape(x.title)}${external(x)?'<span class="sr-only"> (fonte esterna, nuova scheda)</span>':''}</a></h4></li>`).join('');
   return `<main id="main-content" tabindex="-1">
-    <section class="container community-intro" aria-labelledby="welcome-title">
-      <p class="eyebrow">Fondazione COINSIEME ETS · Roma Est</p>
-      <h1 id="welcome-title">Vivere meglio, insieme</h1>
-      <p class="community-lead">Informazioni e risorse per vivere con maggiore autonomia a Roma Est: servizi, soluzioni per la casa e opportunità di partecipazione.</p>
-      <p class="community-territory">A partire dai Municipi V e VI. Nelle schede trovi il territorio di riferimento di ogni servizio.</p>
-      <nav class="community-needs" aria-label="Da che cosa vuoi iniziare?"><ul>${needs.map(([href,title,text])=>`<li><a href="${href}"><strong>${title}</strong><span>${text}</span><span class="community-arrow" aria-hidden="true">→</span></a></li>`).join('')}</ul></nav>
-    </section>
+    ${welcome}
     <section class="container community-tools" aria-label="Due strumenti per la vita quotidiana">
       <article class="community-tool" aria-labelledby="community-sportello"><div class="community-tool-heading">${serviceIcon}<p class="eyebrow">Orientarsi tra servizi e opportunità</p></div><h2 id="community-sportello">Lo Sportello COINSIEME</h2><p>Trova riferimenti per l’assistenza, gli spostamenti e la vita di quartiere. Puoi consultare il catalogo senza raccontare la tua situazione.</p><a class="tool-link" href="/anteprima-sportello/#esplora-servizi">Cerca un servizio <span aria-hidden="true">→</span></a><p class="community-note">Per requisiti, costi e disponibilità, contatta il servizio indicato nella scheda.</p></article>
       <article class="community-tool community-house" aria-labelledby="community-casa"><div class="community-tool-heading">${homeIcon}<p class="eyebrow">Piccoli cambiamenti, più autonomia</p></div><h2 id="community-casa">La Casa che si prende cura</h2><p>Esplora le stanze e scopri ausili, adattamenti e tecnologie che possono alleggerire i gesti di ogni giorno.</p><a class="tool-link" href="/casa-che-si-prende-cura/">Esplora le stanze <span aria-hidden="true">→</span></a><p class="community-note">Le soluzioni vanno scelte in base alla persona e alla casa: non tutte richiedono una ristrutturazione.</p></article>

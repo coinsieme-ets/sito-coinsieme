@@ -38,9 +38,9 @@ async function fetchPublicPages(fetcher = fetchPublished) {
     const html = await res.text();
     const visible = visibleHtml(html);
     const layoutPresent = ['id="updates-title"','id="projects-title"'].every(marker=>visible.includes(marker)) ||
-      ['class="community-home"','class="community-needs"','id="community-editorial-title"','id="community-foundation-title"'].every(marker=>visible.includes(marker));
+      ['class="community-home"','id="coinsieme-benvenuto"','<nav class="needs" aria-labelledby="scelte">','id="community-editorial-title"','id="community-foundation-title"'].every(marker=>visible.includes(marker));
     const dynamicHome = layoutPresent && /<meta\b[^>]*name="coinsieme-public-state"[^>]*content="[a-f0-9]{64}"/.test(visible) &&
-      /<h1\b[^>]*>\s*Vivere meglio, insieme\s*<\/h1>/.test(visible) &&
+      (visible.match(/<h1\b/gi)||[]).length===1 && /<h1 id="titolo">Di quale aiuto hai bisogno\?<\/h1>/.test(visible) &&
       ['id="main-content"',
         'href="/casa-che-si-prende-cura/"','href="/anteprima-sportello/#esplora-servizi"'].every(marker => visible.includes(marker));
     if (!html.includes('</html>') || !html.includes('COINSIEME') ||

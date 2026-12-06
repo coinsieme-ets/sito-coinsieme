@@ -19,6 +19,9 @@ import zipfile
 REPO = 'coinsieme-ets/sito-coinsieme'
 MAIN = '59c9ed1342b131e057c7e353e70f47ec8a4ccf49'
 PARENT = '88b18e7952df5f95acf33a7f6ccbbd10b3dfd9a8'
+INSTALL = '1176e614984b025072867d9597e347d86c251997'
+PATCH = '67b93d1b7446389bbd1f3ccccba352309b8ad255256121b2b66cde77e1cfb45f'
+FINAL_HOME = '881a2605e38d48e2e8027f874a8d547dd06c2286a50bcbf37025fdc1a897eba4'
 FLOW = '.github/workflows/pages-benvenuto.yml'
 SCRIPT = 'scripts/pages-benvenuto.py'
 BASE_RUN, BASE_JOB, BASE_DEPLOY = 47576475103, 145851787786, 8316778742
@@ -59,8 +62,10 @@ def gate(dry):
           os.environ['GITHUB_WORKFLOW_REF']==f'{REPO}/{FLOW}@refs/heads/main' and
           os.environ['GITHUB_EVENT_NAME']=='workflow_dispatch','Ref o evento inatteso')
     check(api('')['default_branch']=='main' and api('branches/main')['commit']['sha']==head and
-          git('rev-list','--parents','-n','1',head).split()==[head,PARENT] and
-          set(git('diff','--name-only',PARENT,head).splitlines())=={FLOW,SCRIPT},'Main o diff procedura cambiato')
+          git('rev-list','--parents','-n','1',head).split()==[head,INSTALL] and git('rev-list','--parents','-n','1',INSTALL).split()==[INSTALL,PARENT] and
+          set(git('diff','--name-only',PARENT,INSTALL).splitlines())=={FLOW,SCRIPT},'Main o diff procedura cambiato')
+    diff=subprocess.check_output(['git','diff','--binary',INSTALL,head,'--','.',':(exclude)'+SCRIPT])
+    check(sha(diff)==PATCH,'Patch di persistenza diversa')
     previous=run_info(BASE_RUN); job=api(f'actions/jobs/{BASE_JOB}')
     check(previous['path']=='.github/workflows/pages-sportello.yml' and previous['head_sha']==MAIN and
           previous['conclusion']=='success' and job['run_id']==BASE_RUN and job['conclusion']=='success' and
@@ -94,6 +99,9 @@ def gate(dry):
             check(r['path']=='.github/workflows/daily-briefing-mail.yml' and r['head_sha']==MAIN and r['conclusion']=='success','Briefing diverso')
             jobs=list(pages(f'actions/runs/{rid}/jobs','jobs'))
             check(len(jobs)==1 and jobs[0]['name']=='briefing' and jobs[0]['conclusion']=='success' and not any('deploy' in s['name'].lower() for s in jobs[0]['steps']),'Briefing ambiguo')
+        elif rid==47658357401:
+            jobs=list(pages(f'actions/runs/{rid}/jobs','jobs'))
+            check(r['head_sha']==INSTALL and r['path']==FLOW and r['conclusion']=='success' and r['run_attempt']==1 and {j['name']:j['conclusion'] for j in jobs}=={'prepare':'success','deploy':'skipped'},'Primo collaudo diverso')
         elif dry and str(rid)==dry:
             check(r['path']==FLOW and r['head_sha']==head and r['head_branch']=='main' and r['conclusion']=='success' and r['run_attempt']==1,'Dry run non valido')
             jobs=list(pages(f'actions/runs/{rid}/jobs','jobs'))
@@ -123,14 +131,14 @@ def base():
     raw=gh(f'actions/artifacts/{ART}/zip')
     check(sha(raw)==ZIP_SHA,'Digest ZIP base')
     files=unpack(raw)
-    check(len(files)==818 and sha(files['index.html'])==OLD_HOME and not ({'benvenuto.jpg','benvenuto.mp3'}&files.keys()),'Base inattesa')
+    check(len(files)==818 and sha(files['index.html'])==OLD_HOME and not ({'assets/benvenuto.jpg','assets/benvenuto.mp3'}&files.keys()),'Base inattesa')
     return files
 def manifest(files):return {n:sha(b) for n,b in files.items()}
 def compare(before,after):
     check(len(before)==818 and before.keys()-after.keys()==set() and
-          after.keys()-before.keys()=={'benvenuto.jpg','benvenuto.mp3'} and
+          after.keys()-before.keys()=={'assets/benvenuto.jpg','assets/benvenuto.mp3'} and
           {n for n in before if before[n]!=after[n]}=={'index.html'} and
-          all(after.get(n)==v for n,v in PINS.items()),'Diff o digest non approvato')
+          after.get('index.html')==FINAL_HOME and all(after.get('assets/'+n)==v for n,v in PINS.items() if n!='index.html'),'Diff o digest non approvato')
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 def live(expected):
@@ -153,18 +161,33 @@ def main():
     args=parser.parse_args();dry=os.environ.get('DRY_RUN','')
     if args.step!='post':gate(dry)
     files=base();before=manifest(files)
+    if dry:
+        proof=run_info(int(dry))
+        check(proof['head_sha']==os.environ['GITHUB_SHA'] and proof['path']==FLOW and proof['conclusion']=='success' and proof['run_attempt']==1 and proof['event']=='workflow_dispatch' and proof['head_branch']=='main','Dry run obbligatorio sullo stesso SHA')
+        jobs=list(pages(f'actions/runs/{dry}/jobs','jobs'))
+        check({j['name']:j['conclusion'] for j in jobs}=={'prepare':'success','deploy':'skipped'},'Dry run incompleto')
     objects=json.loads(os.environ['BLOBS'])
     check(objects=={'index.html':'5229e1b160410623fa8814783a28ea0560673b8b','benvenuto.jpg':'e6a20575e853b9d255945796437f6a2f538e9b31','benvenuto.mp3':'851272ff0c71684c7f818521938aaacf3c8ecd4a'},'Tre OID richiesti')
     for name,oid in objects.items():
         check(isinstance(oid,str) and re.fullmatch('[0-9a-f]{40}',oid),'OID non valido')
         obj=api('git/blobs/'+oid); check(obj['sha']==oid and obj['encoding']=='base64','Blob inatteso')
         body=base64.b64decode(''.join(obj['content'].split()),validate=True)
-        check(sha(body)==PINS[name],'Payload diverso: '+name);files[name]=body
+        check(sha(body)==PINS[name],'Payload diverso: '+name)
+        if name=='index.html':
+            for media in ('benvenuto.jpg','benvenuto.mp3'):
+                src=('src="'+media+'"').encode()
+                check(body.count(src)==1,'Sorgente media inattesa')
+                body=body.replace(src,('src="/assets/'+media+'"').encode())
+            check(sha(body)==FINAL_HOME,'Homepage diversa')
+        else:
+            name='assets/'+name
+            check(Path(name).read_bytes()==body,'Media sorgente diverso')
+        files[name]=body
     after=manifest(files);compare(before,after)
-    print('818 -> 820; cambiato index.html; aggiunti benvenuto.jpg e benvenuto.mp3; 817 identici; zero rimossi')
+    print('818 -> 820; cambiato index.html; aggiunti assets/benvenuto.jpg e assets/benvenuto.mp3; 817 identici; zero rimossi')
     print('Manifest base',sha(canonical(before)),'candidato',sha(canonical(after)),flush=True)
     if args.step=='post':live(after);return
-    live(before|{'benvenuto.jpg':None,'benvenuto.mp3':None})
+    live(before|{'assets/benvenuto.jpg':None,'assets/benvenuto.mp3':None})
     if args.step=='recheck':check(dry.isdecimal(),'Dry run obbligatorio')
     compare_runs=([int(dry)] if dry else [])+([int(os.environ['GITHUB_RUN_ID'])] if args.step in ('inspect','recheck') else [])
     for run_id in compare_runs:

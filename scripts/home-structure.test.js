@@ -4,11 +4,11 @@ let fixture,html;
 before(async()=>{fixture=await productionFixture();html=fixture.html;});
 after(()=>fixture?.cleanup());
 test('Homepage: quattro bisogni e strumenti prima dei contenuti editoriali',()=>{
- assert.match(html,/<h1\b[^>]*>Vivere meglio, insieme<\/h1>/);
- assert.match(html,/A partire dai Municipi V e VI/);
- assert.match(html,/Informazioni e risorse per vivere con maggiore autonomia a Roma Est/);
+ assert.match(html,/<h1 id="titolo">Di quale aiuto hai bisogno\?<\/h1>/);
+ assert.match(html,/Cerco un servizio nella mia zona/);
+ assert.match(html,/Mi serve una mano a casa/);
  let previous=-1;
- for(const marker of ['class="community-needs"','class="container community-tools"','class="container community-search"','id="community-editorial-title"','id="contribute-home-title"','id="community-contact-title"','id="community-foundation-title"']){
+ for(const marker of ['class="needs" aria-labelledby="scelte"','class="container community-tools"','class="container community-search"','id="community-editorial-title"','id="contribute-home-title"','id="community-contact-title"','id="community-foundation-title"']){
   const index=html.indexOf(marker);assert.ok(index>previous,marker);previous=index;
  }
  assert.equal((html.match(/data-cover=/g)||[]).length,1);

@@ -5,7 +5,7 @@ const inventory=[{name:'prova.json',slug:'prova',item:raw}],fields={id_cms:'prov
 const news={id:'news',categoria:'Welfare e autonomia',stato:'pubblicata',data_fonte:'2026-10-24',data_pubblicazione:'2026-10-24',titolo_editoriale:'Notizia valida per autonomia',titolo_originale:'Notizia valida per autonomia',url_fonte:'https://example.org/news',fonte:'Fonte',posizione_sito:'home_normale',sintesi_editoriale:'Una sintesi.'};
 function publicHtml(articles,rows,date=today){
  const s=state.publicState(articles,rows,date);
- return '<h1>Vivere meglio, insieme</h1><meta name="coinsieme-public-state" content="'+s.signature+'"><a href="/anteprima-sportello/#esplora-servizi">Servizi</a>'+[s.selection.cover,...s.selection.articles,...s.selection.news].filter(Boolean).map(x=>'<a href="'+(x.url.startsWith('/')?'https://www.coinsieme.it'+x.url:x.url)+'">'+x.title+'</a><time datetime="'+x.date+'"></time>').join('');
+ return '<h1 id="titolo">Di quale aiuto hai bisogno?</h1><meta name="coinsieme-public-state" content="'+s.signature+'"><a href="/anteprima-sportello/#esplora-servizi">Servizi</a>'+[s.selection.cover,...s.selection.articles,...s.selection.news].filter(Boolean).map(x=>'<a href="'+(x.url.startsWith('/')?'https://www.coinsieme.it'+x.url:x.url)+'">'+x.title+'</a><time datetime="'+x.date+'"></time>').join('');
 }
 async function scenario({articleFields=fields,dataset=[],records=[],html=publicHtml([article],[]),date=today,fetcher=async()=>{throw Error('HTTP reale vietato');},items=[]}={}){
  const api=async(endpoint,method)=>{assert.equal(method,undefined,'Il controllo non deve scrivere su Airtable');return {records:endpoint.startsWith('tbldu5S3r7ZppEF1y')?[{id:'recArticle',fields:articleFields}]:records};};

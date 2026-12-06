@@ -8,12 +8,12 @@ test('Revisione privata: stessi contenuti editoriali, accessi per bisogni e ness
   const {html,report}=await require('../preview/home-dinamica/build').build({community:true,articlesInput:articles,newsInput:news,outputDir:dir,withoutImages:true});
   assert.match(html,/class="community-home"/);
   assert.equal((html.match(/<h1 /g)||[]).length,1);
-  assert.equal((html.match(/class="community-needs"/g)||[]).length,1);
+  assert.equal((html.match(/class="needs" aria-labelledby="scelte"/g)||[]).length,1);
   assert.ok(html.indexOf('class="container community-tools"')>0);
   assert.ok(html.indexOf('class="container community-tools"')<html.indexOf('data-cover='));
   assert.ok(html.indexOf('community-editorial-title')<html.indexOf('id="contribute-home-title"'));
   assert.doesNotMatch(html,/class="project-entry"|top-news-live-clock|Ora italiana|Collaudo|Le date sono quelle/);
-  assert.match(html,/A partire dai Municipi V e VI/);
+  assert.match(html,/Cerco un servizio nella mia zona/);
   assert.match(html,/requisiti, costi e disponibilità/);
   assert.match(html,/mailto:segreteria@coinsieme.it/);
   assert.match(html,/href="\/cosa-facciamo.html"/);
