@@ -238,8 +238,10 @@ function renderArticle(item, template, published = []) {
     ? `<time datetime="${escapeHtml(displayDate.date)}">${escapeHtml(displayDate.label)}</time><span aria-hidden="true">·</span>`
     : '';
   const imageSrc = item.imageIsExternal ? item.image : `../../${item.image}`;
+  const infographic = require('./roma-est-infographic');
+  const mobileCover = item.imageIsExternal ? '' : infographic.forCover(item.slug, item.image);
   const imageHtml = item.image
-    ? `<figure style="margin:0 0 40px;"><img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(item.imageAlt)}" style="width:100%; height:auto; border-radius:var(--radius-lg);" loading="lazy">${item.imageCaption ? `<figcaption style="margin-top:12px;line-height:1.6;">${escapeHtml(item.imageCaption)}</figcaption>` : ''}</figure>`
+    ? `${mobileCover}<figure${mobileCover ? ' class="roma-infographic-original"' : ''} style="margin:0 0 40px;"><img src="${escapeHtml(imageSrc)}" alt="${escapeHtml(item.imageAlt)}" style="width:100%; height:auto; border-radius:var(--radius-lg);" loading="lazy">${item.imageCaption ? `<figcaption style="margin-top:12px;line-height:1.6;">${escapeHtml(item.imageCaption)}</figcaption>` : ''}</figure>`
     : '';
 
   const canonicalUrl = `https://www.coinsieme.it/articoli/${item.slug}/`;
@@ -271,6 +273,7 @@ function renderArticle(item, template, published = []) {
     .replace(/\{\{SCHEMA_AUTORE\}\}/g, item.author ? `"author": { "@type": "Person", "name": ${JSON.stringify(item.author)} },` : '')
     .replace(/\{\{SCHEMA_DATA\}\}/g, require('./article-date').schemaDates(item));
 
+  if (mobileCover) html = html.replace('</head>', infographic.stylesheet + '</head>');
   assert(!/\{\{[A-Z_]+\}\}/.test(html), `${item.slug}: segnaposto template residuo`);
   return html;
 }

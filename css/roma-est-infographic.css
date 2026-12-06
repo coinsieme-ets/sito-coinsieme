@@ -1,0 +1,82 @@
+@media (max-width: 760px) {
+  .roma-infographic-original,
+  .cover.cover-with-infographic > img,
+  .cover.cover-with-infographic > .cover-shade {
+    display: none;
+  }
+
+  .cover.cover-with-infographic {
+    min-height: 0;
+  }
+
+  .cover.cover-with-infographic > .cover-copy {
+    height: auto;
+    padding-top: 70px;
+  }
+
+  .roma-infographic-mobile[style] {
+    display: block !important;
+    background: #f4f1e7;
+    color: #233a30;
+    padding: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+  }
+
+  .roma-infographic-mobile p {
+    margin: 0 0 .65rem;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .roma-infographic-mobile .roma-infographic-title {
+    font-size: 1.25rem;
+  }
+
+  .roma-infographic-panel {
+    background: #fff;
+    border-radius: .5rem;
+    border: 1px solid #d5d9d4;
+    margin: 0 0 .75rem;
+    padding: .75rem;
+  }
+
+  .roma-infographic-panel dl,
+  .roma-infographic-panel dd {
+    margin: 0;
+  }
+
+  .roma-infographic-panel dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 .6rem;
+  }
+
+  .roma-infographic-panel dd {
+    font-size: 1.4rem;
+    font-weight: 750;
+  }
+
+  .roma-infographic-mobile .roma-infographic-source {
+    font-size: .9rem;
+  }
+
+  .roma-infographic-mobile p:last-child {
+    margin-bottom: 0;
+  }
+
+  .roma-infographic-mobile a,
+  .community-home .cover .roma-infographic-mobile a,
+  .community-home .cover .roma-infographic-mobile a:hover {
+    color: #174f3b;
+    text-decoration: underline;
+  }
+
+  .community-home .cover .roma-infographic-mobile a:focus-visible {
+    outline-color: #174f3b;
+  }
+}
