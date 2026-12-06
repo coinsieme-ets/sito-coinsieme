@@ -2,12 +2,71 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {check}=require('./check-pages-sportello');
 const root=path.resolve(__dirname,'..');
-test('ogni workflow Pages include e verifica il collaudo',()=>{
- for(const name of fs.readdirSync(path.join(root,'.github/workflows'))){
-  const text=fs.readFileSync(path.join(root,'.github/workflows',name),'utf8');
-  if(!text.includes('actions/upload-pages-artifact@'))continue;
-  assert.match(text,/sportello anteprima-sportello casa-che-si-prende-cura/);
-  assert.match(text,/node scripts\/check-pages-sportello.js _site/);
+// I rilasci mirati lavorano sul pacchetto di produzione e non devono
+// ricopiarvi directory dal checkout: verifichiamo le loro guardie in ordine.
+const targeted={
+ 'pages-buoni.yml':{
+  prepare:['bash scripts/pages-buoni-guard.sh','python3 scripts/pages-buoni.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/site"'],
+  deploy:['run: bash scripts/pages-buoni-guard.sh']
+ },
+ 'pages-sportello.yml':{
+  prepare:['bash scripts/pages-sportello-guard.sh','python3 scripts/pages-sportello.py "$RUNNER_TEMP/site"'],
+  deploy:['run: bash scripts/pages-sportello-guard.sh'],
+  post:['run: bash scripts/pages-sportello-live.sh']
+ },
+ 'pages-benvenuto.yml':{
+  prepare:['run: python3 scripts/pages-benvenuto.py prepare'],
+  inspect:['run: python3 scripts/pages-benvenuto.py inspect'],
+  deploy:['run: python3 scripts/pages-benvenuto.py recheck'],
+  post:['run: python3 scripts/pages-benvenuto.py post']
+ }
+};
+const uploadLine=/^[ \t]*(?:- )?uses: actions\/upload-pages-artifact@v\d+[ \t]*$/m;
+const deployLine=/^[ \t]*(?:- )?uses: actions\/deploy-pages@v\d+[ \t]*$/m;
+function requireLines(part,lines,label){
+ let offset=0;
+ const actual=part.split(/\r?\n/).map(line=>line.trim().replace(/^- /,''));
+ for(const line of lines){
+  const found=actual.indexOf(line,offset);
+  assert.ok(found>=0,`${label}: manca ${line}`);
+  offset=found+1;
+ }
+}
+function verifyWorkflow(name,body){
+ const upload=uploadLine.exec(body);
+ assert.ok(upload,`${name}: manca il caricamento Pages`);
+ const policy=targeted[name];
+ if(!policy){
+  const prepare=body.slice(0,upload.index);
+  assert.match(prepare,/^[ \t]*for dir in .*sportello anteprima-sportello casa-che-si-prende-cura/m,`${name}: copia Sportello`);
+  assert.match(prepare,/^[ \t]*node scripts\/check-pages-sportello\.js _site[ \t]*$/m,`${name}: verifica Sportello`);
+  assert.match(body.slice(upload.index),/^[ \t]*path: ['"]?_site['"]?[ \t]*$/m,`${name}: percorso artefatto`);
+  return;
+ }
+ const deployment=deployLine.exec(body);
+ const deployJob=/^  deploy:[ \t]*$/m.exec(body);
+ assert.ok(deployJob&&deployment&&deployment.index>deployJob.index&&deployJob.index>upload.index,`${name}: pubblicazione separata obbligatoria`);
+ requireLines(body.slice(0,upload.index),policy.prepare,name);
+ requireLines(body.slice(upload.index,deployJob.index),['path: ${{ runner.temp }}/site',...(policy.inspect||[])],name);
+ requireLines(body.slice(deployJob.index,deployment.index),['needs: prepare',...policy.deploy],name);
+ requireLines(body.slice(deployment.index),policy.post||[],name);
+}
+test('ogni workflow Pages verifica lo Sportello prima della distribuzione',()=>{
+ const dir=path.join(root,'.github/workflows');
+ const names=fs.readdirSync(dir);
+ for(const name of names){
+  const body=fs.readFileSync(path.join(dir,name),'utf8');
+  if(!body.includes('actions/upload-pages-artifact@')&&!targeted[name])continue;
+  verifyWorkflow(name,body);
+ }
+});
+test('un rilascio mirato senza la sua guardia o con un altro artefatto non passa',()=>{
+ for(const [name,policy] of Object.entries(targeted)){
+  const body=fs.readFileSync(path.join(root,'.github/workflows',name),'utf8');
+  for(const line of [policy.prepare[0],...policy.deploy,...(policy.inspect||[]),...(policy.post||[]),'path: ${{ runner.temp }}/site']){
+   assert.throws(()=>verifyWorkflow(name,body.replace(line,'# controllo rimosso')),/manca/);
+  }
+  assert.throws(()=>verifyWorkflow(name,body.replace('needs: prepare','needs: bypass')),/manca/);
  }
 });
 test('aggiornamento rassegna preserva Sportello; dipendenza assente blocca rilascio',()=>{
