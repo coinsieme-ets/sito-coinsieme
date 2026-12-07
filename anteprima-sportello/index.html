@@ -88,7 +88,9 @@ body:has(#municipio-vi:target) #bisogni-vi,#bisogni-vi:target,#bisogni-vi:has(:t
 #dp-ufficio #dp-indirizzo button{display:inline-grid;place-items:center}
 #dp-indirizzo button>span{grid-area:1/1}
 #dp-indirizzo button>[aria-hidden]{visibility:hidden;font-size:1.25rem}
-</style></head><body><p class="sp-preview-notice">Versione di collaudo: nessun servizio viene richiesto o attivato. Risorse e coperture da verificare presso gli operatori.</p><a href="#main-content" class="skip-link">Vai al contenuto principale</a><header class="site-header" role="banner">
+</style><link rel="stylesheet" href="/assets/welcome-audio.css">
+<script src="/assets/welcome-audio.js" defer></script>
+</head><body><p class="sp-preview-notice">Versione di collaudo: nessun servizio viene richiesto o attivato. Risorse e coperture da verificare presso gli operatori.</p><a href="#main-content" class="skip-link">Vai al contenuto principale</a><header class="site-header" role="banner">
   <nav class="navbar container" aria-label="Navigazione principale">
     <a href="/index.html" class="nav-logo" aria-label="COINSIEME Fondazione ETS — torna alla homepage">
       <img src="/assets/logo-symbol.png" class="logo-img" alt="" aria-hidden="true" width="44" height="39">
@@ -119,6 +121,18 @@ body:has(#municipio-vi:target) #bisogni-vi,#bisogni-vi:target,#bisogni-vi:has(:t
 <nav aria-label="Percorso"><a href="/">Home</a> / <a href="/persone-famiglie.html">Persone e famiglie</a> / <span aria-current="page">Sportello</span></nav>
 <p class="sp-eyebrow">Sportello COINSIEME · Primo Ascolto e Orientamento</p>
 <h1 tabindex="-1">La tua casa, il tuo quartiere, i servizi per te</h1>
+<div class="coinsieme-welcome-audio">
+  <button type="button" class="btn btn-primary welcome-audio-button" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+    <span>Ascolta il benvenuto</span>
+  </button>
+  <audio src="audio/Benvenuto-Sportello-COINSIEME.mp3" preload="none"></audio>
+  <p class="welcome-audio-error" role="status"></p>
+  <details>
+    <summary>Leggi la trascrizione</summary>
+    <p>Benvenuto allo Sportello COINSIEME. Cerchi un aiuto o un servizio vicino a casa? Parti da «Scegli la tua zona». Se non sai qual è il tuo Municipio, premi «Non conosco la mia zona». Trovi la mappa di Roma Capitale per verificare il tuo indirizzo. Poi scegli la zona e scopri a chi puoi rivolgerti.</p>
+  </details>
+</div>
 <p class="sp-home-lead">Esplora le opportunità con lo Sportello COINSIEME. Senza racconti personali; l’ascolto resta facoltativo.</p>
 <section class="vi-pilot" id="dp-ufficio" tabindex="-1" aria-labelledby="dp-bisogno"><div class="zona-scelta" id="dp-casa"><h2 id="dp-bisogno">Scegli la tua zona</h2><p>Scopri a chi chiedere aiuto. Scegli il tuo Municipio.</p><nav id="dp-mun" class="dp-zone" aria-label="Percorsi municipali"><a href="#municipio-v" class="btn btn-primary">Municipio V</a><a href="#municipio-vi" class="btn btn-primary">Municipio VI</a><a href="#municipio-vii" class="btn btn-primary">Municipio VII</a></nav><a href="#vi-altrove">Non conosco la mia zona</a><section id="vi-altrove" tabindex="-1"><div id="dp-indirizzo"><h3>Trova la tua zona</h3>
 <p><a href="https://www.comune.roma.it/web/it/mappa-dei-municipi.page">Verifica l’indirizzo sulla mappa di Roma Capitale</a>. Per gli aiuti sociali nelle altre zone, <a href="https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF87122">consulta il repertorio comunale</a>.</p></div></section></div>

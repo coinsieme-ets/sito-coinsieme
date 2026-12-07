@@ -27,6 +27,8 @@
     "publisher": { "@type": "Organization", "name": "Fondazione COINSIEME ETS", "url": "https://www.coinsieme.it/" }
   }
   </script>
+<link rel="stylesheet" href="/assets/welcome-audio.css">
+<script src="/assets/welcome-audio.js" defer></script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Vai al contenuto principale</a>
@@ -64,6 +66,18 @@
           </nav>
           <p class="casa-eyebrow">Comfort, sicurezza, semplicità</p>
           <h1 id="casa-title">La casa che si prende cura</h1>
+          <div class="coinsieme-welcome-audio">
+            <button type="button" class="btn btn-primary welcome-audio-button" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4V5ZM15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></svg>
+              <span>Ascolta il benvenuto</span>
+            </button>
+            <audio src="assets/Benvenuto-Casa-COINSIEME.mp3" preload="none"></audio>
+            <p class="welcome-audio-error" role="status"></p>
+            <details>
+              <summary>Leggi la trascrizione</summary>
+              <p>Benvenuto nella casa che si prende cura. C’è un gesto che vorresti fare con meno fatica? Accendere una luce, aprire una tapparella o muoverti in bagno. Scegli una stanza, oppure parti da quello che vuoi rendere più semplice.</p>
+            </details>
+          </div>
           <p class="casa-lead">Una casa intelligente può rendere più semplici i gesti quotidiani: accendere una luce, aprire una tapparella o chiedere aiuto. Qui la domotica assistiva incontra ausili e piccoli adattamenti, per anziani, persone con disabilità e chiunque desideri più autonomia.</p>
           <div class="casa-actions">
             <a class="btn btn-primary" href="#ambienti">Esplora gli ambienti <span aria-hidden="true">↓</span></a>
