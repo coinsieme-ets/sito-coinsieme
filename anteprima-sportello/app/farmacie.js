@@ -5,6 +5,20 @@
  function link(text,url){const a=make('a',text);a.href=url;return a;}
  function decorate(resource,target,catalog,resources){
   if(resource.id!=='info-salute-farmacie')return;
+  const overnight=make('section');overnight.className='sp-note';
+  overnight.append(make('h4','Farmacie aperte 24 ore'),make('p','Prima di partire, telefona per confermare ingresso, modalità notturne e disponibilità.'));
+  for(const zone of ['V','VI','VII']){
+   overnight.append(make('h5','Municipio '+zone));
+   for(const record of data.records.filter(r=>r.h24Zone===zone)){
+    const row=make('article'),title=make('h6');
+    title.append(link(record.name,'#cerca=salute/farmacia/'+record.id));
+    row.append(title,make('p',record.address));
+    if(record.mapQuery)row.append(make('p',record.note));
+    row.append(link('Chiama '+record.phone,'tel:'+record.phone),document.createTextNode(' · '),link('Indicazioni',data.mapUrl(record.mapQuery||record.address)));
+    overnight.append(row);
+   }
+  }
+  target.prepend(overnight);
   const notice=make('aside');notice.className='sp-note';notice.append(make('h4','Cerchi una farmacia di turno?'));
   const p=make('p'),a=link('Consulta i turni ufficiali aggiornati dell’Ordine',data.turns);a.className='btn btn-primary';p.append(a);notice.append(p,make('p','Scegli la data sul sito dell’Ordine e telefona prima di partire. Questo catalogo non acquisisce i turni giornalieri: nessuna farmacia è indicata come di turno oggi o aperta adesso. H24 dichiarata, apertura domenicale e turno festivo sono informazioni diverse.'));
   notice.append(link('Pagina Cittadino: turni e liste H24',data.official));target.append(notice);
@@ -32,7 +46,7 @@
     if(record.socialNote)details.append(make('p',record.socialNote));
     if(record.verification)details.append(make('p',record.verification));
     if(record.original){details.append(make('p',record.original.description),make('p',record.original.access));for(const note of record.original.notes||[])details.append(make('p',note));}
-    const call=make('p');call.append(link('Chiama la farmacia: '+record.phone,'tel:'+record.phone));details.append(call,link('Mappa esterna per indirizzo',data.mapUrl(record.address)),make('p','La mappa non certifica l’ingresso o un percorso accessibile.'));
+    const call=make('p');call.append(link('Chiama la farmacia: '+record.phone,'tel:'+record.phone));details.append(call,link('Mappa esterna per indirizzo',data.mapUrl(record.mapQuery||record.address)),make('p','La mappa non certifica l’ingresso o un percorso accessibile.'));
     for(const source of record.sources){const p=make('p');p.append(link(source.label,source.url),' · Consultata il '+source.checkedAt);details.append(p);}list.append(details);
    }
   }
