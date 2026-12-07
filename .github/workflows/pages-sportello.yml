@@ -7,6 +7,14 @@ on:
         required: true
         default: false
         description: Distribuisci il pacchetto dopo la verifica integrale
+      candidate_sha:
+        type: string
+        required: true
+        description: SHA del candidato fissato sul ramo release/farmacie-h24
+      dry_run_id:
+        type: string
+        required: false
+        description: ID della prova senza deploy riuscita (obbligatorio per pubblicare)
 permissions: {}
 concurrency:
   group: pages
@@ -26,12 +34,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Verifica e carica soltanto i cinque file del candidato
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          bash ./scripts/pages-sportello-guard.sh check-baseline
+          bash ./scripts/pages-sportello-guard.sh load-candidate
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Esegui l’intera suite senza connettori editoriali
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
       - id: check
         name: Verifica baseline e prepara il pacchetto
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           bash scripts/pages-sportello-guard.sh
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16008703750/zip" > "$RUNNER_TEMP/base.zip"
           python3 scripts/pages-sportello.py "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -54,6 +77,7 @@ jobs:
       - name: Ricontrolla produzione prima della distribuzione
         env:
           GH_TOKEN: ${{ github.token }}
+          DRY_RUN_ID: ${{ inputs.dry_run_id }}
         run: bash scripts/pages-sportello-guard.sh
       - uses: actions/deploy-pages@v4
 
