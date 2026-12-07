@@ -3362,13 +3362,34 @@
     "sintesi_editoriale": "A Treviso, secondo Il Gazzettino, 159 persone sono in lista d’attesa per gli alloggi di Enea, ex Israa. Il modello unisce abitazioni autonome, occasioni di socialità e servizi di assistenza. L’articolo riporta canoni da 500 a 950 euro mensili e poco più di 1.100 euro per una coppia: condizioni riferite all’esperienza trevigiana, da verificare con il gestore. Una proposta utile per riflettere su come abitare e invecchiare mantenendo relazioni e indipendenza.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recMHqBiGp2xJtPh2"
+    ]
+  },
+  {
+    "id": "mypersonaltrainer-mani-piedi-freddi-2026-12-07",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-05",
+    "data_pubblicazione": "2026-12-07",
+    "titolo_originale": "Mani e piedi sempre freddi in inverno: cause, rimedi e quando allarmarsi",
+    "titolo_editoriale": "Mani e piedi freddi in inverno: quando parlarne con il medico",
+    "fonte": "My-personaltrainer.it",
+    "url_fonte": "https://www.my-personaltrainer.it/salute/mani-e-piedi-sempre-freddi-in-inverno-cause-rimedi-e-quando-allarmarsi.html",
+    "sintesi_editoriale": "In inverno mani e piedi freddi possono essere una normale risposta alle basse temperature. Se il disturbo persiste anche al caldo o si accompagna a dolore, alterazioni del colore della pelle, perdita di sensibilità o ferite che non guariscono, è importante rivolgersi al medico. L’approfondimento di My-personaltrainer.it illustra possibili cause e accorgimenti quotidiani, richiamando l’attenzione anche sulle persone anziane e sul rischio di ustioni da fonti di calore dirette. Informazioni generali per orientarsi, senza ricorrere ad autodiagnosi.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rec7IloWEYvc0enej"
     ]
   }
 ]
