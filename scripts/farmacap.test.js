@@ -32,7 +32,7 @@ test('FARMACAP: loader prima dei dati e nessun nuovo campo di ricerca inerte',()
 });
 test('FARMACAP: ricerca globale per denominazione, prestazione e indirizzo senza duplicati',()=>{
  const entries=require('./search-catalog').catalog();
- const pharmacies=entries.filter(e=>e.url.includes('/farmacia/'));assert.equal(pharmacies.length,25);
+ const pharmacies=entries.filter(e=>e.url.includes('/farmacia/'));assert.equal(pharmacies.length,27);
  const spring=pharmacies.find(e=>e.title==='Farmacia comunale Primavera');assert.ok(spring);assert.match(spring.text,/FARMACAP/);assert.match(spring.text,/Holter pressorio/);assert.match(spring.text,/Soltanto giornate periodiche/);
  assert.equal(new Set(pharmacies.map(e=>e.url)).size,pharmacies.length);
 });
