@@ -5,6 +5,10 @@ const root=path.resolve(__dirname,'..');
 // I rilasci mirati lavorano sul pacchetto di produzione e non devono
 // ricopiarvi directory dal checkout: verifichiamo le loro guardie in ordine.
 const targeted={
+ 'pages-salute-isolato.yml':{
+  prepare:['run: python3 scripts/prepare-salute-isolated.py "$RUNNER_TEMP"','python3 scripts/check-salute-isolated.py "$RUNNER_TEMP"'],
+  deploy:['run: python3 scripts/check-salute-isolated.py "$RUNNER_TEMP"']
+ },
  'pages-buoni.yml':{
   prepare:['bash scripts/pages-buoni-guard.sh','python3 scripts/pages-buoni.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/site"'],
   deploy:['run: bash scripts/pages-buoni-guard.sh']
