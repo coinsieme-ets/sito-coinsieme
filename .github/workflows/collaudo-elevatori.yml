@@ -1,0 +1,51 @@
+name: Collaudo privato elevatori
+on:
+  push:
+    branches: [diagnosi/casa-elevatori-20261210]
+permissions:
+  contents: read
+jobs:
+  confronto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js > "$RUNNER_TEMP/tests.log" 2>&1
+      - name: Acquisizione unica in sola lettura
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/collaudo-elevatori.cjs
+      - name: Build privata e controlli
+        run: |
+          {
+            node scripts/build-cms.js &&
+            node scripts/build-hybrid-index.js &&
+            node scripts/build-legacy-redirects.js &&
+            mkdir _site &&
+            cp *.html CNAME _site/ &&
+            for d in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+              if test -d "$d"; then cp -R "$d" _site/ || exit 1; fi
+            done &&
+            cp robots.txt sitemap.xml _site/ &&
+            for f in favicon*; do if test -f "$f"; then cp "$f" _site/ || exit 1; fi; done &&
+            node scripts/check-pages-sportello.js _site &&
+            node scripts/check-editorial-privacy.js _site
+          } > "$RUNNER_TEMP/build.log" 2>&1
+      - name: Confronto HTTPS dei percorsi pubblici
+        run: |
+          for path in index.html articoli/roma-est-dove-ci-si-incontra/index.html assets/editoriale/generated/roma-est-dove-ci-si-incontra.jpg casa-che-si-prende-cura/index.html assets/home-dinamica/search-index.js articoli.html sitemap.xml; do
+            url="https://www.coinsieme.it/${path%index.html}"
+            test -s "_site/$path"
+            curl --silent --show-error --fail --max-time 30 -H 'Cache-Control: no-cache' -o "$RUNNER_TEMP/live" "$url"
+            sha256sum "_site/$path" "$RUNNER_TEMP/live"
+            case "$path" in
+              casa-che-si-prende-cura/index.html|assets/home-dinamica/search-index.js) ;;
+              *) cmp -s "_site/$path" "$RUNNER_TEMP/live" || exit 1 ;;
+            esac
+          done
