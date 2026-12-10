@@ -34,7 +34,7 @@ test('2C: denominazioni coerenti con simulazione e percorso guidato', () => {
   assert.ok(data.paths.fatica.terms.includes('Comandi vocali'));
   assert.ok(data.paths.condivisione.terms.includes('Comandi vocali'));
   for (const title of Object.keys(data.assets.cardImages)) assert.ok(html.includes('<h3>' + title + '</h3>'), title);
-  assert.equal((html.match(/class="solution(?: featured)?"/g) || []).length,37);
+  assert.equal((html.match(/class="solution(?: featured)?"/g) || []).length,38);
   assert.equal((html.match(/data-kind="(?:light|blind|help|call)"/g) || []).length, 4);
 });
 

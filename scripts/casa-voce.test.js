@@ -13,7 +13,7 @@ test('contatto: Drop In autorizzato, non telesoccorso o IA necessaria',()=>{
  assert.ok(!text.includes('<iframe'));
 });
 test('integrazione: nessuna scheda duplicata, titoli e simulazioni preservati',()=>{
- assert.equal((html.match(/class="solution(?: featured)?"/g)||[]).length,37);
+ assert.equal((html.match(/class="solution(?: featured)?"/g)||[]).length,38);
  for(const id of ['comandi-vocali','videocomunicazione'])assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
  for(const title of ['Comandi vocali e pulsanti semplificati','Videocomunicazione semplificata'])assert.ok(html.includes(`<h3>${title}</h3>`));
  assert.ok(html.includes('href="#sim-help"'));

@@ -4,14 +4,16 @@ const root=path.resolve(__dirname,'..'),prefix='casa-che-si-prende-cura/';
 const read=name=>fs.readFileSync(path.join(root,prefix+name),'utf8');
 const dataFrom=source=>{const ctx={window:{}};vm.runInNewContext(source,ctx);return ctx.window.CASA_PREVIEW_DATA;};
 const html=read('index.html'),data=dataFrom(read('house-data.js'));
-test('Ingresso: identificatori storici, quindici hotspot e quattro schede coordinate',()=>{
+test('Ingresso: identificatori storici, quindici hotspot e cinque schede coordinate',()=>{
  assert.match(html,/data-solution="videocitofono" aria-label="Ingresso e accessi"/);
  assert.equal(data.solutions.videocitofono.title,'Ingresso e accessi');assert.equal(data.solutions.videocitofono.room,'#ingresso');
  const room=html.split('id="ingresso"')[1].split('</section>')[0];
  for(const title of ['Vedere chi arriva e aprire senza spostarsi','Serrature intelligenti: telefono, codice e impronta','Motorizzazione della porta','Maniglioni e soglie raccordate'])assert.ok(room.includes('<h3>'+title+'</h3>'));
- assert.equal((room.match(/class="solution"/g)||[]).length,4);
+ assert.equal((html.match(/id="elevatori-piccoli-dislivelli"/g)||[]).length,1);
+ assert.match(room,/<article class="solution" id="elevatori-piccoli-dislivelli">[^]*?<h3>Elevatori verticali per piccoli dislivelli<\/h3>/);
+ assert.equal((room.match(/class="solution"/g)||[]).length,5);
  assert.equal((html.match(/class="hotspot /g)||[]).length,15);assert.equal(Object.keys(data.solutions).length,15);
- assert.equal((html.match(/class="solution(?: featured)?"/g)||[]).length,37);
+ assert.equal((html.match(/class="solution(?: featured)?"/g)||[]).length,38);
  assert.doesNotMatch(html,/33 schede/);
 });
 test('Ingresso: immagini e percorsi seguono le nuove denominazioni',()=>{
