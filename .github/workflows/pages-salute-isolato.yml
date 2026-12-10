@@ -1,0 +1,63 @@
+name: Rilascio isolato articolo salute
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Pubblica solo dopo verifica integrale
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/prepare-salute-isolated.py private-package
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Escludi gli elevatori dalla copia di collaudo
+        run: cp private-package/site/casa-che-si-prende-cura/index.html casa-che-si-prende-cura/index.html
+      - name: Suite completa invariata
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Verifica pacchetto e stato pubblico
+        run: |
+          test -f scripts/check-salute-isolated.py
+          python3 scripts/check-salute-isolated.py private-package
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: private-package/site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salute-isolated-package
+          path: private-package
+          retention-days: 90
+  deploy:
+    if: inputs.publish
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: salute-isolated-package
+          path: private-package
+      - name: Ripeti verifica immediatamente prima del deploy
+        run: python3 scripts/check-salute-isolated.py private-package
+      - uses: actions/deploy-pages@v4
