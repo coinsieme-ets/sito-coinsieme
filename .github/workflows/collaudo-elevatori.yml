@@ -49,6 +49,54 @@ jobs:
           manifest = {p: hashlib.sha256((root/p).read_bytes()).hexdigest() for p in sorted(actual)}
           print("SHA256 manifest candidato", hashlib.sha256(json.dumps(manifest,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest())
           issues = bool(actual ^ expected)
+          import collections, concurrent.futures, re, subprocess, urllib.parse
+          from urllib.error import HTTPError
+          from pathlib import PurePosixPath
+          
+          def public(path):
+              route = urllib.parse.quote(path.removesuffix("index.html") if PurePosixPath(path).name=="index.html" else path, safe="/")
+              url = "https://www.coinsieme.it/"+route
+              req = urllib.request.Request(url,headers={"Cache-Control":"no-cache","Accept-Encoding":"identity"})
+              with urllib.request.urlopen(req,timeout=25) as response:
+                  if response.status!=200 or response.url!=url: raise ValueError()
+                  return response.read()
+          def classify(p):
+              if re.fullmatch(r'assets/news/generated/[0-9a-f]{24}\.(?:png|jpe?g|webp|gif|avif)',p): return 'immagine generata rassegna'
+              if p.startswith('articoli/'):return 'pagina articoli'
+              if p.startswith('assets/'):return 'risorsa statica'
+              if p.startswith('rassegna/'):return 'pagina rassegna'
+              return 'altro'
+          new=actual-expected
+          missing=expected-actual
+          report=json.loads(pathlib.Path('scratch/news-images.json').read_text())
+          for p in new:
+              generated=any(r.get('displayed')=='/'+p and r.get('hash')==manifest[p] for r in report.values())
+              tracked=subprocess.run(['git','ls-files','--error-unmatch','--',p],capture_output=True).returncode==0
+              print('Aggiunta: categoria',classify(p),'generazione immagini attestata',generated,'presente in Git',tracked)
+          for p in missing:
+              try: status='raggiungibile' if public(p) else 'vuoto'
+              except HTTPError as err: status='HTTP '+str(err.code)
+              except Exception: status='indeterminato'
+              print('Mancante: categoria',classify(p),'live',status)
+          def compare(p):
+              try: return 'identico' if hashlib.sha256(public(p)).hexdigest()==manifest[p] else 'diverso'
+              except Exception:return 'indeterminato'
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+              tally=collections.Counter(executor.map(compare, sorted(actual & expected)))
+          print('Confronto percorsi storici comuni',dict(tally))
+          if tally['diverso']!=2 or tally['indeterminato']: issues=True
+          key='assets/home-dinamica/search-index.js'
+          def entries(data):
+              prefix='window.CoinsiemeSearchIndex = '
+              text=data.decode().strip()
+              assert text.startswith(prefix)
+              return json.loads(text[len(prefix):].removesuffix(';'))
+          old=entries(public(key))
+          current=entries((root/key).read_bytes())
+          matches=[i for i,row in enumerate(current) if row.get('title')=='Elevatori verticali per piccoli dislivelli' and row.get('url')=='/casa-che-si-prende-cura/#scheda-elevatori-verticali-per-piccoli-dislivelli']
+          sole=len(matches)==1 and current[:matches[0]]+current[matches[0]+1:]==old
+          print('Indice: unica aggiunta elevatori e altre voci identiche in ordine',sole)
+          if not sole:issues=True
           for p in ["index.html","articoli/roma-est-dove-ci-si-incontra/index.html","assets/editoriale/generated/roma-est-dove-ci-si-incontra.jpg","casa-che-si-prende-cura/index.html","assets/home-dinamica/search-index.js","articoli.html","sitemap.xml","assets/editoriale/registro-pubblico.json"]:
               url = "https://www.coinsieme.it/"+p.removesuffix("index.html")
               try:
