@@ -1,0 +1,54 @@
+name: Rilascio isolato cinque notizie
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+        description: Pubblica dopo il collaudo integrale
+env:
+  GH_TOKEN: ${{ github.token }}
+permissions:
+  deployments: read
+  contents: read
+  actions: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/pages-cinque.py prepare "$RUNNER_TEMP"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - run: python3 scripts/pages-cinque.py check "$RUNNER_TEMP"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+  deploy:
+    if: inputs.publish
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/packed
+      - run: python3 scripts/pages-cinque.py recheck "$RUNNER_TEMP"
+      - uses: actions/deploy-pages@v4
+      - run: python3 scripts/pages-cinque.py post "$RUNNER_TEMP"
