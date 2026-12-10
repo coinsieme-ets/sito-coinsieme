@@ -1009,5 +1009,17 @@
     "sender": "onboarding@resend.dev",
     "candidateCount": 5,
     "status": "sent"
+  },
+  {
+    "timestamp": "2026-12-10T19:59:15.993Z",
+    "dateIso": "2026-12-10",
+    "dateStr": "10 dicembre 2026",
+    "recipient": "segreteria@coinsieme.it",
+    "subject": "Briefing notizie COINSIEME - 10 dicembre 2026",
+    "resendMessageId": "01a26189-e1f7-7dca-adc1-679e26a2c799",
+    "httpStatus": 200,
+    "sender": "onboarding@resend.dev",
+    "candidateCount": 5,
+    "status": "sent"
   }
 ]
