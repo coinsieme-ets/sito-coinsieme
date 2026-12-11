@@ -66,7 +66,9 @@ function verify(html,state){
  if(!html.includes('href="/anteprima-sportello/#esplora-servizi"')||(html.match(/<h1\b/gi)||[]).length!==1||!html.includes('<h1 id="titolo">Di quale aiuto hai bisogno?</h1>'))return false;
  return [state.selection.cover,...state.selection.articles,...state.selection.news].filter(Boolean).every(x=>{
   const url=x.url.startsWith('/')?'https://www.coinsieme.it'+x.url:x.url;
-  return html.includes('href="'+escape(url)+'"')&&html.includes('datetime="'+x.date+'"');
+  const sameDestination=html.includes('href="'+escape(url)+'"')||
+   (x.url.startsWith('/')&&!x.url.startsWith('//')&&html.includes('href="'+escape(x.url)+'"'));
+  return sameDestination&&html.includes('datetime="'+x.date+'"');
  });
 }
 module.exports={normalize,select,publicState,readArticles,snapshotArticles,verify,hash};

@@ -12,6 +12,17 @@ test('base: un ambiente riuscito senza deploy non e una pubblicazione',()=>{
  const script="import importlib.util; s=importlib.util.spec_from_file_location('r', 'scripts/pages-rassegna.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert not m.published([{'steps':[{'name':'Pubblica su GitHub Pages','conclusion':'skipped'}]}]); assert m.published([{'steps':[{'name':'Run actions/deploy-pages@v4','conclusion':'success'}]}]); assert not m.published([{'steps':[{'name':'Test','conclusion':'success'}]}])";
  require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',['-c',script],{cwd:path.join(__dirname,'..')});
 });
+test('homepage: URL relativo e canonico della stessa pagina equivalgono, domini e date errati no',()=>{
+ const expected={...state,selection:{cover:{url:'/articoli/prova/',date:'2026-12-10'},articles:[],news:[]}};
+ const verify=require('./homepage-state').verify;
+ for(const href of ['/articoli/prova/','https://www.coinsieme.it/articoli/prova/']){
+  assert(verify(home('<li><a href="'+href+'">Titolo</a><time datetime="2026-12-10"></time></li>'),expected));
+ }
+ for(const href of ['https://altro.example/articoli/prova/','//altro.example/articoli/prova/','/articoli/altro/']){
+  assert(!verify(home('<li><a href="'+href+'">Titolo</a><time datetime="2026-12-10"></time></li>'),expected));
+ }
+ assert(!verify(home('<li><a href="/articoli/prova/">Titolo</a></li>'),expected));
+});
 test('immagini: rete limitata alle notizie autorizzate, mai a tutto lo storico',()=>{
  const old={url_fonte:'https://example.org/storica'},next={url_fonte:source};
  assert.deepEqual(require('./rassegna-overlay').imageItems([old,next],{items:[],news:[item]}),[next]);
