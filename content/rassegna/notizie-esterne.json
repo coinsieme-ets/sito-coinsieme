@@ -3467,7 +3467,7 @@
     "sintesi_editoriale": "Una ricerca dell’Università di Firenze, promossa dallo Spi Cgil Toscana e raccontata da La Nazione, esplora il lavoro dopo il pensionamento. Nel campione analizzato, il 59,5% dei pensionati che lavorano indica anche ragioni economiche: integrare la pensione, affrontare le spese o aiutare i familiari. Accanto alla necessità emerge il desiderio di restare attivi. I risultati riguardano la rilevazione toscana, non una stima per Roma o per tutta Italia.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3488,10 +3488,10 @@
     "sintesi_editoriale": "Un breve video del programma Rai «Dentro la truffa», riferito alla puntata dell’8 dicembre 2026, affronta le truffe ai danni delle persone anziane. La Polizia di Stato ne illustra i meccanismi e propone consigli per difendersi. Il collegamento porta al video sul canale ufficiale Rai di YouTube.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_normale",
-    "ordine_editoriale": 999,
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recSl70zEjqCGC5yG"
@@ -3509,7 +3509,7 @@
     "sintesi_editoriale": "Prima di regalare uno smartphone, vale la pena provarlo insieme: ingrandire il testo, mettere i contatti più usati a portata di mano e fare una videochiamata di prova. InfoCilento spiega cosa valutare nella scelta del telefono e come riconoscere le richieste sospette.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "solo_rassegna",
     "ordine_editoriale": 999,
@@ -3530,10 +3530,10 @@
     "sintesi_editoriale": "Dietro ogni persona anziana ci sono ricordi, desideri e relazioni che meritano attenzione anche nelle strutture residenziali. Su Repubblica, Mattia Abbate presenta la testimonianza di Ivan Velardi, operatore sanitario nelle Madonie e autore del libro «La panchina nel giardino». Dall’esperienza iniziata con il servizio civile emerge una riflessione sul valore dell’ascolto, sui piccoli gesti quotidiani e sul contrasto alla solitudine. Un invito a considerare la qualità dell’assistenza anche attraverso la dignità e le relazioni, oltre alle prestazioni e agli aspetti organizzativi.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_normale",
-    "ordine_editoriale": 999,
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recmG4IN0J9D4yYHu"
@@ -3551,13 +3551,34 @@
     "sintesi_editoriale": "Anche pochi gradini possono impedire l’accesso a una casa, un condominio o un negozio. Un publiredazionale di Disabili.com presenta Smart 1350 di Stannah, elevatore verticale per persone in carrozzina che, secondo le caratteristiche riportate, supera dislivelli da 7 centimetri a 1,35 metri. La novità è la possibilità di ingresso laterale, a destra o a sinistra, per adattarsi alla disposizione degli spazi. È una soluzione commerciale la cui idoneità va valutata rispetto all’ambiente e alle esigenze della persona: la segnalazione non costituisce una prova indipendente del prodotto.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recvxlIcRlKVVt9bY"
+    ]
+  },
+  {
+    "id": "marketscreener-anziani-casa-francia-2026-12-11",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-11",
+    "data_pubblicazione": "2026-12-11",
+    "titolo_originale": "Rimanere a casa: il 46% degli anziani lo considera una priorità",
+    "titolo_editoriale": "Invecchiare a casa: una priorità per il 46% degli over 60 intervistati in Francia",
+    "fonte": "MarketScreener",
+    "url_fonte": "https://it.marketscreener.com/notizie/rimanere-a-casa-il-46-degli-anziani-lo-considera-una-priorita-ce7850d8df8dff27",
+    "sintesi_editoriale": "Secondo l’indagine francese Sofinscope, realizzata da OpinionWay per Sofinco e riportata da MarketScreener, il 46% degli over 60 intervistati considera restare nella propria abitazione una condizione essenziale per invecchiare bene. Adattare gli ambienti, sostenere i costi e conoscere gli aiuti disponibili restano questioni centrali. Uno spunto per riflettere sull’autonomia domestica, tema del percorso COINSIEME «La casa che si prende cura». I dati riguardano la Francia.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recawsT0RFhfXBsRH"
     ]
   }
 ]
