@@ -5,6 +5,11 @@ const root=path.resolve(__dirname,'..');
 // I rilasci mirati lavorano sul pacchetto di produzione e non devono
 // ricopiarvi directory dal checkout: verifichiamo le loro guardie in ordine.
 const targeted={
+ 'pages-apertura.yml':{
+  prepare:['run: python3 scripts/pages-apertura.py prepare "$RUNNER_TEMP"','run: python3 scripts/pages-apertura.py check "$RUNNER_TEMP"'],
+  deploy:['run: python3 scripts/pages-apertura.py recheck "$RUNNER_TEMP"'],
+  post:['run: python3 scripts/pages-apertura.py post "$RUNNER_TEMP"']
+ },
  'pages-cinque.yml':{
   prepare:['run: python3 scripts/pages-cinque.py prepare "$RUNNER_TEMP"','run: python3 scripts/pages-cinque.py check "$RUNNER_TEMP"'],
   deploy:['run: python3 scripts/pages-cinque.py recheck "$RUNNER_TEMP"'],
