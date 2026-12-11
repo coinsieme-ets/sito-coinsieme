@@ -1,4 +1,5 @@
-<section id="coinsieme-benvenuto" aria-label="Benvenuto COINSIEME"><style>#coinsieme-benvenuto{all:revert;display:block}#coinsieme-benvenuto :where(*){all:revert}
+<div class="home-time"><div class="container"><span id="top-news-live-date"></span><time id="top-news-live-clock" aria-label="Ora di Roma"></time></div></div>
+<div style="background:#fff8e9"><section class="container" id="coinsieme-benvenuto" aria-label="Benvenuto COINSIEME"><style>#coinsieme-benvenuto{display:block}#coinsieme-benvenuto :where(*){all:revert}
 #coinsieme-benvenuto .v5-body{color-scheme:light;--green:#194338;--ink:#20382f;--sub:#40574c;--cream:#fff8e9;--paper:#fffdf8;--edge:#84958b}
 #coinsieme-benvenuto *{box-sizing:border-box}
 #coinsieme-benvenuto [hidden]{display:none!important}
@@ -47,26 +48,33 @@
 #coinsieme-benvenuto .voice-strip .transcript{margin:.05rem 0 .45rem;font-size:.95rem}
 #coinsieme-benvenuto .voice-strip .transcript summary{margin:auto;min-height:32px}
 #coinsieme-benvenuto .voice-strip p{max-width:42ch}
-#coinsieme-benvenuto .voice-strip audio{display:block;margin-inline:auto}#coinsieme-benvenuto [hidden]{display:none!important}#coinsieme-benvenuto audio[controls]{display:block!important;visibility:visible;max-width:100%}</style><div class="v5-body"><div class="container v5-main">
-<div class="voice-strip" role="group" aria-label="Benvenuto a voce">
-<button id="ascolto" class="voice-control" type="button" hidden><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/></svg><span id="ascolto-label">Ascolta il benvenuto</span></button>
-<audio id="audio" preload="none" controls aria-label="Audio del benvenuto"><source type="audio/mpeg" src="/assets/benvenuto.mp3"></audio>
-<p id="stato" role="status"></p>
-</div>
+#coinsieme-benvenuto .voice-strip audio{display:block;margin-inline:auto}#coinsieme-benvenuto [hidden]{display:none!important}#coinsieme-benvenuto audio[controls]{display:block!important;visibility:visible;max-width:100%}#coinsieme-benvenuto .v5-main{padding:clamp(1rem,3vw,2.4rem) 0}
+#coinsieme-benvenuto .art{max-height:17rem}
+#coinsieme-benvenuto .needs{margin-top:1.15rem}
+#coinsieme-benvenuto .card{height:100%;padding:.9rem 1rem}
+#coinsieme-benvenuto .transcript[open] p{text-align:left}
+#coinsieme-benvenuto .transcript summary{line-height:2.4}
+@media(max-width:680px){#coinsieme-benvenuto .hero{grid-template-columns:minmax(0,1fr) 28%;gap:.6rem}#coinsieme-benvenuto h1{font-size:clamp(2rem,7.8vw,3rem)}#coinsieme-benvenuto .welcome{font-size:1rem}#coinsieme-benvenuto .art{max-height:none}#coinsieme-benvenuto .voice-strip{margin-bottom:1.2rem}}
+</style><style>.home-time{color:#294c3d;background:#f4f4ed;font:600 .88rem/1.4 system-ui}.home-time .container{display:flex;justify-content:space-between;padding: .35rem 0}.home-time time:not(:empty)::before{content:"Roma · "}.home-time:has(time:empty){display:none}
+#coinsieme-benvenuto .v5-main{padding-block:1rem}#coinsieme-benvenuto .art{max-height:13rem}#coinsieme-benvenuto .voice-strip{background:transparent;border:0;text-align:left;width:auto;margin:.5rem 0 0;padding:0;display:flex;align-items:baseline;gap:.2rem 1.25rem;flex-wrap:wrap}#coinsieme-benvenuto .voice-control{background:#e8ede6;padding:.35rem .7rem;text-decoration:none}#coinsieme-benvenuto .voice-strip .transcript{margin:0}#coinsieme-benvenuto .voice-strip .transcript summary{min-height:44px;text-decoration:underline;text-underline-offset:.2em}#coinsieme-benvenuto #stato:empty{display:none}#coinsieme-benvenuto .voice-strip .transcript[open]{flex-basis:100%}#coinsieme-benvenuto .needs{margin-top:.7rem}.cover .cover-copy h2 a,.cover .cover-copy h2 a:hover{background:transparent;color:#20362e}
+@media(max-width:680px){#coinsieme-benvenuto .hero{position:relative;display:block}#coinsieme-benvenuto .kicker,#coinsieme-benvenuto .hero h1{width:70%}#coinsieme-benvenuto .art{position:absolute;right:0;top:.3rem;width:25%;height:auto}#coinsieme-benvenuto .voice-strip{gap:0 .9rem}}</style><div class="v5-body"><div class="v5-main">
+
 <section class="hero" aria-labelledby="titolo">
 <div>
 <p class="kicker">BENVENUTO SU COINSIEME · ROMA EST</p>
 <h1 id="titolo">Di quale aiuto hai bisogno?</h1>
 <p class="welcome">Qui puoi trovare un servizio vicino a te, capire chi contattare e da dove cominciare.</p>
-<div class="actions">
-<a class="action primary" href="https://www.coinsieme.it/anteprima-sportello/">Cerca un aiuto</a>
+<div class="voice-strip" role="group" aria-label="Benvenuto a voce">
+<button id="ascolto" class="voice-control" type="button" hidden><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6m2.5-8a7 7 0 0 1 0 10"/></svg><span id="ascolto-label">Ascolta il benvenuto</span></button>
+<audio id="audio" preload="none" controls aria-label="Audio del benvenuto"><source type="audio/mpeg" src="/assets/benvenuto.mp3"></audio>
+<p id="stato" role="status"></p><details class="transcript"><summary>Leggi la trascrizione</summary><p>Benvenuto su COINSIEME. Ti serve una mano, ma non sai a chi chiedere? Parti da quello che ti serve. Qui puoi capire chi contattare e che cosa chiedere.</p></details>
 </div>
 </div>
 <img class="art" src="/assets/benvenuto.jpg" width="1100" height="880" alt="" aria-hidden="true">
 </section>
-<details class="transcript"><summary>Leggi il testo</summary><p>Benvenuto su COINSIEME. Ti serve una mano, ma non sai a chi chiedere? Parti da quello che ti serve. Qui puoi capire chi contattare e che cosa chiedere.</p></details>
-<nav class="needs" aria-labelledby="scelte">
-<h2 id="scelte">Puoi cominciare anche da qui</h2>
+
+<nav class="needs" aria-label="Scegli il percorso che ti serve">
+
 <ul>
 <li><a class="card" href="https://www.coinsieme.it/anteprima-sportello/#cerca=domicilio/ambito/domicilio"><span><strong>Mi serve una mano a casa</strong><span class="card-sub">Aiuto nelle attività di tutti i giorni</span></span><span aria-hidden="true">›</span></a></li>
 <li><a class="card" href="https://www.coinsieme.it/anteprima-sportello/#dp-ufficio"><span><strong>Ho bisogno di assistenza</strong><span class="card-sub">A chi rivolgerti per chiedere sostegno</span></span><span aria-hidden="true">›</span></a></li>
@@ -88,4 +96,5 @@
  audio.addEventListener('pause',reset);audio.addEventListener('ended',reset);audio.addEventListener('error',failed);
  reset();button.removeAttribute('aria-pressed');audio.controls=false;audio.hidden=true;button.hidden=false;
 })();
-</script>
+</script></div>
+<script src="/assets/home-dinamica/clock.js" defer></script>

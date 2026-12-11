@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-BASE_SHA='e81f20deca6ef6cb869484f63fe6b918cfe41dd339cff29303d49b5eca51fc6b'
+BASE_SHA='f5fef0401e5acb1d1dd1e5ef42bf8c93981d9879e18b06a90dfb43a8094ba5ff'
 V='la-salute-vicino-a-casa-dove-andare-a-roma-est'
 C='roma-est-dove-ci-si-incontra'
 mode,folder=sys.argv[1],Path(sys.argv[2])
@@ -31,7 +31,7 @@ def fresh():
     require(json.loads(subprocess.check_output(api('commits/main')))['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     for d in json.loads(subprocess.check_output(api('deployments?environment=github-pages&per_page=3'))):
         st=json.loads(subprocess.check_output(api(f"deployments/{d['id']}/statuses")))[0]
-        if d['id']==8465406072:
+        if d['id']==8465668903:
             require(st['state']=='success','base inattiva')
             return
         require('/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in st.get('log_url','') and st['state'] in ('pending','in_progress','queued'),'deploy intervenuto')
@@ -75,7 +75,17 @@ def layout_test():
       const card=document.querySelector('article.cover'), img=card.querySelector('img');
       const box=img.getBoundingClientRect(), copy=card.querySelector('.cover-copy').getBoundingClientRect();
       const stacked=matchMedia('(max-width:48rem)').matches;
-      if(img.naturalWidth && box.width>0 && box.height>0 &&
+      const needs=document.querySelector('#coinsieme-benvenuto .needs');
+      const tools=document.querySelector('.community-tools').getBoundingClientRect();
+      const bounds=needs.getBoundingClientRect();
+      const transcript=document.querySelector('.transcript');
+      transcript.querySelector('summary').click();
+      const welcomeOk=transcript.open && transcript.textContent.includes('Leggi la trascrizione')
+        && needs.querySelectorAll('a[href]').length===4 && !document.querySelector('#coinsieme-benvenuto .primary')
+        && document.querySelector('#top-news-live-date').textContent.trim()
+        && document.querySelector('#top-news-live-clock').textContent.includes(':')
+        && Math.abs(bounds.left-tools.left)<1 && Math.abs(bounds.right-tools.right)<1;
+      if(welcomeOk && img.naturalWidth && box.width>0 && box.height>0 &&
          Math.abs(box.width/box.height-img.naturalWidth/img.naturalHeight)<0.02 &&
          (stacked ? box.bottom<=copy.top+1 : box.right<=copy.left+1) &&
          card.querySelector('.cover-link').href===card.querySelector('h2 a').href)
@@ -101,26 +111,25 @@ def layout_test():
         server.shutdown()
 if mode in ('prepare','recheck','post'):
     zipfile_path=folder/'current.zip'
-    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16497034404/zip'),stdout=f,check=True)
+    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16499575580/zip'),stdout=f,check=True)
     require(sha(zipfile_path.read_bytes())==BASE_SHA,'artefatto differente')
     with zipfile.ZipFile(zipfile_path) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:base=entries(tar,True)
     p=site/'index.html'
-    sheet='assets/home-dinamica/style.css'
-    old_hash='772834831bed39ea374f350eb26df79e65b86b5cf0b5509f00f418cb8145fce1'
-    css=Path('preview/home-dinamica/style.css').read_bytes()
-    require(base[sheet]==old_hash,'foglio di stile di base differente')
-    old_ref=('/'+sheet+'?v='+old_hash[:12]).encode()
-    original=p.read_bytes()
-    verify(original.decode())
-    require(original.count(old_ref)==1,'riferimento CSS inatteso')
-    candidate=original.replace(old_ref,('/'+sheet+'?v='+sha(css)[:12]).encode())
-    after=base|{'index.html':sha(candidate),sheet:sha(css)}
-    require({n for n in base if base[n]!=after[n]}=={'index.html',sheet},'diff inatteso')
+    original=p.read_bytes().decode()
+    verify(original)
+    old=one(r'<section id="coinsieme-benvenuto".*?</script>',original)
+    require(sha(old.encode())=='23680f63beff00948d13c8a0607f1eedbd31b199b91098bd5eb147b513aa88c4','benvenuto di base inatteso')
+    welcome=Path('preview/home-dinamica/benvenuto.html').read_text().strip()
+    require(base.get('assets/home-dinamica/clock.js')==sha(Path('preview/home-dinamica/clock.js').read_bytes()),'orologio diverso')
+    old_link='href="/anteprima-sportello/#esplora-servizi">Cerca un servizio'
+    require(original.count(old_link)==1,'ingresso Sportello inatteso')
+    candidate=original.replace(old,welcome).replace(old_link,'href="/anteprima-sportello/">Apri lo Sportello').encode()
+    after=base|{'index.html':sha(candidate)}
+    require(after!=base,'nessuna modifica')
     if mode=='prepare':
         fresh()
         live(base)
         p.write_bytes(candidate)
-        (site/sheet).write_bytes(css)
         (folder/'manifest.json').write_text(json.dumps(after))
     elif mode=='recheck':
         with tarfile.open(folder/'packed/artifact.tar') as tar: require(entries(tar)==after,'pacchetto non identico')
@@ -131,6 +140,6 @@ elif mode=='check':
     expected=json.loads((folder/'manifest.json').read_text())
     require({p.relative_to(site).as_posix():sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}==expected,'diff inatteso')
     verify((site/'index.html').read_text())
-    print('Modificati index.html (versione CSS) e assets/home-dinamica/style.css;',len(expected)-2,'identici')
+    print('Modificato solo index.html;',len(expected)-1,'identici')
     layout_test()
 else:raise ValueError(mode)
