@@ -1,4 +1,5 @@
 """Ripristina solo la selezione della homepage sul pacchetto ordinario verificato."""
+import base64
 import concurrent.futures
 import hashlib
 import html
@@ -59,11 +60,15 @@ def correct(s):
     cover=one(r'<article class="cover" data-cover="'+V+r'">.*?</article>',approved)
     image=one(r'<img\b[^>]+>',cover)
     if not (site/'assets/uploads/salute-roma-est.jpg').is_file():
-        source=(site/'articoli'/V/'index.html').read_text()
-        img=one(r'<figure[^>]*>\s*(<img[^>]+>)',source)
-        src=urllib.parse.urljoin('/articoli/'+V+'/',html.unescape(one(r'src="([^"]+)"',img)))
-        require(src.startswith('/assets/') and (site/src[1:]).is_file(),'copertina Valenti mancante')
-        cover=cover.replace(image,re.sub(r'src="[^"]+"','src="'+html.escape(src,quote=True)+'"',image))
+        # The ordinary package may omit the historical cover path. Keep the
+        # exact approved JPEG in the homepage without adding any public file.
+        original=Path('release-salute/overlay/assets/uploads/salute-roma-est.jpg').read_bytes()
+        manifest=json.loads(Path('release-salute/manifest-after.json').read_text())
+        require(sha(original)==manifest['assets/uploads/salute-roma-est.jpg'],'copertina non attestata')
+        candidates=sorted((site/'assets').rglob('*.jpg'))
+        same=next((x for x in candidates if x.stat().st_size==len(original) and sha(x.read_bytes())==sha(original)),None)
+        src='/'+same.relative_to(site).as_posix() if same else 'data:image/jpeg;base64,'+base64.b64encode(original).decode()
+        cover=cover.replace(image,re.sub(r'src="[^"]+"','src="'+src+'"',image))
     title=one(r'<h2>(<a .*?</a>)</h2>',old)
     photo=re.search(r'<img\b[^>]+>',old)
     meta=one(r'<div class="cover-copy">(<p class="meta">.*?</p>)',old)
