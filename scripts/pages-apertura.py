@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-BASE_SHA='f25c9a304b0df6adc33ec63c2364d2eae49885cc16fa6f50eba12b1c7826fb30'
+BASE_SHA='e81f20deca6ef6cb869484f63fe6b918cfe41dd339cff29303d49b5eca51fc6b'
 V='la-salute-vicino-a-casa-dove-andare-a-roma-est'
 C='roma-est-dove-ci-si-incontra'
 mode,folder=sys.argv[1],Path(sys.argv[2])
@@ -31,7 +31,7 @@ def fresh():
     require(json.loads(subprocess.check_output(api('commits/main')))['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     for d in json.loads(subprocess.check_output(api('deployments?environment=github-pages&per_page=3'))):
         st=json.loads(subprocess.check_output(api(f"deployments/{d['id']}/statuses")))[0]
-        if d['id']==8462396787:
+        if d['id']==8465406072:
             require(st['state']=='success','base inattiva')
             return
         require('/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in st.get('log_url','') and st['state'] in ('pending','in_progress','queued'),'deploy intervenuto')
@@ -53,32 +53,6 @@ def one(pattern,s):
     matches=re.findall(pattern,s,re.S)
     require(len(matches)==1,'attesa una corrispondenza: '+pattern[:70])
     return matches[0]
-def correct(s):
-    old=one(r'<article class="cover[^"]*" data-cover="'+C+r'">.*?</article>',s)
-    secondary=one(r'<article class="editorial-row">(?:(?!</article>).)*?/articoli/'+V+r'/(?:(?!</article>).)*?</article>',s)
-    approved=Path('release-salute/overlay/index.html').read_text()
-    cover=one(r'<article class="cover" data-cover="'+V+r'">.*?</article>',approved)
-    image=one(r'<img\b[^>]+>',cover)
-    if not (site/'assets/uploads/salute-roma-est.jpg').is_file():
-        # The ordinary package may omit the historical cover path. Keep the
-        # exact approved JPEG in the homepage without adding any public file.
-        original=Path('release-salute/overlay/assets/uploads/salute-roma-est.jpg').read_bytes()
-        manifest=json.loads(Path('release-salute/manifest-after.json').read_text())
-        require(sha(original)==manifest['assets/uploads/salute-roma-est.jpg'],'copertina non attestata')
-        candidates=sorted((site/'assets').rglob('*.jpg'))
-        same=next((x for x in candidates if x.stat().st_size==len(original) and sha(x.read_bytes())==sha(original)),None)
-        src='/'+same.relative_to(site).as_posix() if same else 'data:image/jpeg;base64,'+base64.b64encode(original).decode()
-        cover=cover.replace(image,re.sub(r'src="[^"]+"','src="'+src+'"',image))
-    title=one(r'<h2>(<a .*?</a>)</h2>',old)
-    photo=re.search(r'<img\b[^>]+>',old)
-    meta=one(r'<div class="cover-copy">(<p class="meta">.*?</p>)',old)
-    summary=one(r'</h2>(<p>.*?</p>)',old)
-    card='<article class="editorial-row">'+(photo[0] if photo else '')+'<div>'+meta+'<h3>'+title+'</h3>'+summary+'</div></article>'
-    news='<ul class="news-list">'+''.join('<li><p class="meta">'+html.escape(r['fonte'])+'</p><h4><a href="'+html.escape(r['url_fonte'],quote=True)+'">'+html.escape(r['titolo_editoriale'])+'</a></h4><p>'+html.escape(r['sintesi_editoriale'])+'</p></li>' for r in rows[:2])+'</ul>'
-    prev=one(r'<ul class="news-list">.*?</ul>',s)
-    result=s.replace(old,cover).replace(secondary,card).replace(prev,news)
-    verify(result)
-    return result
 def verify(s):
     cover=one(r'<article class="cover[^"]*" data-cover="'+V+r'">.*?</article>',s)
     require('/articoli/'+V+'/' in one(r'<h2>(.*?)</h2>',cover),'apertura errata')
@@ -91,19 +65,62 @@ def live(m):
         require(sha(data)==m[n],'HTTP diverso: '+n)
         if mode=='post' and n=='index.html':verify(data.decode())
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(check,m))
+def layout_test():
+    from functools import partial
+    from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+    import shutil
+    import threading
+    # Serve the complete package locally. Only the diagnostic response contains the probe.
+    probe = """<script>window.addEventListener('load',()=>{
+      const card=document.querySelector('article.cover'), img=card.querySelector('img');
+      const box=img.getBoundingClientRect(), copy=card.querySelector('.cover-copy').getBoundingClientRect();
+      const stacked=matchMedia('(max-width:48rem)').matches;
+      if(img.naturalWidth && box.width>0 && box.height>0 &&
+         Math.abs(box.width/box.height-img.naturalWidth/img.naturalHeight)<0.02 &&
+         (stacked ? box.bottom<=copy.top+1 : box.right<=copy.left+1) &&
+         card.querySelector('.cover-link').href===card.querySelector('h2 a').href)
+        document.documentElement.dataset.layoutCheck='passed';
+    })</script>"""
+    class Handler(SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if self.path!='/check':
+                return super().do_GET()
+            self.send_response(200)
+            self.send_header('Content-Type','text/html; charset=utf-8')
+            self.end_headers()
+            self.wfile.write((site/'index.html').read_bytes().replace(b'</body>',probe.encode()+b'</body>'))
+    chrome=shutil.which('google-chrome') or shutil.which('chromium')
+    require(chrome,'Chromium assente')
+    with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site))) as server:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        for width in (320,390,1280):
+            output=subprocess.check_output([chrome,'--headless','--no-sandbox','--disable-gpu',
+                '--blink-settings=minimumFontSize=0','--window-size='+str(width)+',900',
+                '--virtual-time-budget=10000','--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/check'],timeout=90)
+            require(b'data-layout-check="passed"' in output,'layout non verificato '+str(width))
+        server.shutdown()
 if mode in ('prepare','recheck','post'):
     zipfile_path=folder/'current.zip'
-    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16488340050/zip'),stdout=f,check=True)
+    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16497034404/zip'),stdout=f,check=True)
     require(sha(zipfile_path.read_bytes())==BASE_SHA,'artefatto differente')
     with zipfile.ZipFile(zipfile_path) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:base=entries(tar,True)
     p=site/'index.html'
-    candidate=correct(p.read_bytes().decode()).encode()
-    after=base|{'index.html':sha(candidate)}
-    require(after!=base,'nessuna modifica')
+    sheet='assets/home-dinamica/style.css'
+    old_hash='772834831bed39ea374f350eb26df79e65b86b5cf0b5509f00f418cb8145fce1'
+    css=Path('preview/home-dinamica/style.css').read_bytes()
+    require(base[sheet]==old_hash,'foglio di stile di base differente')
+    old_ref=('/'+sheet+'?v='+old_hash[:12]).encode()
+    original=p.read_bytes()
+    verify(original.decode())
+    require(original.count(old_ref)==1,'riferimento CSS inatteso')
+    candidate=original.replace(old_ref,('/'+sheet+'?v='+sha(css)[:12]).encode())
+    after=base|{'index.html':sha(candidate),sheet:sha(css)}
+    require({n for n in base if base[n]!=after[n]}=={'index.html',sheet},'diff inatteso')
     if mode=='prepare':
         fresh()
         live(base)
         p.write_bytes(candidate)
+        (site/sheet).write_bytes(css)
         (folder/'manifest.json').write_text(json.dumps(after))
     elif mode=='recheck':
         with tarfile.open(folder/'packed/artifact.tar') as tar: require(entries(tar)==after,'pacchetto non identico')
@@ -114,5 +131,6 @@ elif mode=='check':
     expected=json.loads((folder/'manifest.json').read_text())
     require({p.relative_to(site).as_posix():sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}==expected,'diff inatteso')
     verify((site/'index.html').read_text())
-    print('Un solo file modificato: index.html;',len(expected)-1,'identici;',expected['index.html'])
+    print('Modificati index.html (versione CSS) e assets/home-dinamica/style.css;',len(expected)-2,'identici')
+    layout_test()
 else:raise ValueError(mode)
