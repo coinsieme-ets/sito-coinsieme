@@ -47,6 +47,7 @@ test('overlay archivio: aggiunge solo schede autorizzate e conserva integralment
  assert.equal(patchArchive(result,archive(next),[id]),result);
  assert.throws(()=>patchArchive(archive(old),archive(next+next),[id]),/duplicata/);
  assert.throws(()=>patchArchive(archive(old),archive(''),[id]),/mancante/);
+ assert.equal(patchArchive(archive(old+next),archive(''),[],[id]),archive(old));
 });
 test('pacchetto: niente perdite, immagini storiche preservate, modifiche estranee ignorate',()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'coinsieme-overlay-'));
@@ -67,6 +68,15 @@ test('pacchetto: niente perdite, immagini storiche preservate, modifiche estrane
   assert.deepEqual(result.removed,[]);assert.deepEqual(result.added,['rassegna/'+id+'.html']);
   assert(result.changed.every(n=>['index.html','rassegna.html','rassegna/'+id+'.html'].includes(n)));
   assert.throws(()=>assemble(base,generated,output,{news:[item]}),/gia esistente/);
+  const withdrawn=path.join(temp,'withdrawn');
+  fs.writeFileSync(path.join(base,'rassegna',id+'.html'),'TESTO RITIRATO');
+  fs.writeFileSync(path.join(base,'rassegna.html'),archive(card(id,item.title)));
+  fs.writeFileSync(path.join(generated,'rassegna',id+'.html'),'<meta name="robots" content="noindex,follow"><h1>Segnalazione in verifica editoriale</h1>');
+  assemble(base,generated,withdrawn,{news:[],items:[],dynamicHome:state},[{stato:'da_verificare',notizie:[id]}]);
+  assert(!fs.readFileSync(path.join(withdrawn,'rassegna',id+'.html'),'utf8').includes('TESTO RITIRATO'));
+  assert(!fs.readFileSync(path.join(withdrawn,'rassegna.html'),'utf8').includes('/rassegna/'+id+'.html'));
+  fs.writeFileSync(path.join(generated,'rassegna',id+'.html'),'TESTO RITIRATO');
+  assert.throws(()=>assemble(base,generated,path.join(temp,'unsafe'),{news:[],items:[],dynamicHome:state},[{stato:'bozza',notizie:[id]}]),/Ritiro non sicuro/);
  }finally{fs.rmSync(temp,{recursive:true,force:true});}
 });
 test('workflow: base corrente, verifica byte, guardie editoriali e controlli pubblici non aggirabili',()=>{

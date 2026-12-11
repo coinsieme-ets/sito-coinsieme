@@ -22,8 +22,12 @@ function patchHome(before,generated,state){
  return result;
 }
 function cards(html){return [...html.matchAll(/<article class="rassegna-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);}
-function patchArchive(before,generated,ids){
+function patchArchive(before,generated,ids,withdrawn=[]){
  let result=before;const additions=[];
+ for(const id of withdrawn){
+  if(!/^rec[a-zA-Z0-9]{14}$/.test(id))throw Error('ID ritiro non valido');
+  for(const old of cards(result).filter(c=>c.includes('href="/rassegna/'+id+'.html"')))result=result.replace(old,'');
+ }
  for(const id of ids){
   if(!/^rec[a-zA-Z0-9]{14}$/.test(id))throw Error('ID non valido');
   const marker='/rassegna/'+id+'.html';
@@ -38,7 +42,7 @@ function patchArchive(before,generated,ids){
  }
  return result;
 }
-function assemble(base,generated,output,manifest){
+function assemble(base,generated,output,manifest,dataset=[]){
  if(fs.existsSync(output))throw Error('Destinazione overlay gia esistente');
  fs.cpSync(base,output,{recursive:true});
  const read=(root,n)=>fs.readFileSync(path.join(root,n),'utf8');
@@ -63,9 +67,20 @@ function assemble(base,generated,output,manifest){
    fs.copyFileSync(path.join(generated,asset),path.join(output,asset));allowed.add(asset);
   }
  }
+ const withdrawn=[];
+ for(const item of dataset.filter(x=>!require('./news-editorial-guard').canPublish(x))){
+  for(const id of [...new Set([...(item.notizie||[]),...(item.segnalazioni||[])])]){
+   if(!/^rec[a-zA-Z0-9]{14}$/.test(id))throw Error('ID ritiro non valido');
+   const name='rassegna/'+id+'.html';
+   if(!fs.existsSync(path.join(base,name)))continue;
+   const tombstone=read(generated,name);
+   if(!tombstone.includes('name="robots" content="noindex,follow"')||!tombstone.includes('<h1>Segnalazione in verifica editoriale</h1>'))throw Error('Ritiro non sicuro: '+id);
+   allowed.add(name);withdrawn.push(id);fs.writeFileSync(path.join(output,name),tombstone);
+  }
+ }
  const home=patchHome(read(base,'index.html'),read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
- fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids));
+ fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
  const inventory=root=>{
   const entries={};function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
    const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else{
@@ -83,7 +98,7 @@ module.exports={patchHome,patchArchive,assemble,imageItems};
 if(require.main===module){
  const [base,generated,output,receipt]=process.argv.slice(2);
  const manifest=JSON.parse(fs.readFileSync('scratch/publication-manifest.json','utf8'));
- const result=assemble(base,generated,output,manifest);
+ const result=assemble(base,generated,output,manifest,JSON.parse(fs.readFileSync('content/rassegna/notizie-esterne.json','utf8')));
  fs.writeFileSync(receipt,JSON.stringify(result,null,2));
  console.log(JSON.stringify({changed:result.changed,added:result.added,removed:result.removed,unchanged:result.unchanged}));
 }
