@@ -88,7 +88,8 @@ def layout_test():
         const before=art.getBoundingClientRect(), y=first.getBoundingClientRect().top;
         rule.disabled=false;
         const after=art.getBoundingClientRect(), mobile=innerWidth<681;
-        const factor=mobile ? (innerWidth>=370 && scale===100 ? 1.2 : 1) : 1.2;
+        const factor=mobile ? (innerWidth>=370 && scale===100 ? 1.2 : 1) :
+          Math.min(before.width*art.naturalHeight/art.naturalWidth,15.6*parseFloat(getComputedStyle(document.documentElement).fontSize))/before.height;
         const actual=mobile ? after.width/before.width : after.height/before.height;
         sizesOk &&= !!art.naturalWidth && Math.abs(actual-factor)<0.015 &&
           Math.abs(first.getBoundingClientRect().top-y)<1 && getComputedStyle(art).objectFit==='contain';
@@ -120,6 +121,7 @@ def layout_test():
                 return super().do_GET()
             self.send_response(200)
             self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('Content-Security-Policy', "default-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'")
             self.end_headers()
             self.wfile.write((site/'index.html').read_bytes().replace(b'</body>',probe.encode()+b'</body>'))
     chrome=shutil.which('google-chrome') or shutil.which('chromium')
@@ -127,9 +129,9 @@ def layout_test():
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site))) as server:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         for width in (320,390,430,1280,1440):
-            output=subprocess.check_output([chrome,'--headless','--no-sandbox','--disable-gpu',
+            output=subprocess.check_output([chrome,'--user-data-dir='+str(folder/'browser-profile'),'--headless','--hide-scrollbars','--no-sandbox','--disable-gpu',
                 '--blink-settings=minimumFontSize=0','--window-size='+str(width)+',900',
-                '--virtual-time-budget=10000','--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/frame/'+str(width)],timeout=90)
+                '--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/frame/'+str(width)],timeout=90)
             require(b'data-layout-check="passed"' in output,'layout non verificato '+str(width))
         server.shutdown()
 if mode in ('prepare','recheck','post'):
