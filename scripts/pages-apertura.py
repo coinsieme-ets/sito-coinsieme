@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-BASE_SHA='f5fef0401e5acb1d1dd1e5ef42bf8c93981d9879e18b06a90dfb43a8094ba5ff'
+BASE_SHA='7219fb50b3896056ce96cae536f7626a82f357717dad1dac06360801df5a3655'
 V='la-salute-vicino-a-casa-dove-andare-a-roma-est'
 C='roma-est-dove-ci-si-incontra'
 mode,folder=sys.argv[1],Path(sys.argv[2])
@@ -31,7 +31,7 @@ def fresh():
     require(json.loads(subprocess.check_output(api('commits/main')))['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     for d in json.loads(subprocess.check_output(api('deployments?environment=github-pages&per_page=3'))):
         st=json.loads(subprocess.check_output(api(f"deployments/{d['id']}/statuses")))[0]
-        if d['id']==8465668903:
+        if d['id']==8466593061:
             require(st['state']=='success','base inattiva')
             return
         require('/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in st.get('log_url','') and st['state'] in ('pending','in_progress','queued'),'deploy intervenuto')
@@ -78,6 +78,22 @@ def layout_test():
       const needs=document.querySelector('#coinsieme-benvenuto .needs');
       const tools=document.querySelector('.community-tools').getBoundingClientRect();
       const bounds=needs.getBoundingClientRect();
+      const art=document.querySelector('#coinsieme-benvenuto .art');
+      const first=needs.querySelector('a');
+      const rule=document.querySelector('#misure-panchina').sheet;
+      let sizesOk=true;
+      for(const scale of [100,200]){
+        document.documentElement.style.fontSize=scale+'%';
+        rule.disabled=true;
+        const before=art.getBoundingClientRect(), y=first.getBoundingClientRect().top;
+        rule.disabled=false;
+        const after=art.getBoundingClientRect(), mobile=innerWidth<681;
+        const factor=mobile ? (innerWidth>=370 && scale===100 ? 1.2 : 1) : 1.2;
+        const actual=mobile ? after.width/before.width : after.height/before.height;
+        sizesOk &&= !!art.naturalWidth && Math.abs(actual-factor)<0.015 &&
+          Math.abs(first.getBoundingClientRect().top-y)<1 && getComputedStyle(art).objectFit==='contain';
+      }
+      document.documentElement.style.fontSize='';
       const transcript=document.querySelector('.transcript');
       transcript.querySelector('summary').click();
       const welcomeOk=transcript.open && transcript.textContent.includes('Leggi la trascrizione')
@@ -85,7 +101,7 @@ def layout_test():
         && document.querySelector('#top-news-live-date').textContent.trim()
         && document.querySelector('#top-news-live-clock').textContent.includes(':')
         && Math.abs(bounds.left-tools.left)<1 && Math.abs(bounds.right-tools.right)<1;
-      if(welcomeOk && img.naturalWidth && box.width>0 && box.height>0 &&
+      if(sizesOk && welcomeOk && img.naturalWidth && box.width>0 && box.height>0 &&
          Math.abs(box.width/box.height-img.naturalWidth/img.naturalHeight)<0.02 &&
          (stacked ? box.bottom<=copy.top+1 : box.right<=copy.left+1) &&
          card.querySelector('.cover-link').href===card.querySelector('h2 a').href)
@@ -93,6 +109,13 @@ def layout_test():
     })</script>"""
     class Handler(SimpleHTTPRequestHandler):
         def do_GET(self):
+            if self.path.startswith('/frame/'):
+                width=int(self.path.split('/')[-1])
+                self.send_response(200)
+                self.send_header('Content-Type','text/html')
+                self.end_headers()
+                self.wfile.write(f'<iframe style="width:{width}px;height:900px;border:0" src="/check" onload="document.body.dataset.layoutCheck=this.contentDocument.documentElement.dataset.layoutCheck"></iframe>'.encode())
+                return
             if self.path!='/check':
                 return super().do_GET()
             self.send_response(200)
@@ -103,27 +126,26 @@ def layout_test():
     require(chrome,'Chromium assente')
     with ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=str(site))) as server:
         threading.Thread(target=server.serve_forever,daemon=True).start()
-        for width in (320,390,1280):
+        for width in (320,390,430,1280,1440):
             output=subprocess.check_output([chrome,'--headless','--no-sandbox','--disable-gpu',
                 '--blink-settings=minimumFontSize=0','--window-size='+str(width)+',900',
-                '--virtual-time-budget=10000','--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/check'],timeout=90)
+                '--virtual-time-budget=10000','--dump-dom','http://127.0.0.1:'+str(server.server_port)+'/frame/'+str(width)],timeout=90)
             require(b'data-layout-check="passed"' in output,'layout non verificato '+str(width))
         server.shutdown()
 if mode in ('prepare','recheck','post'):
     zipfile_path=folder/'current.zip'
-    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16499575580/zip'),stdout=f,check=True)
+    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16501884341/zip'),stdout=f,check=True)
     require(sha(zipfile_path.read_bytes())==BASE_SHA,'artefatto differente')
     with zipfile.ZipFile(zipfile_path) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:base=entries(tar,True)
     p=site/'index.html'
     original=p.read_bytes().decode()
     verify(original)
-    old=one(r'<section id="coinsieme-benvenuto".*?</script>',original)
-    require(sha(old.encode())=='23680f63beff00948d13c8a0607f1eedbd31b199b91098bd5eb147b513aa88c4','benvenuto di base inatteso')
+    rule='<style id="misure-panchina">@media(min-width:370px) and (max-width:680px){#coinsieme-benvenuto .hero .art{width:clamp(25%,calc(75% - 10rem),30%)}}@media(min-width:1024px){#coinsieme-benvenuto .hero .art{max-height:15.6rem}}</style>'
     welcome=Path('preview/home-dinamica/benvenuto.html').read_text().strip()
-    require(base.get('assets/home-dinamica/clock.js')==sha(Path('preview/home-dinamica/clock.js').read_bytes()),'orologio diverso')
-    old_link='href="/anteprima-sportello/#esplora-servizi">Cerca un servizio'
-    require(original.count(old_link)==1,'ingresso Sportello inatteso')
-    candidate=original.replace(old,welcome).replace(old_link,'href="/anteprima-sportello/">Apri lo Sportello').encode()
+    require(welcome.count(rule)==1,'regola non univoca')
+    old=welcome.replace(rule,'')
+    require(original.count(old)==1 and rule not in original,'base benvenuto diversa')
+    candidate=original.replace(old,welcome).encode()
     after=base|{'index.html':sha(candidate)}
     require(after!=base,'nessuna modifica')
     if mode=='prepare':
