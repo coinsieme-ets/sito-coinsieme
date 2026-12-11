@@ -3404,7 +3404,7 @@
     "sintesi_editoriale": "Visitare Roma con meno fatica e in compagnia: Metur, associazione delle imprese della mobilità elettrica per il turismo, ha avviato tour gratuiti destinati ai centri anziani della città. Secondo RomaToday, la prima uscita ha coinvolto quaranta partecipanti del Centro anziani Testaccio, accompagnati da autisti e guide abilitate su sei golf cart elettrici. L’iniziativa prevede un appuntamento ogni primo martedì del mese per un centro diverso. Una proposta di socialità e scoperta del patrimonio cittadino da far conoscere anche ai centri anziani di Roma Est.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3425,7 +3425,7 @@
     "sintesi_editoriale": "La Comunità di Sant’Egidio promuove la campagna «A Natale aggiungi un posto a tavola», per offrire un pranzo di festa e un regalo a persone senza dimora, anziani soli, migranti e famiglie in difficoltà. RaiNews segnala la possibilità di contribuire fino al 27 dicembre con un SMS o una chiamata al 45586: 2 euro tramite SMS, 5 o 10 euro da rete fissa. Un’iniziativa che unisce aiuto materiale e compagnia, nel solco di una tradizione nata nel 1982 a Santa Maria in Trastevere.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3446,13 +3446,118 @@
     "sintesi_editoriale": "A Scandiano, in provincia di Reggio Emilia, il progetto «Ali di ghiaccio» punta a rendere accessibile la pista di pattinaggio anche alle persone con difficoltà motorie. Sono previste due pale da applicare alla carrozzina e una carrozzina a disposizione degli utenti, con accesso sul ghiaccio per una persona alla volta. L’iniziativa coinvolge l’Associazione Commercianti e il Comune, con il sostegno di consorzi e cooperative sociali. L’apertura della pista al parco della Resistenza è annunciata per l’8 dicembre. I promotori si dichiarano disponibili a prestare gratuitamente le attrezzature ad altre realtà nei periodi di inutilizzo.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recUNn4IbyfxsS3Mn"
+    ]
+  },
+  {
+    "id": "lanazione-pensionati-lavoro-caro-vita-2026-12-10",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-08",
+    "data_pubblicazione": "2026-12-10",
+    "titolo_originale": "La pensione? Un lusso. Bollette, mutui e figli in crisi. Gli anziani tornano a lavoro",
+    "titolo_editoriale": "Quando la pensione non basta: lavorare ancora per sostenere la famiglia",
+    "fonte": "La Nazione",
+    "url_fonte": "https://www.lanazione.it/firenze/cronaca/la-pensione-un-lusso-bollette-037a372f",
+    "sintesi_editoriale": "Una ricerca dell’Università di Firenze, promossa dallo Spi Cgil Toscana e raccontata da La Nazione, esplora il lavoro dopo il pensionamento. Nel campione analizzato, il 59,5% dei pensionati che lavorano indica anche ragioni economiche: integrare la pensione, affrontare le spese o aiutare i familiari. Accanto alla necessità emerge il desiderio di restare attivi. I risultati riguardano la rilevazione toscana, non una stima per Roma o per tutta Italia.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recKmDix9QMhqDpZt"
+    ]
+  },
+  {
+    "id": "rai-truffe-anziani-polizia-video-2026-12-10",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-08",
+    "data_pubblicazione": "2026-12-10",
+    "titolo_originale": "Truffe agli anziani: i consigli della Polizia su come difendersi - Dentro la truffa 08/12/2026",
+    "titolo_editoriale": "Truffe agli anziani: i consigli della Polizia nel video Rai",
+    "fonte": "Rai · Video",
+    "url_fonte": "https://www.youtube.com/watch?v=ddWFRY01wsA",
+    "sintesi_editoriale": "Un breve video del programma Rai «Dentro la truffa», riferito alla puntata dell’8 dicembre 2026, affronta le truffe ai danni delle persone anziane. La Polizia di Stato ne illustra i meccanismi e propone consigli per difendersi. Il collegamento porta al video sul canale ufficiale Rai di YouTube.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recSl70zEjqCGC5yG"
+    ]
+  },
+  {
+    "id": "infocilento-uno-smartphone-per-i-nonni-com-2026-12-09",
+    "categoria": "Domotica & Tecnologia",
+    "data_fonte": "2026-12-09",
+    "data_pubblicazione": "2026-12-10",
+    "titolo_originale": "Uno smartphone per i nonni a Natale: come sceglierlo e configurarlo perché lo usino davvero",
+    "titolo_editoriale": "Uno smartphone per i nonni: come renderlo semplice da usare",
+    "fonte": "InfoCilento",
+    "url_fonte": "https://www.infocilento.it/smartphone-nonni-anziani-natale-come-sceglierlo-configurarlo/",
+    "sintesi_editoriale": "Prima di regalare uno smartphone, vale la pena provarlo insieme: ingrandire il testo, mettere i contatti più usati a portata di mano e fare una videochiamata di prova. InfoCilento spiega cosa valutare nella scelta del telefono e come riconoscere le richieste sospette.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recm6WVS03zJ4h8CS"
+    ]
+  },
+  {
+    "id": "repubblica-case-riposo-ascolto-dignita-2026-12-10",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-07",
+    "data_pubblicazione": "2026-12-10",
+    "titolo_originale": "Case di riposo: le storie degli anziani e il valore dell’ascolto",
+    "titolo_editoriale": "Case di riposo: le storie degli anziani e il valore dell’ascolto",
+    "fonte": "la Repubblica · Milano",
+    "url_fonte": "https://milano.repubblica.it/cronaca/2026/12/07/news/case_cura_per_anziani_storie_da_raccontare-425778970/",
+    "sintesi_editoriale": "Dietro ogni persona anziana ci sono ricordi, desideri e relazioni che meritano attenzione anche nelle strutture residenziali. Su Repubblica, Mattia Abbate presenta la testimonianza di Ivan Velardi, operatore sanitario nelle Madonie e autore del libro «La panchina nel giardino». Dall’esperienza iniziata con il servizio civile emerge una riflessione sul valore dell’ascolto, sui piccoli gesti quotidiani e sul contrasto alla solitudine. Un invito a considerare la qualità dell’assistenza anche attraverso la dignità e le relazioni, oltre alle prestazioni e agli aspetti organizzativi.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recmG4IN0J9D4yYHu"
+    ]
+  },
+  {
+    "id": "disabili-stannah-smart1350-2026-12-10",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-09",
+    "data_pubblicazione": "2026-12-10",
+    "titolo_originale": "Piccoli dislivelli, Stannah Smart 1350 introduce l’ingresso laterale",
+    "titolo_editoriale": "Piccoli dislivelli, Stannah Smart 1350 introduce l’ingresso laterale",
+    "fonte": "Disabili.com · Publiredazionale",
+    "url_fonte": "https://www.disabili.com/barriere-architettoniche/smart-1350-di-stannah-lelevatore-verticale-anche-i-piccoli-dislivelli-la-novita-e-lentrata-laterale/",
+    "sintesi_editoriale": "Anche pochi gradini possono impedire l’accesso a una casa, un condominio o un negozio. Un publiredazionale di Disabili.com presenta Smart 1350 di Stannah, elevatore verticale per persone in carrozzina che, secondo le caratteristiche riportate, supera dislivelli da 7 centimetri a 1,35 metri. La novità è la possibilità di ingresso laterale, a destra o a sinistra, per adattarsi alla disposizione degli spazi. È una soluzione commerciale la cui idoneità va valutata rispetto all’ambiente e alle esigenze della persona: la segnalazione non costituisce una prova indipendente del prodotto.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recvxlIcRlKVVt9bY"
     ]
   }
 ]
