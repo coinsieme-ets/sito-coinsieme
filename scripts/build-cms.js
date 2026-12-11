@@ -660,7 +660,10 @@ async function main() {
 
   // Article pages, archive and withdrawal protection above remain unchanged.
   const rassegnaItems = loadRassegnaNews();
-  await require("./news-images").refreshNewsImages(rassegnaItems);
+  const imageItems = process.env.RASSEGNA_TARGETED_BUILD === '1'
+    ? require('./rassegna-overlay').imageItems(rassegnaItems, readJson(path.join(root, 'scratch/publication-manifest.json')))
+    : rassegnaItems;
+  await require("./news-images").refreshNewsImages(imageItems);
   const approvedRassegna = getSortedApprovedItems(rassegnaItems);
   // Validates the same Airtable snapshot, rendered links and privacy block.
   await require('./build-homepage').build();

@@ -98,6 +98,7 @@ jobs:
       - name: Compila sito e pagine permanenti della rassegna
         if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
         env:
+          RASSEGNA_TARGETED_BUILD: '1'
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
           DEPLOY_SAFETY_OBSERVE: '1'
         run: |
@@ -166,6 +167,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
           SAFETY_WORKFLOW: sync-rassegna.yml
+          SAFETY_DRY_RUN: ${{ inputs.dry_run || 'false' }}
           SAFETY_RETRY: ${{ inputs.safety_retry || '0' }}
           ORIGIN_REQUEST: ${{ inputs.origin_request || github.run_id }}
         run: node scripts/deploy-safety.js verify

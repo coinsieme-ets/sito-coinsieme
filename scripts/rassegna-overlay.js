@@ -2,6 +2,12 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const seg=require('./publish-segnalazioni');
 const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+function imageItems(items,manifest){
+ if(!Array.isArray(manifest.items)||!Array.isArray(manifest.news))throw Error('Manifest immagini mancante');
+ const sources=new Set([...manifest.items,...manifest.news].map(x=>x.source));
+ if([...sources].some(x=>!/^https:\/\//.test(x)))throw Error('Fonte immagini non valida');
+ return items.filter(x=>sources.has(require('./verify-publication').sourceUrl(x.url_fonte)));
+}
 function unique(html,pattern,label){
  const matches=[...html.matchAll(pattern)];
  if(matches.length!==1)throw Error('Struttura non univoca: '+label);
@@ -73,7 +79,7 @@ function assemble(base,generated,output,manifest){
  if(removed.length||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
  return {before,after,changed,added:changed.filter(n=>!before[n]),removed,unchanged:Object.keys(before).length-changed.filter(n=>before[n]).length};
 }
-module.exports={patchHome,patchArchive,assemble};
+module.exports={patchHome,patchArchive,assemble,imageItems};
 if(require.main===module){
  const [base,generated,output,receipt]=process.argv.slice(2);
  const manifest=JSON.parse(fs.readFileSync('scratch/publication-manifest.json','utf8'));

@@ -45,7 +45,7 @@ function retryInputs(env){
  const attempt=Number(env.SAFETY_RETRY||0);
  if(!Number.isInteger(attempt)||attempt<0||attempt>=2)throw Error('Versione instabile dopo tre tentativi: richiesta conservata nei log; intervento manuale necessario');
  return {safety_retry:String(attempt+1),origin_request:env.ORIGIN_REQUEST||env.GITHUB_RUN_ID,
-  ...(env.SAFETY_WORKFLOW==='sync-rassegna.yml'?{record_id:env.SEGNALAZIONE_RECORD_ID||''}:{})};
+  ...(env.SAFETY_WORKFLOW==='sync-rassegna.yml'?{record_id:env.SEGNALAZIONE_RECORD_ID||'',...(env.SAFETY_DRY_RUN==='true'?{dry_run:true}:{})}:{})};
 }
 function installObserver(){
  if(process.env.DEPLOY_SAFETY_OBSERVE!=='1')return;
