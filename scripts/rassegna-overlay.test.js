@@ -8,6 +8,10 @@ const signature='a'.repeat(64),state={signature,selection:{cover:null,articles:[
 const home=news=>'<html><head><meta name="coinsieme-public-state" content="'+signature+'"></head><body><main><h1 id="titolo">Di quale aiuto hai bisogno?</h1><a href="/anteprima-sportello/#esplora-servizi">Catalogo</a><div id="privacy">privacy intatta</div><time id="top-news-live-clock"></time><ul class="news-list">'+news+'</ul></main></body></html>';
 const card=(record,title)=>'<article class="rassegna-card"><h2><a href="/rassegna/'+record+'.html">'+title+'</a></h2></article>';
 const archive=cards=>'<main><h1>Rassegna stampa</h1><p>Introduzione</p>'+cards+'</main>';
+test('base: un ambiente riuscito senza deploy non e una pubblicazione',()=>{
+ const script="import importlib.util; s=importlib.util.spec_from_file_location('r', 'scripts/pages-rassegna.py'); m=importlib.util.module_from_spec(s); s.loader.exec_module(m); assert not m.published([{'steps':[{'name':'Pubblica su GitHub Pages','conclusion':'skipped'}]}]); assert m.published([{'steps':[{'name':'Run actions/deploy-pages@v4','conclusion':'success'}]}]); assert not m.published([{'steps':[{'name':'Test','conclusion':'success'}]}])";
+ require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',['-c',script],{cwd:path.join(__dirname,'..')});
+});
 test('immagini: rete limitata alle notizie autorizzate, mai a tutto lo storico',()=>{
  const old={url_fonte:'https://example.org/storica'},next={url_fonte:source};
  assert.deepEqual(require('./rassegna-overlay').imageItems([old,next],{items:[],news:[item]}),[next]);

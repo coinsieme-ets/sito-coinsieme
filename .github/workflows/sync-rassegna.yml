@@ -59,7 +59,7 @@ jobs:
       id-token: write
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
+      name: ${{ inputs.dry_run && 'collaudo-rassegna' || 'github-pages' }}
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       SEGNALAZIONE_RECORD_ID: ${{ inputs.record_id || '' }}

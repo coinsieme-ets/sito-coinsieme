@@ -22,6 +22,11 @@ def sha(data):
 def gh(endpoint):
     return json.loads(subprocess.check_output(['gh', 'api', 'repos/'+os.environ['GITHUB_REPOSITORY']+'/'+endpoint]))
 
+def published(jobs):
+    names={'Run actions/deploy-pages@v4','Pubblica su GitHub Pages','Deploy su GitHub Pages'}
+    return any(s.get('name') in names and s.get('conclusion')=='success'
+               for job in jobs for s in job.get('steps',[]))
+
 def latest():
     for page in range(1, 11):
         deployments=gh('deployments?environment=github-pages&per_page=100&page='+str(page))
@@ -33,6 +38,10 @@ def latest():
             if s['state']=='success':
                 run=re.search(r'/actions/runs/(\d+)/',s.get('log_url','')+'/')
                 require(run,'Run del deploy non identificabile')
+                # An environment job can succeed without actually deploying Pages.
+                jobs=gh('actions/runs/'+run[1]+'/jobs?per_page=100')['jobs']
+                if not published(jobs):
+                    continue
                 return {'deployment':d['id'],'run':int(run[1])}
             require(s['state'] in ('inactive','failure','error') or '/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in s.get('log_url',''), 'Altra distribuzione in corso')
         if len(deployments)<100:
