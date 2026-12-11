@@ -81,7 +81,7 @@ test('renderer produzione isolato: snapshot, privacy, dipendenze, copertina e ri
   const result=await require('./build-homepage').build({snapshot,news:[],outputDir:dir,writeIndex:false});
   assert.match(result.html,/<h1 id="titolo">Di quale aiuto hai bisogno\?<\/h1>/);
   assert.match(result.html,/HOME_PRIVACY_START/);assert.match(result.html,/data-iub-purposes="4"/);
-  assert.doesNotMatch(result.html,/id="top-news-live-clock"/);assert.doesNotMatch(result.html,/noindex,nofollow/);
+  assert.match(result.html,/id="top-news-live-clock"/);assert.doesNotMatch(result.html,/noindex,nofollow/);
   assert.match(result.html,/href="\/assets\/home-dinamica\/community.css/);
   assert.equal(state.verify(result.html,result.state),true);
   assert.equal(state.verify(result.html.replace(result.state.signature,'0'.repeat(64)),result.state),false);

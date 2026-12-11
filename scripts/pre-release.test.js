@@ -52,7 +52,7 @@ test('build reale offline ripetuta: layout, rassegna, privacy e pagine protette'
  assert.match(buildLog,/Build CMS completata/);assert.match(html,/<h1 id="titolo">Di quale aiuto hai bisogno\?<\/h1>/);
  assert.match(buildLog,/VERIFICHE RIGOROSE SUPERATE CON 0 ERRORI/);
  assert.match(buildLog,/Schede verificate prima del deploy/);
- assert.match(html,/Aggiornamento locale di collaudo/);assert.doesNotMatch(html,/id="top-news-live-clock"/);
+ assert.match(html,/Aggiornamento locale di collaudo/);assert.match(html,/id="top-news-live-clock"/);
  assert.match(html,/id="community-editorial-title"/);assert.match(html,/id="community-foundation-title"/);
  assert.equal((html.match(/HOME_PRIVACY_START/g)||[]).length,1);
  assert.equal((html.match(/iubenda-cs-preferences-link/g)||[]).length,1);

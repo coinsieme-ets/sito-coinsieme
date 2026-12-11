@@ -12,7 +12,8 @@ test('Revisione privata: stessi contenuti editoriali, accessi per bisogni e ness
   assert.ok(html.indexOf('class="container community-tools"')>0);
   assert.ok(html.indexOf('class="container community-tools"')<html.indexOf('data-cover='));
   assert.ok(html.indexOf('community-editorial-title')<html.indexOf('id="contribute-home-title"'));
-  assert.doesNotMatch(html,/class="project-entry"|top-news-live-clock|Ora italiana|Collaudo|Le date sono quelle/);
+  assert.doesNotMatch(html,/class="project-entry"|Ora italiana|Collaudo|Le date sono quelle/);
+  assert.match(html,/id="top-news-live-clock"/);
   assert.match(html,/Cerco un servizio nella mia zona/);
   assert.match(html,/requisiti, costi e disponibilità/);
   assert.match(html,/mailto:segreteria@coinsieme.it/);

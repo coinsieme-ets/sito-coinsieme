@@ -41,8 +41,11 @@ test('Homepage: stato editoriale, canonical, privacy e dipendenze restano verifi
   assert.ok(fs.existsSync(target),asset);
  }
 });
-test('Homepage: nessun orologio tecnico, ma date editoriali e ricerca preservate',()=>{
- assert.doesNotMatch(html,/CMS_TOP_STATUS_START|top-news-live-clock|Ora italiana|src="[^"]*clock.js"/);
+test('Homepage: data e ora del banner, date editoriali e ricerca',()=>{
+ assert.doesNotMatch(html,/CMS_TOP_STATUS_START|Ora italiana/);
+ assert.equal((html.match(/id="top-news-live-clock"/g)||[]).length,1);
+ assert.match(html,/id="top-news-live-date"/);
+ assert.match(html,/src="\/assets\/home-dinamica\/clock.js"/);
  assert.match(html,/datetime="\d{4}-\d{2}-\d{2}"/);
  assert.match(html,/src="\/assets\/home-dinamica\/search-index.js"/);
  assert.match(html,/href="\/assets\/home-dinamica\/community.css\?v=[a-f0-9]+"/);
