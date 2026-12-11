@@ -83,7 +83,7 @@ for(const workflow of ['build-articoli.yml','sync-rassegna.yml'])test('artefatto
  assert.match(text,/node scripts\/check-pages-sportello.js _site/);
  assert.match(text,/group: pages/);assert.match(text,/cancel-in-progress: false/);
  if(workflow==='sync-rassegna.yml'){
-  assert.match(text,/cron: '\*\/15 \* \* \* \*'/);
+  assert.match(text,/cron: '7,22,37,52 \* \* \* \*'/);
   const steps=text.split(/\r?\n(?=      - )/);
   for(const action of ['actions/upload-pages-artifact','actions/deploy-pages']){
    const step=steps.find(block=>block.includes('uses: '+action+'@'));assert.ok(step,action);

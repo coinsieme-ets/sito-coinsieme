@@ -1,0 +1,83 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const seg=require('./publish-segnalazioni');
+const digest=b=>crypto.createHash('sha256').update(b).digest('hex');
+function unique(html,pattern,label){
+ const matches=[...html.matchAll(pattern)];
+ if(matches.length!==1)throw Error('Struttura non univoca: '+label);
+ return matches[0][0];
+}
+const list=html=>unique(html,/<ul class="news-list">[\s\S]*?<\/ul>/g,'notizie home');
+const meta=html=>unique(html,/<meta name="coinsieme-public-state" content="[a-f0-9]{64}">/g,'stato editoriale');
+function patchHome(before,generated,state){
+ const result=before.replace(list(before),list(generated)).replace(meta(before),meta(generated));
+ if(!require('./homepage-state').verify(result,state))throw Error('Selezione articoli cambiata: necessario rilascio editoriale completo');
+ if(result.replace(list(result),'NEWS').replace(meta(result),'STATE')!==before.replace(list(before),'NEWS').replace(meta(before),'STATE'))throw Error('Homepage alterata fuori dalla rassegna');
+ return result;
+}
+function cards(html){return [...html.matchAll(/<article class="rassegna-card"[^>]*>[\s\S]*?<\/article>/g)].map(m=>m[0]);}
+function patchArchive(before,generated,ids){
+ let result=before;const additions=[];
+ for(const id of ids){
+  if(!/^rec[a-zA-Z0-9]{14}$/.test(id))throw Error('ID non valido');
+  const marker='/rassegna/'+id+'.html';
+  const next=cards(generated).filter(c=>c.includes('href="'+marker+'"'));
+  const old=cards(result).filter(c=>c.includes('href="'+marker+'"'));
+  if(next.length!==1||old.length>1)throw Error('Scheda archivio mancante o duplicata: '+id);
+  if(old.length)result=result.replace(old[0],next[0]);else additions.push(next[0]);
+ }
+ if(additions.length){
+  const intro=unique(result,/<h1>Rassegna stampa<\/h1><p>[\s\S]*?<\/p>/g,'introduzione archivio');
+  result=result.replace(intro,intro+additions.join('\n'));
+ }
+ return result;
+}
+function assemble(base,generated,output,manifest){
+ if(fs.existsSync(output))throw Error('Destinazione overlay gia esistente');
+ fs.cpSync(base,output,{recursive:true});
+ const read=(root,n)=>fs.readFileSync(path.join(root,n),'utf8');
+ const allowed=new Set(['index.html','rassegna.html']);
+ const rows=[...(manifest.items||[]),...(manifest.news||[])];
+ const ids=[];
+ for(const row of rows){
+  const url=new URL(row.publicUrl);
+  if(url.origin!=='https://www.coinsieme.it')throw Error('Pagina pubblica esterna non supportata dal rilascio mirato');
+  const name='rassegna/'+row.recordId+'.html';
+  if(url.pathname!=='/'+name)throw Error('Percorso news inatteso');
+  const html=read(generated,name);
+  if(!seg.verifyPage(html,row))throw Error('Pagina non verificata: '+row.recordId);
+  ids.push(row.recordId);allowed.add(name);
+  fs.mkdirSync(path.join(output,'rassegna'),{recursive:true});
+  fs.writeFileSync(path.join(output,name),html);
+  for(const m of html.matchAll(/<img\b[^>]*src="(\/[^"]+)"/g)){
+   const asset=m[1].slice(1);
+   if(fs.existsSync(path.join(base,asset)))continue;
+   if(!/^assets\/news\/generated\/[a-f0-9]+\.(?:png|jpe?g|webp)$/.test(asset))throw Error('Nuova dipendenza non consentita: '+asset);
+   fs.mkdirSync(path.dirname(path.join(output,asset)),{recursive:true});
+   fs.copyFileSync(path.join(generated,asset),path.join(output,asset));allowed.add(asset);
+  }
+ }
+ const home=patchHome(read(base,'index.html'),read(generated,'index.html'),manifest.dynamicHome);
+ fs.writeFileSync(path.join(output,'index.html'),home);
+ fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids));
+ const inventory=root=>{
+  const entries={};function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+   const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else{
+    if(!e.isFile())throw Error('File speciale nel pacchetto');entries[path.relative(root,p).split(path.sep).join('/')]=digest(fs.readFileSync(p));
+   }
+  }}walk(root);return entries;
+ };
+ const before=inventory(base),after=inventory(output);
+ const removed=Object.keys(before).filter(n=>!after[n]);
+ const changed=Object.keys(after).filter(n=>before[n]!==after[n]);
+ if(removed.length||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
+ return {before,after,changed,added:changed.filter(n=>!before[n]),removed,unchanged:Object.keys(before).length-changed.filter(n=>before[n]).length};
+}
+module.exports={patchHome,patchArchive,assemble};
+if(require.main===module){
+ const [base,generated,output,receipt]=process.argv.slice(2);
+ const manifest=JSON.parse(fs.readFileSync('scratch/publication-manifest.json','utf8'));
+ const result=assemble(base,generated,output,manifest);
+ fs.writeFileSync(receipt,JSON.stringify(result,null,2));
+ console.log(JSON.stringify({changed:result.changed,added:result.added,removed:result.removed,unchanged:result.unchanged}));
+}

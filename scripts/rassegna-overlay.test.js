@@ -1,0 +1,56 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {patchHome,patchArchive,assemble}=require('./rassegna-overlay');
+const id='recawsT0RFhfXBsRH',source='https://example.org/news';
+const item={recordId:id,source,title:'Notizia autorizzata',publicUrl:'https://www.coinsieme.it/rassegna/'+id+'.html'};
+const signature='a'.repeat(64),state={signature,selection:{cover:null,articles:[],news:[]}};
+const home=news=>'<html><head><meta name="coinsieme-public-state" content="'+signature+'"></head><body><main><h1 id="titolo">Di quale aiuto hai bisogno?</h1><a href="/anteprima-sportello/#esplora-servizi">Catalogo</a><div id="privacy">privacy intatta</div><time id="top-news-live-clock"></time><ul class="news-list">'+news+'</ul></main></body></html>';
+const card=(record,title)=>'<article class="rassegna-card"><h2><a href="/rassegna/'+record+'.html">'+title+'</a></h2></article>';
+const archive=cards=>'<main><h1>Rassegna stampa</h1><p>Introduzione</p>'+cards+'</main>';
+test('overlay home: cambia solo news e firma, preservando privacy, data, ora e grafica',()=>{
+ const before=home('<li>Precedente</li>'),generated=home('<li>Nuova</li>').replace('privacy intatta','NON COPIARE');
+ const after=patchHome(before,generated,state);
+ assert.equal(after,home('<li>Nuova</li>'));assert(!after.includes('NON COPIARE'));
+ assert.throws(()=>patchHome(before,generated,{...state,signature:'b'.repeat(64)}),/Selezione articoli/);
+ assert.throws(()=>patchHome(before+before,generated,state),/non univoca/);
+});
+test('overlay archivio: aggiunge solo schede autorizzate e conserva integralmente lo storico',()=>{
+ const old=card('recAAAAAAAAAAAAAA','Storico con immagine originale');
+ const next=card(id,'Nuova');
+ const result=patchArchive(archive(old),archive(card('recAAAAAAAAAAAAAA','NON COPIARE')+next),[id]);
+ assert(result.includes(old));assert(result.includes(next));assert(!result.includes('NON COPIARE'));
+ assert.equal(patchArchive(result,archive(next),[id]),result);
+ assert.throws(()=>patchArchive(archive(old),archive(next+next),[id]),/duplicata/);
+ assert.throws(()=>patchArchive(archive(old),archive(''),[id]),/mancante/);
+});
+test('pacchetto: niente perdite, immagini storiche preservate, modifiche estranee ignorate',()=>{
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'coinsieme-overlay-'));
+ try{
+  const base=path.join(temp,'base'),generated=path.join(temp,'generated'),output=path.join(temp,'output');
+  for(const root of [base,generated]){
+   fs.mkdirSync(path.join(root,'rassegna'),{recursive:true});
+   fs.writeFileSync(path.join(root,'index.html'),home(root===base?'Vecchia':'Nuova'));
+   fs.writeFileSync(path.join(root,'rassegna.html'),archive(root===base?'':card(id,item.title)));
+   fs.writeFileSync(path.join(root,'CENSIS.html'),root===base?'Originale':'ALTERATO');
+  }
+  fs.mkdirSync(path.join(base,'assets'),{recursive:true});fs.writeFileSync(path.join(base,'assets/storica.jpg'),'originale');
+  fs.mkdirSync(path.join(base,'assets/news'),{recursive:true});fs.writeFileSync(path.join(base,'assets/news/placeholder.svg'),'<svg/>');
+  fs.writeFileSync(path.join(generated,'rassegna',id+'.html'),require('./build-segnalazioni-pages').page({titolo_editoriale:item.title,url_fonte:source,fonte:'Fonte',sintesi_editoriale:'Sintesi',data_pubblicazione:'2026-12-11'},id));
+  const result=assemble(base,generated,output,{news:[item],items:[],dynamicHome:state});
+  assert.equal(fs.readFileSync(path.join(output,'CENSIS.html'),'utf8'),'Originale');
+  assert.equal(fs.readFileSync(path.join(output,'assets/storica.jpg'),'utf8'),'originale');
+  assert.deepEqual(result.removed,[]);assert.deepEqual(result.added,['rassegna/'+id+'.html']);
+  assert(result.changed.every(n=>['index.html','rassegna.html','rassegna/'+id+'.html'].includes(n)));
+  assert.throws(()=>assemble(base,generated,output,{news:[item]}),/gia esistente/);
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
+});
+test('workflow: base corrente, verifica byte, guardie editoriali e controlli pubblici non aggirabili',()=>{
+ const text=fs.readFileSync(path.join(__dirname,'../.github/workflows/sync-rassegna.yml'),'utf8');
+ const sequence=['pages-rassegna.py capture','pages-rassegna.py assemble','actions/upload-pages-artifact@','actions/download-artifact@','pages-rassegna.py recheck','deploy-safety.js verify','actions/deploy-pages@','pages-rassegna.py post'];
+ let previous=-1;for(const marker of sequence){const found=text.indexOf(marker);assert(found>previous,marker);previous=found;}
+ assert.match(text,/cron: '7,22,37,52 \* \* \* \*'/);
+ assert.match(text,/node -r .\/scripts\/test-support\/offline.js --test scripts\/\*\.test.js/);
+ assert.equal((text.match(/node scripts\/check-pages-sportello.js _site/g)||[]).length,2);
+ assert.match(text,/group: pages/);assert.match(text,/cancel-in-progress: false/);
+});

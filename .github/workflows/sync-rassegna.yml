@@ -2,6 +2,10 @@ name: Sincronizzazione Rassegna News da Airtable
 on:
   workflow_dispatch:
     inputs:
+      dry_run:
+        description: Collaudo completo senza deploy
+        default: false
+        type: boolean
       safety_retry:
         description: Tentativo di ricostruzione di sicurezza
         default: '0'
@@ -17,6 +21,9 @@ on:
         type: string
   workflow_call:
     inputs:
+      dry_run:
+        default: false
+        type: boolean
       safety_retry:
         default: '0'
         type: string
@@ -30,10 +37,11 @@ on:
   repository_dispatch:
     types: [rassegna-news-approved, update-rassegna, airtable-sync]
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: write
   actions: read
+  deployments: read
   pages: write
   id-token: write
 concurrency:
@@ -46,6 +54,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+      deployments: read
       pages: write
       id-token: write
     runs-on: ubuntu-latest
@@ -96,6 +105,11 @@ jobs:
           NODE_OPTIONS='--require=./scripts/deploy-safety.js' node scripts/refresh-home-editorial.js
           NODE_OPTIONS='--require=./scripts/deploy-safety.js' node scripts/build-cms.js
           node scripts/build-hybrid-index.js
+      - name: Acquisisci il pacchetto pubblico corrente e verifica tutti i file
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
       - name: Verifica tutte le schede prima del deploy
         if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
         run: node scripts/check-publication-build.js
@@ -119,12 +133,32 @@ jobs:
           cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
+      - name: Isola le sole differenze news sul pacchetto pubblico verificato
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
       - uses: actions/configure-pages@v5
         if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
       - uses: actions/upload-pages-artifact@v3
         if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
         with:
           path: _site
+          retention-days: 90
+      - name: Rileggi esattamente il pacchetto caricato su Pages
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _site-packed
+      - name: Verifica pacchetto, base online e distribuzioni concorrenti
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
       - name: Escludi artefatti obsoleti e richiedi ricostruzione
         id: freshness
         if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
@@ -137,7 +171,7 @@ jobs:
         run: node scripts/deploy-safety.js verify
       - name: Pubblica su GitHub Pages
         id: deployment
-        if: steps.prepare.outputs.count != '0' && steps.freshness.outputs.fresh == 'true'
+        if: steps.prepare.outputs.count != '0' && steps.freshness.outputs.fresh == 'true' && !inputs.dry_run
         uses: actions/deploy-pages@v4
       - name: Verifica sito pubblico e conferma i record ancora autorizzati
         id: confirm
@@ -146,6 +180,9 @@ jobs:
         env:
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
         run: node scripts/publish-rassegna.js confirm
+      - name: Confronta tutti i file dopo la pubblicazione
+        if: steps.deployment.outcome == 'success'
+        run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
       - name: Conferma articoli effettivamente online
         if: steps.deployment.outcome == 'success'
         env:
@@ -169,7 +206,16 @@ jobs:
           path: |
             scratch/publication-manifest.json
             scratch/publication-result.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
           if-no-files-found: ignore
       - name: Segnala eventuali record rimasti in attesa
         if: steps.confirm.outcome == 'failure'
         run: exit 1
+      - name: Riepilogo del run e degli eventuali blocchi
+        if: always()
+        run: |
+          echo '### Sincronizzazione Airtable - sito' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Cadenza richiesta: minuti 07, 22, 37, 52 UTC; GitHub puo ritardare o saltare eventi pianificati.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Controllare publication-verification, esito del deploy e conferma pubblicata in Airtable.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'I blocchi non vengono ignorati: il run fallisce e resta visibile in Actions.' >> "$GITHUB_STEP_SUMMARY"
