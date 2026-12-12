@@ -14,16 +14,16 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-BASE_SHA='2655636411a8484759f38dbfa8036f5dabe291b23552fbae0d51c85e9de7dd30'
-TITLE='Cucinare a casa e demenza: cosa dice uno studio giapponese'
-SUMMARY='Uno studio osservazionale ha seguito per sei anni quasi 11.000 persone dai 65 anni in su in Giappone. Chi cucinava a casa almeno una volta a settimana aveva meno spesso una diagnosi di demenza tale da richiedere assistenza. Il 67% citato nel titolo della fonte è una stima relativa a un sottogruppo con poca esperienza in cucina: non vale per tutti e non dimostra che cucinare prevenga la demenza.'
-SOURCE='https://www.sanitainformazione.it/cucinare-una-volta-a-settimana-puo-ridurre-il-rischio-di-demenza-fino-al-67/'
-STUDY='https://jech.bmj.com/content/80/7/512'
-ANCHOR='cucinare-a-casa-e-demenza'
+BASE_SHA='fd29216b7cdf12b7f47b391432a538af5dbe6dca2a1b043f6ece3460ae760cd6'
+TITLE="Permessi, congedo, auto e contrassegno: quali documenti servono?"
+SUMMARY="Non c’è un solo verbale che basti per tutte le richieste. Per i permessi di lavoro e il congedo straordinario si consultano due procedure INPS distinte. Per le agevolazioni fiscali sull’auto, verifica con l’Agenzia delle Entrate quale requisito deve risultare dalla certificazione prima dell’acquisto. Per il contrassegno a Roma serve la certificazione pertinente: chi non usa SPID o CIE può chiamare il 06 57003 per fissare un appuntamento allo sportello di Roma Mobilità, in via Silvio D’Amico 38."
+SOURCE="https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html"
+REFERENCES=[["INPS · Permessi di lavoro","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50098.indennit-per-permessi-fruiti-dai-lavoratori-per-assistere-familiari-disabili-in-situazione-di-gravit-o-fruiti-dai-lavoratori-disabili.html"],["INPS · Congedo straordinario","https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.50097.indennit-per-congedi-straordinari-assistenza-familiari-disabili-.html"],["Agenzia delle Entrate · Agevolazioni fiscali","https://www1.agenziaentrate.gov.it/web_app_entrate/agevolazioni_disabilita.html"],["Roma Mobilità · Contrassegno","https://romamobilita.it/servizi-al-pubblico/contrassegno-persone-con-disabilita/"]]
+ANCHOR='legge-104-documenti'
 MARK='<p>Le segnalazioni pubblicate da COINSIEME, con i collegamenti alle fonti.</p>'
-CARD=(f'<article class="rassegna-card" id="{ANCHOR}"><p class="meta">Sanità Informazione · '
-      f'<time datetime="2026-12-11">11 dicembre 2026</time></p><h2><a href="{SOURCE}">{TITLE}</a></h2>'
-      f'<p>{SUMMARY}</p><p><a href="{STUDY}">Leggi lo studio originale</a></p></article>')
+official_links = ''.join(f'<li><a href="{url}">{label}</a></li>' for label,url in REFERENCES)
+CARD=(f'<article class="rassegna-card" id="{ANCHOR}"><p class="meta">PMI.it · Anna Fabi</p>'
+      f'<h2><a href="{SOURCE}">{TITLE}</a></h2><p>{SUMMARY}</p><ul>{official_links}</ul></article>')
 mode,folder=sys.argv[1],Path(sys.argv[2])
 site=folder/'site'
 
@@ -38,13 +38,8 @@ def fresh():
     require(json.loads(subprocess.check_output(api('commits/main')))['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     for d in json.loads(subprocess.check_output(api('deployments?environment=github-pages&per_page=3'))):
         st=json.loads(subprocess.check_output(api(f"deployments/{d['id']}/statuses")))[0]
-        if d['id']==8493394924:
-            job=json.loads(subprocess.check_output(api('actions/jobs/150587129222')))
-            steps={s['number']:s['conclusion'] for s in job['steps']}
-            require(job['run_id']==48960117896 and all(steps[i]=='skipped' for i in (16,17,18,20)), 'distribuzione interposta ambigua')
-            continue
-        if d['id']==8478621202:
-            require(st['state']=='success' and '/48839364870/job/150174805514' in st['log_url'],'base inattiva')
+        if d['id']==8498666294:
+            require(st['state']=='success' and '/48999938056/job/150714340170' in st['log_url'],'base inattiva')
             return
         require('/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in st.get('log_url','') and st['state'] in ('pending','in_progress','queued'),'deploy intervenuto')
     raise RuntimeError('base assente')
@@ -62,7 +57,7 @@ def entries(tar,write=False):
             dest.write_bytes(data)
     return m
 def verify(page):
-    require(page.count(CARD)==1 and all(page.count(x)==1 for x in (TITLE,SOURCE,STUDY,'id="'+ANCHOR+'"')), 'notizia duplicata o incompleta')
+    require(page.count(CARD)==1 and all(page.count(x)==1 for x in (TITLE,SOURCE,'id="cucinare-a-casa-e-demenza"','id="'+ANCHOR+'"')), 'notizia duplicata o incompleta')
 def live(m):
     def check(n):
         req=urllib.request.Request('https://www.coinsieme.it/'+urllib.parse.quote(n,safe='/'),headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
@@ -72,14 +67,14 @@ def live(m):
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(check,m))
 if mode in ('prepare','recheck','post'):
     zipfile_path=folder/'current.zip'
-    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16553491925/zip'),stdout=f,check=True)
+    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16627691439/zip'),stdout=f,check=True)
     require(sha(zipfile_path.read_bytes())==BASE_SHA,'artefatto differente')
     with zipfile.ZipFile(zipfile_path) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:base=entries(tar,True)
     p=site/'rassegna.html'
     original=p.read_bytes()
     require(original.count(MARK.encode())==1,'punto di inserimento ambiguo')
     for page in (original,(site/'index.html').read_bytes()):
-        require(not any(x.encode() in page for x in (TITLE,SOURCE,STUDY,ANCHOR)), 'possibile duplicato')
+        require(not any(x.encode() in page for x in (TITLE,SOURCE,ANCHOR)), 'possibile duplicato')
     candidate=original.replace(MARK.encode(),(MARK+CARD).encode())
     verify(candidate.decode())
     after=base|{'rassegna.html':sha(candidate)}
