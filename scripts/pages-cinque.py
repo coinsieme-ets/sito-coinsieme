@@ -1,10 +1,12 @@
-"""Verifica il pacchetto Pages e le due pagine autorizzate."""
+"""Pubblicazione isolata della notizia approvata, esclusivamente in Rassegna."""
+import base64
 import concurrent.futures
 import hashlib
-import io
+import html
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tarfile
@@ -12,94 +14,90 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-mode, folder = sys.argv[1], Path(sys.argv[2])
-manifest = Path('release-elevatori/manifest-after.json')
-before = json.loads(manifest.read_bytes())
-changes = {
-    'index.html': 'da856c48fd724e5193da65249278168b4da04b5deb7a1195c8dc857f66f75283',
-    'rassegna.html': 'd6436e5f97fa4b71436e175bbfe61995bf5ab2e7f26c5a9e82f7498bc4475ca6',
-}
-after = before | changes
+BASE_SHA='2655636411a8484759f38dbfa8036f5dabe291b23552fbae0d51c85e9de7dd30'
+TITLE='Cucinare a casa e demenza: cosa dice uno studio giapponese'
+SUMMARY='Uno studio osservazionale ha seguito per sei anni quasi 11.000 persone dai 65 anni in su in Giappone. Chi cucinava a casa almeno una volta a settimana aveva meno spesso una diagnosi di demenza tale da richiedere assistenza. Il 67% citato nel titolo della fonte è una stima relativa a un sottogruppo con poca esperienza in cucina: non vale per tutti e non dimostra che cucinare prevenga la demenza.'
+SOURCE='https://www.sanitainformazione.it/cucinare-una-volta-a-settimana-puo-ridurre-il-rischio-di-demenza-fino-al-67/'
+STUDY='https://jech.bmj.com/content/80/7/512'
+ANCHOR='cucinare-a-casa-e-demenza'
+MARK='<p>Le segnalazioni pubblicate da COINSIEME, con i collegamenti alle fonti.</p>'
+CARD=(f'<article class="rassegna-card" id="{ANCHOR}"><p class="meta">Sanità Informazione · '
+      f'<time datetime="2026-12-11">11 dicembre 2026</time></p><h2><a href="{SOURCE}">{TITLE}</a></h2>'
+      f'<p>{SUMMARY}</p><p><a href="{STUDY}">Leggi lo studio originale</a></p></article>')
+mode,folder=sys.argv[1],Path(sys.argv[2])
+site=folder/'site'
 
-def require(test, message):
-    if not test:
-        raise RuntimeError(message)
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
-def gh(endpoint):
-    repo = os.environ['GITHUB_REPOSITORY']
-    return json.loads(subprocess.check_output(['gh','api',f'repos/{repo}/{endpoint}']))
-
+def require(ok,msg):
+    if not ok:
+        raise RuntimeError(msg)
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+def api(endpoint):
+    return ['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/'+endpoint]
 def fresh():
-    require(gh('commits/main')['sha'] == os.environ['GITHUB_SHA'], 'main cambiato')
-    deployments = gh('deployments?environment=github-pages&per_page=3')
-    for deployment in deployments:
-        status = gh(f"deployments/{deployment['id']}/statuses")[0]
-        if deployment['id'] == 8450471739:
-            require(status['state']=='success','base non attiva')
-            return
-        own = '/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/'
-        require(own in status.get('log_url','') and status['state'] in ('queued','in_progress','pending'), 'altra distribuzione')
-    raise RuntimeError('base Pages non confermata')
-
-def live(expected):
-    def one(name):
-        url = 'https://www.coinsieme.it/'+urllib.parse.quote(name,safe='/')
-        req = urllib.request.Request(url,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
-        with urllib.request.urlopen(req,timeout=60) as response:
-            data=response.read()
-            require(digest(data)==expected[name], 'HTTP differente: '+name)
-            if mode=='post' and name in changes:
-                rows=json.loads(Path('release-cinque/cinque.json').read_text())
-                for i,row in enumerate(rows):
-                    require((row['url_fonte'].encode() in data)==(name=='rassegna.html' or i<2),'collocazione errata')
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        list(pool.map(one,expected))
-
-def scan_tar(archive, expected, dest=None):
-    seen=set()
-    for entry in archive:
-        if entry.isdir():
+    require(json.loads(subprocess.check_output(api('commits/main')))['sha']==os.environ['GITHUB_SHA'],'main cambiato')
+    for d in json.loads(subprocess.check_output(api('deployments?environment=github-pages&per_page=3'))):
+        st=json.loads(subprocess.check_output(api(f"deployments/{d['id']}/statuses")))[0]
+        if d['id']==8493394924:
+            job=json.loads(subprocess.check_output(api('actions/jobs/150587129222')))
+            steps={s['number']:s['conclusion'] for s in job['steps']}
+            require(job['run_id']==48960117896 and all(steps[i]=='skipped' for i in (16,17,18,20)), 'distribuzione interposta ambigua')
             continue
-        name=entry.name.removeprefix('./')
-        require(entry.isfile() and name in expected and name not in seen and not Path(name).is_absolute() and '..' not in Path(name).parts,'file inatteso')
-        data=archive.extractfile(entry).read()
-        require(digest(data)==expected[name],'hash errato: '+name)
-        if dest:
-            target=dest/name
-            target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes(data)
-        seen.add(name)
-    require(seen==set(expected),'inventario incompleto')
-
-require(len(before)==839 and len(after)==839 and all(before[k]!=v for k,v in changes.items()),'perimetro')
-if mode=='prepare':
-    fresh()
-    base=folder/'base.zip'
-    with base.open('wb') as output:
-        subprocess.run(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/16438313207/zip'],stdout=output,check=True)
-    overlay=folder/'overlay'
-    subprocess.run([sys.executable,'release-cinque/verifica-rassegna.py',str(base),str(manifest),'release-cinque/cinque.json',str(overlay)],check=True)
-    with zipfile.ZipFile(base) as z, z.open('artifact.tar') as f, tarfile.open(fileobj=f,mode='r|*') as tar:
-        scan_tar(tar,before,folder/'site')
-    for name in changes:
-        data=(overlay/name).read_bytes()
-        require(digest(data)==changes[name],'overlay errato')
-        (folder/'site'/name).write_bytes(data)
+        if d['id']==8478621202:
+            require(st['state']=='success' and '/48839364870/job/150174805514' in st['log_url'],'base inattiva')
+            return
+        require('/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in st.get('log_url','') and st['state'] in ('pending','in_progress','queued'),'deploy intervenuto')
+    raise RuntimeError('base assente')
+def entries(tar,write=False):
+    m={}
+    for e in tar:
+        if e.isdir():continue
+        n=e.name.removeprefix('./')
+        require(e.isfile() and n not in m and not Path(n).is_absolute() and '..' not in Path(n).parts,'percorso inatteso')
+        data=tar.extractfile(e).read()
+        m[n]=sha(data)
+        if write:
+            dest=site/n
+            dest.parent.mkdir(parents=True,exist_ok=True)
+            dest.write_bytes(data)
+    return m
+def verify(page):
+    require(page.count(CARD)==1 and all(page.count(x)==1 for x in (TITLE,SOURCE,STUDY,'id="'+ANCHOR+'"')), 'notizia duplicata o incompleta')
+def live(m):
+    def check(n):
+        req=urllib.request.Request('https://www.coinsieme.it/'+urllib.parse.quote(n,safe='/'),headers={'Cache-Control':'no-cache','Accept-Encoding':'identity'})
+        with urllib.request.urlopen(req,timeout=60) as response:data=response.read()
+        require(sha(data)==m[n],'HTTP diverso: '+n)
+        if mode=='post' and n=='rassegna.html':verify(data.decode())
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(check,m))
+if mode in ('prepare','recheck','post'):
+    zipfile_path=folder/'current.zip'
+    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16553491925/zip'),stdout=f,check=True)
+    require(sha(zipfile_path.read_bytes())==BASE_SHA,'artefatto differente')
+    with zipfile.ZipFile(zipfile_path) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:base=entries(tar,True)
+    p=site/'rassegna.html'
+    original=p.read_bytes()
+    require(original.count(MARK.encode())==1,'punto di inserimento ambiguo')
+    for page in (original,(site/'index.html').read_bytes()):
+        require(not any(x.encode() in page for x in (TITLE,SOURCE,STUDY,ANCHOR)), 'possibile duplicato')
+    candidate=original.replace(MARK.encode(),(MARK+CARD).encode())
+    verify(candidate.decode())
+    after=base|{'rassegna.html':sha(candidate)}
+    require({n for n in after if base[n]!=after[n]}=={'rassegna.html'},'perimetro inatteso')
+    if mode=='prepare':
+        fresh()
+        live(base)
+        p.write_bytes(candidate)
+        (folder/'manifest.json').write_text(json.dumps(after))
+    elif mode=='recheck':
+        with tarfile.open(folder/'packed/artifact.tar') as tar: require(entries(tar)==after,'pacchetto non identico')
+        live(base)
+        fresh()
+    else:live(after)
 elif mode=='check':
-    site=folder/'site'
-    require({p.relative_to(site).as_posix():digest(p.read_bytes()) for p in site.rglob('*') if p.is_file()}==after,'contenuto candidato differente')
-    fresh()
-    live(before)
-    print('839 file: 2 modificati, 837 identici, zero aggiunti o rimossi')
-elif mode=='recheck':
-    with tarfile.open(folder/'packed/artifact.tar') as tar:
-        scan_tar(tar,after)
-    live(before)
-    fresh()
-elif mode=='post':
-    live(after)
-else:
-    raise ValueError(mode)
+    expected=json.loads((folder/'manifest.json').read_text())
+    require({p.relative_to(site).as_posix():sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}==expected,'diff inatteso')
+    verify((site/'rassegna.html').read_text())
+    print('Modificato solo rassegna.html;',len(expected)-1,'identici')
+
+else:raise ValueError(mode)
