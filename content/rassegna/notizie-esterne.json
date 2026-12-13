@@ -3572,13 +3572,55 @@
     "sintesi_editoriale": "Secondo l’indagine francese Sofinscope, realizzata da OpinionWay per Sofinco e riportata da MarketScreener, il 46% degli over 60 intervistati considera restare nella propria abitazione una condizione essenziale per invecchiare bene. Adattare gli ambienti, sostenere i costi e conoscere gli aiuti disponibili restano questioni centrali. Uno spunto per riflettere sull’autonomia domestica, tema del percorso COINSIEME «La casa che si prende cura». I dati riguardano la Francia.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recawsT0RFhfXBsRH"
+    ]
+  },
+  {
+    "id": "pmi-documenti-legge104-2026-11-25",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-11-25",
+    "data_pubblicazione": "2026-12-13",
+    "titolo_originale": "Legge 104: i documenti necessari per i benefici a disabili e caregiver",
+    "titolo_editoriale": "Permessi, congedo, auto e contrassegno: quali documenti servono?",
+    "fonte": "PMI.it – Anna Fabi",
+    "url_fonte": "https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html",
+    "sintesi_editoriale": "Non c’è un solo verbale che basti per tutte le richieste. Per i permessi di lavoro e il congedo straordinario si consultano due procedure INPS distinte. Per le agevolazioni fiscali sull’auto, verifica con l’Agenzia delle Entrate quale requisito deve risultare dalla certificazione prima dell’acquisto. Per il contrassegno a Roma serve la certificazione pertinente: chi non usa SPID o CIE può chiamare il 06 57003 per fissare un appuntamento allo sportello di Roma Mobilità, in via Silvio D’Amico 38.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblicata",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "segnalazioni": [
+      "rec3WGDbuCbS3AAmr"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-12-d552f6c9b6720dc9",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-11",
+    "data_pubblicazione": "2026-12-11",
+    "titolo_originale": "Foncoop, 1,2 milioni per la formazione nelle cooperative sociali: nasce SkillDesign, l’Avviso coprogettato",
+    "titolo_editoriale": "Foncoop, 1,2 milioni per la formazione nelle cooperative sociali: nasce SkillDesign, l’Avviso coprogettato",
+    "fonte": "Vita.it",
+    "url_fonte": "https://www.vita.it/foncoop-12-milioni-per-la-formazione-nelle-cooperative-sociali-nasce-skilldesign-lavviso-coprogettato/",
+    "sintesi_editoriale": "Dal “Future Lab per il sociale”, realizzato con VITA, nasce l'Avviso 72 di Foncoop. Copre quattro ambiti, dal ricambio alla guida delle organizzazioni fino all'intelligenza artificiale, con laboratori pensati per non fermare i servizi e soluzioni che diventano patrimonio di... L'articolo Foncoop,...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "reccF6QSNFvG34NCc"
     ]
   }
 ]
