@@ -71,6 +71,12 @@ async function prepare(api,{recordId,processRecord=processSegnalazioniMaurizio,p
       if(!source) throw new EditorialRecordError('URL fonte non valido');
       let matches=news.filter(n=>sourceUrl(n.fields.url_fonte)===source);
       if(matches.length>1) throw new EditorialRecordError('Record Notizie duplicati: richiesta verifica editoriale');
+      if(seg.id==='rec3WGDbuCbS3AAmr' && source==='https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html'){
+        const canonical=matches[0];
+        if(canonical?.id!=='recgcI6GFLpuDJyNe' || canonical.fields.stato!=='pubblicata' ||
+           canonical.fields.posizione_sito!=='solo_rassegna')throw new EditorialRecordError('Guida 104: identità o stato da verificare');
+        continue;
+      }
       if(!matches.length) {
         await processRecord({recordId:seg.id,deferPublicationConfirmation:true});
         news=await all(api,NEWS);matches=news.filter(n=>sourceUrl(n.fields.url_fonte)===source);

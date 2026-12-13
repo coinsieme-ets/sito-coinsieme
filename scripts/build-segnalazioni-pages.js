@@ -37,6 +37,12 @@ function build(root=path.join(__dirname,'..')){
    }
    continue;
   }
+  if(item.url_fonte==='https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html' &&
+     item.segnalazioni?.includes('rec3WGDbuCbS3AAmr')){
+   cards.push(fs.readFileSync(path.join(__dirname,'guida104.html'),'utf8'));
+   fs.copyFileSync(path.join(__dirname,'guida104-rimando.html'),path.join(dir,'rec3WGDbuCbS3AAmr.html'));
+   continue;
+  }
   if(isUsefulNews(item)){
    const file=path.join(root,new URL(item.url_fonte).pathname);
    if(!fs.existsSync(file))throw Error('Scheda COINSIEME completa mancante: '+item.url_fonte);

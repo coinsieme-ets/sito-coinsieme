@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 import zipfile
 
-BASE_SHA='fd29216b7cdf12b7f47b391432a538af5dbe6dca2a1b043f6ece3460ae760cd6'
+BASE_SHA='a2bcb6fe21ca6569bb53e59a708c934868200aebcca0cecf544e0c62a3abe77c'
 TITLE="Permessi, congedo, auto e contrassegno: quali documenti servono?"
 SUMMARY="Non c’è un solo verbale che basti per tutte le richieste. Per i permessi di lavoro e il congedo straordinario si consultano due procedure INPS distinte. Per le agevolazioni fiscali sull’auto, verifica con l’Agenzia delle Entrate quale requisito deve risultare dalla certificazione prima dell’acquisto. Per il contrassegno a Roma serve la certificazione pertinente: chi non usa SPID o CIE può chiamare il 06 57003 per fissare un appuntamento allo sportello di Roma Mobilità, in via Silvio D’Amico 38."
 SOURCE="https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html"
@@ -24,6 +24,10 @@ MARK='<p>Le segnalazioni pubblicate da COINSIEME, con i collegamenti alle fonti.
 official_links = ''.join(f'<li><a href="{url}">{label}</a></li>' for label,url in REFERENCES)
 CARD=(f'<article class="rassegna-card" id="{ANCHOR}"><p class="meta">PMI.it · Anna Fabi</p>'
       f'<h2><a href="{SOURCE}">{TITLE}</a></h2><p>{SUMMARY}</p><ul>{official_links}</ul></article>')
+PREVIOUS_CARD=CARD
+CARD=Path(__file__).with_name('guida104.html').read_text()
+ALIAS='rassegna/rec3WGDbuCbS3AAmr.html'
+REDIRECT=Path(__file__).with_name('guida104-rimando.html').read_bytes()
 mode,folder=sys.argv[1],Path(sys.argv[2])
 site=folder/'site'
 
@@ -38,8 +42,8 @@ def fresh():
     require(json.loads(subprocess.check_output(api('commits/main')))['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     for d in json.loads(subprocess.check_output(api('deployments?environment=github-pages&per_page=3'))):
         st=json.loads(subprocess.check_output(api(f"deployments/{d['id']}/statuses")))[0]
-        if d['id']==8498666294:
-            require(st['state']=='success' and '/48999938056/job/150714340170' in st['log_url'],'base inattiva')
+        if d['id']==8505467684:
+            require(st['state']=='success' and '/49053730936/job/150888605476' in st['log_url'],'base inattiva')
             return
         require('/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in st.get('log_url','') and st['state'] in ('pending','in_progress','queued'),'deploy intervenuto')
     raise RuntimeError('base assente')
@@ -67,22 +71,27 @@ def live(m):
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(check,m))
 if mode in ('prepare','recheck','post'):
     zipfile_path=folder/'current.zip'
-    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16627691439/zip'),stdout=f,check=True)
+    with zipfile_path.open('wb') as f:subprocess.run(api('actions/artifacts/16650592074/zip'),stdout=f,check=True)
     require(sha(zipfile_path.read_bytes())==BASE_SHA,'artefatto differente')
     with zipfile.ZipFile(zipfile_path) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:base=entries(tar,True)
     p=site/'rassegna.html'
     original=p.read_bytes()
     require(original.count(MARK.encode())==1,'punto di inserimento ambiguo')
-    for page in (original,(site/'index.html').read_bytes()):
-        require(not any(x.encode() in page for x in (TITLE,SOURCE,ANCHOR)), 'possibile duplicato')
-    candidate=original.replace(MARK.encode(),(MARK+CARD).encode())
+    page=original.decode()
+    duplicate=[card for card in re.findall(r'<article class="rassegna-card"[^>]*>[\s\S]*?</article>',page)
+               if 'href="/'+ALIAS+'"' in card and TITLE in card and SUMMARY in card]
+    require(len(duplicate)==1 and page.count(PREVIOUS_CARD)==1,'base della guida ambigua')
+    require(SOURCE in (site/ALIAS).read_text() and TITLE in (site/ALIAS).read_text(),'pagina di origine diversa')
+    candidate=page.replace(duplicate[0],'').replace(PREVIOUS_CARD,CARD).encode()
     verify(candidate.decode())
-    after=base|{'rassegna.html':sha(candidate)}
-    require({n for n in after if base[n]!=after[n]}=={'rassegna.html'},'perimetro inatteso')
+    require('href="/'+ALIAS+'"' not in candidate.decode(),'richiamo duplicato')
+    after=base|{'rassegna.html':sha(candidate),ALIAS:sha(REDIRECT)}
+    require(after.keys()==base.keys() and {n for n in after if base[n]!=after[n]}=={'rassegna.html',ALIAS},'perimetro inatteso')
     if mode=='prepare':
         fresh()
         live(base)
         p.write_bytes(candidate)
+        (site/ALIAS).write_bytes(REDIRECT)
         (folder/'manifest.json').write_text(json.dumps(after))
     elif mode=='recheck':
         with tarfile.open(folder/'packed/artifact.tar') as tar: require(entries(tar)==after,'pacchetto non identico')
@@ -93,6 +102,6 @@ elif mode=='check':
     expected=json.loads((folder/'manifest.json').read_text())
     require({p.relative_to(site).as_posix():sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}==expected,'diff inatteso')
     verify((site/'rassegna.html').read_text())
-    print('Modificato solo rassegna.html;',len(expected)-1,'identici')
+    print('Modificati soltanto rassegna.html e',ALIAS,len(expected)-2,'file identici')
 
 else:raise ValueError(mode)
