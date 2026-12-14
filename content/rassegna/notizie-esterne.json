@@ -3614,13 +3614,55 @@
     "sintesi_editoriale": "Dal “Future Lab per il sociale”, realizzato con VITA, nasce l'Avviso 72 di Foncoop. Copre quattro ambiti, dal ricambio alla guida delle organizzazioni fino all'intelligenza artificiale, con laboratori pensati per non fermare i servizi e soluzioni che diventano patrimonio di... L'articolo Foncoop,...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "reccF6QSNFvG34NCc"
+    ]
+  },
+  {
+    "id": "vita-it-quando-il-digitale-genera-bene-2026-09-11",
+    "categoria": "Domotica & Tecnologia",
+    "data_fonte": "2026-09-11",
+    "data_pubblicazione": "2026-09-12",
+    "titolo_originale": "Quando il digitale genera benessere collettivo",
+    "titolo_editoriale": "Quando il digitale genera benessere collettivo",
+    "fonte": "Vita.it",
+    "url_fonte": "https://www.vita.it/quando-il-digitale-genera-benessere-collettivo/",
+    "sintesi_editoriale": "Vita.it presenta due esperienze piemontesi: i laboratori della cooperativa Oltreilgiardino per un uso consapevole delle tecnologie e il progetto FoodLabs di Altrimodi, che comprende un chatbot educativo sulla sostenibilità alimentare e percorsi di inclusione lavorativa.",
+    "immagine_in_evidenza": "https://v5.airtableusercontent.com/v3/u/60/60/1797249600000/EsrmVcSIpIEwk5CvL6Vcrg/A50Gdaq-x7WzIsM5RpZT5lFvx93f9qABHLAyhBSjJ58wgk5Bhxpc8RePWrYQHiq9nXlRfVr8jTq-VHB5HVdZG2As6j4CDx5V-cly1B2RKn8zc_pJSLO3rK98O4tBKnTsuB16BjnusVpAQzUHGIrdMgJDiKxPViS9wulFQ4l6mks/NhU04SfzHVYrvRQo9sBIKVBSsstoWB_MCuNHGtt8Pg0",
+    "immagine_news": "https://v5.airtableusercontent.com/v3/u/60/60/1797249600000/EsrmVcSIpIEwk5CvL6Vcrg/A50Gdaq-x7WzIsM5RpZT5lFvx93f9qABHLAyhBSjJ58wgk5Bhxpc8RePWrYQHiq9nXlRfVr8jTq-VHB5HVdZG2As6j4CDx5V-cly1B2RKn8zc_pJSLO3rK98O4tBKnTsuB16BjnusVpAQzUHGIrdMgJDiKxPViS9wulFQ4l6mks/NhU04SfzHVYrvRQo9sBIKVBSsstoWB_MCuNHGtt8Pg0",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "2026-09-14",
+    "notizie": [
+      "recO5mIZMgNzUJej0"
+    ]
+  },
+  {
+    "id": "borderline24-scuole-accessibilita-2026-12-14",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-12",
+    "data_pubblicazione": "2026-12-14",
+    "titolo_originale": "Disabilità, scuole ancora poco accessibili: 6 edifici su 10 presentano barriere architettoniche",
+    "titolo_editoriale": "In Italia solo 4 scuole su 10 sono accessibili agli alunni con disabilità motoria",
+    "fonte": "Borderline24",
+    "url_fonte": "https://www.borderline24.com/2026/12/12/disabilita-scuole-ancora-poco-accessibili-6-edifici-su-10-presentano-barriere-architettoniche/",
+    "sintesi_editoriale": "Secondo l’Istat, nell’anno scolastico 2024/2025 solo il 40% degli edifici scolastici italiani risultava accessibile agli alunni con disabilità motoria. Borderline24 riprende l’analisi di Skuola.net e racconta anche le difficoltà di chi cambia insegnante di sostegno da un anno all’altro o non dispone degli ausili necessari per partecipare alle lezioni.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recT8l1kG0u08W4Gm"
     ]
   }
 ]
