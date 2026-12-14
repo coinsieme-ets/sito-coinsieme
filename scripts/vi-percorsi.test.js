@@ -66,3 +66,11 @@ test('Controllo editoriale: dati attuali, nessuna autorizzazione mancante o dupl
   assert(!code.includes('excludeHiddenImages('));
   assert(code.includes("require('./check-editorial-privacy').check("));
 });
+
+test('Il job di deploy installa le dipendenze prima di ricontrollare le autorizzazioni', () => {
+  const job = read('.github/workflows/pages-vi-percorsi.yml').split('\n  deploy:')[1];
+  assert(job);
+  assert(job.indexOf('actions/setup-node@v4') < job.indexOf('run: npm ci'));
+  assert(job.indexOf('run: npm ci') < job.indexOf('run: python3 scripts/pages-vi-percorsi.py recheck'));
+  assert(job.includes('AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}'));
+});
