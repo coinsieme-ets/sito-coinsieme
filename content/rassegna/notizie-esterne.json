@@ -3635,7 +3635,7 @@
     "sintesi_editoriale": "Vita.it presenta due esperienze piemontesi: i laboratori della cooperativa Oltreilgiardino per un uso consapevole delle tecnologie e il progetto FoodLabs di Altrimodi, che comprende un chatbot educativo sulla sostenibilità alimentare e percorsi di inclusione lavorativa.",
     "immagine_in_evidenza": "https://v5.airtableusercontent.com/v3/u/60/60/1797256800000/CIQFwjmTW2ZjoO_wrowQvw/6XE70JJJTN9A7tf4t4PCLyRgFwtBriyo3gzme_vgO2YKeCh0YnZo5si3gWwOMnn4P2-4FEADkmpr-kFhtNMGvI2dTiyCjMIa1H2eTEAPH-lijehfG0Pb2v4TT0U4CzOGnCggRNhy3YOkMXgeyt0lnvXJ5vteSNw_JpYviwLQtrs/-Xw0OLynUNzYDwDg8uNUgifK5NTq6lyoec8QI836kQk",
     "immagine_news": "https://v5.airtableusercontent.com/v3/u/60/60/1797256800000/CIQFwjmTW2ZjoO_wrowQvw/6XE70JJJTN9A7tf4t4PCLyRgFwtBriyo3gzme_vgO2YKeCh0YnZo5si3gWwOMnn4P2-4FEADkmpr-kFhtNMGvI2dTiyCjMIa1H2eTEAPH-lijehfG0Pb2v4TT0U4CzOGnCggRNhy3YOkMXgeyt0lnvXJ5vteSNw_JpYviwLQtrs/-Xw0OLynUNzYDwDg8uNUgifK5NTq6lyoec8QI836kQk",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3663,6 +3663,27 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recT8l1kG0u08W4Gm"
+    ]
+  },
+  {
+    "id": "fanpage-legge-104-scadenza-inps-2026-12-14",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-14",
+    "data_pubblicazione": "2026-12-14",
+    "titolo_originale": "Legge 104, scadenza il 31 dicembre per fare domanda Inps: chi deve presentarla con le nuove regole",
+    "titolo_editoriale": "Legge 104, chi deve completare la domanda INPS entro il 31 dicembre?",
+    "fonte": "Fanpage.it",
+    "url_fonte": "https://www.fanpage.it/politica/legge-104-scadenza-il-31-dicembre-per-fare-domanda-inps-chi-deve-presentarla-con-le-nuove-regole/",
+    "sintesi_editoriale": "Fanpage.it spiega le indicazioni INPS per chi ha un certificato medico introduttivo emesso con la vecchia procedura nelle province fuori dalla sperimentazione. Salvo eccezioni, la domanda di accertamento va abbinata al certificato entro il 31 dicembre 2026 o prima, se i 90 giorni scadono prima. A Roma la sperimentazione è già partita il 1° marzo 2026. Chi già usufruisce dei permessi della legge 104 non deve rinnovarli per questa scadenza.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recCslHgXRUBxCtnP"
     ]
   }
 ]
