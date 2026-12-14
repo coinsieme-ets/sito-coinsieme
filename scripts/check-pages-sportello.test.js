@@ -21,8 +21,9 @@ const targeted={
   post:['run: python3 scripts/pages-elevatori-isolated.py post "$RUNNER_TEMP"']
  },
  'pages-salute-isolato.yml':{
-  prepare:['run: python3 scripts/prepare-salute-isolated.py "$RUNNER_TEMP"','python3 scripts/check-salute-isolated.py "$RUNNER_TEMP"'],
-  deploy:['run: python3 scripts/check-salute-isolated.py "$RUNNER_TEMP"']
+  prepare:['run: python3 scripts/spalla-pages.py capture','run: node scripts/spalla-silvia.cjs "$RUNNER_TEMP"','run: python3 scripts/spalla-pages.py check'],
+  deploy:['run: python3 scripts/spalla-pages.py recheck'],
+  post:['run: python3 scripts/spalla-pages.py post']
  },
  'pages-buoni.yml':{
   prepare:['bash scripts/pages-buoni-guard.sh','python3 scripts/pages-buoni.py "$RUNNER_TEMP/base.zip" "$RUNNER_TEMP/site"'],

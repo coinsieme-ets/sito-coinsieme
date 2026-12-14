@@ -1,12 +1,14 @@
-name: Rilascio isolato articolo salute
+name: Rilascio isolato articolo di spalla
 on:
   workflow_dispatch:
     inputs:
       publish:
-        description: Pubblica solo dopo verifica integrale
-        required: true
-        default: false
+        description: Pubblica dopo verifica integrale
         type: boolean
+        default: false
+      manifest:
+        description: SHA-256 del manifest del dry run
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -20,32 +22,33 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/prepare-salute-isolated.py "$RUNNER_TEMP"
+      - run: python3 scripts/spalla-pages.py capture
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
       - run: npm ci
-      - name: Escludi gli elevatori dalla copia di collaudo
-        run: cp "$RUNNER_TEMP/site/casa-che-si-prende-cura/index.html" casa-che-si-prende-cura/index.html
-      - name: Suite completa invariata
+      - name: Suite completa
         run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
-      - name: Verifica pacchetto e stato pubblico
-        run: |
-          test -f scripts/check-salute-isolated.py
-          python3 scripts/check-salute-isolated.py "$RUNNER_TEMP"
+      - name: Costruisci la spalla e simula la sincronizzazione
+        run: node scripts/spalla-silvia.cjs "$RUNNER_TEMP"
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+      - run: python3 scripts/spalla-pages.py check
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v3
+        if: inputs.publish
         with:
           path: ${{ runner.temp }}/site
       - uses: actions/upload-artifact@v4
         with:
-          name: salute-isolated-package
-          include-hidden-files: true
+          name: ricevuta-spalla
           path: |
-            ${{ runner.temp }}/site
-            ${{ runner.temp }}/manifest-before.json
-            ${{ runner.temp }}/manifest-after.json
-          retention-days: 90
+            ${{ runner.temp }}/spalla-manifest.json
+            ${{ runner.temp }}/rassegna-base.json
   deploy:
     if: inputs.publish
     needs: prepare
@@ -60,8 +63,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: salute-isolated-package
+          name: ricevuta-spalla
           path: ${{ runner.temp }}
-      - name: Ripeti verifica immediatamente prima del deploy
-        run: python3 scripts/check-salute-isolated.py "$RUNNER_TEMP"
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/packed
+      - run: python3 scripts/spalla-pages.py recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.manifest }}
       - uses: actions/deploy-pages@v4
+      - run: python3 scripts/spalla-pages.py post

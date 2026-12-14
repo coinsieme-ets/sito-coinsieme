@@ -675,7 +675,7 @@ async function main() {
   console.log(`Build CMS completata: ${allArticles.length} articoli interni, ${allForIndex.length} card nell'archivio, homepage dinamica, ${rassegnaItems.length} notizie (${approvedRassegna.length} approvate/online), ${convertedImages} HEIC/HEIF convertiti in WebP.`);
 }
 
-module.exports={parseArticleDate,loadAllArticles,buildHomeSection,main};
+module.exports={renderArticle,parseArticleDate,loadAllArticles,buildHomeSection,main};
 if(require.main===module)main().catch((error) => {
   console.error(error.message);
   process.exit(1);
