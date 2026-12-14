@@ -36,9 +36,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Verifica Sportello e protezioni editoriali nel pacchetto
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
         run: |
           node scripts/check-pages-sportello.js "$RUNNER_TEMP/site"
-          node scripts/check-editorial-privacy.js "$RUNNER_TEMP/site"
+          node scripts/check-vi-editorial.js "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site
@@ -70,6 +72,7 @@ jobs:
         run: python3 scripts/pages-vi-percorsi.py recheck
         env:
           GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
       - uses: actions/deploy-pages@v4
       - name: Confronta ogni file del sito pubblico dopo il rilascio
         run: python3 scripts/pages-vi-percorsi.py post

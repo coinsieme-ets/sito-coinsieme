@@ -53,3 +53,16 @@ test('Tutti i file approvati hanno hash fissato e link locali risolvibili', () =
     }
   }
 });
+
+test('Controllo editoriale: dati attuali, nessuna autorizzazione mancante o duplicata', () => {
+  const {snapshot} = require('./check-vi-editorial');
+  const articles = [{name:'example.json',hash:'verified-hash'}];
+  const records = [{id:'recExample',fields:{id_cms:'example.json',stato:'pubblica',data_pubblicazione:'2026-01-01'}}];
+  assert.equal(snapshot(articles,records).articles['example.json'].visible,true);
+  assert.throws(()=>snapshot(articles,[]),/mancante/);
+  assert.throws(()=>snapshot(articles,[...records,...records]),/duplicata/);
+  const code = read('scripts/check-vi-editorial.js');
+  assert(!code.includes('await api(editorial.TABLE,'));
+  assert(!code.includes('excludeHiddenImages('));
+  assert(code.includes("require('./check-editorial-privacy').check("));
+});

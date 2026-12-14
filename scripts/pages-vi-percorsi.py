@@ -124,7 +124,8 @@ def main(mode):
         p.require(dry.isdecimal(), 'Collaudo obbligatorio')
         proof(dry, after)
         with tarfile.open(folder / 'packed/artifact.tar') as tar:
-            p.require(p.entries(tar) == after, 'Artefatto caricato diverso dal collaudato')
+            p.require(p.entries(tar, folder / 'site') == after, 'Artefatto caricato diverso dal collaudato')
+        subprocess.run(['node', 'scripts/check-vi-editorial.js', str(folder / 'site')], check=True)
         p.live(before)
         fresh()
     elif mode == 'post':
