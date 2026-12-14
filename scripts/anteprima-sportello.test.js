@@ -9,7 +9,8 @@ test('collaudo: percorso autonomo, privato e senza riferimenti al Quartiere',()=
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
   assert.match(html,/noindex,nofollow/);assert.match(html,/connect-src 'none'/);
   assert.match(html,/https:\/\/www.coinsieme.it\/anteprima-sportello\//);
-  assert.match(html,/Versione di collaudo/);
+  assert.match(html,/<strong>Sito in progress<\/strong> · Aggiungiamo e aggiorniamo i servizi\. Qui trovi chi contattare; le richieste si presentano direttamente al servizio indicato\./);
+  assert.doesNotMatch(html,/Versione di collaudo/);
   assert.doesNotMatch(html,/quartiere-che-si-prende-cura|\/sportello\//);
   for(const match of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g)){
     const file=match[1].split(/[?#]/)[0];

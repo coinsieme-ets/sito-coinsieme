@@ -113,7 +113,7 @@ async function build({withoutImages=false,outputDir=__dirname,articlesInput,news
     html=html.replace('</head>','<script type="application/ld+json" id="coinsieme-organization">'+jsonLd+'</script></head>');
     const privacy=(current.match(/<!-- HOME_PRIVACY_START -->([\s\S]*?)<!-- HOME_PRIVACY_END -->/)||current.match(/(<!-- iubenda Cookie Solution -->[\s\S]*?)(?=<link rel="stylesheet" href="css\/home.css)/))?.[1];
     if(!privacy)throw Error('Blocco privacy della homepage mancante');
-    html=html.replace('<meta name="robots" content="noindex,nofollow">','<link rel="canonical" href="https://www.coinsieme.it/"><meta name="description" content="Informazioni, tecnologie e servizi per l’autonomia e la vita quotidiana.">')
+    html=html.replace('<meta name="robots" content="noindex,nofollow">','<link rel="canonical" href="https://www.coinsieme.it/"><meta property="og:title" content="Vivere meglio, insieme · COINSIEME"><meta property="og:description" content="Informazioni, tecnologie e servizi per l’autonomia e la vita quotidiana."><meta property="og:url" content="https://www.coinsieme.it/"><meta property="og:type" content="website"><meta property="og:image" content="https://www.coinsieme.it/assets/benvenuto.jpg"><meta name="description" content="Informazioni, tecnologie e servizi per l’autonomia e la vita quotidiana.">')
       .replace(' · Anteprima</title>','</title>')
       .replace(/<div class="preview-label">[\s\S]*?<\/div>/,'')
       .replace('href="style.css?','href="/assets/home-dinamica/style.css?')
