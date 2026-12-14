@@ -21,6 +21,7 @@ OLD=b'https://wa.me/393756855171'
 NEW=b'https://wa.me/393757869684'
 FOOT=b'<li><a href="'+OLD+b'" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>'
 mode,folder=sys.argv[1],Path(sys.argv[2])
+if mode not in ('prepare','check'): raise RuntimeError('Solo verifica HTTPS')
 site=folder/'site'
 
 def require(ok,msg):
@@ -75,7 +76,7 @@ def live(m):
         with urllib.request.urlopen(req,timeout=60) as response:data=response.read()
         require(sha(data)==m[n],'HTTP diverso: '+n)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(check,m))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(check,m))
 def layout():
     from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
     from functools import partial
@@ -127,8 +128,17 @@ if mode in ('prepare','recheck','post'):
     after=base|{'index.html':sha(result)}
     require({n for n in base if after[n]!=base[n]}=={'index.html'},'perimetro inatteso')
     if mode=='prepare':
-        fresh()
-        live(base)
+        import time
+        for attempt in range(3):
+            try:
+                live(after)
+                break
+            except urllib.error.HTTPError as exc:
+                if exc.code not in (502,503,504) or attempt==2:raise
+                time.sleep(5*(attempt+1))
+        with urllib.request.urlopen(urllib.request.Request('https://www.coinsieme.it/',headers={'Cache-Control':'no-cache'}),timeout=60) as response:
+            require(sha(response.read())==after['index.html'],'home pubblica diversa')
+        print('Verificati home canonica e tutti i file HTTPS dopo il deploy')
         (folder/'manifest.json').write_text(json.dumps(after))
     elif mode=='recheck':
         with tarfile.open(folder/'packed/artifact.tar') as tar: require(entries(tar)==after,'pacchetto non identico')
