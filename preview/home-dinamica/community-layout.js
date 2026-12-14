@@ -1,5 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path');
+const feature=require('../../scripts/silvia-feste-editoriale');
 const welcome=fs.readFileSync(path.join(__dirname,'benvenuto.html'),'utf8');
 function render({cover,coverImage,mobileCover,meta,external,escape,articleCards,news,searchMarkup,homeIcon,serviceIcon}){
   const newsItems=news.map(x=>`<li>${meta(x)}<h4><a href="${escape(x.url)}"${external(x)}>${escape(x.title)}${external(x)?'<span class="sr-only"> (fonte esterna, nuova scheda)</span>':''}</a></h4></li>`).join('');
@@ -11,7 +12,7 @@ function render({cover,coverImage,mobileCover,meta,external,escape,articleCards,
     </section>
     <div class="container community-search"><details><summary>Cerchi un nome o una parola? Cerca nel sito</summary>${searchMarkup}</details></div>
     <section class="container community-editorial" aria-labelledby="community-editorial-title"><div class="section-heading"><div><p class="eyebrow">Storie, idee e diritti</p><h2 id="community-editorial-title">Per capire e partecipare</h2></div><a href="/articoli.html">Tutti gli articoli →</a></div>
-      <article class="cover${mobileCover?' cover-with-infographic':''}" data-cover="${escape(cover.id)}">${coverImage}<div class="cover-shade"></div><div class="cover-label">${escape(cover.reason)}</div><div class="cover-copy">${meta(cover)}<h2><a href="${escape(cover.url)}"${external(cover)}>${escape(cover.title)}</a></h2><p>${escape(cover.summary)}</p><a class="cover-link" href="${escape(cover.url)}"${external(cover)}>Leggi ${cover.kind==='news'?'la notizia':'l’articolo'} →${external(cover)?'<span class="sr-only"> (fonte esterna, nuova scheda)</span>':''}</a></div>${mobileCover||''}</article>
+      ${cover.id===feature.slug?feature.cover(cover,escape):`<article class="cover${mobileCover?' cover-with-infographic':''}" data-cover="${escape(cover.id)}">${coverImage}<div class="cover-shade"></div><div class="cover-label">${escape(cover.reason)}</div><div class="cover-copy">${meta(cover)}<h2><a href="${escape(cover.url)}"${external(cover)}>${escape(cover.title)}</a></h2><p>${escape(cover.summary)}</p><a class="cover-link" href="${escape(cover.url)}"${external(cover)}>Leggi ${cover.kind==='news'?'la notizia':'l’articolo'} →${external(cover)?'<span class="sr-only"> (fonte esterna, nuova scheda)</span>':''}</a></div>${mobileCover||''}</article>` }
       <div class="updates-grid"><div class="articles-column"><h3>Le riflessioni di COINSIEME</h3>${articleCards.join('')}</div><div class="news-column"><div class="column-heading"><h3>Notizie e informazioni utili</h3><a href="/rassegna.html">Tutta la rassegna →</a></div><ul class="news-list">${newsItems}</ul></div></div>
     </section>
     <section class="contribute-callout" aria-labelledby="contribute-home-title"><div class="container"><div><p class="eyebrow">La tua esperienza può aiutare gli altri</p><h2 id="contribute-home-title">Partecipa a COINSIEME</h2><p>Segnala un servizio, condividi un’esperienza o proponi un articolo. Facciamo crescere questo spazio, insieme.</p></div><a href="/contribuisci.html">Scopri come partecipare →</a></div></section>

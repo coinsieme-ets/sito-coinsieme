@@ -160,7 +160,7 @@ function loadAllArticles() {
   const seen = new Set();
 
   return files.map(({name,item:source}) => {
-    const item = editorial.apply(source,name,snapshot);
+    const item = require("./silvia-feste-editoriale").article(editorial.apply(source,name,snapshot));
     assert(item.title && item.title.trim(), `${name}: titolo mancante`);
     
     // Auto-generate slug from title if omitted or empty
