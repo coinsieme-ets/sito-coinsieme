@@ -1,0 +1,20 @@
+{
+  "originalSportello": "21d2aeb62d993b3762a43c8551f5f6c4bcbe34e67bf2f9630deb66a4947891e4",
+  "expected": {
+    "anteprima-sportello/index.html": "7371fc5b720df1bbd0055cf0877625acdad787466490bd5223e3fde8eb4fd7cb",
+    "anteprima-sportello/municipio-vi/index.html": "d91c2e94a26014b7c8baccfe16d4bd50240f49bc77fb52f0ecd07aa89cb7c75b",
+    "anteprima-sportello/municipio-vi/caregiver.html": "5359e13afc60bff026fafb2ba5890e243c548b8aaa0258abaf33dd24ac7a95be",
+    "anteprima-sportello/municipio-vi/card-giver.html": "8dcc5d1043dcd6f797fb42b678bd03b13ee0a64cf9a2eda88d3e87f6c082c3d4",
+    "anteprima-sportello/municipio-vi/sollievo.html": "a2101883fbadbf642268111b6ee3175e7aa3aa2103cd633e2239e9c2a54210f3",
+    "anteprima-sportello/municipio-vi/progetto-di-vita.html": "9b9ebc58835944921dc3cbaae85239226c4e240ef5b8f1a35cb5bafb5108d457",
+    "anteprima-sportello/municipio-vi/facsimile.html": "0f5a10d380866615989232278e87d3e9688c5b53df9546c5d64eeb684868ea99"
+  },
+  "iphone": {
+    "reportedBy": "Maurizio Marotta",
+    "date": "2026-12-14",
+    "browser": "Safari on iPhone",
+    "text": "200%",
+    "details": "open",
+    "horizontalScroll": false
+  }
+}

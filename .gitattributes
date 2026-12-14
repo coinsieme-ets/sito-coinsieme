@@ -1,2 +1,4 @@
 release-salute/** -text
 release-elevatori/** -text
+anteprima-sportello/index.html -text
+anteprima-sportello/municipio-vi/*.html -text

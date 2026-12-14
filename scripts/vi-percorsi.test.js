@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const root = path.join(__dirname, '..');
+const approved = JSON.parse(fs.readFileSync(path.join(root, 'release-vi-percorsi/approved.json')));
+const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const sha = data => crypto.createHash('sha256').update(data).digest('hex');
+const main = read('anteprima-sportello/index.html');
+const pairs = [['vi-caregiver','caregiver'],['vi-card','card-giver'],['vi-sollievo','sollievo'],['vi-progetto','progetto-di-vita']];
+
+test('Sportello: modificati esclusivamente i quattro collegamenti delle scelte VI', () => {
+  const nav = main.match(/<nav id="vi-scelte"[\s\S]*?<\/nav>/)[0];
+  let restored = nav;
+  for (const [id, file] of pairs) {
+    assert(nav.includes('href="municipio-vi/'+file+'.html"'));
+    restored = restored.replace('href="municipio-vi/'+file+'.html"','href="#'+id+'"');
+  }
+  assert.equal(sha(main.replace(nav, restored)), approved.originalSportello);
+});
+
+for (const [id, file] of pairs) test(file+': leggibilita, sicurezza, costi e approfondimenti preservati', () => {
+  const html = read('anteprima-sportello/municipio-vi/'+file+'.html');
+  assert.equal((html.match(/<h1>/g)||[]).length, 1);
+  assert(html.includes('html{font-size:18px}') && html.includes('.facts{grid-template-columns:1fr}'));
+  assert(html.includes('overflow-wrap:anywhere') && html.includes('min-width:0'));
+  assert(html.includes('Quanto costa') && /[Dd]a confermare/.test(html));
+  assert(html.includes('href="tel:0641434767"'));
+  assert(html.includes('class="skip"') && html.includes(':focus-visible'));
+  assert(!/<script\b|<form\b|<input\b|<iframe\b/i.test(html));
+  assert(!/<details[^>]*\sopen\b/.test(html));
+  assert(!/Anteprima privata|noindex,nofollow/.test(html));
+  const article = main.match(new RegExp('<article\\b[^>]*id="'+id+'"[\\s\\S]*?<\\/article>'))[0];
+  for (let detail of article.matchAll(/<details\b[\s\S]*?<\/details>/g)) {
+    const expected = detail[0].replace(/href="#cerca=/g,'href="https://www.coinsieme.it/anteprima-sportello/#cerca=');
+    assert(html.includes(expected), 'Approfondimento originale alterato: '+id);
+  }
+});
+
+test('Tutti i file approvati hanno hash fissato e link locali risolvibili', () => {
+  for (const [file, digest] of Object.entries(approved.expected)) {
+    const html = read(file);
+    assert.equal(sha(html), digest);
+    if (file === 'anteprima-sportello/index.html') continue;
+    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+      if (/^(https?:|tel:|mailto:)/.test(href)) continue;
+      const [local, anchor] = href.split('#');
+      const target = local ? path.resolve(path.dirname(path.join(root, file)), local) : path.join(root, file);
+      const resolved = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
+      assert(fs.existsSync(resolved), 'Link mancante: '+href);
+      if (anchor) assert(fs.readFileSync(resolved,'utf8').includes('id="'+anchor+'"'), 'Ancora mancante: '+href);
+    }
+  }
+});

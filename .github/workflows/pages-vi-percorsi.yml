@@ -1,0 +1,77 @@
+name: Rilascio isolato quattro percorsi Municipio VI
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run_id:
+        description: Vuoto per collaudo; ID del collaudo riuscito per pubblicare
+        required: false
+        type: string
+        default: ''
+permissions: {}
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+env:
+  DRY_RUN_ID: ${{ inputs.dry_run_id }}
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa e controlli dei quattro percorsi
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Verifica base pubblica e isola i sette file autorizzati
+        run: python3 scripts/pages-vi-percorsi.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Verifica Sportello e protezioni editoriali nel pacchetto
+        run: |
+          node scripts/check-pages-sportello.js "$RUNNER_TEMP/site"
+          node scripts/check-editorial-privacy.js "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+          retention-days: 90
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vi-verification
+          path: ${{ runner.temp }}/vi-verification.json
+          retention-days: 90
+  deploy:
+    if: inputs.dry_run_id != ''
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/packed
+      - name: Ricontrolla pacchetto collaudato e ogni file pubblico prima del deploy
+        run: python3 scripts/pages-vi-percorsi.py recheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/deploy-pages@v4
+      - name: Confronta ogni file del sito pubblico dopo il rilascio
+        run: python3 scripts/pages-vi-percorsi.py post
+        env:
+          GH_TOKEN: ${{ github.token }}
