@@ -38,6 +38,8 @@ def latest():
                 continue
             s=statuses[0]
             run=re.search(r'/actions/runs/(\d+)/',s.get('log_url','')+'/')
+            if s['state']=='success':
+                require(run,'Run del deploy non identificabile')
             own=run and run[1]==os.environ.get('GITHUB_RUN_ID')
             if own:
                 continue
