@@ -88,10 +88,10 @@ test('Fisioterapia fase 2: ricerca e tipo del privato senza tariffe promozionali
  for(const type of ['motoria','postoperatoria','mobilita'])assert.ok(data.chooseProviders({path:'privato',type}).some(r=>r.id==='fisiosalaria'));
  const r=data.providers.find(p=>p.regime==='privato');assert.match(r.costs,/40 euro/);assert.match(r.costs,/30\/10\/2026/);assert.doesNotMatch(r.costs,/19[,.]90/);assert.match(r.coverage,/dichiarazione/);assert.match(r.qualifications,/non verificati/);
 });
-test('Fisioterapia fase 2: componenti locali caricati e preservati, noindex e privacy invariati',()=>{
+test('Fisioterapia fase 2: componenti locali preservati, catalogo pubblico e privacy invariata',()=>{
  const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8');
  for(const file of ['fisioterapia-data.js','fisioterapia.js']){assert.ok(html.includes('/anteprima-sportello/app/'+file));assert.ok(html.indexOf(file)<html.indexOf('app/servizi.js'));}
- assert.match(html,/noindex,nofollow/);assert.match(html,/connect-src 'none'/);
+ assert.match(html,/<meta name="robots" content="index,follow">/);assert.match(html,/connect-src 'none'/);
  for(const file of ['fisioterapia-data.js','fisioterapia.js'])assert.doesNotMatch(fs.readFileSync(path.join(root,'anteprima-sportello/app',file),'utf8'),/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/);
  for(const file of ['build-articoli.yml','sync-rassegna.yml'])assert.match(fs.readFileSync(path.join(root,'.github/workflows',file),'utf8'),/sportello anteprima-sportello casa-che-si-prende-cura/);
 });

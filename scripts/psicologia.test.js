@@ -58,8 +58,8 @@ test('Psicologia: introduzione diretta, consenso e caregiver senza moduli o dupl
  assert.equal(nodes.filter(n=>n.tag==='details').length,0);assert.equal(introNodes('info-salute-continuita-assistenziale').length,1);
  const js=fs.readFileSync('anteprima-sportello/app/psicologia.js','utf8');assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|localStorage|sessionStorage|<form/);
 });
-test('Psicologia: script locale preservato con noindex e prima del catalogo',()=>{
- const html=fs.readFileSync('anteprima-sportello/index.html','utf8');assert.match(html,/<meta name="robots" content="[^"]*\bnoindex\b[^"]*">/);
+test('Psicologia: script locale preservato nel catalogo pubblico e prima del catalogo',()=>{
+ const html=fs.readFileSync('anteprima-sportello/index.html','utf8');assert.match(html,/<meta name="robots" content="index,follow">/);
  assert.ok(html.indexOf('/app/psicologia.js')<html.indexOf('/app/servizi.js'));assert.ok(html.indexOf('/app/psicologia.js')<html.indexOf('/app/esplora.js'));
  const engineSource=fs.readFileSync('anteprima-sportello/app/esplora.js','utf8');assert.match(engineSource,/SportelloPsicologia.decorate/);assert.match(engineSource,/\['psicologia','Sostegno psicologico online'\]/);
 });

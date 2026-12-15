@@ -8,6 +8,13 @@ const approved = JSON.parse(fs.readFileSync(path.join(root, 'release-vi-percorsi
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
 const main = read('anteprima-sportello/index.html');
+// Compare the historical content byte-for-byte, allowing only the separately
+// approved SEO robots transition. Do not rewrite the historical receipt.
+function historicalRobots(html){
+  const tag='<meta name="robots" content="index,follow">';
+  assert.equal(html.split(tag).length,2);
+  return html.replace(tag,'<meta name="robots" content="noindex,nofollow">');
+}
 const pairs = [['vi-caregiver','caregiver'],['vi-card','card-giver'],['vi-sollievo','sollievo'],['vi-progetto','progetto-di-vita']];
 
 test('Sportello: modificati esclusivamente i quattro collegamenti delle scelte VI', () => {
@@ -17,7 +24,7 @@ test('Sportello: modificati esclusivamente i quattro collegamenti delle scelte V
     assert(nav.includes('href="municipio-vi/'+file+'.html"'));
     restored = restored.replace('href="municipio-vi/'+file+'.html"','href="#'+id+'"');
   }
-  assert.equal(sha(main.replace(nav, restored)), approved.originalSportello);
+  assert.equal(sha(historicalRobots(main.replace(nav, restored))), approved.originalSportello);
 });
 
 for (const [id, file] of pairs) test(file+': leggibilita, sicurezza, costi e approfondimenti preservati', () => {
@@ -41,7 +48,7 @@ for (const [id, file] of pairs) test(file+': leggibilita, sicurezza, costi e app
 test('Tutti i file approvati hanno hash fissato e link locali risolvibili', () => {
   for (const [file, digest] of Object.entries(approved.expected)) {
     const html = read(file);
-    assert.equal(sha(html), digest);
+    assert.equal(sha(file === 'anteprima-sportello/index.html' ? historicalRobots(html) : html), digest);
     if (file === 'anteprima-sportello/index.html') continue;
     for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
       if (/^(https?:|tel:|mailto:)/.test(href)) continue;

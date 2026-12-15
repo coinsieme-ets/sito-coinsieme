@@ -8,8 +8,10 @@ import re
 import subprocess
 import sys
 import tarfile
+import time
 import urllib.parse
 import urllib.request
+from urllib.error import HTTPError, URLError
 import zipfile
 
 def require(ok, message):
@@ -35,15 +37,17 @@ def latest():
             if not statuses:
                 continue
             s=statuses[0]
-            if s['state']=='success':
-                run=re.search(r'/actions/runs/(\d+)/',s.get('log_url','')+'/')
-                require(run,'Run del deploy non identificabile')
-                # An environment job can succeed without actually deploying Pages.
+            run=re.search(r'/actions/runs/(\d+)/',s.get('log_url','')+'/')
+            own=run and run[1]==os.environ.get('GITHUB_RUN_ID')
+            if own:
+                continue
+            require(s['state'] not in ('queued','pending','in_progress','waiting'), 'Altra distribuzione in corso')
+            if run:
+                # The environment status may be failure after a successful Pages
+                # deployment. Never silently fall back to an older public artifact.
                 jobs=gh('actions/runs/'+run[1]+'/jobs?per_page=100')['jobs']
-                if not published(jobs):
-                    continue
-                return {'deployment':d['id'],'run':int(run[1])}
-            require(s['state'] in ('inactive','failure','error') or '/actions/runs/'+os.environ['GITHUB_RUN_ID']+'/' in s.get('log_url',''), 'Altra distribuzione in corso')
+                if published(jobs):
+                    return {'deployment':d['id'],'run':int(run[1])}
         if len(deployments)<100:
             break
     raise RuntimeError('Base pubblica non disponibile')
@@ -66,13 +70,26 @@ def entries(tar,dest=None):
             p.write_bytes(b)
     return result
 
+def read_public(request, opener=urllib.request.urlopen, sleep=time.sleep):
+    for attempt in range(4):
+        try:
+            with opener(request,timeout=60) as response:
+                return response.read()
+        except HTTPError as error:
+            if error.code not in (429, 502, 503, 504) or attempt==3:
+                raise
+        except (TimeoutError, URLError):
+            if attempt==3:
+                raise
+        sleep(2*(attempt+1))
+
+
 def live(expected):
     def check(n):
         url='https://www.coinsieme.it/'+urllib.parse.quote(n,safe='/')
         request=urllib.request.Request(url,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache'})
-        with urllib.request.urlopen(request,timeout=60) as response:
-            require(sha(response.read())==expected[n],'Contenuto pubblico differente: '+n)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        require(sha(read_public(request))==expected[n],'Contenuto pubblico differente: '+n)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         list(pool.map(check,expected))
 
 def main(mode,folder):

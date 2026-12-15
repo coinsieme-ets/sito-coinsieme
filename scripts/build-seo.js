@@ -63,6 +63,7 @@ function build(root, articles) {
   const xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(url=>`  <url><loc>${escape(url)}</loc></url>`).join('\n')+'\n</urlset>\n';
   fs.writeFileSync(path.join(root,'sitemap.xml'),xml);
   buildArticleCompatibility(root);
+  require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[path.join(__dirname,'sitemap-public.py'),root]);
   return {urls:urls.size, articles:articles.filter(a=>a.visible!==false).length, redirects:ALIASES.length};
 }
 module.exports={build,TARGET,ALIASES,buildArticleCompatibility};

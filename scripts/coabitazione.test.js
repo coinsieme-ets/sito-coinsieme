@@ -35,5 +35,5 @@ test('Coabitazione: riepilogo coerente, senza alterare il conteggio delle altre 
 test('Coabitazione: nessun invio, storage, modulo di iscrizione o dipendenza remota',()=>{
  const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8');
  for(const file of ['coabitazione-data.js','coabitazione.js']){assert.ok(html.includes('/anteprima-sportello/app/'+file));assert.ok(html.indexOf(file)<html.indexOf('app/esplora.js'));assert.doesNotMatch(fs.readFileSync(path.join(root,'anteprima-sportello/app',file),'utf8'),/fetch\(|XMLHttpRequest|localStorage|sessionStorage|make\('form'|make\('textarea'/);}
- assert.match(html,/noindex,nofollow/);assert.match(html,/connect-src 'none'/);
+ assert.match(html,/<meta name="robots" content="index,follow">/);assert.match(html,/connect-src 'none'/);
 });

@@ -43,11 +43,12 @@ test('Ricerca: HTML e indice rigenerati insieme senza cambiare la selezione edit
   for(const workflow of ['build-articoli','sync-rassegna']){const yaml=fs.readFileSync(path.join(root,'.github/workflows',workflow+'.yml'),'utf8');assert.match(yaml,/build-cms\.js/);assert.match(yaml,/assets css js/);assert.match(yaml,/anteprima-sportello casa-che-si-prende-cura/);}
  }finally{fixture.cleanup();}
 });
-test('Ricerca: niente invio, storage, telemetry o modifiche al noindex',()=>{
+test('Ricerca: niente invio, storage, telemetry; catalogo pubblico e demo privata',()=>{
  const client=fs.readFileSync(path.join(root,'js/site-search.js'),'utf8');
  assert.doesNotMatch(client,/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|gtag\(|history\.|location\./);
  assert.match(client,/e.preventDefault\(\)/);assert.match(client,/pagehide/);
- assert.match(fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8'),/noindex,nofollow/);
+ assert.match(fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8'),/<meta name="robots" content="index,follow">/);
+ assert.match(fs.readFileSync(path.join(root,'sportello/index.html'),'utf8'),/noindex,nofollow/);
 });
 test('Ricerca: due rigenerazioni e pacchetti Pages conservano indice e dipendenze',async()=>{
  const {productionFixture,snapshot,temporary,cleanup}=require('./test-support/homepage-fixture');

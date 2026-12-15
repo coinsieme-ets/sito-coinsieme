@@ -5,9 +5,10 @@ const root=path.join(__dirname,'..'),base=path.join(root,'anteprima-sportello');
 let homepage;
 before(async()=>{homepage=await require('./test-support/homepage-fixture').productionFixture();});
 after(()=>homepage?.cleanup());
-test('collaudo: percorso autonomo, privato e senza riferimenti al Quartiere',()=>{
+test('catalogo pubblico indicizzabile, senza invii remoti e senza riferimenti al Quartiere',()=>{
   const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
-  assert.match(html,/noindex,nofollow/);assert.match(html,/connect-src 'none'/);
+  assert.match(html,/<meta name="robots" content="index,follow">/);assert.doesNotMatch(html,/noindex/);assert.match(html,/connect-src 'none'/);
+  assert.match(fs.readFileSync(path.join(root,'sportello/index.html'),'utf8'),/noindex,nofollow/);
   assert.match(html,/https:\/\/www.coinsieme.it\/anteprima-sportello\//);
   assert.match(html,/<strong>Sito in progress<\/strong> · Aggiungiamo e aggiorniamo i servizi\. Qui trovi chi contattare; le richieste si presentano direttamente al servizio indicato\./);
   assert.doesNotMatch(html,/Versione di collaudo/);

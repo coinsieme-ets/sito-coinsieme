@@ -60,7 +60,7 @@ test('Infermieri: indice generale, link diretti e dipendenza browser',()=>{
   }
   const html=fs.readFileSync(path.join(__dirname,'../anteprima-sportello/index.html'),'utf8');
   assert.ok(html.indexOf('/app/infermieri-data.js')<html.indexOf('/app/servizi.js'));
-  assert.match(html,/noindex,nofollow/);assert.match(html,/connect-src 'none'/);
+  assert.match(html,/<meta name="robots" content="index,follow">/);assert.match(html,/connect-src 'none'/);
   const ui=fs.readFileSync(path.join(__dirname,'../anteprima-sportello/app/esplora.js'),'utf8');
   assert.match(ui,/L’Albo non è un erogatore domiciliare e non è incluso nel conteggio/);
   assert.equal(records.find(r=>r.id==='infermieri-roma-medical').phones[0].number,'062009270');

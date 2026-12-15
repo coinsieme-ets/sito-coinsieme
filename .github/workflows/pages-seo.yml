@@ -1,0 +1,79 @@
+name: Rilascio SEO tecnico isolato
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run_id:
+        description: Vuoto per collaudo; ID collaudo riuscito per pubblicare
+        required: false
+        type: string
+        default: ''
+permissions: {}
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+env:
+  DRY_RUN_ID: ${{ inputs.dry_run_id }}
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza connettori editoriali
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Verifica base effettiva e sole due differenze SEO
+        run: python3 scripts/pages-seo.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+          retention-days: 90
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-verification
+          path: ${{ runner.temp }}/seo-verification.json
+          retention-days: 90
+  deploy:
+    if: inputs.dry_run_id != ''
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/packed
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-verification
+          path: ${{ runner.temp }}/verification
+      - name: Prepara rapporto e verifica pacchetto, base e main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/verification"
+          zip "$RUNNER_TEMP/report.zip" seo-verification.json
+          cd "$GITHUB_WORKSPACE"
+          python3 scripts/pages-seo.py recheck
+      - uses: actions/deploy-pages@v4
+      - name: Confronta ogni file del sito pubblico dopo il deploy
+        run: python3 scripts/pages-seo.py post
