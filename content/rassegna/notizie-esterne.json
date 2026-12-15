@@ -3677,13 +3677,34 @@
     "sintesi_editoriale": "Fanpage.it spiega le indicazioni INPS per chi ha un certificato medico introduttivo emesso con la vecchia procedura nelle province fuori dalla sperimentazione. Salvo eccezioni, la domanda di accertamento va abbinata al certificato entro il 31 dicembre 2026 o prima, se i 90 giorni scadono prima. A Roma la sperimentazione è già partita il 1° marzo 2026. Chi già usufruisce dei permessi della legge 104 non deve rinnovarli per questa scadenza.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recCslHgXRUBxCtnP"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-11-200b195a1d77f27b",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-11",
+    "data_pubblicazione": "2026-12-11",
+    "titolo_originale": "Dieci anni dopo la “Legge sul Dopo di Noi”: quella norma dovrebbe costruire un sostegno alla libertà della persona",
+    "titolo_editoriale": "Dieci anni dopo la “Legge sul Dopo di Noi”: quella norma dovrebbe costruire un sostegno alla libertà della persona",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/11/dieci-anni-dopo-la-legge-sul-dopo-di-noi-quella-norma-dovrebbe-costruire-un-sostegno-alla-liberta-della-persona/",
+    "sintesi_editoriale": "«La Legge 112/16, meglio nota come “Legge sul Dopo di Noi”, rischia di fallire e dovrebbe essere strutturalmente riformata, in quanto non riconosce che il supporto non deve essere “custodia”, ma un’impalcatura che sostiene la libertà della persona vulnerabile»: è la conclusione di Roberto Toppoli...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recmBeueSJEehvHql"
     ]
   }
 ]
