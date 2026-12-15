@@ -87,6 +87,263 @@
     if(r.trip.start<today)return 'Viaggio già iniziato: questa partenza non è presentata come prenotabile.';
     return 'Programma pubblicato: conferma della partenza e disponibilità dei posti da chiedere all’organizzatore.';
   }
+  // Ricognizione 15 dicembre 2026. Le zone senza una scheda non generano risultati.
+  const localAreas = ["Pigneto", "Prenestino Labicano", "Tor Pignattara", "Certosa", "Quadraro Vecchio", "Nuova Gordiani", "Villa Gordiani", "Tor de’ Schiavi", "Villini Santa Maria", "Villa De Sanctis", "Centocelle", "Collatino", "Prampolini", "Casale Rosso", "Quarticciolo", "Alessandrino", "Tor Sapienza", "Tor Tre Teste", "Longoni Maggiolino", "La Rustica", "Casale Caletto", "Torre Maura", "Giardinetti", "Torre Angela", "Arcacci", "Colle Prenestino", "Torrenova", "Tor Bella Monaca", "Torre Gaia Due Torri", "Villaggio Breda", "Villa Verde", "Fontana Candida", "Borghesiana", "Belvedere", "Valle Fiorita", "Due Leoni", "Grotte Celoni", "Valle Borghesiana", "Prato Fiorito", "Nuova Ponte di Nona", "Colle degli Abeti", "Villaggio Falcone", "Colle del Sole Tavernelle", "Rocca Cencia", "Villaggio Prenestino", "Castelverde", "Lunghezza", "Fosso San Giuliano", "Osteria dell’Osa Valle Castiglione", "Corcolle", "San Vittorino", "Finocchio", "Pantano Borghese", "Torre Jacova", "Colle Mattia", "Carcaricola", "Tor Vergata", "Colle Monfortani", "Appio San Giovanni", "Appio Latino", "Tuscolano San Giovanni", "Casilina Vecchia", "Alberone", "Furio Camillo", "Colli Albani", "Arco di Travertino", "Tuscolano Lais", "Tor Fiscale", "Quadraro", "Cecafumo", "Appio Claudio", "Lamaro Cinecittà", "Don Bosco", "Torre Spaccata", "Cinecittà Est", "Osteria del Curato", "Villaggio Appio", "Capannelle", "Statuario", "Quarto Miglio", "Gregna Sant’Andrea", "Tor di Mezzavia", "Romanina", "Campo Romano", "Morena", "Centroni", "Nuova Tor Vergata", "Ponte Linari Barcaccia", "Vermicino", "Valle Marciana"];
+  const civicDirectory = [
+  [
+    "cdq-tor-pignattara",
+    "V",
+    "Tor Pignattara",
+    "Comitato di quartiere Tor Pignattara",
+    "stampa.cdqtorpignattara@gmail.com",
+    "https://ilovetorpigna.it/il-comitato/il-network/"
+  ],
+  [
+    "albo-16",
+    "VI",
+    "Villaggio Prenestino",
+    "Associazione CdQ Villaggio Prenestino",
+    "associazione@villaggioprenestino.it",
+    "https://villaggioprenestino.it/contatti/"
+  ],
+  [
+    "cdq-colle-prenestino",
+    "VI",
+    "Colle Prenestino",
+    "Comitato di quartiere Colle Prenestino",
+    "cdqcolleprenestino@gmail.com",
+    "https://colleprenestino.it/il-comitato"
+  ],
+  [
+    "cdq-castelverde",
+    "VI",
+    "Castelverde",
+    "Comitato di quartiere Castelverde",
+    "cdqcastelverderoma@gmail.com",
+    "https://cdqcastelverde.it/"
+  ],
+  [
+    "cdq-colle-degli-abeti",
+    "VI",
+    "Colle degli Abeti",
+    "Comitato di quartiere CATT Colle degli Abeti",
+    "",
+    "https://colledegliabeticatt.altervista.org/contatti/"
+  ],
+  [
+    "cdq-appio-alberone",
+    "VII",
+    "Appio Alberone",
+    "Comitato di quartiere Appio Alberone",
+    "cdqappioalberone@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-appio-claudio",
+    "VII",
+    "Appio Claudio",
+    "Comitato di quartiere Appio Claudio - Tuscolana",
+    "cdqappioclaudiotuscolana@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-arco-di-travertino",
+    "VII",
+    "Arco di Travertino",
+    "Comitato di quartiere Arco di Travertino",
+    "comitatoarcoditravertino.rm@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-campo-romano",
+    "VII",
+    "Campo Romano",
+    "Comitato di quartiere Campo Romano - Casalotto",
+    "cdqcamporomano@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-cavalieri-del-lavoro",
+    "VII",
+    "Cavalieri del Lavoro",
+    "Comitato di quartiere Cavalieri del Lavoro",
+    "cavalieridellavoro.cdq@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-centroni",
+    "VII",
+    "Centroni",
+    "Comitato di quartiere Centroni - Villa Senni - Valle Marciana",
+    "cdq@centronisennimarciana.it",
+    "municipale"
+  ],
+  [
+    "cdq-cinecitta-est",
+    "VII",
+    "Cinecittà Est",
+    "Comitato di quartiere Cinecittà Est",
+    "comitatodiquartiere.cinest@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-don-bosco",
+    "VII",
+    "Don Bosco",
+    "Comitato di quartiere Don Bosco",
+    "comitatodonboscoviimunicipio@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-gregna-sant-andrea",
+    "VII",
+    "Gregna Sant'Andrea",
+    "Comitato di quartiere Gregna Sant'Andrea",
+    "cdqgregnasantandrea@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-ina-cecafumo",
+    "VII",
+    "INA Cecafumo",
+    "Comitato di quartiere INA Cecafumo",
+    "inacecafumocomitato@libero.it",
+    "municipale"
+  ],
+  [
+    "cdq-la-romanina",
+    "VII",
+    "La Romanina",
+    "Comitato di quartiere La Romanina",
+    "cdqlaromanina@pec.it",
+    "municipale"
+  ],
+  [
+    "cdq-morena",
+    "VII",
+    "Morena",
+    "Comitato di quartiere Morena",
+    "cdqmorena@cdqmorena.it",
+    "municipale"
+  ],
+  [
+    "cdq-nuova-tor-vergata",
+    "VII",
+    "Nuova Tor Vergata",
+    "Comitato di quartiere Nuova Tor Vergata",
+    "nuovatorvergata@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-osteria-del-curato",
+    "VII",
+    "Osteria del Curato",
+    "Comitato di quartiere Osteria del Curato",
+    "",
+    "municipale"
+  ],
+  [
+    "cdq-piscine-di-torre-spaccata",
+    "VII",
+    "Piscine di Torre Spaccata",
+    "Comitato di quartiere Piscine di Torre Spaccata",
+    "cquartierepts@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-quadraro",
+    "VII",
+    "Quadraro",
+    "Comitato di quartiere Quadraro",
+    "comitatodiquartierequadraro@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-quarto-miglio",
+    "VII",
+    "Quarto Miglio",
+    "Comitato di quartiere Quarto Miglio - Appia Pignatelli",
+    "cdqquartomiglio@pec.it",
+    "municipale"
+  ],
+  [
+    "cdq-statuario",
+    "VII",
+    "Statuario",
+    "Comitato di quartiere Statuario / Capannelle",
+    "comitato.statuariocapannelle@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-tor-di-mezzavia",
+    "VII",
+    "Tor di Mezzavia",
+    "Comitato di quartiere Tor di Mezzavia",
+    "cdqtordimezzavia@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-tribuni-consoli",
+    "VII",
+    "Tribuni Consoli",
+    "Comitato di quartiere Tribuni – Consoli",
+    "tribuniconsoli@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-tuscolano-lais",
+    "VII",
+    "Tuscolano Lais",
+    "Comitato di quartiere Tuscolano – Lais",
+    "cdqtuscolanolais@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-tuscolano-villa-fiorelli",
+    "VII",
+    "Tuscolano Villa Fiorelli",
+    "Comitato di quartiere Tuscolano – Villa Fiorelli",
+    "consdircdq@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-vermicino",
+    "VII",
+    "Vermicino",
+    "Comitato di quartiere Vermicino",
+    "comitatodiquartierevermicino@gmail.com",
+    "municipale"
+  ],
+  [
+    "cdq-villaggio-appio",
+    "VII",
+    "Villaggio Appio",
+    "Comitato di quartiere Villaggio Appio",
+    "info@villaggioappio.it",
+    "municipale"
+  ],
+  [
+    "albo-58",
+    "VII",
+    "Mura Latine",
+    "Comitato di quartiere Mura Latine",
+    "comitato.muralatine@gmail.com",
+    "https://www.muralatine.it/contatti/"
+  ]
+];
+  function integrateDirectory(records){
+    const map=new Map(records.map(r=>[r.id,r]));
+    for(const [id,m,zone,name,email,ref] of civicDirectory){
+      const existing=map.get(id);
+      const municipal=ref==='municipale';
+      const source={label:municipal?'Municipio VII · elenco dei comitati 2025–2026':'Sito della realtà territoriale',checkedAt:'2026-12-15',url:municipal?'https://www.comune.roma.it/web/it/attivita-progetto.page?contentId=PRG1506858':ref};
+      const description=municipal?'Partecipazione alla vita di quartiere. Per informazioni sulle iniziative e su come partecipare, '+(email?'scrivi al comitato.':'consulta la voce Osteria del Curato nell’elenco del Municipio.'):'Per conoscere le iniziative locali e proporre attività consulta il sito del comitato.';
+      const r=existing||{id,name,description,email,groups:[],fields:['Attivismo civico e partecipazione'],sources:[],journey:'quartiere',legalStatus:'Comitato di quartiere',territoryBasis:'Municipio '+m+' · '+zone,caution:'Verifica direttamente le prossime iniziative.'};
+      map.set(id,{...r,civic:true,neighborhood:zone,aliases:id==='cdq-cinecitta-est'?'Cinest':'',groups:[...new Set([...r.groups,'comitati'])],sources:[source,...r.sources]});
+      if(!existing)map.get(id).municipalities=[m];
+    }
+    return [...map.values()];
+  }
   function inJourney(r,id,mode=''){
     if(!id||id==='tutte')return true;
     const fields=r.fields||[],g=r.groups||[];
@@ -109,10 +366,10 @@
   }
   function filter(records, options={}) {
     const term=(options.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it');
-    return records.filter(r=>inJourney(r,options.journey,options.mode)&&(!(options.journey==='turismo'&&r.trip&&!options.past)||r.trip.start>=(options.today||localDay()))&&(!options.group||r.groups.includes(options.group))&&(!options.municipio||r.municipalities.includes(options.municipio))&&(!options.neighborhood||r.neighborhood===options.neighborhood)&&(!options.field||r.fields.includes(options.field))&&[r.name,r.description,...r.fields].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it').includes(term)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
+    return records.filter(r=>inJourney(r,options.journey,options.mode)&&(!(options.journey==='turismo'&&r.trip&&!options.past)||r.trip.start>=(options.today||localDay()))&&(!options.group||r.groups.includes(options.group))&&(!options.municipio||(options.journey==='quartiere'&&r.id==='albo-58'?options.municipio==='VII':r.municipalities.includes(options.municipio)))&&(!options.neighborhood||r.neighborhood===options.neighborhood||(options.journey==='quartiere'&&r.civic&&r.name.replaceAll(' – ',' ').replaceAll('’',"'").includes(options.neighborhood.replaceAll('’',"'"))))&&(!options.field||r.fields.includes(options.field))&&[r.name,r.description,...r.fields,...(options.journey==='quartiere'?[r.aliases,r.neighborhood]:[])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it').includes(term)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
   }
   function forCategories(records,ids){return records.filter(r=>(ids.includes('socialita')&&(journeys.some(j=>!['quartiere','solidarieta'].includes(j.id)&&inJourney(r,j.id))||inJourney(r,'solidarieta')||!neighborhoodRecord(r)))||(ids.includes('vicinato')&&neighborhoodRecord(r)));}
-  if(typeof module==='object'&&module.exports){module.exports={filter,groups,forCategories,journeys,neighborhoodJourneys,visibleJourneys,additions,inJourney,tripStatus};return;}
+  if(typeof module==='object'&&module.exports){module.exports={integrateDirectory,filter,groups,forCategories,journeys,neighborhoodJourneys,visibleJourneys,additions,inJourney,tripStatus};return;}
   const root=document.getElementById('esplora-servizi');
   if(!root)return;
   const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
@@ -122,6 +379,7 @@
   const introduction=make('p');section.append(introduction);
   let journey='inizio';
   function selectJourney(id,selectedMode=''){
+    if(journey==='quartiere'&&id!=='quartiere'&&inputs.neighborhood.selectedOptions[0]?.dataset.local)inputs.neighborhood.value='';
     journey=id;inputs.group.value='';inputs.field.value='';inputs.mode.value='';past.checked=false;limit=12;draw();
     if(selectedMode){inputs.mode.value=selectedMode;draw();intro.focus({preventScroll:true});intro.scrollIntoView({block:'start',behavior:'auto'});}
   }
@@ -135,7 +393,7 @@
   const pathButtons=[];
   for(const item of [...journeys.filter(j=>j.id!=='quartiere'),...neighborhoodJourneys,{id:'tutte',name:'Tutte le risorse di questa categoria',text:'Solo le categorie selezionate, in ordine alfabetico.'}]){
     const button=make('button');button.type='button';button.dataset.journey=item.id;button.setAttribute('aria-pressed','false');button.append(make('strong',item.name),make('span',item.text));
-    button.addEventListener('click',()=>selectJourney(item.id));paths.append(button);pathButtons.push(button);
+    button.addEventListener('click',()=>{selectJourney(item.id);if(item.id==='quartiere'){intro.focus();intro.scrollIntoView();}});paths.append(button);pathButtons.push(button);
   }
   section.append(paths);
   const intro=make('div');intro.className='sp-social-intro';intro.tabIndex=-1;section.append(intro);
@@ -167,6 +425,16 @@
     for(const button of pathButtons)button.setAttribute('aria-pressed',String(button.dataset.journey===journey));
     for(const button of shortcutButtons)button.setAttribute('aria-pressed',String(button.dataset.socialShortcut==='parchi'?journey==='parchi':journey==='cultura'&&inputs.mode.value===button.dataset.socialShortcut));
     controls.hidden=journey==='inizio';list.hidden=journey==='inizio';intro.replaceChildren();
+    const civic=journey==='quartiere';
+    if(civic){
+      const categoryLink=make('a','Link diretto alla categoria');categoryLink.href='#comitati';intro.append(categoryLink);
+    }
+    for(const opt of inputs.neighborhood.options)if(opt.dataset.local)opt.hidden=!civic;
+    if(civic){
+      intro.append(make('h4','Comitati e partecipazione nel quartiere'),make('p','Ricognizione parziale di comitati, associazioni e reti. Cerca per nome o quartiere e scegli il Municipio.'));
+      const report=make('a','Segnala un comitato mancante o un aggiornamento');
+      report.href='/contribuisci.html';intro.append(report);
+    }
     const modeOptions=journey==='giochi'?[['','Tutti i giochi'],['presenza','Circoli e giochi da tavolo'],['ludoteche','Ludoteche per bambini'],['online','Giochi di carte online']]:journey==='turismo'?[['','Tutto il turismo'],['gite','Gite di un giorno da Roma'],['soggiorni','Viaggi e soggiorni di gruppo da Roma'],['senza-barriere','Turismo senza barriere']]:journey==='cultura'?[['','Tutte le attività e i luoghi'],['ballo','Ballo e danza'],['palestre','Palestre e attività motorie'],['musei','Musei e monumenti di Roma Est'],['parchi','Ville e parchi di Roma Est'],['ristoro','Ristoro e agricoltura sociale'],['altre','Altre attività culturali e sportive']]:[['','Tutte le modalità'],['territorio','Attività sul territorio'],['app','App e piattaforme per amicizie'],['social','Gruppi social locali']];
     const categoryModes=journey==='sport'?[['','Tutte le attività sportive'],['palestre','Palestre e attività motorie'],['organizzato','Altre attività sportive organizzate'],['libero','Sport libero nei parchi']]:journey==='cultura'?[['','Tutta la cultura'],['musei','Musei e monumenti']]:modeOptions;
     const signature=['turismo','cultura','giochi','sport'].includes(journey)?journey:'amicizie';if(mode.dataset.options!==signature){mode.replaceChildren();for(const [value,label]of categoryModes){const option=make('option',label);option.value=value;mode.append(option);}mode.dataset.options=signature;}
@@ -192,14 +460,20 @@
     }else if(journey==='solidarieta')intro.append(make('p','Per offrire il tuo tempo consulta l’ente: corsi, selezioni e opportunità attuali vanno confermati. Per ricevere ascolto scegli il percorso dedicato in Vicinato e solidarietà.'));
     else if(journey==='reti')intro.append(make('p','Reti e associazioni con attività solidali documentate. Contatta direttamente la realtà per conoscere iniziative, destinatari e possibilità di partecipare: non si presumono assistenza domiciliare o aiuti individuali.'));
     else if(journey==='ascolto')intro.append(make('p','Riferimenti per parlare e ricevere ascolto. Consulta orari e condizioni nella scheda. Non sono servizi di emergenza né sostituiscono l’assistenza sanitaria.'));
-    else if(journey!=='inizio')intro.append(make('p','Le attività sono quelle descritte nelle fonti, non appuntamenti garantiti. Il filtro Municipio comprende sedi o ambiti dichiarati: non prova la presenza di un’attività aperta oggi.'));
+    else if(!civic&&journey!=='inizio')intro.append(make('p','Le attività sono quelle descritte nelle fonti, non appuntamenti garantiti. Il filtro Municipio comprende sedi o ambiti dichiarati: non prova la presenza di un’attività aperta oggi.'));
     list.replaceChildren();const options={...Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value])),journey,past:past.checked,mode:['amicizie','turismo','cultura','giochi','sport'].includes(journey)?inputs.mode.value:''};const matches=filter(forCategories(records,activeCategories),options);
     count.textContent=failed?'Catalogo non caricato. Restano disponibili le altre opportunità e le fonti nel rapporto.':!loaded?'Caricamento del catalogo…':matches.length+' risorse · '+Math.min(limit,matches.length)+' mostrate';
     more.hidden=limit>=matches.length;
     if(journey==='inizio'){count.textContent=loaded?forCategories(records,activeCategories).length+' risorse nel repertorio. Scegli un percorso per iniziare.':count.textContent;more.hidden=true;return;}
-    if(loaded&&!matches.length)list.append(make('p','Nessuna risorsa documentata per questa selezione. Prova ad azzerare i filtri; la mancata inclusione non indica assenza di opportunità.'));
+    if(loaded&&!matches.length)list.append(make('p',civic?'Non abbiamo ancora riferimenti verificati per questa zona':'Nessuna risorsa documentata per questa selezione. Prova ad azzerare i filtri; la mancata inclusione non indica assenza di opportunità.'));
     for(const r of matches.slice(0,limit)){
       const details=make('details'),summary=make('summary',r.name);details.className='sp-service-result';details.dataset.socialResource=r.id;summary.append(make('span',' · Approfondisci'));details.append(summary,make('p',r.description));
+      if(civic){
+        details.style.overflowWrap='anywhere';
+        const direct=make('a','Link alla scheda');
+        direct.href='#comitati/'+r.id;details.append(direct);
+        if(['albo-68','albo-161','albo-12'].includes(r.id))details.append(make('p','Scheda di repertorio. Attività e recapiti da riconfermare.'));
+      }
       if(r.trip){
         details.append(make('p',tripStatus(r)));
         const tripInfo=make('dl');for(const [label,value]of [['Date del programma',r.trip.start+' — '+r.trip.end],['Durata',r.trip.duration],['Organizzatore',r.trip.organizer],['Partenza',r.trip.departure],['Quota pubblicata',r.trip.price],['Inclusioni ed esclusioni',r.trip.included],['Accessibilità',r.trip.accessibility]])tripInfo.append(make('dt',label),make('dd',value));details.append(tripInfo);
@@ -211,7 +485,7 @@
       for(const [label,value] of rows)if(value)dl.append(make('dt',label),make('dd',value));details.append(dl,make('p',r.caution));
       function link(label,url){const p=make('p'),a=make('a',label);a.href=url;p.append(a);details.append(p);}
       if(r.phone)link('Telefono pubblicato: '+r.phone,'tel:'+r.phone);
-      if(r.email)link('Email pubblicata: '+r.email,'mailto:'+r.email);
+      if(r.email)link((r.email.includes('@pec.')?'PEC: ':'Email pubblicata: ')+r.email,'mailto:'+r.email);
       if(r.website)link(r.journey?'Apri il riferimento ufficiale':'Sito indicato nella fonte · apertura da verificare',r.website);
       for(const item of r.links||[])link(item.label,item.url);
       if(['ballo','palestre','musei','parchi','ristoro','presenza','ludoteche'].includes(r.mode)&&r.operationalAddress)link('Cerca il luogo sulla mappa','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.operationalAddress));
@@ -222,11 +496,30 @@
   }
   window.SportelloSocialita={get available(){return loaded;},render(ids){const changed=activeCategories.filter(id=>['socialita','vicinato'].includes(id)).join(',')!==ids.filter(id=>['socialita','vicinato'].includes(id)).join(',');activeCategories=[...ids];section.hidden=!ids.some(id=>['socialita','vicinato'].includes(id));if(section.hidden||changed){for(const input of Object.values(inputs))input.value='';past.checked=false;journey='inizio';limit=12;}draw();}};
   try {
-    records=[...window.SportelloSocialitaData.records,...additions];loaded=true;
+    records=integrateDirectory([...window.SportelloSocialitaData.records,...additions]);loaded=true;
     const neighborhoods=[...new Set(records.map(r=>r.neighborhood).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'it'));
     inputs.neighborhood.firstElementChild.textContent='Tutti i quartieri · alcune sedi non ancora accertate';inputs.neighborhood.disabled=!neighborhoods.length;
     for(const name of neighborhoods){const option=make('option',name);option.value=name;inputs.neighborhood.append(option);}
+    for(const name of localAreas.filter(n=>!neighborhoods.includes(n)).sort()){
+      const opt=make('option',name);opt.value=name;opt.dataset.local='1';inputs.neighborhood.append(opt);
+    }
     for(const field of [...new Set(records.flatMap(r=>r.fields))].sort()){const opt=make('option',field);opt.value=field;inputs.field.append(opt);}
     draw();
+    function openDirectory(){
+      const match=/^#comitati(?:\/([a-z0-9-]+))?$/.exec(location.hash);
+      if(!match)return;
+      const box=document.getElementById('servizio-vicinato');
+      if(!box)return;
+      if(!box.checked)box.click();
+      for(const input of Object.values(inputs))input.value='';
+      selectJourney('quartiere');
+      if(match[1]){limit=records.length;draw();}
+      const card=match[1]&&list.querySelector('[data-social-resource="'+match[1]+'"]');
+      if(card)card.open=true;
+      const target=card?card.querySelector('summary'):intro;
+      target.focus({preventScroll:true});target.scrollIntoView({block:'start'});
+    }
+    window.addEventListener('hashchange',openDirectory);
+    window.addEventListener('load',openDirectory);
   } catch {failed=true;draw();}
 })();

@@ -1,4 +1,4 @@
-"""Release only the approved VI pages over the exact deployed Pages artifact."""
+"""Release only the Sportello committee directory over the exact deployed Pages artifact."""
 import importlib.util
 import json
 import os
@@ -13,13 +13,14 @@ import zipfile
 spec = importlib.util.spec_from_file_location('preserve', Path(__file__).with_name('pages-rassegna.py'))
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
-BASE_RUN = 49317919273
-BASE_DEPLOY = 8539294611
-ARTIFACT = 16769407076
-BASE_DIGEST = 'sha256:14fb779a9c7e36526b088f3a394de2245281c33dfe64c764e7cde1d7135ffd55'
+BASE_RUN = 49473715845
+BASE_DEPLOY = 8558484658
+ARTIFACT = 16846769609
+BASE_DIGEST = 'sha256:76b6208a452a7d03cb0889f68cf3b04047101fa4ed5aa9a948400c91ad0639a4'
 FLOW = '.github/workflows/pages-vi-percorsi.yml'
-approved = json.loads(Path('release-vi-percorsi/approved.json').read_text())
-expected = approved['expected']
+TARGET = 'anteprima-sportello/app/socialita.js'
+ORIGINAL = '7456c45b47e17c6ee1a2cdde3a4d169dc7ae7e4c14e1beb2327f67cea6bcfd17'
+expected = {TARGET: '78f0c03459670d669eb68913ed73a3433c7bebddb505dfa47908a01f365647c2'}
 folder = Path(os.environ.get('RUNNER_TEMP', 'scratch/vi-release'))
 folder.mkdir(parents=True, exist_ok=True)
 
@@ -72,20 +73,18 @@ def base():
     a = download(BASE_RUN, 'github-pages', file)
     p.require(a['id'] == ARTIFACT and a['digest'] == BASE_DIGEST, 'Base differente da quella verificata')
     before = unpack(file, folder / 'base')
-    p.require(before['anteprima-sportello/index.html'] == approved['originalSportello'], 'Sportello pubblico diverso dal sorgente')
-    p.require(set(before).intersection(expected) == {'anteprima-sportello/index.html'}, 'Percorsi nuovi gia presenti')
+    p.require(before.get(TARGET) == ORIGINAL, 'Catalogo pubblico diverso dal sorgente')
     return before
 
 
 def compare(before, after):
     p.require(after == before | expected, 'Modifiche estranee o file mancanti')
-    p.require(len(after) == len(before) + 6, 'Numero file inatteso')
+    p.require(len(after) == len(before), 'Numero file inatteso')
     changed = sorted(n for n in after if before.get(n) != after[n])
-    p.require(set(changed) == set(expected), 'Perimetro diverso dai sette file approvati')
+    p.require(set(changed) == set(expected), 'Perimetro diverso dai file approvato')
     return {'base_run': BASE_RUN, 'base_artifact': ARTIFACT, 'base_digest': BASE_DIGEST,
-            'before': before, 'after': after, 'modified': ['anteprima-sportello/index.html'],
-            'added': sorted(set(expected) - set(before)), 'removed': [], 'unchanged': len(before) - 1,
-            'iphone': approved['iphone']}
+            'before': before, 'after': after, 'modified': [TARGET],
+            'added': [], 'removed': [], 'unchanged': len(before) - 1}
 
 
 def proof(run, after):
@@ -145,7 +144,7 @@ def main(mode):
     else:
         raise ValueError(mode)
     (folder / 'vi-verification.json').write_text(json.dumps(diff, ensure_ascii=False, indent=2))
-    print(f"PASS: {len(before)} file di base, 1 modificato (4 link), 6 aggiunti, 0 rimossi, {len(before)-1} identici.", flush=True)
+    print(f"PASS: {len(before)} file di base, 1 modificato (comitati), 0 aggiunti, 0 rimossi, {len(before)-1} identici.", flush=True)
 
 
 if __name__ == '__main__':
