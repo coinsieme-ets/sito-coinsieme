@@ -20,8 +20,8 @@ async function records(table,fields){
 }
 async function main(folder){
  const rows=await records(TABLE,['id_cms','stato','contenuto_riservato_json','data_pubblicazione','rilevanza_home','ordine_home','mantieni_in_evidenza_fino_al','programmato_il']);
- const row=rows.find(x=>x.id==='recO9WvD6yK6j2a7c');assert.ok(row);
- const fields=row.fields,item=JSON.parse(fields.contenuto_riservato_json);
+ const record=rows.find(x=>x.id==='recO9WvD6yK6j2a7c');assert.ok(record);
+ const fields=record.fields,item=JSON.parse(fields.contenuto_riservato_json);
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(item)+'\n').digest('hex'),'29c3ac4aca019ea6a7a6af7b075670759ff71bbf992939c1cc8c5989a51a962d');
  assert.equal(item.slug,slug);assert.equal(item.posizione_home,'spalla');
  assert.equal(fields.rilevanza_home,'solo_archivio');assert.equal(fields.stato,'pubblica');

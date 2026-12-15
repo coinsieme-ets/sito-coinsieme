@@ -15,3 +15,4 @@ for(const day of [15,17,19])test('Spalla senza news, ore 09 Roma, dicembre '+day
  assert.throws(()=>patchHome(html,ready,state),/Selezione articoli cambiata/);
  assert.equal(patchHome(ready,ready,state),ready);
 });
+test('Sintassi del generatore isolato',()=>require('node:child_process').execFileSync(process.execPath,['--check',require.resolve('./spalla-silvia.cjs')]));
