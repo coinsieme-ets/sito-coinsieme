@@ -160,14 +160,22 @@ check().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{clearTimeou
 
 
 def verify_site(manifest):
-    for attempt in range(3):
-        try:
-            return p.live(manifest)
-        except HTTPError as error:
-            if error.code != 503 or attempt == 2:
-                raise
-            print('HTTP 503, ripeto il confronto integrale', flush=True)
-            time.sleep(10 * (attempt + 1))
+    # Keep the original HTTPS and SHA checks. Limit simultaneous requests
+    # and retry only a failed pair instead of re-fetching the entire site.
+    names = sorted(manifest)
+    p.require(names, 'Manifest vuoto')
+    for start in range(0, len(names), 2):
+        pair = {name: manifest[name] for name in names[start:start+2]}
+        for attempt in range(4):
+            try:
+                p.live(pair)
+                break
+            except HTTPError as error:
+                if error.code != 503 or attempt == 3:
+                    raise
+                print('HTTP 503, riprovo', error.url.split('?')[0], flush=True)
+                time.sleep(5 * (attempt + 1))
+    print('HTTPS:', len(names), 'file verificati', flush=True)
 
 
 def main(mode):
