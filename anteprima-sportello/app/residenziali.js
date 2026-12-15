@@ -21,7 +21,7 @@
     function render(){
       const matches=data.choose({type:type.value,municipio:municipio.value,access:access.value,name:name.value});list.replaceChildren();status.textContent=matches.length+' strutture documentate. Disponibilità di posti non verificata.';
       if(!matches.length)list.append(make('p','Nessuna scheda documentata per questi filtri: non significa che il servizio non esista. Consulta ASL, Comune o GEOASSA.'));
-      for(const record of matches){
+      for(const record of (window.SportelloOrdine?.show(list,matches,'residenze')??matches)){
         const details=make('details');details.id=record.id;details.setAttribute('data-residenziale-id',record.id);details.append(make('summary',record.name+' — '+record.services.map(s=>data.types.find(t=>t[0]===s.type)[1]).join(' / ')),make('p',record.address));
         const dl=make('dl');
         const rows=[['Territorio',record.municipioNote||'Municipio '+record.municipio+' — sede, non bacino di accesso'],['Gestione, non proprietà dell’immobile',record.management],['Attività e destinatari',record.services.map(s=>s.description+' Accesso: '+s.access.map(a=>data.accessModes.find(m=>m[0]===a)[1]).join(', ')).join(' ')],['Autorizzazione, accreditamento e contratti',record.accreditation],['Ingresso privato',record.privateAdmission],['Costi e tariffe',record.costs],['Richiesta e attesa',record.services.some(s=>s.access.includes('ssr'))?'Rivolgiti alla ASL per valutazione, livello, domanda e lista. Il contatto con la struttura non sostituisce l’autorizzazione all’ingresso.':'Verificare con servizi sociali e gestore progetto, requisiti, eventuale valutazione ASL, costi e lista d’attesa.'],['Accessibilità fisica',record.physical],['Da chiarire',record.notes]];

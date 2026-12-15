@@ -9,7 +9,7 @@
   overnight.append(make('h4','Farmacie aperte 24 ore'),make('p','Prima di partire, telefona per confermare ingresso, modalità notturne e disponibilità.'));
   for(const zone of ['V','VI','VII']){
    overnight.append(make('h5','Municipio '+zone));
-   for(const record of data.records.filter(r=>r.h24Zone===zone)){
+   for(const record of data.records.filter(r=>r.h24Zone===zone).sort((a,b)=>Number(b.id==="farmacia-torraccio")-Number(a.id==="farmacia-torraccio")||a.name.localeCompare(b.name,"it"))){
     const row=make('article'),title=make('h6');
     title.append(link(record.name,'#cerca=salute/farmacia/'+record.id));
     row.append(title,make('p',record.address));
@@ -33,7 +33,7 @@
    const matches=data.choose(window.SportelloConsegneData,{mode:mode.value});list.replaceChildren();count.textContent=matches.length+' farmacie censite per questi filtri. Servizi documentati, non disponibilità in tempo reale.';
    if(mode.value==='festive')list.append(make('p','Le schede indicano H24 o aperture domenicali dichiarate, non il turno della giornata. Per tutte le altre farmacie consulta l’Ordine alla data che ti interessa.'));
    if(!matches.length)list.append(make('p','Nessun risultato censito: non significa che manchino farmacie aperte nella zona. Consulta i turni ufficiali sopra.'));
-   for(const record of matches){
+   for(const record of (window.SportelloOrdine?.show(list,matches,'farmacie')??matches)){
     if(record.deliveryRef&&resources.some(r=>r.id===record.id)){
      const reference=make('p'),jump=link('Apri l’unica scheda già mostrata in Consegne a domicilio','#risorsa-'+record.id);reference.append(record.name+': ',jump);list.append(reference);
      jump.addEventListener('click',event=>{const el=[...document.querySelectorAll('[data-resource-id]')].find(item=>item.getAttribute('data-resource-id')===record.id);if(!el)return;event.preventDefault();for(let parent=el;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;el.querySelector('summary').focus();el.scrollIntoView({block:'start',behavior:'instant'});});continue;

@@ -87,7 +87,7 @@
       }
       for(const resource of group.resources)destinations.set(resource.id,{target,group});
     }
-    for(const resource of groups.flatMap(group=>group.resources)){
+    for(const current of groups)for(const resource of window.SportelloOrdine.show(destinations.get(current.resources[0]?.id)?.target||results,current.resources)){
       const {target,group}=destinations.get(resource.id),presentation=engine.servicePresentation(resource,group,catalog);
       const details=make(presentation.inline?'div':'details',null,'sp-service-result'+(presentation.inline?' sp-service-intro':''));
       details.setAttribute('data-resource-id',resource.id);
@@ -225,9 +225,9 @@
     panel.append(filters,count,list);
     function draw(){
       list.replaceChildren();let section='',n=0;
-      for(const [id,m,zone,name,address,tel,i,email] of offices){
+      for(const [id,m,zone,name,address,tel,i,email] of [...offices].sort((a,b)=>Number(!!a[6])-Number(!!b[6])||a[3].localeCompare(b[3],'it')||a[2].localeCompare(b[2],'it'))){
         if((i>=8)!==demo||(mun.value&&mun.value!==m)||![zone,name,address].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))continue;
-        const group=demo?'Prove in negozio':i?'Centri privati':'Assistenza protesica pubblica';
+        const group=demo?'Servizi privati · prove in negozio':i?'Servizi privati · centri acustici':'Assistenza protesica pubblica · Municipio '+m;
         if(section!==group){
           section=group;list.append(make('h4',group));
           if(i&&!demo)list.append(make('p','Un controllo commerciale non sostituisce una visita o un esame clinico. Chiedi disponibilità, costo totale e assistenza inclusa. Elenco senza preferenze commerciali.'));

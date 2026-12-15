@@ -91,3 +91,61 @@
   }
   return {areas,resources,selectAreas,chooseResources,chooseServiceResources,groupServiceResources,homeTerritoryMatches,chooseHomeResources,hasDocumentedRomeCoverage,servicePresentation,healthSections,organizeServiceGroups};
 });
+
+// Ordine di presentazione. Non modifica i record, i filtri o le priorità delle istruzioni.
+if(typeof window!=='undefined')window.SportelloOrdine=(()=>{
+  const it=new Intl.Collator('it',{sensitivity:'base',numeric:true});
+  const labels=['Servizi pubblici · Municipio V','Servizi pubblici · Municipio VI','Servizi pubblici · Municipio VII',
+    'Servizi pubblici · città, più territori o altre sedi','Servizi privati','Associazioni, comitati e reti','Altre realtà e gestioni da verificare'];
+  function area(m){
+    const n=['V','VI','VII'].indexOf(m);
+    return n<0?3:n;
+  }
+  function classify(r,scope){
+    const status=r.legalStatus||'', type=r.providerType||'',id=r.id;
+    if(scope==='ambufest')return ['forteguerri','eucalipti'].includes(id)?0:id==='torrenova'?1:3;
+    if(scope==='medici')return area(r.municipio);
+    if(scope==='farmacie')return id==='farmacia-torraccio'?1:r.network==='FARMACAP'?3:6;
+    if(scope==='televisite'||scope==='fisio')return 4;
+    if(scope==='coab')return id==='tor-vergata'?3:['coab','housinglab'].includes(id)?5:6;
+    if(scope==='residenze')return /^(Privata|Struttura privata)/.test(r.management)?4:/cooperativa sociale|impresa sociale/i.test(r.management)?5:6;
+    if(scope==='social'){
+      // Gestione del servizio culturale documentata dalle schede del gestore.
+      if(['patrimonio-apr','patrimonio-gabii','patrimonio-antiquarium','patrimonio-sette-bassi','patrimonio-via-latina','patrimonio-colombari','patrimonio-villa-gordiani'].includes(id))return area(r.municipalities[0]);
+      if(/^(Centro municipale|Museo civico|Area pubblica)/i.test(status)){
+        return area(r.municipalities?.length>1?null:r.seatMunicipio||r.municipalities?.[0]);
+      }
+      if(/commerciale|sportivo privato|viaggio privato/i.test(status))return 4;
+      if(/associativ|associazion|comitato|cooperativa sociale|\b(APS|ASD|ETS)\b|iscrizione RUNTS riscontrata|circolo auser/i.test(status)||r.groups.includes('comitati'))return 5;
+      return 6;
+    }
+    if(id.startsWith('info-'))return -1;
+    if(['mobilita-chiamataxi','mobilita-stid','mobilita-asl-dialisi'].includes(id))return 3;
+    if(r.category==='consegne'&&id!=='consegne-castelforte'&&r.groups?.some(g=>['piattaforme','supermercati','pasti','ristorazione','botteghe'].includes(g)))return 4;
+    if(r.funding==='public'||/^(Pubblico|Servizio pubblico|Percorso pubblico)/i.test(type)){
+      if(r.allRome||r.coverageMunicipi?.length>1)return 3;
+      return area(r.municipio||r.seatMunicipio||/^Municipio Roma (VII|VI|V)\b/.exec(r.zone||'')?.[1]);
+    }
+    if(/associazione|cooperativa sociale|fondazione ETS/i.test(type))return 5;
+    if(r.regime==='adi')return 3.5;
+    if(r.privatePaid||r.funding==='private'||/privat[oa]/i.test(type)||r.groups?.includes('sanitario-privato'))return 4;
+    return 6;
+  }
+  function* show(parent,rows,scope='',max=Infinity){
+    const items=rows.map(r=>({r,k:classify(r,scope),name:scope==='ambufest'?r.address:r.name||r.address||''}));
+    // Le partenze conservano le posizioni cronologiche.
+    const sorted=items.filter(x=>!x.r.trip).sort((a,b)=>a.k-b.k||(a.k<0?0:it.compare(a.name,b.name)||it.compare(a.r.id,b.r.id)));
+    let index=0,last;
+    for(const item of items.slice(0,max)){
+      if(item.r.trip){last=undefined;yield item.r;continue;}
+      const {r,k}=sorted[index++];
+      if(k!==last&&k>=0){
+        const heading=document.createElement('h4');
+        heading.className='sp-order-title';
+        heading.textContent=k===3.5?'Erogatori ADI · accesso tramite ASL':k===6&&scope==='farmacie'?'Altre farmacie · gestione da verificare':k===6&&scope==='diagnostica'?'Operatori · regime da verificare':labels[k];parent.append(heading);
+      }
+      last=k;yield r;
+    }
+  }
+  return {show,classify};
+})();

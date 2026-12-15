@@ -58,7 +58,7 @@
       function update(){
         const records=data.chooseProviders(options());count.textContent=records.length+(records.length===1?' scheda di erogatore per questi filtri.':' schede di erogatori per questi filtri.')+' Nessuna disponibilità individuale verificata.';list.replaceChildren();
         if(!records.length)list.append(make('p','Nessuna scheda documentata per questi filtri. Non significa che il servizio non esista: consulta il servizio ASL o le fonti ufficiali.'));
-        for(const record of records)list.append(card(record));
+        for(const record of (window.SportelloOrdine?.show(list,records,'fisio')??records))list.append(card(record));
       }
       update();return update;
     }

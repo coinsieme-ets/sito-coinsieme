@@ -443,7 +443,7 @@
   control('field','Campo di intervento',[['','Tutti i campi']]);control('name','Cerca nome o attività');
   const reset=make('button','Azzera i filtri');reset.type='button';reset.className='btn btn-outline';reset.addEventListener('click',()=>{for(const input of Object.values(inputs))input.value='';past.checked=false;limit=12;draw();});controls.append(reset);
   const count=make('p');count.setAttribute('role','status');const list=make('div');
-  const more=make('button','Mostra altre risorse');more.type='button';more.className='btn btn-outline';more.addEventListener('click',()=>{const previous=limit;limit+=12;draw();const next=list.children[previous];if(next)next.querySelector('summary').focus();});
+  const more=make('button','Mostra altre risorse');more.type='button';more.className='btn btn-outline';more.addEventListener('click',()=>{const previous=limit;limit+=12;draw();const next=list.querySelectorAll('[data-social-resource]')[previous];if(next)next.querySelector('summary').focus();});
   section.append(count,list,more);root.querySelector('#servizi-risultati').before(section);
   function draw(){
     const neighborhoodOnly=activeCategories.includes('vicinato')&&!activeCategories.includes('socialita');
@@ -502,7 +502,7 @@
     more.hidden=limit>=matches.length;
     if(journey==='inizio'){count.textContent=loaded?forCategories(records,activeCategories).length+' risorse nel repertorio. Scegli un percorso per iniziare.':count.textContent;more.hidden=true;return;}
     if(loaded&&!matches.length)list.append(make('p',civic?'Non abbiamo ancora riferimenti verificati per questa zona':'Nessuna risorsa documentata per questa selezione. Prova ad azzerare i filtri; la mancata inclusione non indica assenza di opportunità.'));
-    for(const r of matches.slice(0,limit)){
+    for(const r of window.SportelloOrdine.show(list,matches,'social',limit)){
       const details=make('details'),summary=make('summary',r.name);details.className='sp-service-result';details.dataset.socialResource=r.id;summary.append(make('span',' · Approfondisci'));details.append(summary,make('p',r.description));
       if(civic){
         details.style.overflowWrap='anywhere';

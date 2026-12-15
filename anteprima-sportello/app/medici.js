@@ -41,7 +41,7 @@
       count.textContent=records.length+' professionisti documentati per i filtri scelti. Nessuna disponibilità è dedotta dalla presenza in elenco.';
       list.replaceChildren();
       if(!records.length)list.append(make('p',data.doctors.length?'Nessun risultato per questi filtri.':'Nominativi non ancora integrati: le fonti pubbliche consultate non consentono un censimento verificabile. Usa i percorsi ufficiali e gli sportelli sotto indicati.'));
-      for(const record of records){
+      for(const record of (window.SportelloOrdine?.show(list,records,'medici')??records)){
         const details=make('details'),summary=make('summary',record.name+' · '+record.type);details.append(summary);
         details.append(make('p',record.address+' · Quartiere: '+(record.quarter||'da verificare')+' · Municipio: '+(record.municipio||'da verificare')+' · '+record.asl));
         const status=data.availability(record);details.append(make('p','Nuovi assistiti: '+data.availabilityLabels[status]));
@@ -55,7 +55,7 @@
     render();
     container.append(make('h4','Sportelli scelta e revoca: presidi già presenti nel catalogo'));
     const offices=make('ul');
-    for(const office of data.offices){
+    for(const office of [...data.offices].sort((a,b)=>a.address.localeCompare(b.address,"it"))){
       if(!catalog.resources.some(r=>r.id===office.resourceId))continue;
       const li=make('li'),a=link(office.address,'#risorsa-'+office.resourceId);
       a.addEventListener('click',event=>{

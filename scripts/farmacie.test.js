@@ -13,8 +13,8 @@ const deliveries=deliveryContext.window.SportelloConsegneData;
 const h24=[
  ['V','farmacia-robinie','Farmacia delle Robinie','062313527'],
  ['V','farmacia-pharmaserenissima','Pharmaserenissima','062593878'],
- ['VI','farmacia-squarti','Farmacia Squarti','062022565'],
  ['VI','farmacia-torraccio','Farmacia comunale Torraccio di Torrenova','0657088710'],
+ ['VI','farmacia-squarti','Farmacia Squarti','062022565'],
  ['VII','farmacia-madre-del-buon-consiglio','Farmacia Madre del Buon Consiglio','0676961716']
 ];
 

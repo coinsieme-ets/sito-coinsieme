@@ -15,14 +15,33 @@ from tempfile import TemporaryDirectory
 spec = importlib.util.spec_from_file_location('preserve', Path(__file__).with_name('pages-rassegna.py'))
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
-BASE_RUN = 49505875473
-BASE_DEPLOY = 8562551108
-ARTIFACT = 16861199454
-BASE_DIGEST = 'sha256:03079d256b5915de793831eea9579eada37842d7f728d96e0153eb0962bbfec2'
+BASE_RUN = 49516942125
+BASE_DEPLOY = 8564023246
+ARTIFACT = 16866998871
+BASE_DIGEST = 'sha256:29ecde739c112da55a34cdeaa6709cd4bd1e96bab235b11ac1e2ec05c30ec954'
 FLOW = '.github/workflows/pages-vi-percorsi.yml'
-TARGET = 'anteprima-sportello/app/esplora.js'
-ORIGINAL = '8fffb12db0032081e0d269bc19035606ec23ce474be0273675b5f1c697206376'
-expected = {TARGET: '5461966d01c739a52578d27e403f9f8bf1048cf5227d9b9726984e1ead453e6e'}
+ORIGINAL = {'anteprima-sportello/app/coabitazione.js': '2aa42014bb9a1a70f473fa9b78a12ca43f733bee9729e00e4c717102e9929a33',
+ 'anteprima-sportello/app/continuita.js': '8a76bca5c94068706d0305365bcde150b6d6c76e93a8acfa1de54dd4fb3bf153',
+ 'anteprima-sportello/app/diagnostica.js': 'd48222ed166792c81472a8c1d9a7d46f1b9204ebf55a07f5bd78c4767e0ebd1d',
+ 'anteprima-sportello/app/esplora.js': '5461966d01c739a52578d27e403f9f8bf1048cf5227d9b9726984e1ead453e6e',
+ 'anteprima-sportello/app/farmacie.js': '7b23719208404ad1e1e430957ef42488de8a7554c1af4409206c2296dc4d1da9',
+ 'anteprima-sportello/app/fisioterapia.js': '0d20c2bd7fe5d2afdbe21e89ee9d3c82ad283fffd46d0fbcbeff69fa18112436',
+ 'anteprima-sportello/app/medici.js': 'ef5e3150ba598c3fa88091a7173842b0786452f061d7978b7e3e917363ecd520',
+ 'anteprima-sportello/app/orientamento.js': '010d4f25836a35aed94946b71c67392f651241744e1f9ebb814560a0d2eaed84',
+ 'anteprima-sportello/app/residenziali.js': '4cd1297d61b29ee504ff05a9d21c4eec7f75a0cc8964367e1386bf51df71628d',
+ 'anteprima-sportello/app/socialita.js': 'e839007d1f3c07686897b4a46be388a4d031380289287214f2909aeb7770734f',
+ 'anteprima-sportello/app/televisite.js': '6d3e9a722db1f6e6655542e5ea2587ec8a75b39811d35803ee2a67b071775bcb'}
+expected = {'anteprima-sportello/app/coabitazione.js': '0729e2869d0eccaf1823dc2b3199a0092bc2fb37f1940749b2b99cd5ecb6c4ab',
+ 'anteprima-sportello/app/continuita.js': 'a31c043ebb55b4c40242692784506c61cd5206ffd5dbafcc1cf184171dc2d0f6',
+ 'anteprima-sportello/app/diagnostica.js': 'c417468be64b492ec04ad89e3a3f8140e9b6be909a348c58bbb03494c8705580',
+ 'anteprima-sportello/app/esplora.js': '6961c4e8ba9078ced2a60131b17620a81b135f46de6785f322a5655990cccbf9',
+ 'anteprima-sportello/app/farmacie.js': '9af28420a703412969b3a2cbb5a219df5a076141c17a7fac397b127188ffc894',
+ 'anteprima-sportello/app/fisioterapia.js': '3c8e863985d469d960dd8ca15ac21b544a9b3946da93827214f890ac98aba5d8',
+ 'anteprima-sportello/app/medici.js': 'e6c0b77df4bee58d631aad07e96533d6c20c5b9fe059f5404fa273a91fc980ed',
+ 'anteprima-sportello/app/orientamento.js': 'f5328b81b1c966047c50ec8ebcc59bdd88cdeb293ea60c153b46815d7a8662cb',
+ 'anteprima-sportello/app/residenziali.js': '56c29511fd8c67be3ac57a6ac47975403fea54e7a9906805f4e27a9b060f7bcb',
+ 'anteprima-sportello/app/socialita.js': 'd8fca83e8a56641595b20445b199d5d5421ee2b3f06a818ade2498e42697c051',
+ 'anteprima-sportello/app/televisite.js': '74a0fa645c6319370179378a439d962e3fd9e7b3670a237b49ec0b3d42fcbbd6'}
 folder = Path(os.environ.get('RUNNER_TEMP', 'scratch/vi-release'))
 folder.mkdir(parents=True, exist_ok=True)
 
@@ -75,7 +94,7 @@ def base():
     a = download(BASE_RUN, 'github-pages', file)
     p.require(a['id'] == ARTIFACT and a['digest'] == BASE_DIGEST, 'Base differente da quella verificata')
     before = unpack(file, folder / 'base')
-    p.require(before.get(TARGET) == ORIGINAL, 'Catalogo pubblico diverso dal sorgente')
+    p.require(len(before)==867 and 'scripts/farmacie.test.js' not in before and all(before.get(n)==v for n,v in ORIGINAL.items()), 'Catalogo pubblico diverso dal sorgente')
     return before
 
 
@@ -85,8 +104,8 @@ def compare(before, after):
     changed = sorted(n for n in after if before.get(n) != after[n])
     p.require(set(changed) == set(expected), 'Perimetro diverso dal file approvato')
     return {'base_run': BASE_RUN, 'base_artifact': ARTIFACT, 'base_digest': BASE_DIGEST,
-            'before': before, 'after': after, 'modified': [TARGET],
-            'added': [], 'removed': [], 'unchanged': len(before) - 1}
+            'before': before, 'after': after, 'modified': changed,
+            'added': [], 'removed': [], 'unchanged': len(before) - len(changed)}
 
 
 def proof(run, after):
@@ -186,6 +205,20 @@ async function check(){
     await waitFor(`!!document.querySelector('[data-udito="${id.split('/')[1]}"]:focus')`);
   }
   console.log('HTTPS 390px Udito link diretti OK');
+  assert.deepEqual(await evaluate(`(()=>{
+    document.getElementById('servizi-azzera').click();
+    document.getElementById('servizio-salute').click();
+    const group=document.querySelector('[data-group="salute:ospedali"]');
+    group.querySelector('summary').click();
+    return Array.from(group.querySelectorAll('[data-resource-id]')).filter(e=>e.offsetWidth).map(e=>e.dataset.resourceId);
+  })()`),['territorio-tor-vergata','territorio-fabia-mater','territorio-guarnieri','territorio-casilino','territorio-vannini']);
+  console.log('HTTPS 390px Salute: ospedali, ordine misto OK');
+  assert.deepEqual(await evaluate(`(()=>{
+    document.getElementById('servizi-azzera').click();
+    document.getElementById('servizio-digitale').click();
+    return Array.from(document.querySelectorAll('[data-resource-id^="facilitazione-roma-"]'),e=>e.dataset.resourceId);
+  })()`),['facilitazione-roma-v','facilitazione-roma-vi','facilitazione-roma-iv']);
+  console.log('HTTPS 390px Accessibilità: V, VI, altro Municipio OK');
 }
 const timer=setTimeout(()=>{browser.kill();process.exit(1)},80000);
 check().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{clearTimeout(timer);browser.kill()});
@@ -260,7 +293,7 @@ def main(mode):
     else:
         raise ValueError(mode)
     (folder / 'vi-verification.json').write_text(json.dumps(diff, ensure_ascii=False, indent=2))
-    print(f"PASS: {len(before)} file di base, 1 modificato (udito), 0 aggiunti, 0 rimossi, {len(before)-1} identici.", flush=True)
+    print(f"PASS: {len(before)} file di base, {len(expected)} modificati (ordine Sportello), 0 aggiunti, 0 rimossi, {len(before)-len(expected)} identici.", flush=True)
 
 
 if __name__ == '__main__':

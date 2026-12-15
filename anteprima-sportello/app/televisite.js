@@ -17,7 +17,7 @@
       'Controlla prezzo, pagamento, eventuale account richiesto, disdetta e cosa riceverai dopo il colloquio. Se qualcosa non è chiaro, chiedi al professionista prima di confermare.',
       'Prenota soltanto sul sito scelto. Leggi la conferma e prova telecamera, microfono e connessione prima dell’appuntamento.'])steps.append(make('li',text));
     target.append(steps,make('p','Se non sai come collegarti, puoi chiedere aiuto a un familiare, a un caregiver (chi ti assiste) o a una persona di fiducia, mantenendo il controllo delle tue scelte. Non condividere password. Prepara eventuali esami e inviali solo nei canali indicati dal servizio: non caricarli su COINSIEME.'),make('p','COINSIEME offre solo orientamento: non prenota, non incassa pagamenti e non raccoglie dati sanitari. Nessuna convenzione commerciale o partnership dichiarata con queste piattaforme. Non sono state censite disponibilità di singoli medici nel Municipio V.'));
-    for(const record of data.records){
+    for(const record of (window.SportelloOrdine?.show(target,data.records,'televisite')??data.records)){
       const details=make('details');details.id='televisite-'+record.id;details.append(make('summary',record.name+' — Scopri modalità e limiti'),make('p',record.description));
       const dl=make('dl');for(const [label,value] of [['Costi e pagamento',record.costs],['Come collegarsi',record.connection],['Prescrizioni e documenti: cosa verificare',record.documents],['Recensioni',record.reviews]])dl.append(make('dt',label),make('dd',value));
       details.append(dl,link('Apri il servizio ufficiale '+record.name,record.url));

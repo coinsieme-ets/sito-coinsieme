@@ -22,9 +22,9 @@
     function render(){
       const records=data.choose(state);count.textContent=records.length+(records.length===1?' iniziativa per questi filtri.':' iniziative per questi filtri.')+' Non sono offerte abitative disponibili.';list.replaceChildren();
       if(!records.length)list.append(make('p','Nessuna iniziativa documentata per questi filtri. Prova un territorio o una tipologia diversa.'));
-      const territories={roma:'Roma · Riferimenti prioritari',milano:'Altra città · Area metropolitana di Milano',potenza:'Altra città · Potenza',nazionale:'Rete nazionale informativa · Non è un’offerta abitativa'},seen=new Set();
-      for(const r of records){
-        if(!seen.has(r.territory)){const group=make('h6',territories[r.territory]);group.dataset.coabTerritory=r.territory;list.append(group);seen.add(r.territory);}
+      const territories={roma:'Roma · Riferimenti prioritari',milano:'Altra città · Area metropolitana di Milano',potenza:'Altra città · Potenza',nazionale:'Rete nazionale informativa · Non è un’offerta abitativa'};
+      for(const r of (window.SportelloOrdine?.show(list,records,'coab')??records)){
+        {const group=make('h6',territories[r.territory]);group.dataset.coabTerritory=r.territory;list.append(group);}
         const card=make('details',null,'sp-service-result');card.dataset.coabId=r.id;
         const summary=make('summary',r.name+' — informazioni e condizioni');summary.append(make('span',r.type==='rete'?'Rete informativa · Nessuna stanza offerta':'Operatività e disponibilità attuali da verificare con il responsabile','sp-coab-card-status'));
         card.append(summary,make('p',r.status,'sp-service-badge'),make('p',r.description));

@@ -24,7 +24,7 @@
     function render(){
       const records=data.choose(catalog,Object.fromEntries(Object.entries(controls).map(([key,el])=>[key,el.value])));count.textContent=records.length+' sedi AmbuFest documentate per i filtri scelti.';list.replaceChildren();
       if(!records.length)list.append(make('p','Nessuna sede censita per questi filtri. Il 116117 resta disponibile per orientamento non urgente.'));
-      for(const site of records){
+      for(const site of (window.SportelloOrdine?.show(list,records,'ambufest')??records)){
         const details=make('details');details.id='ambufest-'+site.id;details.append(make('summary','AmbuFest — '+site.address),make('p','ASL Roma 2 · '+site.zone),make('p','Prestazioni: '+site.profiles.join(' e ')+'. Accesso diretto; orari generali sopra indicati.'),make('p','Ingresso e accessibilità fisica da confermare con la struttura. Non sono stati verificati sul posto.'));
         if(site.facilityName)details.append(make('p','Stesso presidio già censito: '+site.facilityName+'. Gli orari e i recapiti degli altri servizi non valgono per AmbuFest.'));
         if(site.note)details.append(make('p',site.note));

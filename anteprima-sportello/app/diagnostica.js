@@ -19,7 +19,7 @@
     function render(){
       const records=data.choose({type:type.value});list.replaceChildren();status.textContent=records.length+' operatori. Copertura e disponibilità da confermare.';
       if(!records.length)list.append(make('p','Nessun operatore censito per questa ricerca; non significa che la prestazione non esista.'));
-      for(const r of records){
+      for(const r of (window.SportelloOrdine?.show(list,records,'diagnostica')??records)){
         const card=make('details');card.id='diagnostica-'+r.id;card.setAttribute('data-diagnostica-id',r.id);card.append(make('summary',r.name),make('p',r.description));
         if(r.caution){const warning=make('p',r.caution);warning.className='sp-service-caution';card.append(warning);}
         const dl=make('dl');
