@@ -85,3 +85,12 @@ test('Socialità: filtri combinabili, ricerca nelle attività, nessun cambiament
  assert.equal(require('../anteprima-sportello/app/servizi').areas.length,9);
  assert.equal(model.filter(all,{journey:'quartiere',group:'csaq'}).every(r=>r.groups.includes('csaq')),true);
 });
+
+test('Musei VI e VII: filtri, indirizzi e schede uniche',()=>{
+ const find=(municipio,name='')=>model.filter([...model.additions,...model.heritage],{journey:'cultura',mode:'musei',municipio,name});
+ const all=[...find('VI'),...find('VII')];
+ assert.equal(find('VI').length,4);assert.equal(find('VII').length,7);
+ assert.equal(new Set(all.map(r=>r.id)).size,11);
+ assert.equal(find('VII','via pescara')[0].id,find('VII','via taranto')[0].id);
+ assert.equal(find('VI','Tor Vergata').length,1);assert.equal(find('VII','Gabii').length,0);
+});

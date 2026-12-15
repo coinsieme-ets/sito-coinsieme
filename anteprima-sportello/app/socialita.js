@@ -38,6 +38,24 @@
     const sport=parkSports[r.id];if(!sport)return r;
     return {...r,fields:[...r.fields,...sport.fields],outdoorSport:true,details:[...r.details,...sport.details,'Attrezzature esistenti e funzionanti secondo la testimonianza diretta del Presidente della Fondazione, ricevuta l’11 novembre 2026. Questa conferma è distinta dalla verifica delle fonti comunali e non attesta apertura o disponibilità in tempo reale.','Accessibilità delle singole postazioni, eventuali limitazioni, regole d’uso e disponibilità di palloni, racchette e palline restano da verificare. Non sono garantiti assistenza o accompagnamento.'],sources:[...(r.sources||[{url:r.website,label:r.name+' · fonte ufficiale',checkedAt:checked}]),...sport.sources]};
   }
+  const heritage = [
+    ["apr","VI","Tor Vergata","Museo APR – Archeologia per Roma","Museo","Villa Gentile, via Columbia","Museo didattico e interattivo. L’Ateneo indica ingresso gratuito. Chiama per confermare il giorno di apertura e l’accesso a Villa Gentile.","https://web.uniroma2.it/it/percorso/campus/sezione/museo_apr_archeologia_per_roma-95593","062024732"],
+    ["gabii","VI","Osa","Parco archeologico di Gabii","Area archeologica","Via Prenestina Nuova, km 19,300","Ordinariamente chiuso. Gruppi organizzati e scuole possono chiedere una prenotazione. Per una visita individuale attendi una nuova apertura straordinaria pubblicata dal gestore.","https://cultura.gov.it/luogo/musei-e-parchi-archeologici-di-praeneste-e-gabii-area-archeologica-di-gabii","","mupa-prae-gabi.prenotazionigabii@cultura.gov.it"],
+    ["lunghezza","VI","Lunghezza","Castello di Lunghezza","Monumento","Via della Tenuta del Cavaliere 230","Visita ordinaria degli interni non confermata. Chiedi alla segreteria se è possibile visitare il castello nella data desiderata.","https://www.castellodilunghezza.it/contatti-e-info/","062262880","segreteria@castellodilunghezza.it"],
+    ["corcolle","VI","Corcolle","Castello di Corcolle","Monumento","Via Zagarolese","Non visitabile. Il Municipio indica la strada senza un civico di ingresso. Consulta la scheda storica online.","https://www.comune.roma.it/web/it/patrimonio-culturale-archeologico-e-naturalistico.page"],
+    ["cinecitta","VII","Cinecittà","Cinecittà si Mostra","Museo e percorso espositivo","Via Tuscolana 1055","Visita con biglietto. Verifica il calendario e quali set sono inclusi prima di acquistare.","https://www.turismoroma.it/it/luoghi/cinecitt%C3%A0-si-mostra","","visit@cinecitta.it"],
+    ["antiquarium","VII","Lucrezia Romana","Antiquarium di Lucrezia Romana","Museo","Via Lucrezia Romana 62","Aperto da martedì a domenica con orari stagionali. Consulta la biglietteria del Parco per la visita alle collezioni archeologiche.","https://www.parcoarcheologicoappiaantica.it/luoghi/antiquarium-di-lucrezia-romana/","","pa-appia.antiquariumlucreziaromana@cultura.gov.it"],
+    ["sette-bassi","VII","Appio Claudio","Villa di Sette Bassi","Area archeologica","Via Tuscolana 1700","Visita accompagnata su prenotazione. Scegli una fascia disponibile su Musei Italiani prima di partire.","https://www.parcoarcheologicoappiaantica.it/luoghi/villa-di-sette-bassi/","","pa-appia.settebassi@cultura.gov.it"],
+    ["via-latina","VII","Arco di Travertino","Tombe della via Latina","Area archeologica","Via dell’Arco di Travertino 151","Per le tombe occorre prenotare la visita accompagnata. Controlla le fasce disponibili sul portale del Parco.","https://www.parcoarcheologicoappiaantica.it/il-parco/informazioni-del-parco/"],
+    ["monte-del-grano","VII","Quadraro","Mausoleo di Monte del Grano","Monumento","Piazza dei Tribuni","Prenota allo 060608. Per i singoli le date seguono un calendario specifico. I gruppi devono avere una guida propria.","https://www.turismoroma.it/it/luoghi/mausoleo-di-monte-del-grano","060608"],
+    ["colombari","VII","San Giovanni","Colombari di via Taranto (via Pescara)","Monumento","Via Pescara 2","Non visitabili secondo la Sovrintendenza. La pagina ufficiale propone un video in lingua dei segni italiana.","https://sovraintendenzaroma.it/i_luoghi/roma_antica/monumenti/colombari_di_via_taranto"],
+    ["acquedotti","VII","Appio Claudio","Parco degli Acquedotti","Area archeologica all’aperto","Via Lemonia 256","Percorso esterno fra gli acquedotti, aperto dall’alba al tramonto. Prima di partire verifica le condizioni dei sentieri.","https://www.turismoroma.it/it/luoghi/parco-degli-acquedotti"]
+  ].map(([slug,m,neighborhood,name,legalStatus,address,description,url,phone,email])=>({
+    id:'patrimonio-'+slug,groups:[],categories:['socialita'],caution:'Prima della visita verifica costi, orari e accessibilità del percorso con il gestore.', journey:'cultura', mode:'musei', name, legalStatus, description,
+    municipalities:[m], neighborhood, territoryBasis:'Municipio '+m+' · '+neighborhood,
+    operationalAddress:address+', Roma', phone,email,website:url,fields:['Patrimonio culturale'],
+    sources:[{label:'Fonte ufficiale',url,checkedAt:'2026-12-15'}]
+  }));
   const additions=[
     {id:'social-cidp-italia',name:'CIDP Italia APS',description:'Associazione italiana dei pazienti di neuropatie disimmuni: risorsa nazionale di tutela, informazione e sostegno delle persone con patologie neurologiche e disabilità e delle loro famiglie.',website:'https://www.cidp.it/',email:'info@cidp.it',phone:null,operationalAddress:null,fields:['Tutela dei diritti','Informazione sulle neuropatie disimmuni','Sostegno alle persone e alle famiglie','Sensibilizzazione e formazione','Promozione della ricerca'],groups:['enti'],journey:'solidarieta',legalStatus:'Associazione di promozione sociale, secondo il sito ufficiale',territoryBasis:'Ambito nazionale. Nessuna sede o copertura operativa specifica a Roma Est verificata.',details:['In attesa di conferma dati. Informazioni riscontrate su fonti pubbliche il 24 novembre 2026, non ancora confermate direttamente dall’associazione a COINSIEME.','Riferimento per persone interessate da CIDP e altre neuropatie disimmuni. Non è un centro clinico né un servizio sanitario prenotabile nello Sportello. Modalità di sostegno, orientamento e disponibilità vanno concordate direttamente.','Il Portale nazionale delle Malattie Rare riporta il telefono 389 1475719 e WhatsApp 380 8639556, ma la scheda risulta aggiornata al 9 aprile 2020: recapiti da riconfermare, non presentati come operativi verificati.','Non sono documentati orari, tariffe, sede aperta al pubblico o condizioni di accessibilità. L’eventuale collaborazione con COINSIEME è soltanto un’opportunità da approfondire, non un accordo concluso.'],links:[{url:'https://www.cidp.it/contattaci/',label:'Modulo ufficiale di contatto CIDP Italia'},{url:'https://www.ansa.it/lazio/notizie/2026/11/23/a-tor-bella-monaca-un-campo-di-calcio-restituito-al-quartiere_389ca2fd-00d9-4c18-9346-8440509c40d3.html',label:'Fai Luce sulla CIDP a Tor Bella Monaca · notizia ANSA del 23 novembre 2026'}],sources:[{url:'https://www.cidp.it/',label:'CIDP Italia APS · sito ufficiale',checkedAt:'2026-11-24'},{url:'https://www.malattierare.gov.it/associazioni/dettaglio/380',label:'Portale nazionale Malattie Rare · scheda storica con denominazione Onlus e recapiti da riconfermare',checkedAt:'2026-11-24'}]},
     {id:'social-scuola-popolare-scacchi',name:'Scuola Popolare di Scacchi',description:'Corsi di scacchi per bambini, ragazzi e adulti, gioco libero, tornei e iniziative didattiche. Il circolo promuove l’incontro e la socializzazione attraverso il gioco, con percorsi per principianti e persone già esperte.',website:'https://www.scuolapopolarediscacchi.it/',email:'info@scuolapopolarediscacchi.it',phone:null,operationalAddress:'Viale Irpinia 34, 00177 Roma',fields:['Scacchi','Attività culturali e artistiche','Educazione, istruzione, formazione'],groups:['enti'],journey:'giochi',mode:'presenza',legalStatus:'ASD Scuola Popolare di Scacchi, secondo il sito ufficiale',territoryBasis:'Sede del circolo documentata in Viale Irpinia 34, Roma. La sede non attesta accessibilità o disponibilità dei corsi.',details:['Sede, email e attività sono ricavate dal sito ufficiale consultato il 13 novembre 2026, non da una conferma diretta del circolo a COINSIEME.','Il sito riserva l’iscrizione ai corsi ai soci con tessera ordinaria o junior e consiglia un confronto con un docente per scegliere il percorso. Sono previste quote per tessera e corsi: chiedere importi e condizioni aggiornati, senza presumere gratuità.','Le pagine consultate riportano orari settimanali e programmi non uniformi: la pagina intitolata Ripresa attività 2026-2027 conserva nel testo riferimenti al 2025-2026. Calendario corrente, posti e modalità di gioco libero vanno riconfermati al circolo. Accessibilità di ingresso, spazi e servizi igienici non verificata.'],links:[{url:'https://www.scuolapopolarediscacchi.it/iscrizione-corsi/',label:'Modalità di iscrizione ai corsi sul sito del circolo'}],sources:[{url:'https://www.scuolapopolarediscacchi.it/contatti/',label:'Scuola Popolare di Scacchi · sede e recapiti',checkedAt:'2026-11-13'},{url:'https://www.scuolapopolarediscacchi.it/didattica/',label:'Scuola Popolare di Scacchi · corsi e attività',checkedAt:'2026-11-13'},{url:'https://www.scuolapopolarediscacchi.it/iscrizione-corsi/',label:'Scuola Popolare di Scacchi · tessera e quote previste per i corsi',checkedAt:'2026-11-13'},{url:'https://www.scuolapopolarediscacchi.it/ripresa-attivita-2025-2026/',label:'Scuola Popolare di Scacchi · programma con riferimenti di stagione discordanti',checkedAt:'2026-11-13'}]},
@@ -366,10 +384,10 @@
   }
   function filter(records, options={}) {
     const term=(options.name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it');
-    return records.filter(r=>inJourney(r,options.journey,options.mode)&&(!(options.journey==='turismo'&&r.trip&&!options.past)||r.trip.start>=(options.today||localDay()))&&(!options.group||r.groups.includes(options.group))&&(!options.municipio||(options.journey==='quartiere'&&r.id==='albo-58'?options.municipio==='VII':r.municipalities.includes(options.municipio)))&&(!options.neighborhood||r.neighborhood===options.neighborhood||(options.journey==='quartiere'&&r.civic&&r.name.replaceAll(' – ',' ').replaceAll('’',"'").includes(options.neighborhood.replaceAll('’',"'"))))&&(!options.field||r.fields.includes(options.field))&&[r.name,r.description,...r.fields,...(options.journey==='quartiere'?[r.aliases,r.neighborhood]:[])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it').includes(term)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
+    return records.filter(r=>inJourney(r,options.journey,options.mode)&&(!(options.journey==='turismo'&&r.trip&&!options.past)||r.trip.start>=(options.today||localDay()))&&(!options.group||r.groups.includes(options.group))&&(!options.municipio||(options.journey==='quartiere'&&r.id==='albo-58'?options.municipio==='VII':r.municipalities.includes(options.municipio)))&&(!options.neighborhood||r.neighborhood===options.neighborhood||(options.journey==='quartiere'&&r.civic&&r.name.replaceAll(' – ',' ').replaceAll('’',"'").includes(options.neighborhood.replaceAll('’',"'"))))&&(!options.field||r.fields.includes(options.field))&&[r.name,r.description,...r.fields,...(r.mode==='musei'?[r.neighborhood,r.legalStatus,r.operationalAddress]:[]),...(options.journey==='quartiere'?[r.aliases,r.neighborhood]:[])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it').includes(term)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
   }
   function forCategories(records,ids){return records.filter(r=>(ids.includes('socialita')&&(journeys.some(j=>!['quartiere','solidarieta'].includes(j.id)&&inJourney(r,j.id))||inJourney(r,'solidarieta')||!neighborhoodRecord(r)))||(ids.includes('vicinato')&&neighborhoodRecord(r)));}
-  if(typeof module==='object'&&module.exports){module.exports={integrateDirectory,filter,groups,forCategories,journeys,neighborhoodJourneys,visibleJourneys,additions,inJourney,tripStatus};return;}
+  if(typeof module==='object'&&module.exports){module.exports={heritage,integrateDirectory,filter,groups,forCategories,journeys,neighborhoodJourneys,visibleJourneys,additions,inJourney,tripStatus};return;}
   const root=document.getElementById('esplora-servizi');
   if(!root)return;
   const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
@@ -385,7 +403,7 @@
   }
   const shortcuts=make('div');shortcuts.className='sp-social-paths';shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Luoghi di Roma Est');
   const shortcutButtons=[];
-  for(const [value,title,text]of [['parchi','Ville e parchi','De Sanctis, Gordiani, Centocelle e Mistica.'],['musei','Musei e monumenti','Casal de’ Pazzi e Mausoleo di Sant’Elena.']]){
+  for(const [value,title,text]of [['parchi','Ville e parchi','De Sanctis, Gordiani, Centocelle e Mistica.'],['musei','Musei e monumenti','Musei, monumenti e aree archeologiche nei Municipi IV, V, VI e VII.']]){
     const button=make('button');button.type='button';button.dataset.socialShortcut=value;button.setAttribute('aria-pressed','false');button.append(make('strong',title),make('span',text));button.addEventListener('click',()=>value==='parchi'?selectJourney('parchi'):selectJourney('cultura',value));shortcuts.append(button);shortcutButtons.push(button);
   }
   section.append(shortcuts);
@@ -461,6 +479,10 @@
     else if(journey==='reti')intro.append(make('p','Reti e associazioni con attività solidali documentate. Contatta direttamente la realtà per conoscere iniziative, destinatari e possibilità di partecipare: non si presumono assistenza domiciliare o aiuti individuali.'));
     else if(journey==='ascolto')intro.append(make('p','Riferimenti per parlare e ricevere ascolto. Consulta orari e condizioni nella scheda. Non sono servizi di emergenza né sostituiscono l’assistenza sanitaria.'));
     else if(!civic&&journey!=='inizio')intro.append(make('p','Le attività sono quelle descritte nelle fonti, non appuntamenti garantiti. Il filtro Municipio comprende sedi o ambiti dichiarati: non prova la presenza di un’attività aperta oggi.'));
+    if(journey==='cultura'&&inputs.mode.value==='musei'){
+      const share=make('a','Link diretto a Musei e monumenti');share.href='#musei';
+      intro.append(share,make('p','Prima di partire verifica con il gestore orari, biglietti e accessibilità del percorso che ti interessa.'));
+    }
     list.replaceChildren();const options={...Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value])),journey,past:past.checked,mode:['amicizie','turismo','cultura','giochi','sport'].includes(journey)?inputs.mode.value:''};const matches=filter(forCategories(records,activeCategories),options);
     count.textContent=failed?'Catalogo non caricato. Restano disponibili le altre opportunità e le fonti nel rapporto.':!loaded?'Caricamento del catalogo…':matches.length+' risorse · '+Math.min(limit,matches.length)+' mostrate';
     more.hidden=limit>=matches.length;
@@ -474,6 +496,11 @@
         direct.href='#comitati/'+r.id;details.append(direct);
         if(['albo-68','albo-161','albo-12'].includes(r.id))details.append(make('p','Scheda di repertorio. Attività e recapiti da riconfermare.'));
       }
+      if(r.id.startsWith('patrimonio-')){
+        summary.lastChild.textContent=' · '+r.territoryBasis+' · '+r.legalStatus;
+        details.style.overflowWrap='anywhere';
+        const share=make('a','Link alla scheda');share.href='#musei/'+r.id.slice(11);details.append(share);
+      }
       if(r.trip){
         details.append(make('p',tripStatus(r)));
         const tripInfo=make('dl');for(const [label,value]of [['Date del programma',r.trip.start+' — '+r.trip.end],['Durata',r.trip.duration],['Organizzatore',r.trip.organizer],['Partenza',r.trip.departure],['Quota pubblicata',r.trip.price],['Inclusioni ed esclusioni',r.trip.included],['Accessibilità',r.trip.accessibility]])tripInfo.append(make('dt',label),make('dd',value));details.append(tripInfo);
@@ -486,9 +513,9 @@
       function link(label,url){const p=make('p'),a=make('a',label);a.href=url;p.append(a);details.append(p);}
       if(r.phone)link('Telefono pubblicato: '+r.phone,'tel:'+r.phone);
       if(r.email)link((r.email.includes('@pec.')?'PEC: ':'Email pubblicata: ')+r.email,'mailto:'+r.email);
-      if(r.website)link(r.journey?'Apri il riferimento ufficiale':'Sito indicato nella fonte · apertura da verificare',r.website);
+      if(r.website&&!r.id.startsWith('patrimonio-'))link(r.journey?'Apri il riferimento ufficiale':'Sito indicato nella fonte · apertura da verificare',r.website);
       for(const item of r.links||[])link(item.label,item.url);
-      if(['ballo','palestre','musei','parchi','ristoro','presenza','ludoteche'].includes(r.mode)&&r.operationalAddress)link('Cerca il luogo sulla mappa','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.operationalAddress));
+      if(['ballo','palestre','musei','parchi','ristoro','presenza','ludoteche'].includes(r.mode)&&r.operationalAddress&&r.id!=='patrimonio-corcolle')link('Cerca il luogo sulla mappa','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.operationalAddress));
       for(const source of r.sources)link(source.label+' · consultata '+source.checkedAt,source.url);
       if(r.editorialSource)details.append(make('p',r.editorialSource));
       list.append(details);
@@ -496,7 +523,7 @@
   }
   window.SportelloSocialita={get available(){return loaded;},render(ids){const changed=activeCategories.filter(id=>['socialita','vicinato'].includes(id)).join(',')!==ids.filter(id=>['socialita','vicinato'].includes(id)).join(',');activeCategories=[...ids];section.hidden=!ids.some(id=>['socialita','vicinato'].includes(id));if(section.hidden||changed){for(const input of Object.values(inputs))input.value='';past.checked=false;journey='inizio';limit=12;}draw();}};
   try {
-    records=integrateDirectory([...window.SportelloSocialitaData.records,...additions]);loaded=true;
+    records=integrateDirectory([...window.SportelloSocialitaData.records,...additions,...heritage]);loaded=true;
     const neighborhoods=[...new Set(records.map(r=>r.neighborhood).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'it'));
     inputs.neighborhood.firstElementChild.textContent='Tutti i quartieri · alcune sedi non ancora accertate';inputs.neighborhood.disabled=!neighborhoods.length;
     for(const name of neighborhoods){const option=make('option',name);option.value=name;inputs.neighborhood.append(option);}
@@ -506,6 +533,19 @@
     for(const field of [...new Set(records.flatMap(r=>r.fields))].sort()){const opt=make('option',field);opt.value=field;inputs.field.append(opt);}
     draw();
     function openDirectory(){
+      const museum=/^#musei(?:\/([a-z0-9-]+))?$/.exec(location.hash);
+      if(museum){
+        const box=document.getElementById('servizio-socialita');
+        if(!box)return;
+        if(!box.checked)box.click();
+        for(const input of Object.values(inputs))input.value='';
+        selectJourney('cultura','musei');
+        limit=records.length;draw();
+        const card=museum[1]&&list.querySelector('[data-social-resource="patrimonio-'+museum[1]+'"]');
+        if(card)card.open=true;
+        const target=card?card.querySelector('summary'):intro;
+        target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return;
+      }
       const match=/^#comitati(?:\/([a-z0-9-]+))?$/.exec(location.hash);
       if(!match)return;
       const box=document.getElementById('servizio-vicinato');
