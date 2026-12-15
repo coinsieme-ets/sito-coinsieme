@@ -62,3 +62,32 @@ test('daily date follows Rome across UTC midnight and winter time',()=>{
  assert.equal(todayRomeDate('2026-09-20T22:30:00Z'),'2026-09-21');
  assert.equal(todayRomeDate('2026-12-20T23:30:00Z'),'2026-12-21');
 });
+
+test('Briefing: chiusura separata, coda, ripetizione e selezione tardiva',async()=>{
+ const {rotate,url}=require('./briefing-view');
+ for(const count of [0,1,3]){
+  const records=Array.from({length:5},(_,i)=>({id:'rec'+i,fields:{id:'rssbrief-2026-12-15-'+i,data_briefing:'2026-12-15',gruppo_briefing:'corrente',stato:i<count?'pubblica':'da_valutare'}}));
+  records.push({id:'recNEW',fields:{stato:'da_valutare'}},{id:'recOLD',fields:{stato:'approvata'}});
+  let writes=0;
+  const api=async(query,method,body)=>{
+   if(method==='PATCH'){
+    writes++;
+    records[4].fields.stato='pubblica';
+    for(const r of body.records){
+     assert.deepEqual(Object.keys(r.fields),['gruppo_briefing']);
+     Object.assign(records.find(x=>x.id===r.id).fields,r.fields);
+    }
+    return;
+   }
+   return {records:records.filter(r=>r.fields.gruppo_briefing==='corrente'&&(!query.includes('view=')||r.fields.stato==='da_valutare'))};
+  };
+  await rotate(api,'2026-12-16',[]);
+  assert.equal(writes,0);
+  for(let i=0;i<2;i++)await rotate(api,'2026-12-16',['recNEW']);
+  assert.equal(writes,1);
+  assert.equal(records.filter(r=>r.fields.stato==='pubblica').length,count+1);
+  assert.deepEqual(records.at(-1).fields,{stato:'approvata'});
+ }
+ const html=require('./send-briefing-mail').renderEmailHtml([{id:'recA',fields:{titolo_editoriale:'Titolo',sintesi_editoriale:'Descrizione',fonte:'Fonte A',url_fonte:'https://example.org/news',data_fonte:'2026-12-01'}}],url,'15 dicembre');
+ for(const token of [url,'01/12/2026','Titolo','Descrizione','Fonte A','https://example.org/news','Pubblica'])assert(html.includes(token));
+});

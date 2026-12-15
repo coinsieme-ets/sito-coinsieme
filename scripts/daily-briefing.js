@@ -58,11 +58,19 @@ async function main(options={}){
  }
  // Do not create another daily batch after a successful real dispatch.
  const mail=options.mail||require('./send-briefing-mail');
- if(!preview&&mail.loadDispatchLog().some(e=>e.status==='sent'&&e.dateIso===date)){outcome({skipped:true,reason:'already_sent_today'});return;}
+ const receipt=!preview && mail.loadDispatchLog().find(e=>e.status==='sent'&&e.dateIso===date);
+ if(receipt){
+  if(receipt.resendMessageId && receipt.candidateCount){
+   const sent=(await all(api,NEWS)).filter(r=>r.fields.id?.startsWith(prefix(date)) && r.fields.data_briefing===date);
+   if(sent.length!==receipt.candidateCount)throw Error('Gruppo diverso dalla ricevuta');
+   await require('./briefing-view').rotate(api,date,sent.map(r=>r.id));
+  }
+  outcome({skipped:true,reason:'already_sent_today'});return;}
  const batch=await prepareBatch({api,date});
  fs.writeFileSync('scratch/briefing-batch.json',JSON.stringify(batch,null,2));
  const exclusionCounts=(batch.exclusionReasons||[]).reduce((a,x)=>(a[x.reason]=(a[x.reason]||0)+1,a),{});
  const result=await mail.main({preview,api,batch});
+ if(!preview && result.sent && result.messageId)await require('./briefing-view').rotate(api,date,batch.records.map(r=>r.id));
  outcome({sources:batch.sources||[],eligible:batch.eligible??batch.records.length,candidates:batch.total??null,selected:batch.records.length,inserted:batch.reused?0:batch.records.length,exclusionCounts,...result});
  console.log('BATCH',JSON.stringify({date:batch.date,total:batch.total,excluded:batch.excluded,reused:batch.reused,records:batch.records.map(r=>({id:r.id,title:r.fields.titolo_editoriale,source:r.fields.fonte,reason:r.fields.rilevanza||r.fields.rilevanza_coinsieme}))}));
 }

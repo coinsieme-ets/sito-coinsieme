@@ -103,7 +103,7 @@ function renderEmailHtml(records, viewUrl, dateStr) {
   const itemsHtml = records.map((rec, index) => {
     const f = rec.fields || rec;
     const cat = escapeHtml(f.categoria || 'Welfare e Terzo Settore');
-    const dataFonte = escapeHtml(f.data_fonte || '');
+    const dataFonte = escapeHtml(f.data_fonte ? 'Data della notizia '+f.data_fonte.split('-').reverse().join('/') : 'Data della notizia non indicata');
     const titolo = escapeHtml(f.titolo_editoriale || f.titolo_originale || `Notizia #${index + 1}`);
     const fonte = escapeHtml(f.fonte || 'Fonte esterna');
     const url = escapeHtml(f.url_fonte || '#');
@@ -168,10 +168,10 @@ function renderEmailHtml(records, viewUrl, dateStr) {
               <!-- CTA Airtable -->
               <div style="text-align:center; padding:16px 0 8px 0;">
                 <a href="${escapeHtml(viewUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block; background:#c45e1a; color:#ffffff; font-size:15px; font-weight:700; text-decoration:none; padding:12px 28px; border-radius:6px; box-shadow:0 2px 6px rgba(196,94,26,0.3);">
-                  📲 Apri "Briefing Oggi" su Airtable per Approvare
+                  📲 Apri le proposte da decidere
                 </a>
                 <p style="margin:8px 0 0 0; font-size:12px; color:#887766;">
-                  L'approvazione formale avviene da Airtable. Il sito pubblicherà solo i contenuti approvati.
+                  Scegli «Pubblica» per ogni notizia che desideri mettere in coda. Puoi sceglierne più di una. Le altre passano in archivio al prossimo briefing inviato.
                 </p>
               </div>
 
@@ -261,7 +261,7 @@ async function main(options={}) {
  const api=options.api||createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN);
  const records=await readBatch(api,batch.records.map(r=>r.id),dateIso);
  for(const r of records){const expected=batch.records.find(x=>x.id===r.id);if(!expected||expected.fields.url_fonte!==r.fields.url_fonte||expected.fields.titolo_editoriale!==r.fields.titolo_editoriale)throw Error('BLOCCO: record cambiato dopo la selezione');}
- const html=renderEmailHtml(records,'https://airtable.com/appPqa952bdRrQJNI/tblonsfQ2mnaelCAn',dateStr);
+ const html=renderEmailHtml(records,require('./briefing-view').url,dateStr);
  const rendered=[...html.matchAll(/data-airtable-id="(rec[a-zA-Z0-9]+)"/g)].map(m=>m[1]);
  if(JSON.stringify(rendered)!==JSON.stringify(records.map(r=>r.id)))throw Error('BLOCCO: HTML diverso dal batch Airtable');
  const reportDir=options.outputDir||path.join(root,'scratch');
