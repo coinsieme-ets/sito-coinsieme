@@ -51,6 +51,7 @@
     if(ids.length&&!resources.length&&!hasSocialRepertoire)results.append(make('p','Nessuna risorsa documentata per questi filtri. La mancata inclusione non prova assenza del servizio: copertura o municipio possono richiedere conferma.'));
     const destinations=new Map(),healthTargets=new Map();
     if(ids.includes('salute'))results.append(make('p','Emergenze sanitarie: 112. Per cure non urgenti e orientamento sanitario: 116117. ReCUP serve a prenotare visite ed esami, non a gestire emergenze.','sp-health-notice'));
+    if(ids.includes("salute"))results.append(hearing);
     const groups=engine.organizeServiceGroups(engine.groupServiceResources(resources,ids,catalog));
     for(const group of groups){
       let target=results;
@@ -156,6 +157,99 @@
   function clear(){choices.querySelectorAll('input').forEach(i=>{i.checked=false;});homeKind.value='tutti';homeTerritory.value='tutti';homeName.value='';render();}
   window.addEventListener('pagehide',clear);
   window.addEventListener('pageshow',event=>{if(event.persisted)clear();});
+  const hearing=make('details',null,'sp-service-result');
+  const hearingTitle=make('summary','Udito e sordità');
+  hearing.id='udito';
+  hearing.append(hearingTitle);
+  const sources=[
+    "https://www.aslroma2.it/index.php/servizi-8d/uoc-assistenza-protesica-e-riabilitativa",
+    "https://www.segnidiintegrazione.it/CGS/",
+    "https://www.udisky.it/chi-siamo/",
+    "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-roma/amplifon-via-di-tor-sapienza-s570",
+    "https://www.prontoudito.it/contatti/",
+    "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-roma/amplifon-viale-paolo-ferdinando-quaglia-s651",
+    "https://www.audika.it/apparecchi-acustici-centri/lazio/roma-tuscolana",
+    "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-roma/amplifon-via-tuscolana-s177",
+    "https://www.grandvision.it/ottici/roma/ottica-grandvision-by-optissimo-romaest-roma",
+    "https://www.grandvision.it/ottici/roma/ottica-grandvision-by-optissimo-via-tuscolana-roma",
+    "https://media.nuanceaudio.com/static-website/2026/doc/IFU_Glasses_IT_REV_2.pdf"
+];
+  const d5=window.SportelloTerritorio?.find(r=>r.id==='territorio-protesica-d5');
+  const offices=[
+    ...(d5?[['d5','V','Casilina','ASL Roma 2 · Distretto 5',d5.address,d5.phones[0].number,0,d5.emails[0].address]]:[]),
+    ['d6','VI','Tor Bella Monaca','ASL Roma 2 · Distretto 6','Via Duilio Cambellotti 11','0641436269',0,'assistenzaprotesicad6@aslroma2.it'],
+    ['d7','VII','Cinecittà Est','ASL Roma 2 · Distretto 7','Viale Bruno Rizzieri 226','0641434057',0,'assistenzaprotesicad7@aslroma2.it'],
+    ['quaglia','VI','Tor Bella Monaca','Amplifon','Viale Paolo Ferdinando Quaglia 30','800046385',5],
+    ['tor-sapienza','V','Tor Sapienza','Amplifon','Via di Tor Sapienza 72/72A','800046385',3],
+    ['tuscolana','VII','Tuscolana · Giulio Agricola','Amplifon','Via Tuscolana 1140','800046385',7],
+    ['audika','VII','Appio Claudio · Don Bosco','Audika','Via Tuscolana 951–953','800240911',6,'info@audika.it'],
+    ['torrenova','VI','Torrenova · Tor Vergata','Pronto Udito','Via del Torraccio di Torrenova 43','0620430077',4,'torvergata@prontoudito.it'],
+    ['centocelle','V','Centocelle','Udisky','Via Filippo Smaldone 24','0623484670',2,'udisky1@gmail.com'],
+    ['romaest','VI','Lunghezza','GrandVision Romaest','Via Collatina km 12,800','0622510913',8],
+    ['agricola','VII','Tuscolana · Giulio Agricola','GrandVision Tuscolana','Via Tuscolana 1148–1150','0686764028',9]
+  ];
+  const pathsAudio={lis:'Comunicare in LIS o per iscritto',apparecchi:'Visita, apparecchi acustici e pratica ASL',nuance:'Dove provare gli occhiali Nuance Audio'};
+  function audioLink(label,url){
+    const a=make('a',label);a.href=url;return a;
+  }
+  const panel=make('div');
+  for(const [key,title] of Object.entries(pathsAudio)){
+    const p=make('p');p.append(audioLink(title,'#udito/'+key));hearing.append(p);
+  }
+  hearing.append(panel);
+  function openAudio(){
+    const [,key,slug]=location.hash.split('/');
+    if(location.hash.split('/')[0]!=='#udito'||(key&&!Object.hasOwn(pathsAudio,key)))return;
+    const box=choices.querySelector('#servizio-salute');
+    if(!box.checked)box.click();
+    hearing.open=true;panel.replaceChildren();
+    if(!key){reach(hearingTitle);return;}
+    const heading=make('h3',pathsAudio[key]);heading.tabIndex=-1;
+    panel.append(heading,make('small','Fonti consultate il 15 dicembre 2026'));
+    if(key==='lis'){
+      panel.append(make('h4','CGS · Servizio gratuito di Roma Capitale'),
+        make('p','Per le persone sorde residenti a Roma. Per comunicare per iscritto scegli «Avvia una Chat con il CGS». Per la videointerpretazione in lingua dei segni italiana scegli «Prenota il Servizio». Controlla orari e limiti settimanali sul sito.'),
+        audioLink('Apri il CGS e scegli chat o prenotazione',sources[1]));
+      reach(heading);return;
+    }
+    const demo=key==='nuance';
+    if(demo)panel.append(make('p','Gli occhiali sono destinati agli adulti dai 18 anni con perdita uditiva percepita da lieve a moderata. Non sono indicati per tutte le forme di sordità. Le sedi dichiarano la demo. Prima di partire chiedi conferma della prova, prezzo e condizioni. Il rimborso non è garantito.'),audioLink('Manuale italiano del fabbricante (PDF)',sources[10]));
+    else panel.append(make('p','Per una visita o un esame clinico chiedi al medico quale prescrizione serve. Prima di acquistare un apparecchio scrivi al tuo distretto per verificare requisiti, documenti e autorizzazione. Non allegare referti al primo contatto. La sede più vicina non determina il diritto alla fornitura.'));
+    const filters=make('fieldset',null,'sp-home-filters'),mun=make('select'),q=make('input'),count=make('p'),list=make('div');
+    q.type='search';count.setAttribute('role','status');
+    for(const value of ['','V','VI','VII'])mun.add(new Option(value||'Tutti',value));
+    filters.append(make('legend','Cerca una sede'));
+    for(const [label,input] of [['Municipio',mun],['Zona, via o nome',q]]){
+      const l=make('label',label);l.append(input);filters.append(l);
+    }
+    panel.append(filters,count,list);
+    function draw(){
+      list.replaceChildren();let section='',n=0;
+      for(const [id,m,zone,name,address,tel,i,email] of offices){
+        if((i>=8)!==demo||(mun.value&&mun.value!==m)||![zone,name,address].join(' ').toLowerCase().includes(q.value.trim().toLowerCase()))continue;
+        const group=demo?'Prove in negozio':i?'Centri privati':'Assistenza protesica pubblica';
+        if(section!==group){
+          section=group;list.append(make('h4',group));
+          if(i&&!demo)list.append(make('p','Un controllo commerciale non sostituisce una visita o un esame clinico. Chiedi disponibilità, costo totale e assistenza inclusa. Elenco senza preferenze commerciali.'));
+        }
+        const card=make('article',null,'sp-service-result');
+        card.dataset.udito=id;card.tabIndex=-1;n++;
+        card.append(make('strong',name+' · '+m+' · '+zone),make('p',address),audioLink((tel.startsWith('800')?'Numero verde centrale ':'Chiama ')+tel,'tel:'+(tel.startsWith('800')?'':'+39')+tel));
+        if(email){const p=make('p');p.append(audioLink('Scrivi a '+name,'mailto:'+email));card.append(p);}
+        if(i===2)card.append(audioLink('WhatsApp Udisky','https://wa.me/393347474167'));
+        const p=make('p');p.append(audioLink(i===0?'Verifica la procedura ASL':name==='Amplifon'?'Scheda e prenotazione online':'Consulta la scheda del gestore',sources[i]));
+        card.append(p,audioLink('Link diretto · '+zone,'#udito/'+key+'/'+id));list.append(card);
+      }
+      count.textContent=n?'Sedi trovate · '+n:'Nessuna sede documentata con questi filtri. Prova con tutti i Municipi o cancella la ricerca.';
+    }
+    mun.addEventListener('change',draw);q.addEventListener('input',draw);draw();
+    reach([...list.children].find(el=>slug&&el.dataset.udito===slug)||heading);
+  }
+  hearing.addEventListener('click',event=>{
+    if(event.target.closest('a')?.getAttribute('href')===location.hash)openAudio();
+  });
+  window.addEventListener('hashchange',openAudio);
   root.querySelector('#servizi-controls').hidden=false;render();
+  openAudio();
   if(location.hash==='#esplora-servizi')root.querySelector('h2').focus();
 })();

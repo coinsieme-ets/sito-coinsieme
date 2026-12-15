@@ -15,14 +15,14 @@ from tempfile import TemporaryDirectory
 spec = importlib.util.spec_from_file_location('preserve', Path(__file__).with_name('pages-rassegna.py'))
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
-BASE_RUN = 49500981016
-BASE_DEPLOY = 8561926279
-ARTIFACT = 16859274881
-BASE_DIGEST = 'sha256:c87f8b8a84ac9a2d34e0fef9cf796b569d37141b3d5750bea8b612ca4f1a1468'
+BASE_RUN = 49505875473
+BASE_DEPLOY = 8562551108
+ARTIFACT = 16861199454
+BASE_DIGEST = 'sha256:03079d256b5915de793831eea9579eada37842d7f728d96e0153eb0962bbfec2'
 FLOW = '.github/workflows/pages-vi-percorsi.yml'
-TARGET = 'anteprima-sportello/app/socialita.js'
-ORIGINAL = '3c1d4a8d1ba9460bc020632d8cddc1e3fca3ed60e8564cd47827bf8738e4be05'
-expected = {TARGET: 'e839007d1f3c07686897b4a46be388a4d031380289287214f2909aeb7770734f'}
+TARGET = 'anteprima-sportello/app/esplora.js'
+ORIGINAL = '8fffb12db0032081e0d269bc19035606ec23ce474be0273675b5f1c697206376'
+expected = {TARGET: '5461966d01c739a52578d27e403f9f8bf1048cf5227d9b9726984e1ead453e6e'}
 folder = Path(os.environ.get('RUNNER_TEMP', 'scratch/vi-release'))
 folder.mkdir(parents=True, exist_ok=True)
 
@@ -159,6 +159,33 @@ async function check(){
   await new Promise(r=>setTimeout(r,900));
   assert(await evaluate("!!document.querySelector('[data-social-resource=\"albo-58\"][open]')"));
   console.log('Comitati Mura Latine OK');
+  await call('Page.navigate',{url:'about:blank'});
+  await new Promise(r=>setTimeout(r,500));
+  await call('Page.navigate',{url:url.replace('#musei','#udito')});
+  async function waitFor(expr){
+    for(let i=0;i<60;i++){
+      await new Promise(r=>setTimeout(r,200));
+      if(await evaluate(expr))return;
+    }
+    throw Error(expr);
+  }
+  await waitFor("document.querySelector('#udito[open] summary')?.offsetWidth>0");
+  assert(await evaluate("document.querySelector('#servizio-salute').checked"));
+  for(const [key,n] of [['lis',0],['apparecchi',9],['nuance',2]]){
+    await evaluate(`document.querySelector('#udito a[href="#udito/${key}"]').click()`);
+    await waitFor(`document.querySelector('#udito h3:focus') && document.querySelectorAll('[data-udito]').length===${n} && document.documentElement.scrollWidth<=390`);
+    if(!n)assert(await evaluate("!!document.querySelector('#udito a[href*=segnidiintegrazione]')"));
+    else for(const m of ['V','VI','VII']){
+      assert.equal(await evaluate(`(()=>{const e=document.querySelector('#udito select');e.value='${m}';e.dispatchEvent(new Event('change'));return document.querySelectorAll('[data-udito]').length})()`),n===9?3:m==='V'?0:1);
+    }
+    if(n===9)assert(await evaluate("(()=>{const q=document.querySelector('#udito input');q.value='don bosco';q.dispatchEvent(new Event('input'));return document.querySelectorAll('[data-udito]').length===1 && !!document.querySelector('[data-udito=audika]')})()"));
+    console.log('HTTPS 390px Udito',key,n,'OK');
+  }
+  for(const id of ['apparecchi/d5','nuance/romaest','nuance/agricola']){
+    await evaluate(`location.hash='udito/${id}'`);
+    await waitFor(`!!document.querySelector('[data-udito="${id.split('/')[1]}"]:focus')`);
+  }
+  console.log('HTTPS 390px Udito link diretti OK');
 }
 const timer=setTimeout(()=>{browser.kill();process.exit(1)},80000);
 check().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{clearTimeout(timer);browser.kill()});
@@ -233,7 +260,7 @@ def main(mode):
     else:
         raise ValueError(mode)
     (folder / 'vi-verification.json').write_text(json.dumps(diff, ensure_ascii=False, indent=2))
-    print(f"PASS: {len(before)} file di base, 1 modificato (musei), 0 aggiunti, 0 rimossi, {len(before)-1} identici.", flush=True)
+    print(f"PASS: {len(before)} file di base, 1 modificato (udito), 0 aggiunti, 0 rimossi, {len(before)-1} identici.", flush=True)
 
 
 if __name__ == '__main__':
