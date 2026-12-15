@@ -1,4 +1,4 @@
-"""Isolated 14 December shoulder. Only the packed and verified artifact is deployed."""
+"""Isolated 15 December shoulder. Only the packed and verified artifact is deployed."""
 import importlib.util
 import json
 import os
@@ -21,9 +21,30 @@ def read_api(endpoint):
     return token_api(endpoint)
 pages.gh=read_api
 check=pages.require
-base={'deployment':8528922666,'run':49240049951}
-digest='sha256:d9e38d7192d5dc376aecdac89e98cdc1daab3a8e1a14d63685eb60463ee59249'
-article='articoli/feste-in-famiglia-che-cosa-ti-farebbe-piacere-quest-anno/index.html'
+base={'deployment':8565296952,'run':49526296409}
+digest='sha256:d56f034190eb3e9953a07c903b4e5413f8ff2cbaf04222407e1dd4e9f050d577'
+article='articoli/il-rientro-a-casa-dopo-un-grave-incidente/index.html'
+import time
+from urllib.error import HTTPError
+raw_live=pages.live
+def verify_site(manifest):
+    # Keep the original HTTPS and SHA checks. Limit simultaneous requests
+    # and retry only a failed pair instead of re-fetching the entire site.
+    names = sorted(manifest)
+    pages.require(names, 'Manifest vuoto')
+    for start in range(0, len(names), 2):
+        pair = {name: manifest[name] for name in names[start:start+2]}
+        for attempt in range(4):
+            try:
+                raw_live(pair)
+                break
+            except HTTPError as error:
+                if error.code != 503 or attempt == 3:
+                    raise
+                print('HTTP 503, riprovo', error.url.split('?')[0], flush=True)
+                time.sleep(5 * (attempt + 1))
+    print('HTTPS:', len(names), 'file verificati', flush=True)
+pages.live=verify_site
 mode=sys.argv[1]
 folder=Path(os.environ['RUNNER_TEMP'])
 receipt=folder/'rassegna-base.json'
@@ -32,24 +53,24 @@ def fresh():
     check(read_api('commits/main')['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     check(pages.latest()==base,'deploy effettivo cambiato')
 def due():
-    check(datetime.now(timezone.utc)>=datetime(2026,12,14,8,tzinfo=timezone.utc),'prima delle 09 Roma')
+    check(datetime.now(timezone.utc)>=datetime(2026,12,15,8,tzinfo=timezone.utc),'prima delle 09 Roma')
 if mode=='capture':
     fresh()
     pages.main('capture',folder)
     r=json.loads(receipt.read_text())
-    check(r['base']==base and r['artifact']==16729585354 and r['digest']==digest,'base inattesa')
+    check(r['base']==base and r['artifact']==16872056118 and r['digest']==digest,'base inattesa')
 elif mode=='check':
     r=json.loads(receipt.read_text())
     site=folder/'rassegna-base'
     before=r['before']
     after={p.relative_to(site).as_posix():pages.sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}
-    check(set(after)-set(before)=={'assets/copertina-feste-in-famiglia.webp'} and set(before)<=set(after),'inventario inatteso')
-    check({p for p in before if before[p]!=after[p]}=={'index.html',article},'differenze estranee')
-    check(after['assets/copertina-feste-in-famiglia.webp']=='da696ca78a8c61df004d9d267a141300a942d45e9354826d016d43405554689f','WebP diverso')
+    check(set(after)-set(before)=={article,'assets/editoriale/generated/il-rientro-a-casa-dopo-un-grave-incidente.jpg'} and set(before)<=set(after),'inventario inatteso')
+    check({p for p in before if before[p]!=after[p]}=={'index.html','articoli.html'},'differenze estranee')
+    check(after['assets/editoriale/generated/il-rientro-a-casa-dopo-un-grave-incidente.jpg']=='16c485a51e0f4a3039ad4ecedfbf6fddca6d54daffb7c8259da14a346e6ccca6','JPEG diverso')
     manifest.write_text(json.dumps(after,sort_keys=True,separators=(',',':')))
     site.rename(folder/'site')
     fresh()
-    print('Modificati index.html e '+article+', aggiunta copertina WebP, identici '+str(len(before)-2))
+    print('Modificati index.html e articoli.html, aggiunto '+article+', aggiunta copertina JPEG, identici '+str(len(before)-2))
     print('Manifest SHA256 '+pages.sha(manifest.read_bytes()))
 elif mode=='recheck':
     due()
@@ -63,7 +84,7 @@ elif mode=='recheck':
 elif mode=='post':
     expected=json.loads(manifest.read_text())
     pages.live(expected)
-    for url,name in [('/', 'index.html'),('/'+article.removesuffix('index.html'),article),('/articoli/la-salute-vicino-a-casa-dove-andare-a-roma-est/','articoli/la-salute-vicino-a-casa-dove-andare-a-roma-est/index.html')]:
+    for url,name in [('/', 'index.html'),('/articoli.html','articoli.html'),('/'+article.removesuffix('index.html'),article),('/articoli/la-salute-vicino-a-casa-dove-andare-a-roma-est/','articoli/la-salute-vicino-a-casa-dove-andare-a-roma-est/index.html')]:
         with urlopen(Request('https://www.coinsieme.it'+url,headers={'Cache-Control':'no-cache'}),timeout=45) as response:
             check(pages.sha(response.read())==expected[name],'canonico pubblico differente')
     print('HTTPS verificato per tutto il pacchetto pubblico')
