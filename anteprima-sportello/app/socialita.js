@@ -416,14 +416,15 @@
     if(selectedMode){inputs.mode.value=selectedMode;draw();intro.focus({preventScroll:true});intro.scrollIntoView({block:'start',behavior:'auto'});}
   }
   const shortcuts=make('div');shortcuts.className='sp-social-paths';shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Luoghi di Roma Est');
+  const byTitle=(a,b)=>a[1].localeCompare(b[1],'it');
   const shortcutButtons=[];
-  for(const [value,title,text]of [['parchi','Ville e parchi','De Sanctis, Gordiani, Centocelle e Mistica.'],['musei','Musei e monumenti','Musei, monumenti e aree archeologiche nei Municipi IV, V, VI e VII.']]){
+  for(const [value,title,text]of [['parchi','Ville e parchi','De Sanctis, Gordiani, Centocelle e Mistica.'],['musei','Musei e monumenti','Musei, monumenti e aree archeologiche nei Municipi IV, V, VI e VII.']].sort(byTitle)){
     const button=make('button');button.type='button';button.dataset.socialShortcut=value;button.setAttribute('aria-pressed','false');button.append(make('strong',title),make('span',text));button.addEventListener('click',()=>value==='parchi'?selectJourney('parchi'):selectJourney('cultura',value));shortcuts.append(button);shortcutButtons.push(button);
   }
   section.append(shortcuts);
   const paths=make('div');paths.className='sp-social-paths';paths.setAttribute('role','group');paths.setAttribute('aria-label','Percorsi di socialità');
   const pathButtons=[];
-  for(const item of [...journeys.filter(j=>j.id!=='quartiere'),...neighborhoodJourneys,{id:'tutte',name:'Tutte le risorse di questa categoria',text:'Solo le categorie selezionate, in ordine alfabetico.'}]){
+  for(const item of [...journeys.filter(j=>j.id!=='quartiere'),...neighborhoodJourneys,{id:'tutte',name:'Tutte le risorse di questa categoria',text:'Solo le categorie selezionate, in ordine alfabetico.'}].sort((a,b)=>a.name.localeCompare(b.name,'it'))){
     const button=make('button');button.type='button';button.dataset.journey=item.id;button.setAttribute('aria-pressed','false');button.append(make('strong',item.name),make('span',item.text));
     button.addEventListener('click',()=>{selectJourney(item.id);if(item.id==='quartiere'){intro.focus();intro.scrollIntoView();}});paths.append(button);pathButtons.push(button);
   }
@@ -435,7 +436,7 @@
     if(options)for(const [value,text] of options){const opt=make('option',text);opt.value=value;input.append(opt);}else input.type='search';
     wrap.append(input);controls.append(wrap);inputs[key]=input;input.addEventListener(options?'change':'input',()=>{limit=12;draw();});return input;
   }
-  control('group','Ambito',[['','Tutti gli ambiti'],...Object.entries(groups)]);
+  control('group','Ambito',[['','Tutti gli ambiti'],...Object.entries(groups).sort(byTitle)]);
   const mode=control('mode','Tipo di opportunità',[['','Tutte le modalità']]);
   const pastLabel=make('label'),past=make('input');past.type='checkbox';pastLabel.append(past,document.createTextNode('Mostra anche le partenze trascorse o già iniziate'));controls.append(pastLabel);past.addEventListener('change',()=>{limit=12;draw();});
   control('municipio','Municipio · sede o attività documentate',[['','Tutti i territori censiti'],...['V','IV','VI','VII'].map(m=>[m,'Municipio '+m])]);
@@ -469,7 +470,7 @@
     }
     const modeOptions=journey==='giochi'?[['','Tutti i giochi'],['presenza','Circoli e giochi da tavolo'],['ludoteche','Ludoteche per bambini'],['online','Giochi di carte online']]:journey==='turismo'?[['','Tutto il turismo'],['gite','Gite di un giorno da Roma'],['soggiorni','Viaggi e soggiorni di gruppo da Roma'],['senza-barriere','Turismo senza barriere']]:journey==='cultura'?[['','Tutte le attività e i luoghi'],['ballo','Ballo e danza'],['palestre','Palestre e attività motorie'],['musei','Musei e monumenti di Roma Est'],['parchi','Ville e parchi di Roma Est'],['ristoro','Ristoro e agricoltura sociale'],['altre','Altre attività culturali e sportive']]:[['','Tutte le modalità'],['territorio','Attività sul territorio'],['app','App e piattaforme per amicizie'],['social','Gruppi social locali']];
     const categoryModes=journey==='sport'?[['','Tutte le attività sportive'],['palestre','Palestre e attività motorie'],['organizzato','Altre attività sportive organizzate'],['libero','Sport libero nei parchi']]:journey==='cultura'?[['','Tutta la cultura'],['musei','Musei e monumenti']]:modeOptions;
-    const signature=['turismo','cultura','giochi','sport'].includes(journey)?journey:'amicizie';if(mode.dataset.options!==signature){mode.replaceChildren();for(const [value,label]of categoryModes){const option=make('option',label);option.value=value;mode.append(option);}mode.dataset.options=signature;}
+    const signature=['turismo','cultura','giochi','sport'].includes(journey)?journey:'amicizie';if(mode.dataset.options!==signature){mode.replaceChildren();for(const [value,label]of [categoryModes[0],...categoryModes.slice(1).sort(byTitle)]){const option=make('option',label);option.value=value;mode.append(option);}mode.dataset.options=signature;}
     mode.parentElement.hidden=!['amicizie','turismo','cultura','giochi','sport'].includes(journey);
     pastLabel.hidden=journey!=='turismo';
     if(journey==='sport'){

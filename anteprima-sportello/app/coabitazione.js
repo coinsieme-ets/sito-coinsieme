@@ -34,7 +34,7 @@
         for(const s of r.sources)source(card,r.siteAccess==='non_confermato'?{...s,label:s.label+' · Riferimento documentale, raggiungibilità da verificare'}:s);list.append(card);
       }
     }
-    for(const [id,label] of [['host','Ho una parte della casa da condividere'],['seeker','Cerco una coabitazione solidale']]){
+    for(const [id,label] of [['host','Ho una parte della casa da condividere'],['seeker','Cerco una coabitazione solidale']].sort((a,b)=>a[1].localeCompare(b[1],'it'))){
       const button=make('button',label);button.type='button';button.dataset.coabPath=id;button.setAttribute('aria-controls',panel.id);button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>{state.path=id;panel.hidden=false;title.textContent=label;for(const b of buttons)b.setAttribute('aria-pressed',String(b===button));render();title.focus({preventScroll:true});title.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});choices.append(button);buttons.push(button);
     }
     const experiences=make('details');experiences.append(make('summary','Esperienze documentate e testimonianze: come leggerle'),make('p','Nessuna raccolta indipendente di recensioni è stata verificata in questa ricognizione. Non pubblichiamo punteggi, classifiche o giudizi sui singoli partecipanti.'));

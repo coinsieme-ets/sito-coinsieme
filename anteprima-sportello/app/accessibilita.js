@@ -31,7 +31,7 @@
     fieldset.append(make('legend','Accessibilità e barriere: scegli un ambito'));
     const options=make('div');options.className='sp-accessibility-options';fieldset.append(options);
     const totals=counts([...catalog.resources,...(catalog.sharedResources||[])]);
-    for(const group of [{id:'tutte',name:'Tutti gli ambiti',description:'Mostra le risorse documentate, una sola volta.'},...groups]){
+    for(const group of [{id:'tutte',name:'Tutti gli ambiti',description:'Mostra le risorse documentate, una sola volta.'},...[...groups].sort((a,b)=>a.name.localeCompare(b.name,'it'))]){
       const label=make('label'),input=make('input');input.type='radio';input.name='accessibilita-ambito';input.value=group.id;input.id='accessibilita-ambito-'+group.id;input.checked=group.id==='tutte';
       const text=make('span');text.append(make('strong',group.name),make('span',group.description));
       if(group.id!=='tutte')text.append(make('small',totals[group.id]+(totals[group.id]===1?' scheda documentata':' schede documentate')));

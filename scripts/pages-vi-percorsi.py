@@ -15,33 +15,21 @@ from tempfile import TemporaryDirectory
 spec = importlib.util.spec_from_file_location('preserve', Path(__file__).with_name('pages-rassegna.py'))
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
-BASE_RUN = 49516942125
-BASE_DEPLOY = 8564023246
-ARTIFACT = 16866998871
-BASE_DIGEST = 'sha256:29ecde739c112da55a34cdeaa6709cd4bd1e96bab235b11ac1e2ec05c30ec954'
+BASE_RUN = 49523238430
+BASE_DEPLOY = 8564861462
+ARTIFACT = 16869178256
+BASE_DIGEST = 'sha256:4f151528ff5f394dcd01135cd86ac47706b1c93ccc09fabd766617876e1b7837'
 FLOW = '.github/workflows/pages-vi-percorsi.yml'
-ORIGINAL = {'anteprima-sportello/app/coabitazione.js': '2aa42014bb9a1a70f473fa9b78a12ca43f733bee9729e00e4c717102e9929a33',
- 'anteprima-sportello/app/continuita.js': '8a76bca5c94068706d0305365bcde150b6d6c76e93a8acfa1de54dd4fb3bf153',
- 'anteprima-sportello/app/diagnostica.js': 'd48222ed166792c81472a8c1d9a7d46f1b9204ebf55a07f5bd78c4767e0ebd1d',
- 'anteprima-sportello/app/esplora.js': '5461966d01c739a52578d27e403f9f8bf1048cf5227d9b9726984e1ead453e6e',
- 'anteprima-sportello/app/farmacie.js': '7b23719208404ad1e1e430957ef42488de8a7554c1af4409206c2296dc4d1da9',
- 'anteprima-sportello/app/fisioterapia.js': '0d20c2bd7fe5d2afdbe21e89ee9d3c82ad283fffd46d0fbcbeff69fa18112436',
- 'anteprima-sportello/app/medici.js': 'ef5e3150ba598c3fa88091a7173842b0786452f061d7978b7e3e917363ecd520',
- 'anteprima-sportello/app/orientamento.js': '010d4f25836a35aed94946b71c67392f651241744e1f9ebb814560a0d2eaed84',
- 'anteprima-sportello/app/residenziali.js': '4cd1297d61b29ee504ff05a9d21c4eec7f75a0cc8964367e1386bf51df71628d',
- 'anteprima-sportello/app/socialita.js': 'e839007d1f3c07686897b4a46be388a4d031380289287214f2909aeb7770734f',
- 'anteprima-sportello/app/televisite.js': '6d3e9a722db1f6e6655542e5ea2587ec8a75b39811d35803ee2a67b071775bcb'}
-expected = {'anteprima-sportello/app/coabitazione.js': '0729e2869d0eccaf1823dc2b3199a0092bc2fb37f1940749b2b99cd5ecb6c4ab',
- 'anteprima-sportello/app/continuita.js': 'a31c043ebb55b4c40242692784506c61cd5206ffd5dbafcc1cf184171dc2d0f6',
- 'anteprima-sportello/app/diagnostica.js': 'c417468be64b492ec04ad89e3a3f8140e9b6be909a348c58bbb03494c8705580',
+ORIGINAL = {'anteprima-sportello/app/accessibilita.js': 'b71656306c938faf1b31bf25e4cf90f0a0eee2145819093eec0c7a890eb97ace',
+ 'anteprima-sportello/app/coabitazione.js': '0729e2869d0eccaf1823dc2b3199a0092bc2fb37f1940749b2b99cd5ecb6c4ab',
  'anteprima-sportello/app/esplora.js': '6961c4e8ba9078ced2a60131b17620a81b135f46de6785f322a5655990cccbf9',
- 'anteprima-sportello/app/farmacie.js': '9af28420a703412969b3a2cbb5a219df5a076141c17a7fac397b127188ffc894',
  'anteprima-sportello/app/fisioterapia.js': '3c8e863985d469d960dd8ca15ac21b544a9b3946da93827214f890ac98aba5d8',
- 'anteprima-sportello/app/medici.js': 'e6c0b77df4bee58d631aad07e96533d6c20c5b9fe059f5404fa273a91fc980ed',
- 'anteprima-sportello/app/orientamento.js': 'f5328b81b1c966047c50ec8ebcc59bdd88cdeb293ea60c153b46815d7a8662cb',
- 'anteprima-sportello/app/residenziali.js': '56c29511fd8c67be3ac57a6ac47975403fea54e7a9906805f4e27a9b060f7bcb',
- 'anteprima-sportello/app/socialita.js': 'd8fca83e8a56641595b20445b199d5d5421ee2b3f06a818ade2498e42697c051',
- 'anteprima-sportello/app/televisite.js': '74a0fa645c6319370179378a439d962e3fd9e7b3670a237b49ec0b3d42fcbbd6'}
+ 'anteprima-sportello/app/socialita.js': 'd8fca83e8a56641595b20445b199d5d5421ee2b3f06a818ade2498e42697c051'}
+expected = {'anteprima-sportello/app/accessibilita.js': 'ad91408b37ad59de059e4aef60eef6cd9d03324d08b27a69576e32c3066ef9fb',
+ 'anteprima-sportello/app/coabitazione.js': '3d7d26bacbc26db3d38656ec28de58ed6f05757ce3f18af6d172d0924354691b',
+ 'anteprima-sportello/app/esplora.js': '781f0f8cba69b2a237a8d62b3f024617e4094fde48e79b4df521360b58c3cdd0',
+ 'anteprima-sportello/app/fisioterapia.js': '37f49f13bea8aa20c4fcf9c69536b231e42343bf6306684aae4115428c180777',
+ 'anteprima-sportello/app/socialita.js': '8fa830dc9500dff561135ad137e94941b958d11b1d527bce3161d62afb59104f'}
 folder = Path(os.environ.get('RUNNER_TEMP', 'scratch/vi-release'))
 folder.mkdir(parents=True, exist_ok=True)
 
@@ -213,6 +201,26 @@ async function check(){
     return Array.from(group.querySelectorAll('[data-resource-id]')).filter(e=>e.offsetWidth).map(e=>e.dataset.resourceId);
   })()`),['territorio-tor-vergata','territorio-fabia-mater','territorio-guarnieri','territorio-casilino','territorio-vannini']);
   console.log('HTTPS 390px Salute: ospedali, ordine misto OK');
+  assert(await evaluate(`(()=>{
+    const cards=Array.from(document.querySelectorAll('#servizi-scelte label'));
+    const names=cards.map(e=>e.querySelector('strong').textContent);
+    const ordered=a=>a.every((s,i)=>!i||a[i-1].localeCompare(s,'it')<=0);
+    const rows=Array.from(document.querySelectorAll('#servizi-risultati>.sp-health-section,#udito'));
+    const titles=rows.map(e=>e.firstElementChild.textContent);
+    return cards.length===9 && ordered(names) && cards.every((e,i)=>e.offsetWidth&&(!i||cards[i-1].getBoundingClientRect().top<e.getBoundingClientRect().top))
+      && titles.length===7 && ordered(titles) && titles[5]==='Udito e sordità'
+      && rows.every(e=>e.offsetWidth&&ordered(Array.from(e.querySelectorAll(':scope>details>summary'),s=>s.firstChild.textContent)))
+      && document.querySelector('#servizi-risultati').firstElementChild.classList.contains('sp-health-notice')
+      && document.documentElement.scrollWidth<=390;
+  })()`));
+  console.log('HTTPS 390px griglia 9 e Salute A-Z, urgenze prima OK');
+  assert(await evaluate(`(()=>{
+    const card=document.getElementById('risorsa-territorio-tor-vergata');
+    card.querySelector('summary').click();
+    card.scrollIntoView({behavior:'instant'});
+    return card.open && card.offsetHeight>0 && card.getBoundingClientRect().top<innerHeight;
+  })()`));
+  console.log('HTTPS 390px apertura risultato Tor Vergata OK');
   assert.deepEqual(await evaluate(`(()=>{
     document.getElementById('servizi-azzera').click();
     document.getElementById('servizio-digitale').click();
@@ -293,7 +301,7 @@ def main(mode):
     else:
         raise ValueError(mode)
     (folder / 'vi-verification.json').write_text(json.dumps(diff, ensure_ascii=False, indent=2))
-    print(f"PASS: {len(before)} file di base, {len(expected)} modificati (ordine Sportello), 0 aggiunti, 0 rimossi, {len(before)-len(expected)} identici.", flush=True)
+    print(f"PASS: {len(before)} file di base, {len(expected)} modificati (categorie A-Z), 0 aggiunti, 0 rimossi, {len(before)-len(expected)} identici.", flush=True)
 
 
 if __name__ == '__main__':

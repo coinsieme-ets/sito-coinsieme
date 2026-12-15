@@ -7,13 +7,17 @@
   const make=(tag,text,className)=>{const el=document.createElement(tag);if(text)el.textContent=text;if(className)el.className=className;return el;};
   // Simple line icons supplement the visible labels; they carry no information alone.
   const paths={house:'M3 10 12 3l9 7M5 9v12h14V9M9 21v-8h6v8',people:'M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21v-3a6 6 0 0 1 12 0v3M17 4a4 4 0 0 1 0 8M18 15a5 5 0 0 1 4 5',heart:'M20 5c-3-3-6 0-8 2-2-2-5-5-8-2-5 5 3 11 8 15 5-4 13-10 8-15',chat:'M3 3h18v14H9l-6 4V3M7 8h10M7 12h7',bag:'M4 7h16v14H4V7M8 7V5a4 4 0 0 1 8 0v2',phone:'M6 2h12v20H6V2M10 18h4',route:'M5 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6M5 8v6h14v2',building:'M2 8 12 2l10 6H2M4 21h16M6 10v8M12 10v8M18 10v8'};
-  for(const area of catalog.areas){
+  const az=new Intl.Collator('it',{sensitivity:'base',numeric:true}).compare;
+  const menu=[...catalog.areas].sort((a,b)=>az(a.title,b.title));
+  for(const area of menu){
     const label=make('label',null,'sp-service-choice'),input=make('input');input.type='checkbox';input.value=area.id;input.id='servizio-'+area.id;
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',area.icon==='health'?'M9 3h6v6h6v6h-6v6H9v-6H3V9h6V3':paths[area.icon]);svg.append(path);
     const copy=make('span');copy.append(make('strong',area.title),make('span',area.id==='abitare'&&window.SportelloCoabitazione?'Cohousing e coabitazione solidale.':area.text));label.append(input,svg,copy);choices.append(label);
   }
-  function selected(){return [...choices.querySelectorAll('input:checked')].map(input=>input.value);}
+  function selected(){// L’ordine di attribuzione delle schede condivise resta quello del catalogo.
+    const active=new Set([...choices.querySelectorAll('input:checked')].map(input=>input.value));
+    return catalog.areas.filter(a=>active.has(a.id)).map(a=>a.id);}
   const homeControls=make('fieldset',null,'sp-home-filters');
   homeControls.append(make('legend','Assistenza a domicilio: affina la ricerca'));
   function selectControl(id,label,items){
@@ -43,7 +47,7 @@
     root.querySelector('.sp-results-shortcut').hidden=!ids.length;
     const hasSocialRepertoire=ids.some(id=>['socialita','vicinato'].includes(id))&&window.SportelloSocialita?.available;
     root.querySelector('#servizi-vai-risultati').textContent=hasSocialRepertoire?'Vedi le opportunità': 'Vedi le opportunità ('+resources.length+')';
-    root.querySelector('#servizi-riepilogo').textContent=ids.length?catalog.areas.filter(a=>ids.includes(a.id)).map(a=>a.title).join(' · '):'Nessun interesse selezionato';
+    root.querySelector('#servizi-riepilogo').textContent=ids.length?menu.filter(a=>ids.includes(a.id)).map(a=>a.title).join(' · '):'Nessun interesse selezionato';
     const verified=resources.filter(catalog.isVerifiedResource).length;
     const orientative=resources.length-verified;
     status.textContent=ids.length?ids.length+(ids.length===1?' interesse selezionato. ':' interessi selezionati. ')+resources.length+(resources.length===1?' scheda: ':' schede: ')+verified+(verified===1?' risorsa con presenza documentata; ':' risorse con presenza documentata; ')+orientative+(orientative===1?' informazione orientativa.':' informazioni orientative.'):'Scegli liberamente uno o più interessi. Non occorre raccontare la tua situazione.';
@@ -51,9 +55,14 @@
     if(ids.length&&!resources.length&&!hasSocialRepertoire)results.append(make('p','Nessuna risorsa documentata per questi filtri. La mancata inclusione non prova assenza del servizio: copertura o municipio possono richiedere conferma.'));
     const destinations=new Map(),healthTargets=new Map();
     if(ids.includes('salute'))results.append(make('p','Emergenze sanitarie: 112. Per cure non urgenti e orientamento sanitario: 116117. ReCUP serve a prenotare visite ed esami, non a gestire emergenze.','sp-health-notice'));
-    if(ids.includes("salute"))results.append(hearing);
     const groups=engine.organizeServiceGroups(engine.groupServiceResources(resources,ids,catalog));
+    // Le sezioni sono unità indivisibili. Udito è una voce autonoma.
+    const title=g=>g.healthSection?.title||g.label;
+    const hearingGroup={label:hearingTitle.textContent,resources:[]};
+    if(ids.includes('salute'))groups.push(hearingGroup);
+    groups.sort((a,b)=>az(title(a),title(b))||az(a.label,b.label));
     for(const group of groups){
+      if(group===hearingGroup){results.append(hearing);continue;}
       let target=results;
       if(group.healthSection){
         const info=group.healthSection;
@@ -143,6 +152,14 @@
       if(window.SportelloResidenziali)window.SportelloResidenziali.decorate(resource,details);
       target.append(details);
     }
+    // Ordina soltanto i tipi di servizio. Conserva la prima opzione e la scelta.
+    for(const id of ['domicilio-tipo','mobilita-tipo','consegne-tipo','consegne-canale','farmacie-mode','diagnostica-tipo','residenziali-tipo','residenziali-accesso','coabitazione-tipo','medici-type','continuita-profile']){
+      const select=root.querySelector('#'+id);
+      if(!select||select.dataset.az)continue;
+      const value=select.value;
+      select.append(...Array.from(select.options).slice(1).sort((a,b)=>az(a.text,b.text)));
+      select.value=value;select.dataset.az='1';
+    }
     const physioCaption=window.SportelloFisioterapia?.selectionCaption(resources);
     if(physioCaption){status.textContent=physioCaption;root.querySelector('#servizi-vai-risultati').textContent='Vedi i percorsi di fisioterapia';}
     const coabCaption=window.SportelloCoabitazione?.selectionCaption(resources);
@@ -193,7 +210,7 @@
     const a=make('a',label);a.href=url;return a;
   }
   const panel=make('div');
-  for(const [key,title] of Object.entries(pathsAudio)){
+  for(const [key,title] of Object.entries(pathsAudio).sort((a,b)=>az(a[1],b[1]))){
     const p=make('p');p.append(audioLink(title,'#udito/'+key));hearing.append(p);
   }
   hearing.append(panel);

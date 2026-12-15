@@ -111,7 +111,7 @@
       if(id==='pubblico')publicPath();else if(id==='privato')privatePath();else helpPath();
       if(focus){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
     }
-    for(const path of data.paths){const button=make('button');button.append(make('strong',path.label),make('span',path.description));button.type='button';button.dataset.path=path.id;button.setAttribute('aria-controls',content.id);button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>choose(path.id));buttons.push(button);choices.append(button);}
+    for(const path of [...data.paths].sort((a,b)=>a.label.localeCompare(b.label,'it'))){const button=make('button');button.append(make('strong',path.label),make('span',path.description));button.type='button';button.dataset.path=path.id;button.setAttribute('aria-controls',content.id);button.setAttribute('aria-pressed','false');button.addEventListener('click',()=>choose(path.id));buttons.push(button);choices.append(button);}
     const explanation=make('details');explanation.append(make('summary','Che cosa può comprendere la fisioterapia a domicilio'),make('p',data.fullDescription));sources(explanation,[data.sources.albo,data.sources.roma2]);
     section.append(explanation,make('p','Ausili e domotica possono sostenere l’autonomia, ma non sostituiscono la riabilitazione sanitaria.'),link('Esplora le soluzioni informative della Casa che si prende cura','/casa-che-si-prende-cura/'));
     const query=document.getElementById('domicilio-nome').value.trim().toLocaleLowerCase('it');
