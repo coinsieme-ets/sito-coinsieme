@@ -39,6 +39,8 @@
     return {...r,fields:[...r.fields,...sport.fields],outdoorSport:true,details:[...r.details,...sport.details,'Attrezzature esistenti e funzionanti secondo la testimonianza diretta del Presidente della Fondazione, ricevuta l’11 novembre 2026. Questa conferma è distinta dalla verifica delle fonti comunali e non attesta apertura o disponibilità in tempo reale.','Accessibilità delle singole postazioni, eventuali limitazioni, regole d’uso e disponibilità di palloni, racchette e palline restano da verificare. Non sono garantiti assistenza o accompagnamento.'],sources:[...(r.sources||[{url:r.website,label:r.name+' · fonte ufficiale',checkedAt:checked}]),...sport.sources]};
   }
   const heritage = [
+    ["catacombe-marcellino-pietro","V","Tor Pignattara","Catacombe dei Santi Marcellino e Pietro","Area archeologica sotterranea","Via Casilina 641","Visita guidata con prenotazione obbligatoria. Il portale è lo stesso del Mausoleo di Sant’Elena. Per il solo museo del Mausoleo non occorre prenotare. Prima di scendere nelle Catacombe chiedi al gestore se il percorso è adatto alle tue esigenze di mobilità. L’accessibilità indicata per l’Antiquarium riguarda il museo.","https://www.santimarcellinoepietro.it/prenota/"],
+    ["villa-gordiani","V","Villa Gordiani","Area archeologica di Villa Gordiani","Resti visibili dall’esterno","Parco di Villa dei Gordiani, via Prenestina / via Rovigno d’Istria","Il parco è aperto al pubblico. Dal parco puoi vedere i resti del mausoleo e della basilica paleocristiana. I monumenti sono recintati e non accessibili. Per raggiungerli usa i riferimenti del parco.","https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF75702"],
     ["apr","VI","Tor Vergata","Museo APR – Archeologia per Roma","Museo","Villa Gentile, via Columbia","Museo didattico e interattivo. L’Ateneo indica ingresso gratuito. Chiama per confermare il giorno di apertura e l’accesso a Villa Gentile.","https://web.uniroma2.it/it/percorso/campus/sezione/museo_apr_archeologia_per_roma-95593","062024732"],
     ["gabii","VI","Osa","Parco archeologico di Gabii","Area archeologica","Via Prenestina Nuova, km 19,300","Ordinariamente chiuso. Gruppi organizzati e scuole possono chiedere una prenotazione. Per una visita individuale attendi una nuova apertura straordinaria pubblicata dal gestore.","https://cultura.gov.it/luogo/musei-e-parchi-archeologici-di-praeneste-e-gabii-area-archeologica-di-gabii","","mupa-prae-gabi.prenotazionigabii@cultura.gov.it"],
     ["lunghezza","VI","Lunghezza","Castello di Lunghezza","Monumento","Via della Tenuta del Cavaliere 230","Visita ordinaria degli interni non confermata. Chiedi alla segreteria se è possibile visitare il castello nella data desiderata.","https://www.castellodilunghezza.it/contatti-e-info/","062262880","segreteria@castellodilunghezza.it"],
@@ -56,6 +58,16 @@
     operationalAddress:address+', Roma', phone,email,website:url,fields:['Patrimonio culturale'],
     sources:[{label:'Fonte ufficiale',url,checkedAt:'2026-12-15'}]
   }));
+  heritage[0].links=[
+    {label:'Scheda del Mausoleo di Sant’Elena',url:'#musei/sant-elena'},
+    {label:'Informazioni del gestore sulla visita',url:'https://www.santimarcellinoepietro.it/info-biglietti/'},
+    {label:'Pontificia Commissione di Archeologia Sacra',url:'https://www.catacombeditalia.va/content/archeologiasacra/it/visita-catacombe/per-regione/roma/catacomba-dei-ss-marcellino-e-pietro.html'}
+  ];
+  heritage[0].sources[0].label='Prenota la visita con il gestore';
+  heritage[1].links=[
+    {label:'Apri Villa dei Gordiani in Ville e parchi',url:'#parchi/villa-gordiani'},
+    {label:'Mausoleo e basilica su Turismo Roma',url:'https://www.turismoroma.it/it/luoghi/mausoleo-dei-gordiani-e-basilica-paleocristiana'}
+  ];
   const additions=[
     {id:'social-cidp-italia',name:'CIDP Italia APS',description:'Associazione italiana dei pazienti di neuropatie disimmuni: risorsa nazionale di tutela, informazione e sostegno delle persone con patologie neurologiche e disabilità e delle loro famiglie.',website:'https://www.cidp.it/',email:'info@cidp.it',phone:null,operationalAddress:null,fields:['Tutela dei diritti','Informazione sulle neuropatie disimmuni','Sostegno alle persone e alle famiglie','Sensibilizzazione e formazione','Promozione della ricerca'],groups:['enti'],journey:'solidarieta',legalStatus:'Associazione di promozione sociale, secondo il sito ufficiale',territoryBasis:'Ambito nazionale. Nessuna sede o copertura operativa specifica a Roma Est verificata.',details:['In attesa di conferma dati. Informazioni riscontrate su fonti pubbliche il 24 novembre 2026, non ancora confermate direttamente dall’associazione a COINSIEME.','Riferimento per persone interessate da CIDP e altre neuropatie disimmuni. Non è un centro clinico né un servizio sanitario prenotabile nello Sportello. Modalità di sostegno, orientamento e disponibilità vanno concordate direttamente.','Il Portale nazionale delle Malattie Rare riporta il telefono 389 1475719 e WhatsApp 380 8639556, ma la scheda risulta aggiornata al 9 aprile 2020: recapiti da riconfermare, non presentati come operativi verificati.','Non sono documentati orari, tariffe, sede aperta al pubblico o condizioni di accessibilità. L’eventuale collaborazione con COINSIEME è soltanto un’opportunità da approfondire, non un accordo concluso.'],links:[{url:'https://www.cidp.it/contattaci/',label:'Modulo ufficiale di contatto CIDP Italia'},{url:'https://www.ansa.it/lazio/notizie/2026/11/23/a-tor-bella-monaca-un-campo-di-calcio-restituito-al-quartiere_389ca2fd-00d9-4c18-9346-8440509c40d3.html',label:'Fai Luce sulla CIDP a Tor Bella Monaca · notizia ANSA del 23 novembre 2026'}],sources:[{url:'https://www.cidp.it/',label:'CIDP Italia APS · sito ufficiale',checkedAt:'2026-11-24'},{url:'https://www.malattierare.gov.it/associazioni/dettaglio/380',label:'Portale nazionale Malattie Rare · scheda storica con denominazione Onlus e recapiti da riconfermare',checkedAt:'2026-11-24'}]},
     {id:'social-scuola-popolare-scacchi',name:'Scuola Popolare di Scacchi',description:'Corsi di scacchi per bambini, ragazzi e adulti, gioco libero, tornei e iniziative didattiche. Il circolo promuove l’incontro e la socializzazione attraverso il gioco, con percorsi per principianti e persone già esperte.',website:'https://www.scuolapopolarediscacchi.it/',email:'info@scuolapopolarediscacchi.it',phone:null,operationalAddress:'Viale Irpinia 34, 00177 Roma',fields:['Scacchi','Attività culturali e artistiche','Educazione, istruzione, formazione'],groups:['enti'],journey:'giochi',mode:'presenza',legalStatus:'ASD Scuola Popolare di Scacchi, secondo il sito ufficiale',territoryBasis:'Sede del circolo documentata in Viale Irpinia 34, Roma. La sede non attesta accessibilità o disponibilità dei corsi.',details:['Sede, email e attività sono ricavate dal sito ufficiale consultato il 13 novembre 2026, non da una conferma diretta del circolo a COINSIEME.','Il sito riserva l’iscrizione ai corsi ai soci con tessera ordinaria o junior e consiglia un confronto con un docente per scegliere il percorso. Sono previste quote per tessera e corsi: chiedere importi e condizioni aggiornati, senza presumere gratuità.','Le pagine consultate riportano orari settimanali e programmi non uniformi: la pagina intitolata Ripresa attività 2026-2027 conserva nel testo riferimenti al 2025-2026. Calendario corrente, posti e modalità di gioco libero vanno riconfermati al circolo. Accessibilità di ingresso, spazi e servizi igienici non verificata.'],links:[{url:'https://www.scuolapopolarediscacchi.it/iscrizione-corsi/',label:'Modalità di iscrizione ai corsi sul sito del circolo'}],sources:[{url:'https://www.scuolapopolarediscacchi.it/contatti/',label:'Scuola Popolare di Scacchi · sede e recapiti',checkedAt:'2026-11-13'},{url:'https://www.scuolapopolarediscacchi.it/didattica/',label:'Scuola Popolare di Scacchi · corsi e attività',checkedAt:'2026-11-13'},{url:'https://www.scuolapopolarediscacchi.it/iscrizione-corsi/',label:'Scuola Popolare di Scacchi · tessera e quote previste per i corsi',checkedAt:'2026-11-13'},{url:'https://www.scuolapopolarediscacchi.it/ripresa-attivita-2025-2026/',label:'Scuola Popolare di Scacchi · programma con riferimenti di stagione discordanti',checkedAt:'2026-11-13'}]},
@@ -360,6 +372,8 @@
       map.set(id,{...r,civic:true,neighborhood:zone,aliases:id==='cdq-cinecitta-est'?'Cinest':'',groups:[...new Set([...r.groups,'comitati'])],sources:[source,...r.sources]});
       if(!existing)map.get(id).municipalities=[m];
     }
+    const elena=map.get('social-mausoleo-elena');
+    if(elena)map.set(elena.id,{...elena,municipalities:['V'],neighborhood:'Tor Pignattara'});
     return [...map.values()];
   }
   function inJourney(r,id,mode=''){
@@ -515,7 +529,7 @@
       if(r.email)link((r.email.includes('@pec.')?'PEC: ':'Email pubblicata: ')+r.email,'mailto:'+r.email);
       if(r.website&&!r.id.startsWith('patrimonio-'))link(r.journey?'Apri il riferimento ufficiale':'Sito indicato nella fonte · apertura da verificare',r.website);
       for(const item of r.links||[])link(item.label,item.url);
-      if(['ballo','palestre','musei','parchi','ristoro','presenza','ludoteche'].includes(r.mode)&&r.operationalAddress&&r.id!=='patrimonio-corcolle')link('Cerca il luogo sulla mappa','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.operationalAddress));
+      if(['ballo','palestre','musei','parchi','ristoro','presenza','ludoteche'].includes(r.mode)&&r.operationalAddress&&!['patrimonio-corcolle','patrimonio-villa-gordiani'].includes(r.id))link('Cerca il luogo sulla mappa','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(r.operationalAddress));
       for(const source of r.sources)link(source.label+' · consultata '+source.checkedAt,source.url);
       if(r.editorialSource)details.append(make('p',r.editorialSource));
       list.append(details);
@@ -534,14 +548,17 @@
     draw();
     function openDirectory(){
       const museum=/^#musei(?:\/([a-z0-9-]+))?$/.exec(location.hash);
-      if(museum){
+      const park=location.hash==='#parchi/villa-gordiani';
+      if(museum||park){
         const box=document.getElementById('servizio-socialita');
         if(!box)return;
         if(!box.checked)box.click();
         for(const input of Object.values(inputs))input.value='';
-        selectJourney('cultura','musei');
+        if(park)selectJourney('parchi');
+        else selectJourney('cultura','musei');
         limit=records.length;draw();
-        const card=museum[1]&&list.querySelector('[data-social-resource="patrimonio-'+museum[1]+'"]');
+        const id=park?'social-villa-gordiani':museum[1]==='sant-elena'?'social-mausoleo-elena':museum[1]&&'patrimonio-'+museum[1];
+        const card=id&&list.querySelector('[data-social-resource="'+id+'"]');
         if(card)card.open=true;
         const target=card?card.querySelector('summary'):intro;
         target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return;

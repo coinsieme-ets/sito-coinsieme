@@ -15,14 +15,14 @@ from tempfile import TemporaryDirectory
 spec = importlib.util.spec_from_file_location('preserve', Path(__file__).with_name('pages-rassegna.py'))
 p = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(p)
-BASE_RUN = 49496916226
-BASE_DEPLOY = 8561365142
-ARTIFACT = 16857059427
-BASE_DIGEST = 'sha256:e6c07257d53af7218041b631d830b39d666c533e36685fa5785187f5c1ab3a59'
+BASE_RUN = 49500981016
+BASE_DEPLOY = 8561926279
+ARTIFACT = 16859274881
+BASE_DIGEST = 'sha256:c87f8b8a84ac9a2d34e0fef9cf796b569d37141b3d5750bea8b612ca4f1a1468'
 FLOW = '.github/workflows/pages-vi-percorsi.yml'
 TARGET = 'anteprima-sportello/app/socialita.js'
-ORIGINAL = '78f0c03459670d669eb68913ed73a3433c7bebddb505dfa47908a01f365647c2'
-expected = {TARGET: '3c1d4a8d1ba9460bc020632d8cddc1e3fca3ed60e8564cd47827bf8738e4be05'}
+ORIGINAL = '3c1d4a8d1ba9460bc020632d8cddc1e3fca3ed60e8564cd47827bf8738e4be05'
+expected = {TARGET: 'e839007d1f3c07686897b4a46be388a4d031380289287214f2909aeb7770734f'}
 folder = Path(os.environ.get('RUNNER_TEMP', 'scratch/vi-release'))
 folder.mkdir(parents=True, exist_ok=True)
 
@@ -135,11 +135,19 @@ async function check(){
   await call('Page.navigate',{url});
   for(let i=0;i<80;i++){
     await new Promise(r=>setTimeout(r,500));
-    if(await evaluate("document.readyState==='complete' && document.querySelectorAll('[data-social-resource]').length===13"))break;
+    if(await evaluate("document.readyState==='complete' && document.querySelectorAll('[data-social-resource]').length===15"))break;
   }
   assert.equal(await evaluate('location.href'),url);
-  assert.equal(await evaluate("document.querySelectorAll('[data-social-resource]').length"),13);
+  assert.equal(await evaluate("document.querySelectorAll('[data-social-resource]').length"),15);
   assert.equal(await evaluate('innerWidth'),390);
+  assert.deepEqual(await evaluate(`(()=>{const e=document.getElementById('socialita-municipio');e.value='V';e.dispatchEvent(new Event('change'));return Array.from(document.querySelectorAll('[data-social-resource]'),r=>r.dataset.socialResource).sort()})()`),['patrimonio-catacombe-marcellino-pietro','patrimonio-villa-gordiani','social-mausoleo-elena']);
+  console.log('Municipio V: 3 schede, incluso Mausoleo OK');
+  for(const slug of ['catacombe-marcellino-pietro','villa-gordiani']){
+    await call('Page.navigate',{url:url+'/'+slug});
+    await new Promise(r=>setTimeout(r,1500));
+    assert(await evaluate(`(()=>{const e=document.querySelector('[data-social-resource="patrimonio-${slug}"][open] summary');if(!e)return false;const r=e.getBoundingClientRect();return r.top<innerHeight && r.bottom>0 && document.documentElement.scrollWidth<=390})()`));
+    console.log('HTTPS 390px link diretto',slug,'OK');
+  }
   for(const [m,n,z,id] of [['VI',4,'Osa','gabii'],['VII',7,'Quadraro','monte-del-grano']]){
     const select=(key,value)=>evaluate(`(()=>{const e=document.getElementById('socialita-${key}');e.value='${value}';e.dispatchEvent(new Event('change'));return document.querySelectorAll('[data-social-resource]').length})()`);
     await select('neighborhood','');assert.equal(await select('municipio',m),n);
