@@ -60,11 +60,15 @@ test('pacchetto: niente perdite, immagini storiche preservate, modifiche estrane
    fs.writeFileSync(path.join(root,'CENSIS.html'),root===base?'Originale':'ALTERATO');
   }
   fs.mkdirSync(path.join(base,'assets'),{recursive:true});fs.writeFileSync(path.join(base,'assets/storica.jpg'),'originale');
+  fs.mkdirSync(path.join(base,'articoli/prova'),{recursive:true});
+  const optimized='<head><title>SEO persistente</title><meta name="description" content="Descrizione approvata"></head><body><h1>Titolo editoriale invariato</h1></body>';
+  fs.writeFileSync(path.join(base,'articoli/prova/index.html'),optimized);
   fs.mkdirSync(path.join(base,'assets/news'),{recursive:true});fs.writeFileSync(path.join(base,'assets/news/placeholder.svg'),'<svg/>');
   fs.writeFileSync(path.join(generated,'rassegna',id+'.html'),require('./build-segnalazioni-pages').page({titolo_editoriale:item.title,url_fonte:source,fonte:'Fonte',sintesi_editoriale:'Sintesi',data_pubblicazione:'2026-12-11'},id));
   const result=assemble(base,generated,output,{news:[item],items:[],dynamicHome:state});
   assert.equal(fs.readFileSync(path.join(output,'CENSIS.html'),'utf8'),'Originale');
   assert.equal(fs.readFileSync(path.join(output,'assets/storica.jpg'),'utf8'),'originale');
+  assert.equal(fs.readFileSync(path.join(output,'articoli/prova/index.html'),'utf8'),optimized);
   assert.deepEqual(result.removed,[]);assert.deepEqual(result.added,['rassegna/'+id+'.html']);
   assert(result.changed.every(n=>['index.html','rassegna.html','rassegna/'+id+'.html'].includes(n)));
   assert.throws(()=>assemble(base,generated,output,{news:[item]}),/gia esistente/);

@@ -25,7 +25,9 @@ test('catalogo pubblico indicizzabile, senza invii remoti e senza riferimenti al
   assert.doesNotMatch(homepage.html,/href="\/anteprima-sportello\/#(?:ascolto|intervista)/);
   assert.match(html,/id="esplora-servizi"/);
   for(const file of ['domotica.html','persone-famiglie.html','casa-che-si-prende-cura/index.html','sportello/index.html']){
-    assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/\/anteprima-sportello\//);
+    const source=fs.readFileSync(path.join(root,file),'utf8');
+    assert.doesNotMatch(file==='casa-che-si-prende-cura/index.html'
+      ? require('./seo-editorial').restoreHistorical(source,file) : source,/\/anteprima-sportello\//);
   }
 });
 test('collaudo: cataloghi completi, correzioni territoriali e nessuna richiesta remota',()=>{

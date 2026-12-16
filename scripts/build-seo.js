@@ -24,6 +24,11 @@ function htmlFiles(dir) {
   return fs.readdirSync(dir, {withFileTypes:true}).flatMap(e => e.isDirectory() ? htmlFiles(path.join(dir,e.name)) : e.name.endsWith('.html') ? [path.join(dir,e.name)] : []);
 }
 function build(root, articles) {
+  if(fs.existsSync(path.join(root,'content/seo-priorita.json'))){
+    require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[
+      path.join(__dirname,'seo-editorial.py'),root,'--visible-stdin'
+    ],{input:JSON.stringify(articles.filter(a=>a.visible!==false).map(a=>a.slug))});
+  }
   const urls = new Set();
   function add(file, expected) {
     const html = fs.readFileSync(file,'utf8'), value = canonical(html);
