@@ -78,7 +78,8 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
    allowed.add(name);withdrawn.push(id);fs.writeFileSync(path.join(output,name),tombstone);
   }
  }
- const initial=require('./scheduled-shoulder').insert(read(base,'index.html'),generated,output,allowed,manifest.dynamicHome.selection,scheduled);
+ const opening=require('./comitati-release').insert(read(base,'index.html'),generated,output,allowed,manifest.dynamicHome);
+ const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection,scheduled);
  const home=patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
