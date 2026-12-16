@@ -82,6 +82,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection,scheduled);
  const home=patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
+ require('./home-image-dependencies').repair(generated,output,allowed,manifest.dynamicHome.selection);
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
  if(fs.existsSync(path.join(output,'sitemap.xml'))){
   require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[path.join(__dirname,'sitemap-public.py'),output]);
