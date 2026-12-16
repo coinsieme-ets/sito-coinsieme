@@ -1,0 +1,18 @@
+name: Collaudo catena automatica news senza deploy
+on:
+  push:
+    branches: [fix/news-chain-20261216]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - run: python3 -m py_compile scripts/publication-recovery.py
