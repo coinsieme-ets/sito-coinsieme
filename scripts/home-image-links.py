@@ -7,6 +7,7 @@ class Images(HTMLParser):
  def handle_starttag(self,tag,attributes):
   if tag not in ('img','source'):return
   attrs=dict(attributes)
+  if tag=='source' and not attrs.get('srcset') and not attrs.get('type','').startswith('image/'):return
   candidates=[attrs['src']] if attrs.get('src') else []
   if attrs.get('srcset'):
    candidates.extend(part.strip().split()[0] for part in attrs['srcset'].split(',') if part.strip())

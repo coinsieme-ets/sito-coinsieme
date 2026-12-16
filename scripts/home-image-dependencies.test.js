@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const images=require('./home-image-dependencies');
 test('Immagini: parser HTML, percorsi locali e srcset; origini esterne escluse',()=>{
- assert.deepEqual(images.references('<img src="/assets/a.png" srcset="/assets/a.png 1x, /assets/b.webp 2x"><img src="https://other.example/x.jpg"><source srcset="/assets/c.webp 480w"><!-- <img src="/hidden.jpg"> -->'),['assets/a.png','assets/b.webp','assets/c.webp']);
+ assert.deepEqual(images.references('<img src="/assets/a.png" srcset="/assets/a.png 1x, /assets/b.webp 2x"><img src="https://other.example/x.jpg"><source srcset="/assets/c.webp 480w"><audio><source src="/assets/audio.mp3" type="audio/mpeg"></audio><!-- <img src="/hidden.jpg"> -->'),['assets/a.png','assets/b.webp','assets/c.webp']);
  assert.throws(()=>images.references('<img src="/%2e%2e/private.png">'));
 });
 test('Immagini: copia soltanto varianti degli articoli selezionati; asset assente blocca',async()=>{
