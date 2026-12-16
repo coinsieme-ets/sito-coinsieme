@@ -1,5 +1,6 @@
 {
   "unboundedDays": 30,
   "homeNewsLimit": 5,
+  "showLazioReminder": false,
   "permanentIds": []
 }

@@ -62,3 +62,10 @@ test('Workflow recupero: nessun deploy diretto, nessuna modifica alle programmaz
  assert.match(text,/workflow_run:/);assert.match(text,/ref: main/);assert.match(text,/head_repository.full_name == github.repository/);
  assert.doesNotMatch(text,/actions\/deploy-pages|contents: write|pages: write|schedule:/);
 });
+test('Homepage: cinque news autorizzate, richiamo Buoni rimosso ma scheda Sportello preservata',()=>{
+ assert.equal(require('../preview/home-dinamica/policy.json').homeNewsLimit,5);
+ assert.equal(require('../preview/home-dinamica/richiami').reminder,'');
+ assert.match(fs.readFileSync(require.resolve('../anteprima-sportello/index.html'),'utf8'),/vi-buoni-lazio-2027/);
+ const model={articles:[{id:'comitati',kind:'article',published:true,date:'2026-12-16',title:'Comitati',url:'/articoli/comitati/',prominence:'principale',order:0}],news:Array.from({length:6},(_,n)=>({id:String(n),kind:'news',published:true,date:'2026-12-16',title:'News '+n,url:'https://example.org/'+n,prominence:'evidenza',order:n}))};
+ assert.deepEqual(require('./homepage-state').select(model,'2026-12-16').news.map(x=>x.id),['0','1','2','3','4']);
+});
