@@ -67,6 +67,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Registra origine verificabile della richiesta
+        run: node scripts/publication-origin.js
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -140,6 +142,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/home-image-dependencies.js _site
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
       - uses: actions/configure-pages@v5
@@ -211,6 +214,14 @@ jobs:
             ${{ runner.temp }}/rassegna-base.json
             ${{ runner.temp }}/rassegna-diff.json
           if-no-files-found: ignore
+      - name: Conserva origine per recuperi limitati
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: publication-origin
+          path: scratch/publication-origin.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Segnala eventuali record rimasti in attesa
         if: steps.confirm.outcome == 'failure'
         run: exit 1

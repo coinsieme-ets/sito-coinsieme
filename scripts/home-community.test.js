@@ -20,7 +20,7 @@ test('Revisione privata: stessi contenuti editoriali, accessi per bisogni e ness
   assert.match(html,/href="\/cosa-facciamo.html"/);
   assert.match(html,/noindex,nofollow/);
   assert.match(html,/Cerca nel sito COINSIEME/);
-  assert.equal(report.news.length,4);
+  assert.equal(report.news.length,5);
   assert.ok(fs.existsSync(dir+'/community.css'));
  }finally{cleanup(dir);}
 });

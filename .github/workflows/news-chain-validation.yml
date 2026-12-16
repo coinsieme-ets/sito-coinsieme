@@ -1,0 +1,57 @@
+name: Collaudo catena automatica news senza deploy
+on:
+  push:
+    branches: [fix/news-chain-20261216]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - run: python3 -m py_compile scripts/publication-recovery.py
+      - name: Prepara candidato privato dai soli dati autorizzati
+        run: |
+          node scripts/deploy-safety.js capture
+          DEPLOY_SAFETY_OBSERVE=1 NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/publish-rassegna.js prepare
+      - name: Genera senza deploy
+        env:
+          RASSEGNA_TARGETED_BUILD: '1'
+          DEPLOY_SAFETY_OBSERVE: '1'
+        run: |
+          NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/refresh-home-editorial.js
+          NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+          node scripts/check-publication-build.js
+          node scripts/build-legacy-redirects.js
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml _site/
+          for file in favicon*; do if [ -f "$file" ]; then cp "$file" _site/; fi; done
+      - name: Confronto integrale e immagini reali
+        run: |
+          python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/home-image-dependencies.js _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+          python3 scripts/comitati-validation-package.py "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: news-chain-validation
+          retention-days: 30
+          path: ${{ runner.temp }}/comitati-differential.zip

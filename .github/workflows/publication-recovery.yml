@@ -1,0 +1,30 @@
+name: Recupero automatico pubblicazione news
+on:
+  workflow_run:
+    workflows:
+      - Sincronizzazione Rassegna News da Airtable
+      - Raccolta RSS in valutazione
+      - Invio Briefing Quotidiano Rassegna News (6:30 Italiane)
+    types: [completed]
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: publication-recovery-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+jobs:
+  recover:
+    if: github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Recupero limitato e controllo attese
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: python3 scripts/publication-recovery.py

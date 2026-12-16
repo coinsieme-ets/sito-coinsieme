@@ -35,13 +35,18 @@ function publicItem(news) {
   return {...clean,titolo_editoriale:title(clean.titolo_editoriale),titolo_originale:title(clean.titolo_originale),
     url_fonte:sourceUrl(clean.url_fonte)};
 }
-function createApi(token,fetcher=fetch) {
+function createApi(token,fetcher=fetch,{sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}) {
   return async (endpoint,method='GET',body)=>{
     for(let attempt=0;attempt<4;attempt++){
-      const r=await fetcher('https://api.airtable.com/v0/'+BASE+'/'+endpoint,{
+      let r;
+      try{r=await fetcher('https://api.airtable.com/v0/'+BASE+'/'+endpoint,{
         method,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-        ...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});
-      if(r.status===429 && attempt<3){await new Promise(resolve=>setTimeout(resolve,30000));continue;}
+        ...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(30000)});}catch(error){
+       if(method!=='GET'||attempt===3)throw error;
+       await sleep(500*(attempt+1));continue;
+      }
+      if(r.status===429 && attempt<3){await sleep(30000);continue;}
+      if(method==='GET'&&[500,502,503,504].includes(r.status)&&attempt<3){await sleep(500*(attempt+1));continue;}
       if(!r.ok) throw new Error('Airtable '+method+' HTTP '+r.status);
       return r.json();
     }

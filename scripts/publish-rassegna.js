@@ -26,8 +26,9 @@ async function prepare(api,{recordId,pages,dynamicHome=false,articleInventory,to
    const merged={...item,id:previous?.id||item.id,data_pubblicazione:previous?.data_pubblicazione||item.data_pubblicazione,
      ...(previous?.segnalazioni?{segnalazioni:previous.segnalazioni}:{}),
      notizie:[...new Set([...(previous?.notizie||[]),record.id])]};
+   merged.data_pubblicazione=record.fields.data_pubblicazione||previous?.data_pubblicazione||today;
    if(previous)dataset[dataset.indexOf(previous)]=merged;else dataset.push(merged);
-   manifest.news.push({recordId:record.id,source,title:merged.titolo_editoriale,publicUrl:isUsefulNews(merged)?merged.url_fonte:seg.publicUrl(record.id),canonicalUrl:canonicalUrl(merged,record.id),signature:signature(record)});
+   manifest.news.push({recordId:record.id,source,title:merged.titolo_editoriale,portalDate:merged.data_pubblicazione,publicUrl:isUsefulNews(merged)?merged.url_fonte:seg.publicUrl(record.id),canonicalUrl:canonicalUrl(merged,record.id),signature:signature(record)});
   }catch(e){manifest.newsErrors.push({recordId:record.id,error:e.message});}
  }
  // Read-only editorial overlay also enables expiry/rotation without a new submission.
@@ -76,7 +77,12 @@ async function confirmNews(api,manifest,{fetcher=fetchPublished,retries=12,delay
   }
   if(!verified){results.push({recordId:item.recordId,status:'not_verified_pending'});continue;}
   if(!currentMatches(await api(NEWS+'/'+item.recordId))){results.push({recordId:item.recordId,status:'skipped_changed_or_published'});continue;}
-  await api(NEWS+'/'+item.recordId,'PATCH',{fields:{stato:'pubblicata'}});
+  const fields={stato:'pubblicata'};
+  if(!before.fields.data_pubblicazione&&item.portalDate){
+   if(!require('../preview/home-dinamica/selection').validDate(item.portalDate))throw Error('Data di pubblicazione non valida');
+   fields.data_pubblicazione=item.portalDate;
+  }
+  await api(NEWS+'/'+item.recordId,'PATCH',{fields});
   const final=await api(NEWS+'/'+item.recordId);
   if(final.fields.stato!=='pubblicata')throw Error('Rilettura Airtable fallita '+item.recordId);
   results.push({recordId:item.recordId,title:item.title,publicUrl:item.publicUrl,status:'verified',stato:final.fields.stato});
