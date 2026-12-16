@@ -3719,10 +3719,10 @@
     "sintesi_editoriale": "Tra 50 candidate appartenenti a 16 Stati dell’Unione Europea e piazzandosi davanti a Milano e a Zagabria, la capitale spagnola Madrid si è aggiudicata a Bruxelles, durante le iniziative legate alla Giornata Europea delle Persone con Disabilità, il 17° “Premio Europeo alla città più accessibile”, ...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_normale",
-    "ordine_editoriale": 999,
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": -4,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recFmIIsS15zXhRoj"
@@ -3740,10 +3740,10 @@
     "sintesi_editoriale": "La riforma della disabilità, che presto dovrà entrare in vigore in tutta Italia, promette a donne come Anna, che ha una disabilità intellettiva e una madre che la assisteva ora gravemente ammalata, di non essere spostate da qualche parte perché non c’è alternativa. Dal 1° gennaio, dunque, si vedt...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_normale",
-    "ordine_editoriale": 999,
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": -3,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recLN7L3hF0TknqMs"
@@ -3761,13 +3761,34 @@
     "sintesi_editoriale": "«Mi preoccupa – scrive Fausto Giancaterina – non sentire forti e impellenti richiami alla necessità di esigere ed avere la disponibilità nel territorio di chi debba doverosamente esercitare la presa in carico necessaria a definire il progetto di vita personalizzato: Parlo dei servizi, ossia quell...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_normale",
-    "ordine_editoriale": 999,
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": -2,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recTqp6De2NBL0CXd"
+    ]
+  },
+  {
+    "id": "villa-de-sanctis-mostra-presepi-2026-12-16",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-08",
+    "data_pubblicazione": "2026-12-16",
+    "titolo_originale": "Villa De Sanctis, dodici artigiani raccontano il Natale attraverso i presepi",
+    "titolo_editoriale": "Villa De Sanctis, la prima mostra dei presepi è aperta fino al 6 gennaio",
+    "fonte": "Roma Racconta",
+    "url_fonte": "https://www.romaracconta.it/villa-de-sanctis-dodici-artigiani-raccontano-il-natale-attraverso-i-presepi/",
+    "sintesi_editoriale": "A Villa De Sanctis, dodici artigiani e miniaturisti espongono i loro presepi nella parrocchia di San Gerardo Maiella. La mostra, inaugurata l’8 dicembre 2026, si può visitare fino al 6 gennaio 2027 con ingresso da Largo San Gerardo Maiella. All’iniziativa collaborano gli Amici del Presepe e il Comitato di Quartiere Villa De Sanctis.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": -1,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recW4HjyOkNam582a"
     ]
   }
 ]
