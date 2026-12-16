@@ -52,6 +52,12 @@ jobs:
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
           tar -cf "$RUNNER_TEMP/comitati-candidate.tar" -C _site .
+          python3 scripts/comitati-validation-package.py "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comitati-differential-validation
+          retention-days: 30
+          path: ${{ runner.temp }}/comitati-differential.zip
       - uses: actions/upload-artifact@v4
         if: always()
         with:
