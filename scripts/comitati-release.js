@@ -26,9 +26,12 @@ function insert(home,generated,output,allowed,state){
   fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(source,dest,fs.constants.COPYFILE_EXCL);allowed.add(name);
  }
  copy(article);
- for(const html of [page,next])for(const m of html.matchAll(/<img\b[^>]*src="(\/[^"]+)"/g)){
-  const n=m[1].slice(1);if(fs.existsSync(path.join(output,n)))continue;
-  assert.ok(/^assets\/(?:editoriale\/generated\/)?[a-z0-9-]+\.(?:jpg|jpeg|png|webp)$/.test(n),'immagine inattesa: '+n);copy(n);
+ const imageKey=selected.image?require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(generated,selected.image.replace(/^\//,'')))).digest('hex').slice(0,16):'';
+ for(const html of [page,next])for(const m of html.matchAll(/\b(?:src|srcset)="([^"]+)"/g))for(const value of m[1].split(',')){
+  const url=value.trim().split(/\s+/)[0];if(!url.startsWith('/'))continue;
+  const n=url.slice(1);if(fs.existsSync(path.join(output,n)))continue;
+  assert.ok(n==='assets/editoriale/generated/'+slug+'.jpg'||
+   imageKey&&['480','1120'].some(w=>n==='assets/home-dinamica/media/'+imageKey+'-'+w+'.webp'),'dipendenza inattesa: '+n);copy(n);
  }
  const archive=read(output,'articoli.html');
  const pattern=/<a href="\/articoli\/[^"]+\/" class="archivio-card archivio-card-link"[^>]*data-title="([^"]+)"[\s\S]*?<\/a>/g;
