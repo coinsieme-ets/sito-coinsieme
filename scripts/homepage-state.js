@@ -26,7 +26,9 @@ function select(model,today=todayRome()){
   b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
  const secondary=recent(model.articles);
  secondary.sort((a,b)=>Number(b.prominence==='spalla')-Number(a.prominence==='spalla'));
- return {cover,articles:secondary.slice(0,3),news:news.slice(0,4)};
+ const limit=policy.homeNewsLimit??4;
+ if(!Number.isInteger(limit)||limit<1||limit>10)throw Error('Limite news homepage non valido');
+ return {cover,articles:secondary.slice(0,3),news:news.slice(0,limit)};
 }
 function publicState(articles,news,today=todayRome()){
  const model=normalize(articles,news,today),selection=select(model,today);
