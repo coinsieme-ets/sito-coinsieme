@@ -670,6 +670,7 @@ async function main() {
   require('./build-segnalazioni-pages').build(root);
   require('./build-assistenza-digitale').build();
   await require('./editorial-calendar').build();
+  assert(fs.existsSync(path.join(root,'content/seo-priorita.json')), 'Configurazione SEO persistente mancante');
   console.log('SEO:', require('./build-seo').build(root, allArticles));
 
   console.log(`Build CMS completata: ${allArticles.length} articoli interni, ${allForIndex.length} card nell'archivio, homepage dinamica, ${rassegnaItems.length} notizie (${approvedRassegna.length} approvate/online), ${convertedImages} HEIC/HEIF convertiti in WebP.`);

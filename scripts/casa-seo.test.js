@@ -6,9 +6,11 @@ const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'casa-che-si-prende-cura/index.html'), 'utf8');
 
 test('Casa: metadati coerenti, canonical stabile e nessun blocco di indicizzazione', () => {
-  assert.match(html, /<title>Casa intelligente e domotica assistiva \| COINSIEME<\/title>/);
+  assert.match(html, /<title>Casa che si prende cura: autonomia e domotica \| COINSIEME<\/title>/);
   assert.match(html, /<h1 id="casa-title">La casa che si prende cura<\/h1>/);
-  assert.match(html, /name="description" content="[^"]*38 schede e cinque simulazioni/);
+  const expected=require('../content/seo-priorita.json').find(x=>x.path==='casa-che-si-prende-cura/index.html');
+  assert.ok(html.includes('name="description" content="'+expected.description+'"'));
+  assert.match(require('./seo-editorial').restoreHistorical(html,expected.path),/name="description" content="[^"]*38 schede e cinque simulazioni/);
   assert.match(html, /rel="canonical" href="https:\/\/www\.coinsieme\.it\/casa-che-si-prende-cura\/"/);
   assert.doesNotMatch(html, /noindex/);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

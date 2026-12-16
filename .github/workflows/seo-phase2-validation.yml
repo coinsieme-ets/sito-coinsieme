@@ -1,0 +1,36 @@
+name: Collaudo SEO secondo blocco senza deploy
+on:
+  push:
+    branches: [seo/fase2-20261215]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: seo-phase2-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Suite completa offline, comprese due rigenerazioni CMS
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Base pubblica esatta, verifica HTTPS e pacchetto differenziale privato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/seo-phase2-package.py "$RUNNER_TEMP/seo-phase2"
+      - name: Conserva esiti e differenziale, non un sito Pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-phase2-validation
+          path: |
+            ${{ runner.temp }}/seo-phase2/verification.json
+            ${{ runner.temp }}/seo-phase2/baseline.json
+            ${{ runner.temp }}/seo-phase2/differential.zip
+          retention-days: 30

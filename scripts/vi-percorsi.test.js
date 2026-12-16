@@ -48,12 +48,15 @@ for (const [id, file] of pairs) test(file+': leggibilita, sicurezza, costi e app
 test('Tutti i file approvati hanno hash fissato e link locali risolvibili', () => {
   for (const [file, digest] of Object.entries(approved.expected)) {
     const html = read(file);
-    assert.equal(sha(file === 'anteprima-sportello/index.html' ? historicalRobots(html) : html), digest);
+    const historical=file === 'anteprima-sportello/index.html' ? historicalRobots(html)
+      : html.includes('<!-- COINSIEME_SEO_V2 -->') ? require('./seo-editorial').restoreHistorical(html,file) : html;
+    assert.equal(sha(historical), digest);
     if (file === 'anteprima-sportello/index.html') continue;
     for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
       if (/^(https?:|tel:|mailto:)/.test(href)) continue;
       const [local, anchor] = href.split('#');
-      const target = local ? path.resolve(path.dirname(path.join(root, file)), local) : path.join(root, file);
+      const target = local ? local.startsWith('/') ? path.join(root,local)
+        : path.resolve(path.dirname(path.join(root, file)), local) : path.join(root, file);
       const resolved = fs.statSync(target).isDirectory() ? path.join(target, 'index.html') : target;
       assert(fs.existsSync(resolved), 'Link mancante: '+href);
       if (anchor) assert(fs.readFileSync(resolved,'utf8').includes('id="'+anchor+'"'), 'Ancora mancante: '+href);
