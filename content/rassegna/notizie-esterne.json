@@ -3677,10 +3677,10 @@
     "sintesi_editoriale": "Fanpage.it spiega le indicazioni INPS per chi ha un certificato medico introduttivo emesso con la vecchia procedura nelle province fuori dalla sperimentazione. Salvo eccezioni, la domanda di accertamento va abbinata al certificato entro il 31 dicembre 2026 o prima, se i 90 giorni scadono prima. A Roma la sperimentazione è già partita il 1° marzo 2026. Chi già usufruisce dei permessi della legge 104 non deve rinnovarli per questa scadenza.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblicata",
+    "stato": "pubblica",
     "priorita": "media",
-    "posizione_sito": "home_normale",
-    "ordine_editoriale": 999,
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recCslHgXRUBxCtnP"
@@ -3782,7 +3782,7 @@
     "sintesi_editoriale": "A Villa De Sanctis, dodici artigiani e miniaturisti espongono i loro presepi nella parrocchia di San Gerardo Maiella. La mostra, inaugurata l’8 dicembre 2026, si può visitare fino al 6 gennaio 2027 con ingresso da Largo San Gerardo Maiella. All’iniziativa collaborano gli Amici del Presepe e il Comitato di Quartiere Villa De Sanctis.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_evidenza",
     "ordine_editoriale": -1,
