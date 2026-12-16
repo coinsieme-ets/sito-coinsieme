@@ -3677,7 +3677,7 @@
     "sintesi_editoriale": "Fanpage.it spiega le indicazioni INPS per chi ha un certificato medico introduttivo emesso con la vecchia procedura nelle province fuori dalla sperimentazione. Salvo eccezioni, la domanda di accertamento va abbinata al certificato entro il 31 dicembre 2026 o prima, se i 90 giorni scadono prima. A Roma la sperimentazione è già partita il 1° marzo 2026. Chi già usufruisce dei permessi della legge 104 non deve rinnovarli per questa scadenza.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_evidenza",
     "ordine_editoriale": 0,
@@ -3789,6 +3789,27 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recW4HjyOkNam582a"
+    ]
+  },
+  {
+    "id": "intesa-censis-economia-sociale-2026-12-16",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-15",
+    "data_pubblicazione": "2026-12-16",
+    "titolo_originale": "Paradigmi e paradossi dell’economia sociale in Italia",
+    "titolo_editoriale": "Nel non profit crescono i dipendenti, diminuiscono i volontari",
+    "fonte": "Intesa Sanpaolo",
+    "url_fonte": "https://group.intesasanpaolo.com/it/sezione-editoriale/eventi-progetti/tutti-i-progetti/sociale/paradigmi-paradossi-economia-sociale-italia",
+    "sintesi_editoriale": "Nel 2024 il non profit italiano contava quasi 940 mila dipendenti e 4,6 milioni di volontari. La ricerca di Intesa Sanpaolo e Censis segnala una crescita particolarmente forte nelle cooperative sociali. Dall’indagine su 128 organizzazioni emerge anche una difficoltà concreta per chi offre servizi sul territorio. I bandi per singoli progetti rendono difficile programmare il lavoro a lungo termine. Gli enti chiedono di poter definire insieme ai finanziatori le priorità delle comunità.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recMkdGKX5lyA310x"
     ]
   }
 ]
