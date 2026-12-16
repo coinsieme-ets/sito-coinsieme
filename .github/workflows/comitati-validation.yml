@@ -1,0 +1,65 @@
+name: Collaudo editoriale comitati senza deploy
+on:
+  push:
+    branches: [fix/news-comitati-20261216]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: comitati-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Tutti i test senza indebolire i controlli
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Stato editoriale e preparazione
+        run: |
+          node scripts/deploy-safety.js capture
+          DEPLOY_SAFETY_OBSERVE=1 NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/publish-rassegna.js prepare
+      - name: Genera candidato non distribuibile
+        env:
+          RASSEGNA_TARGETED_BUILD: '1'
+          DEPLOY_SAFETY_OBSERVE: '1'
+        run: |
+          NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/refresh-home-editorial.js
+          NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+          node scripts/check-publication-build.js
+          node scripts/build-legacy-redirects.js
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml _site/
+          for file in favicon*; do if [ -f "$file" ]; then cp "$file" _site/; fi; done
+      - name: Base pubblica esatta e differenziale isolato
+        run: |
+          python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+          tar -cf "$RUNNER_TEMP/comitati-candidate.tar" -C _site .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comitati-validation
+          retention-days: 30
+          path: |
+            ${{ runner.temp }}/comitati-candidate.tar
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
+            scratch/publication-manifest.json
+            scratch/deploy-safety.json

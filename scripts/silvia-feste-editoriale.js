@@ -4,7 +4,7 @@ const valenti='la-salute-vicino-a-casa-dove-andare-a-roma-est';
 const image='/assets/copertina-feste-in-famiglia.webp';
 const alt='Una donna anziana tiene in mano la sua tazza e sceglie una decorazione natalizia, mentre una familiare la ascolta.';
 function article(item){
- if(item.slug===slug)return {...item,image,image_alt:alt,rilevanza_home:'principale',posizione_home:'principale'};
+ if(item.slug===slug)return {...item,image,image_alt:alt};
  if(item.slug===valenti)return {...item,image:'/assets/copertina-case-comunita-roma-est.jpg',image_alt:'Case della Comunità nei Municipi V, VI e VII: sedi e indirizzi, riportati anche nel testo.',image_caption:'Foto della Casa della Comunità Santa Caterina: Il Giornale dei Castelli Romani. Riuso autorizzato dalla Presidenza. Elaborazione grafica COINSIEME.',rilevanza_home:'solo_archivio',posizione_home:'spalla'};
  return item;
 }

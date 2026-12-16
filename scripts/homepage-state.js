@@ -17,8 +17,7 @@ function normalize(articles,news,today=todayRome()){
 function select(model,today=todayRome()){
  // An evidence pin belongs to the news column, not the article cover.
  const coverNews=model.news.filter(x=>x.prominence==='principale');
- const pinned=eligible(model.articles,today).find(x=>x.id===require('./silvia-feste-editoriale').slug&&x.prominence==='principale');
- const cover=(pinned&&selectCover([pinned],today))||selectCover([...model.articles.filter(x=>x.prominence!=='spalla'),...coverNews],today)||selectCover(model.news,today);
+ const cover=selectCover([...model.articles.filter(x=>x.prominence!=='spalla'),...coverNews],today)||selectCover(model.news,today);
  const recent=items=>eligible(items,today).filter(x=>!cover||x.kind!==cover.kind||x.id!==cover.id).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
  const priorities={alta:0,media:1,bassa:2};
  const rawNews=x=>model.news.find(n=>n.id===x.id);

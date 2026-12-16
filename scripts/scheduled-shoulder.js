@@ -27,7 +27,7 @@ function insert(home,generated,output,allowed,selection,items){
   const uri='/articoli/'+slug+'/',article=uri.slice(1)+'index.html',image='assets/editoriale/generated/'+slug+'.jpg';
   const archive=read(output,'articoli.html');
   assert.ok(!home.includes(uri)&&!archive.includes(uri)&&home.split(marker).length===2);
-  assert.ok(selection.cover.id===require('./silvia-feste-editoriale').slug&&home.includes('data-cover="'+selection.cover.id+'"'));
+  assert.ok(selection.cover&&home.includes('data-cover="'+selection.cover.id+'"'));
   const page=read(generated,article);
   assert.ok(page.includes('Massimo Lorusso')&&page.includes(image)&&page.includes('rel="canonical" href="https://www.coinsieme.it'+uri+'"'));
   const rows=[...read(generated,'index.html').matchAll(/<article class="editorial-row">[\s\S]*?<\/article>/g)].filter(m=>m[0].includes(uri));
