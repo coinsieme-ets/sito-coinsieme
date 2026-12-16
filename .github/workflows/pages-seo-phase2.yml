@@ -1,0 +1,80 @@
+name: Rilascio SEO secondo blocco isolato
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run_id:
+        description: Vuoto per collaudo; ID collaudo riuscito per pubblicare
+        required: false
+        type: string
+        default: ''
+permissions: {}
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+env:
+  DRY_RUN_ID: ${{ inputs.dry_run_id }}
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Suite completa offline senza connettori editoriali
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Base pubblica esatta e differenziale SEO autorizzato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-seo-phase2.py prepare
+      - name: Verifica immagini e protezioni nel pacchetto finale
+        run: |
+          node scripts/home-image-dependencies.js "$RUNNER_TEMP/site"
+          node scripts/check-pages-sportello.js "$RUNNER_TEMP/site"
+          node scripts/check-editorial-privacy.js "$RUNNER_TEMP/site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+          retention-days: 90
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seo-phase2-verification
+          path: ${{ runner.temp }}/seo-phase2-verification.json
+          retention-days: 90
+  deploy:
+    if: inputs.dry_run_id != ''
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: github-pages
+    permissions:
+      contents: read
+      actions: read
+      deployments: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/packed
+      - uses: actions/download-artifact@v4
+        with:
+          name: seo-phase2-verification
+          path: ${{ runner.temp }}/verification
+      - name: Ricontrolla pacchetto collaudato, base online e main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-seo-phase2.py recheck
+      - uses: actions/deploy-pages@v4
+      - name: Verifica ogni file online dopo il deploy
+        run: python3 scripts/pages-seo-phase2.py post

@@ -63,3 +63,15 @@ test('collaudo remoto del secondo blocco: nessun deploy, segreto editoriale o pe
  assert.match(text,/seo-phase2-package.py/);
  assert.doesNotMatch(text,/deploy-pages|upload-pages-artifact|:\s*write|AIRTABLE|secrets\./i);
 });
+
+test('rilascio SEO isolato: coda condivisa, prova obbligatoria e nessuna scrittura editoriale',()=>{
+ const workflow=fs.readFileSync(path.join(__dirname,'../.github/workflows/pages-seo-phase2.yml'),'utf8');
+ assert.match(workflow,/group: pages/);assert.match(workflow,/cancel-in-progress: false/);
+ assert.match(workflow,/if: inputs.dry_run_id != ''/);
+ assert.match(workflow,/pages-seo-phase2.py recheck/);assert.match(workflow,/pages-seo-phase2.py post/);
+ assert.doesNotMatch(workflow,/AIRTABLE|secrets\.|contents: write|schedule:/i);
+ const script=fs.readFileSync(path.join(__dirname,'pages-seo-phase2.py'),'utf8');
+ assert.match(script,/receipt\['after'\]/);assert.match(script,/p.live\(receipt\['before'\]\)/);
+ assert.match(script,/release.fresh\(receipt\)/);assert.match(script,/dry==receipt/);
+ assert.match(script,/info\['head_sha'\]==os.environ\['GITHUB_SHA'\]/);
+});

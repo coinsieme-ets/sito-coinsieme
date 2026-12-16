@@ -76,6 +76,24 @@ test('intera suite pertinente sul sito realmente generato, non soltanto sul rend
  const totals=[...output.matchAll(/^# tests (\d+)$/gm)];assert.ok(totals.length);
  console.log('Suite sul sito generato: '+totals.at(-1)[1]+' test superati');
 });
+
+test('due rigenerazioni CMS con aggiornamento news conservano i metadati SEO approvati',()=>{
+ const rows=JSON.parse(fs.readFileSync(path.join(workspace,'content/seo-priorita.json'),'utf8'));
+ const escape=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#x27;');
+ let rendered=0;
+ for(const row of rows){
+  if(!row.path.startsWith('articoli/'))continue;
+  if(!initialArticles.some(([url])=>url===new URL(row.url).pathname))continue;
+  const html=fs.readFileSync(path.join(workspace,row.path),'utf8');
+  assert.ok(html.includes('<title>'+escape(row.title)+'</title>'),row.path);
+  assert.ok(html.includes('<meta name="description" content="'+escape(row.description)+'">'),row.path);
+  assert.equal((html.match(/COINSIEME_SEO_V2/g)||[]).length,1,row.path);
+  assert.equal((html.match(/data-coinsieme-seo-resources/g)||[]).length<=1,true,row.path);
+  rendered++;
+ }
+ assert.ok(rendered>0,'Nessuna priorita SEO verificata nel CMS reale');
+ assert.match(buildLog,/SEO:/);
+});
 for(const workflow of ['build-articoli.yml','sync-rassegna.yml'])test('artefatto locale da '+workflow+': catalogo completo e Quartiere escluso',()=>{
  const text=fs.readFileSync(path.join(workspace,'.github/workflows',workflow),'utf8');
  const loops=[...text.matchAll(/for dir in ([a-z0-9 -]+); do/g)];assert.equal(loops.length,1);
