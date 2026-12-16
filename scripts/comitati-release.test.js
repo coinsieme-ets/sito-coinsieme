@@ -23,7 +23,8 @@ test('Cambio apertura: solo pagina approvata, dipendenze, archivio e singola voc
   const card=(slug,title)=>'<a href="/articoli/'+slug+'/" class="archivio-card archivio-card-link" data-title="'+title+'">'+title+'</a>';
   write(output,'articoli.html','<span id="archivio-stats-count">1</span>'+card('storico','z'));
   write(generated,'articoli.html',card(release.slug,'Comitati'));
-  write(generated,uri.slice(1)+'index.html','Andrea Valenti Ma a che servono i comitati di quartiere? rel="canonical" href="https://www.coinsieme.it'+uri+'" <script src="//cdn.iubenda.com/cs/gpp/stub.js"></script>');
+  const image='assets/editoriale/generated/'+release.slug+'.jpg';write(generated,image,'copertina approvata');
+  write(generated,uri.slice(1)+'index.html','Andrea Valenti Ma a che servono i comitati di quartiere? rel="canonical" href="https://www.coinsieme.it'+uri+'" <img src="../../'+image+'"><script src="//cdn.iubenda.com/cs/gpp/stub.js"></script>');
   const index='assets/home-dinamica/search-index.js',entry={url:'/storico/',text:'immutato'};
   write(output,index,'window.CoinsiemeSearchIndex = '+JSON.stringify([entry])+';\n');
   write(generated,index,'window.CoinsiemeSearchIndex = '+JSON.stringify([entry,{url:uri}])+';\n');
@@ -31,7 +32,8 @@ test('Cambio apertura: solo pagina approvata, dipendenze, archivio e singola voc
   assert.throws(()=>release.insert(home,generated,output,allowed,{selection:{...state.selection,cover:{...state.selection.cover,source:'Altro'}}}));
   const result=release.insert(home,generated,output,allowed,state);
   assert.equal(result,home.replace(/<article[\s\S]*?<\/article>/,cover));
-  assert.deepEqual([...allowed].sort(),['articoli.html',uri.slice(1)+'index.html',index].sort());
+  assert.deepEqual([...allowed].sort(),['articoli.html',uri.slice(1)+'index.html',index,image].sort());
+  assert.equal(fs.readFileSync(path.join(output,image),'utf8'),'copertina approvata');
   assert.equal(release.insert(result,generated,output,new Set(),state),result);
   const entries=JSON.parse(fs.readFileSync(path.join(output,index),'utf8').replace('window.CoinsiemeSearchIndex = ','').trim().slice(0,-1));assert.deepEqual(entries,[entry,{url:uri}]);
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
