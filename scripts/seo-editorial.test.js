@@ -69,9 +69,22 @@ test('rilascio SEO isolato: coda condivisa, prova obbligatoria e nessuna scrittu
  assert.match(workflow,/group: pages/);assert.match(workflow,/cancel-in-progress: false/);
  assert.match(workflow,/if: inputs.dry_run_id != ''/);
  assert.match(workflow,/pages-seo-phase2.py recheck/);assert.match(workflow,/pages-seo-phase2.py post/);
- assert.doesNotMatch(workflow,/AIRTABLE|secrets\.|contents: write|schedule:/i);
+ assert.doesNotMatch(workflow,/contents: write|schedule:/i);
+ assert.match(workflow,/check-seo-editorial-privacy.js/);
+ const privacy=fs.readFileSync(path.join(__dirname,'check-seo-editorial-privacy.js'),'utf8');
+ assert.doesNotMatch(privacy,/\.sync\(|\.main\(|materializeImages|excludeHiddenImages|'POST'|'PATCH'|'DELETE'/);
+ assert.match(privacy,/check-editorial-privacy/);
  const script=fs.readFileSync(path.join(__dirname,'pages-seo-phase2.py'),'utf8');
  assert.match(script,/receipt\['after'\]/);assert.match(script,/p.live\(receipt\['before'\]\)/);
  assert.match(script,/release.fresh\(receipt\)/);assert.match(script,/dry==receipt/);
  assert.match(script,/info\['head_sha'\]==os.environ\['GITHUB_SHA'\]/);
+});
+
+test('SEO isolato: autorizzazioni mancanti o duplicate bloccano, bozze restano private',()=>{
+ const {snapshot}=require('./check-seo-editorial-privacy');
+ const articles=[{name:'a.json',hash:'verificato'}];
+ assert.throws(()=>snapshot([],articles),/assente/);
+ const record={fields:{id_cms:'a.json',stato:'bozza',data_pubblicazione:'2026-12-16'}};
+ assert.throws(()=>snapshot([record,record],articles),/duplicata/);
+ assert.equal(snapshot([record],articles).articles['a.json'].visible,false);
 });

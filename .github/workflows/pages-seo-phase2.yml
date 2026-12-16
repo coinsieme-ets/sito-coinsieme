@@ -36,10 +36,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-seo-phase2.py prepare
       - name: Verifica immagini e protezioni nel pacchetto finale
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
         run: |
           node scripts/home-image-dependencies.js "$RUNNER_TEMP/site"
           node scripts/check-pages-sportello.js "$RUNNER_TEMP/site"
-          node scripts/check-editorial-privacy.js "$RUNNER_TEMP/site"
+          node scripts/check-seo-editorial-privacy.js "$RUNNER_TEMP/site"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ${{ runner.temp }}/site

@@ -6,7 +6,7 @@ const root=path.resolve(__dirname,'..');
 // ricopiarvi directory dal checkout: verifichiamo le loro guardie in ordine.
 const targeted={
  'pages-seo-phase2.yml':{
-  prepare:['run: python3 scripts/pages-seo-phase2.py prepare','node scripts/check-pages-sportello.js "$RUNNER_TEMP/site"','node scripts/check-editorial-privacy.js "$RUNNER_TEMP/site"'],
+  prepare:['run: python3 scripts/pages-seo-phase2.py prepare','node scripts/check-pages-sportello.js "$RUNNER_TEMP/site"','node scripts/check-seo-editorial-privacy.js "$RUNNER_TEMP/site"'],
   deploy:['run: python3 scripts/pages-seo-phase2.py recheck'],
   post:['run: python3 scripts/pages-seo-phase2.py post']
  },
