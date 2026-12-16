@@ -23,7 +23,7 @@ test('Cambio apertura: solo pagina approvata, dipendenze, archivio e singola voc
   const card=(slug,title)=>'<a href="/articoli/'+slug+'/" class="archivio-card archivio-card-link" data-title="'+title+'">'+title+'</a>';
   write(output,'articoli.html','<span id="archivio-stats-count">1</span>'+card('storico','z'));
   write(generated,'articoli.html',card(release.slug,'Comitati'));
-  write(generated,uri.slice(1)+'index.html','Andrea Valenti Ma a che servono i comitati di quartiere? rel="canonical" href="https://www.coinsieme.it'+uri+'"');
+  write(generated,uri.slice(1)+'index.html','Andrea Valenti Ma a che servono i comitati di quartiere? rel="canonical" href="https://www.coinsieme.it'+uri+'" <script src="//cdn.iubenda.com/cs/gpp/stub.js"></script>');
   const index='assets/home-dinamica/search-index.js',entry={url:'/storico/',text:'immutato'};
   write(output,index,'window.CoinsiemeSearchIndex = '+JSON.stringify([entry])+';\n');
   write(generated,index,'window.CoinsiemeSearchIndex = '+JSON.stringify([entry,{url:uri}])+';\n');
