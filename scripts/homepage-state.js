@@ -42,7 +42,7 @@ function publicState(articles,news,today=todayRome()){
  const rendered=({order,until,prominence,published,priority,...item})=>item;
  const publicNews=model.news.filter(visible).map(rendered).sort((a,b)=>a.id.localeCompare(b.id));
  const publicSelection={cover:selection.cover&&rendered(selection.cover),articles:selection.articles.map(rendered),news:selection.news.map(rendered)};
- const signature=hash({policy,newsPresentation:'topics-icons-documentary-rights-v1',articles:publicArticles,news:publicNews,selection:publicSelection});
+ const signature=hash({policy,newsPresentation:'topics-icons-documentary-rights-v1',imageRights:require('./news-image-rights').fingerprint(today),articles:publicArticles,news:publicNews,selection:publicSelection});
  return {signature,selection,model};
 }
 async function readArticles(api,items=require('./articles-editorial').inventory(),today=todayRome()){

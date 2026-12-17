@@ -44,14 +44,15 @@ function model(html,root,dataset=[]){
   const extraLinks=all(node,n=>n.tagName==='a'&&n!==link&&n!==sourceLink&&attrs(n).href&&new URL(attrs(n).href,ORIGIN).href!==new URL(sourceUrl,ORIGIN).href).filter(n=>!has(n,'info-thumbnail')).map(n=>({href:attrs(n).href,label:clean(n)}));
   const initial=launch.find(x=>x.source===sourceUrl);
   if(initial?.houseAnchor){const href='/casa-che-si-prende-cura/#'+initial.houseAnchor;if(!extraLinks.some(x=>x.href===href))extraLinks.push({href,label:'Nella Casa che si prende cura'});}
-  records.push({id:item?.id||recordId||'legacy-'+crypto.createHash('sha256').update(sourceUrl).digest('hex').slice(0,16),title:clean(heading),summary:clean(summary),source,sourceUrl,href,group,date,portalDate:item?.data_pubblicazione||attrs(dates[0]||{}).datetime?.slice(0,10)||'',cover,nature:item?.natura||initial?.nature||clean(first(node,n=>has(n,'info-nature'))),extraLinks,recordId});
+  records.push({id:item?.id||recordId||'legacy-'+crypto.createHash('sha256').update(sourceUrl).digest('hex').slice(0,16),title:clean(heading),summary:clean(summary),source,sourceUrl,href,group,date,portalDate:item?.data_pubblicazione||attrs(dates[0]||{}).datetime?.slice(0,10)||'',cover,credit:cover?grant.credit:'',nature:item?.natura||initial?.nature||clean(first(node,n=>has(n,'info-nature'))),extraLinks,recordId});
  }
  if(!records.length)throw Error('Archivio pubblico vuoto');
  if(new Set(records.map(x=>x.id)).size!==records.length)throw Error('ID duplicati negli archivi');
  return records;
 }
+function renderCard(item,options){const html=card(item,options);return item.cover&&item.credit?html.replace('</div></article>','<p class="info-photo-credit">Foto: '+esc(item.credit)+'</p></div></article>'):html;}
 function archiveCard(item){
- const html=card(item,{heading:'h2'}).replace(/^<article /,'<div ').replace(/<\/article>$/,'</div>');
+ const html=renderCard(item,{heading:'h2'}).replace(/^<article /,'<div ').replace(/<\/article>$/,'</div>');
  const extras=(item.extraLinks||[]).filter(x=>x.label).map(x=>`<p><a href="${esc(x.href)}">${esc(x.label)}</a></p>`).join('');
  return `<article class="rassegna-card">${html}${extras}</article>`;
 }
@@ -62,7 +63,7 @@ function band(records,selected=[]){
   const rows=records.filter(x=>x.group===key),wanted=new Set(selected.map(x=>normalized(x.url)));
   const preferred=rows.filter(x=>wanted.has(normalized(x.sourceUrl))||wanted.has(normalized(new URL(x.href,ORIGIN).href)));
   const news=[...preferred,...rows.filter(x=>!preferred.includes(x))].slice(0,Math.max(4,preferred.length));
-  return `<section class="info-column" aria-labelledby="section-${key}"><h2 id="section-${key}">${title}</h2><p class="info-intro">${intro}</p>${news.map(x=>card(x)).join('')}<a class="info-more" href="${url}">Tutte le ${key==='news-utili'?'news utili':key==='rassegna'?'notizie della rassegna':'notizie tecnologiche'} →</a></section>`;
+  return `<section class="info-column" aria-labelledby="section-${key}"><h2 id="section-${key}">${title}</h2><p class="info-intro">${intro}</p>${news.map(x=>renderCard(x)).join('')}<a class="info-more" href="${url}">Tutte le ${key==='news-utili'?'news utili':key==='rassegna'?'notizie della rassegna':'notizie tecnologiche'} →</a></section>`;
  }).join('')+'</div></section>';
 }
 function newsBand(html){const n=first(parse(html),n=>attrs(n)['data-news-sections']==='v1');return n?slice(html,n):null;}
@@ -94,6 +95,13 @@ function sanitizePage(html,item,root){
   changes.push(replace(node,graphic?`<div class="news-page-graphic" data-section="${esc(item.group)}">${graphic}</div>`:''));
  }
  if(!grant)for(const meta of all(doc,n=>n.tagName==='meta'&&/^(og:image(?::.*)?|twitter:image(?::.*)?)$/.test(attrs(n).property||attrs(n).name||'')))changes.push(replace(meta,''));
+ const credit=first(article,n=>has(n,'info-photo-credit'));
+ const permittedPhoto=grant&&all(article,n=>n.tagName==='img').some(n=>new URL(attrs(n).src,ORIGIN).pathname===grant.path);
+ if(permittedPhoto){
+  const value='<p class="info-photo-credit">Foto: '+esc(grant.credit)+'</p>';
+  if(credit&&slice(html,credit)!==value)changes.push(replace(credit,value));
+  else if(!credit)changes.push({start:article.sourceCodeLocation.endTag.startOffset,end:article.sourceCodeLocation.endTag.startOffset,value});
+ }else if(credit)changes.push(replace(credit,''));
  const existing=first(article,n=>has(n,'news-page-graphic'));
  if(existing&&!changes.length){
   const graphic=card({...item,cover:null},{heading:'h2'}).match(/<a class="info-thumbnail info-graphic"[\s\S]*?<\/a>/)[0];

@@ -15,4 +15,9 @@ function authorization(source,root=path.join(__dirname,'..'),registry){
  if(actual!==grant.sha256)throw Error('Foto diversa da quella autorizzata: '+grant.path);
  return grant;
 }
-module.exports={authorization};
+function fingerprint(today){
+ const registry=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/rassegna/image-rights.json'),'utf8'));
+ const effective={...registry,authorizations:registry.authorizations.map(x=>({...x,active:!x.expiresAt||x.expiresAt>=today}))};
+ return crypto.createHash('sha256').update(JSON.stringify(effective)).digest('hex');
+}
+module.exports={authorization,fingerprint};

@@ -87,6 +87,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
  if(modern){
   require('./news-sections').apply(output,{dataset,selection:manifest.dynamicHome.selection.news,allowed});
+  require('./check-news-rights').verify(output);
   if(!require('./homepage-state').verify(read(output,'index.html'),manifest.dynamicHome))throw Error('Homepage a tre sezioni incoerente con lo snapshot');
  }
  if(fs.existsSync(path.join(output,'sitemap.xml'))){

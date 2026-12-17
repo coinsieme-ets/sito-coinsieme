@@ -23,6 +23,7 @@
 .info-copy h3,.info-copy h2{font-size:21px;line-height:1.35;margin:0 0 8px;font-weight:700}
 .info-copy p{margin:8px 0;overflow-wrap:anywhere}
 .info-meta,.info-source,.info-nature{font-size:16px;line-height:1.5;color:#425b52}
+.info-photo-credit{font-size:16px;line-height:1.5;color:#425b52}
 .info-summary{font-size:18px;line-height:1.55;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 .info-band a,.info-archive a{color:#185440;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .info-band a:focus-visible,.info-archive a:focus-visible,.private-banner a:focus-visible{outline:3px solid #a13224;outline-offset:4px}
