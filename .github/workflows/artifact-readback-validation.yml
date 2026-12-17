@@ -28,10 +28,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Prepara copia identica della base e verifica Sportello e privacy
+        run: |
+          mkdir _site
+          cp -R "$RUNNER_TEMP/rassegna-base/." _site/
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
+            test -d "_site/$dir"
+          done
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
       - uses: actions/upload-pages-artifact@v3
         id: pages_package
         with:
-          path: ${{ runner.temp }}/rassegna-base
+          path: _site
           retention-days: 35
       - name: Recupera soltanto l'ID appena caricato e verifica SHA-256
         env:
