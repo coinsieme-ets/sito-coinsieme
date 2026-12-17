@@ -3684,7 +3684,8 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recCslHgXRUBxCtnP"
-    ]
+    ],
+    "sezione": "notizie_utili"
   },
   {
     "id": "rssbrief-2026-12-11-200b195a1d77f27b",
@@ -3824,7 +3825,7 @@
     "sintesi_editoriale": "Rafforzare la collaborazione tra il movimento delle persone con disabilità e il movimento femminista, sostenere e valorizzare la capacità delle donne con disabilità di partecipare e intervenire nei processi legislativi e nelle attività di tutela: sono i principali obiettivi del programma “Disabil...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3845,7 +3846,7 @@
     "sintesi_editoriale": "Il ruolo dei giovani e dell’impegno civico nella costruzione della pace, confrontandosi su temi quali la nonviolenza, l’obiezione alla guerra e la difesa civile non armata: si parlerà di questo, domani, 17 dicembre, a Roma, all’incontro “L’Italia ripudia la guerra. Giovani, Terzo Settore e Serviz...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -3866,13 +3867,233 @@
     "sintesi_editoriale": "Anche le parole contribuiscono a costruire la realtà, come ben sanno le persone con disabilità, la cui dimensione affettiva e sessuale è ancora troppo spesso raccontata attraverso stereotipi, pregiudizi e omissioni. Ed è proprio dal potere delle parole che prende le mosse “Abracadabra”, nuova cam...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recTuCNkPlHuz30Gv"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-rasaerba-2026-12-15",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-15",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Mammotion LUBA 4 AWD in preordine da 2.799 euro, arriva anche LUBA mini 2 AWD 1000X",
+    "titolo_editoriale": "Robot rasaerba: si aprono i preordini della nuova generazione LUBA",
+    "fonte": "techStories",
+    "url_fonte": "https://techstories.it/2026/12/15/mammotion-luba-4-awd-preordini-prezzi-luba-mini-2-1000x/",
+    "sintesi_editoriale": "Mammotion apre i preordini di LUBA 4 AWD. La novità riguarda la cura del giardino: le consegne annunciate sono successive all'ordine, non immediate. Prima di considerarlo vanno valutati terreno, ostacoli e manutenzione. Non è un robot per gli ambienti interni.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recAzgwR3Vv8dCREB"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-aria-2026-12-14",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-14",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Shelly Inkbird IAM-T1: monitor qualità aria, CO2 e automazioni a 169,90€",
+    "titolo_editoriale": "La qualità dell'aria entra nelle automazioni di casa",
+    "fonte": "TuttoTech",
+    "url_fonte": "https://www.tuttotech.net/news/2026/12/14/shelly-inkbird-iam-t1-monitor-qualita-aria-co2.html",
+    "sintesi_editoriale": "Il nuovo Inkbird IAM-T1 integra misure di CO2, temperatura, umidità e pressione con Shelly Smart Control. Puo collegare una lettura ambientale a una routine domestica. Misurare, pero, non significa depurare l'aria: contano posizione del sensore e azioni effettivamente collegate.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recDsxh8Th2P56K8u"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-sicurezza-ha-2026-12-11",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-11",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Critical security update in Home Assistant 2026.12.2",
+    "titolo_editoriale": "Home Assistant: un aggiornamento importante per la sicurezza",
+    "fonte": "Home Assistant",
+    "url_fonte": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+    "sintesi_editoriale": "Il progetto invita ad aggiornare alla versione 2026.12.2 dopo la divulgazione di vulnerabilità in una libreria utilizzata dal sistema. Il comunicato e dell'11 dicembre; divulgazione e correzione risalgono al 10. La manutenzione software è parte della sicurezza di una casa connessa.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recPQWMFeYY19Nla2"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-bucato-2026-12-04",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-04",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Miele amplia le gamme W2 e T2: nuove lavatrici da 10 kg e asciugatrici da 9 kg",
+    "titolo_editoriale": "Bucato connesso: Miele amplia le gamme di lavatrici e asciugatrici",
+    "fonte": "techStories",
+    "url_fonte": "https://techstories.it/2026/12/04/miele-lavatrici-w2-asciugatrici-t2-nuovi-modelli-prezzi/",
+    "sintesi_editoriale": "L'ampliamento W2 e T2 comprende nuovi modelli con dosaggio automatico e funzioni connesse. La gamma mescola disponibilità attuali e arrivi annunciati: va controllato il singolo modello. Per l'uso quotidiano restano importanti carico del bucato, leggibilita dei comandi e manutenzione, oltre all'app.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recPjZMRc4eGn8qKh"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-accessi-tedee-2026-12-01",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-01",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Tedee Control Module e Smart Door Module: l’accesso smart arriva a cancelli e garage",
+    "titolo_editoriale": "Cancelli e garage: il controllo connesso va oltre la serratura",
+    "fonte": "techStories",
+    "url_fonte": "https://techstories.it/2026/12/01/tedee-control-module-smart-door-module-cancelli-garage/",
+    "sintesi_editoriale": "Tedee annuncia moduli per estendere il controllo degli accessi. La fonte distingue Control Module in prevendita da Smart Door Module atteso nel 2027. Aprire un relè non equivale a rendere accessibile una porta: servono compatibilità dell'impianto, accesso alternativo e gestione dei permessi.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recTpAcooCZpuczjO"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-telecomandi-2026-12-02",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-02",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Shelly IR Controller Gen4 trasforma i vecchi telecomandi a infrarossi in comandi smart",
+    "titolo_editoriale": "Integrare i vecchi telecomandi senza sostituire tutti gli apparecchi",
+    "fonte": "techStories",
+    "url_fonte": "https://techstories.it/2026/12/02/shelly-ir-controller-gen4/",
+    "sintesi_editoriale": "Shelly presenta IR Controller Gen4 per apprendere comandi a infrarossi e integrarli in automazioni. Puo essere un ponte per alcuni apparecchi già presenti. La compatibilità va provata: il supporto Matter citato dalla fonte e annunciato per il futuro, non una funzione da dare già per attiva.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recVIRaSD08a3MM0x"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-energia-ricerca-2026-12-10",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-10",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Friction as a feature? New research on Home Assistant energy management",
+    "titolo_editoriale": "Risparmio energetico: la ricerca guarda anche alla fatica di configurare la casa",
+    "fonte": "Home Assistant / Open Home Foundation",
+    "url_fonte": "https://www.home-assistant.io/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/",
+    "sintesi_editoriale": "Una nuova segnalazione del progetto Home Assistant presenta una ricerca sulla gestione domestica dell'energia. Lo studio si è svolto tra ottobre 2025 e febbraio 2026: il 10 dicembre è la data della notizia, non dell'inizio della sperimentazione. Non dimostra un risparmio garantito per ogni famiglia.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "reccHFdwjZb2dAnbv"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-voce-xiaomi-2026-12-14",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-14",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Xiaomi's latest smart speaker is a serious HomePod competitor that looks like a cute robot from WALL-E",
+    "titolo_editoriale": "Comandare la casa con la voce: Xiaomi presenta un nuovo speaker in Cina",
+    "fonte": "Android Central",
+    "url_fonte": "https://www.androidcentral.com/accessories/smart-home/xiaomis-latest-smart-speaker-is-a-serious-homepod-competitor-that-looks-like-a-cute-robot-from-wall-e",
+    "sintesi_editoriale": "Smart Speaker 2 Pro aggiunge funzioni dell'assistente Xiaoai e un piccolo schermo. La notizia riguarda il mercato cinese: il lancio occidentale non è confermato. Non va quindi presentato come soluzione già disponibile in italiano, né come robot capace di svolgere lavori domestici.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "reclFjnqu6GS8gcwN"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-tv-accessibile-2026-12-14",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-14",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "[Interview] Making TV Viewing More Inclusive for Everyone: How Sensory-Friendly Mode Is Transforming the Viewing Experience",
+    "titolo_editoriale": "Una TV meno invadente per chi è sensibile ai suoni",
+    "fonte": "Samsung Newsroom",
+    "url_fonte": "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience",
+    "sintesi_editoriale": "Samsung racconta lo sviluppo della modalità Sensory-Friendly con ricercatori clinici: l'obiettivo è rendere meno fastidiosi alcuni stimoli sonori. È un approfondimento su una funzione di accessibilità, non una terapia. Modelli e disponibilità italiana vanno verificati prima di estendere l'indicazione a ogni televisore.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recpBxFP4G1yrOCr8"
+    ]
+  },
+  {
+    "id": "domotica-innovazione-wago-matter-2026-12-10",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-10",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "WAGO joins Works with Home Assistant",
+    "titolo_editoriale": "Luci e tapparelle: nuovi moduli Matter nell'ecosistema Home Assistant",
+    "fonte": "Home Assistant",
+    "url_fonte": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/",
+    "sintesi_editoriale": "WAGO entra nel programma Works with Home Assistant con sei dispositivi per relè e tapparelle, nelle varianti Thread o Wi-Fi. La notizia riguarda l'integrazione di moduli nell'impianto, non una compatibilità universale. Collegamenti elettrici e requisiti della rete richiedono verifica professionale.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recvX8Nu3sYW0cB1m"
     ]
   }
 ]
