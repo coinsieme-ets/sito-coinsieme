@@ -1,4 +1,4 @@
-"""Isolated 15 December shoulder. Only the packed and verified artifact is deployed."""
+"""Isolated 17 December shoulder. Only the packed and verified artifact is deployed."""
 import importlib.util
 import json
 import os
@@ -21,9 +21,9 @@ def read_api(endpoint):
     return token_api(endpoint)
 pages.gh=read_api
 check=pages.require
-base={'deployment':8565296952,'run':49526296409}
-digest='sha256:d56f034190eb3e9953a07c903b4e5413f8ff2cbaf04222407e1dd4e9f050d577'
-article='articoli/il-rientro-a-casa-dopo-un-grave-incidente/index.html'
+base={'deployment':8624594960,'run':49997261220}
+digest='sha256:f4a748be2a3a758bd4163ef88677fe434671b24426bb42978f4fb5188a538c65'
+article='articoli/tecnologie-assistive-e-autonomia-domestica/index.html'
 import time
 from urllib.error import HTTPError
 raw_live=pages.live
@@ -53,20 +53,20 @@ def fresh():
     check(read_api('commits/main')['sha']==os.environ['GITHUB_SHA'],'main cambiato')
     check(pages.latest()==base,'deploy effettivo cambiato')
 def due():
-    check(datetime.now(timezone.utc)>=datetime(2026,12,15,8,tzinfo=timezone.utc),'prima delle 09 Roma')
+    check(datetime.now(timezone.utc)>=datetime(2026,12,17,8,tzinfo=timezone.utc),'prima delle 09 Roma')
 if mode=='capture':
     fresh()
     pages.main('capture',folder)
     r=json.loads(receipt.read_text())
-    check(r['base']==base and r['artifact']==16872056118 and r['digest']==digest,'base inattesa')
+    check(r['base']==base and r['artifact']==17089228437 and r['digest']==digest,'base inattesa')
 elif mode=='check':
     r=json.loads(receipt.read_text())
     site=folder/'rassegna-base'
     before=r['before']
     after={p.relative_to(site).as_posix():pages.sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}
-    check(set(after)-set(before)=={article,'assets/editoriale/generated/il-rientro-a-casa-dopo-un-grave-incidente.jpg'} and set(before)<=set(after),'inventario inatteso')
+    check(set(after)-set(before)=={article,'assets/editoriale/generated/tecnologie-assistive-e-autonomia-domestica.jpg'} and set(before)<=set(after),'inventario inatteso')
     check({p for p in before if before[p]!=after[p]}=={'index.html','articoli.html'},'differenze estranee')
-    check(after['assets/editoriale/generated/il-rientro-a-casa-dopo-un-grave-incidente.jpg']=='16c485a51e0f4a3039ad4ecedfbf6fddca6d54daffb7c8259da14a346e6ccca6','JPEG diverso')
+    check(after['assets/editoriale/generated/tecnologie-assistive-e-autonomia-domestica.jpg']=='25a43f7055fcd93c800f6b954c1adff13730794e6722ae58bdb21e47ad22233d','JPEG diverso')
     manifest.write_text(json.dumps(after,sort_keys=True,separators=(',',':')))
     site.rename(folder/'site')
     fresh()
@@ -87,6 +87,12 @@ elif mode=='post':
     for url,name in [('/', 'index.html'),('/articoli.html','articoli.html'),('/'+article.removesuffix('index.html'),article),('/articoli/la-salute-vicino-a-casa-dove-andare-a-roma-est/','articoli/la-salute-vicino-a-casa-dove-andare-a-roma-est/index.html')]:
         with urlopen(Request('https://www.coinsieme.it'+url,headers={'Cache-Control':'no-cache'}),timeout=45) as response:
             check(pages.sha(response.read())==expected[name],'canonico pubblico differente')
+    home=pages.read_public(Request('https://www.coinsieme.it/',headers={'Cache-Control':'no-cache'})).decode()
+    link='/'+article.removesuffix('index.html')
+    check('data-cover="roma-est-comitati-di-quartiere"' in home and 'feste-in-famiglia-che-cosa-ti-farebbe-piacere-quest-anno' in home,'apertura o spalla mancante')
+    check(link in home.split('Le riflessioni di COINSIEME</h3>')[1].split('</article>')[0],'prima spalla')
+    page=pages.read_public(Request('https://www.coinsieme.it'+link,headers={'Cache-Control':'no-cache'})).decode()
+    check('Massimo Lorusso' in page and 'Tecnologie assistive e autonomia domestica' in page and pages.sha(page.encode())==expected[article],'pagina firmata')
     print('HTTPS verificato per tutto il pacchetto pubblico')
 else:
     raise ValueError(mode)
