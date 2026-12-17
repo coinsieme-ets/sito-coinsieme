@@ -111,13 +111,17 @@ function sanitizePage(html,item,root){
  return changes.length?addStyle(edit(html,changes)):html;
 }
 function removeUnusedNewsImages(root,allowed){
- const files=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else if(e.isFile())files.push(p);}}walk(root);
+ const privateFolders=new Set(['node_modules','.git','scratch','content','scripts','preview','templates','data','.agents','.codex']);
+ const files=[];function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory()){if(dir!==root||!privateFolders.has(e.name))walk(p);}else if(e.isFile())files.push(p);}}walk(root);
+ const registry=JSON.parse(fs.readFileSync(path.join(__dirname,'../content/rassegna/image-rights.json'),'utf8'));
+ const permitted=new Set(registry.authorizations.map(x=>authorization(x.source,root)).filter(Boolean).map(x=>x.path.slice(1)));
  const textFiles=files.filter(p=>/\.(?:html|css|js|json|xml|svg)$/i.test(p));
  const references=textFiles.map(p=>fs.readFileSync(p,'utf8')).join('\n');
  const removed=[];
  for(const file of files){
   const name=path.relative(root,file).split(path.sep).join('/');
   if(!/^assets\/news\/(?:generated|source-cache)\/[a-f0-9]+\.(?:png|jpe?g|webp)$/i.test(name))continue;
+  if(permitted.has(name))continue;
   const target=path.resolve(file),scope=path.resolve(root,'assets/news')+path.sep;
   if(!target.startsWith(scope))throw Error('Rimozione fuori dalla cartella immagini news');
   if(references.includes(path.basename(file)))continue;
