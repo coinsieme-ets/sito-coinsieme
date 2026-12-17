@@ -1,0 +1,125 @@
+name: Homepage tre notizie - rilascio isolato
+on:
+  push:
+    branches: [fix/home-three-news-20261217]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Collaudo senza pubblicazione
+        default: true
+        type: boolean
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && 'github-pages' || 'collaudo-home-three' }}
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza esclusioni
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Registra codice e autorizzazioni prima della preparazione
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/deploy-safety.js capture
+      - name: Snapshot in sola lettura dei contenuti gia approvati
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          DEPLOY_SAFETY_OBSERVE: '1'
+          NODE_OPTIONS: --require=./scripts/deploy-safety.js
+        run: node scripts/validate-news-sections.js
+      - name: Compila il candidato e verifica pubblicazione e SEO
+        env:
+          RASSEGNA_TARGETED_BUILD: '1'
+        run: |
+          node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+          node scripts/check-publication-build.js
+      - name: Acquisisci base pubblica corrente e confronta tutti i file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Prepara candidato con controlli Sportello e privacy
+        run: |
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Isola e verifica esclusivamente la riduzione della homepage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/check-home-three-release.js "$RUNNER_TEMP/rassegna-base" _site "$RUNNER_TEMP/rassegna-diff.json"
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - uses: actions/upload-pages-artifact@v3
+        id: pages_package
+        with:
+          path: _site
+          retention-days: 90
+      - name: Recupera l'artefatto esatto e verifica SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Ricontrolla pacchetto esatto e freschezza della base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+      - name: Blocca codice o autorizzazioni editoriali cambiati durante la preparazione
+        if: github.event_name == 'workflow_dispatch' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          node <<'JS'
+          const fs=require('node:fs');
+          const guard=require('./scripts/deploy-safety');
+          const api=require('./scripts/publish-segnalazioni').createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN);
+          (async()=>{
+            const receipt=JSON.parse(fs.readFileSync('scratch/deploy-safety.json'));
+            const tables=await guard.readState(api);
+            const head=JSON.parse(require('node:child_process').execFileSync('gh',['api','repos/'+process.env.GITHUB_REPOSITORY+'/git/ref/heads/main'],{encoding:'utf8'}));
+            if(!guard.isFresh(receipt,{sha:head.object.sha,tables,day:require('./scripts/home-feature').todayRome()}))throw Error('Codice o dati cambiati: nessun deploy, occorre nuovo collaudo');
+          })().catch(error=>{console.error(error.message);process.exitCode=1;});
+          JS
+      - uses: actions/configure-pages@v5
+        if: github.event_name == 'workflow_dispatch' && !inputs.dry_run
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        if: github.event_name == 'workflow_dispatch' && !inputs.dry_run
+        uses: actions/deploy-pages@v4
+      - name: Confronta ogni file del sito pubblico dopo il rilascio
+        if: steps.deployment.outcome == 'success'
+        run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-three-verification
+          path: |
+            scratch/home-three-verification.json
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
+          retention-days: 90

@@ -83,3 +83,12 @@ test('copertina con licenza di terzi verificata: attribuzione, licenza e immagin
  assert.ok(require('./check-news-rights').verify(f.root).authorizedImages>=4);
  assert.equal(apply(f.root,{dataset:f.records}).changed.length,0);
 });
+
+test('homepage: massimo tre per ciascuna sezione anche con quattro preferite, senza modificare gli archivi',()=>{
+ const f=fixture(),before=f.read('rassegna.html'),rows=[];
+ for(const group of ['rassegna','news-utili','domotica-e-innovazione'])for(let i=0;i<4;i++)rows.push({id:group+'-'+i,title:'Notizia '+i,summary:'Sintesi',group,href:'/rassegna/'+group+'-'+i+'.html',sourceUrl:'https://example.org/'+group+'-'+i,source:'Fonte',date:'2026-12-17'});
+ const home=require('./news-sections').patchHome(f.read('index.html'),rows,rows.map(x=>({url:x.sourceUrl})));
+ const columns=all(parse(home),n=>(attrs(n).class||'').split(' ').includes('info-column'));assert.equal(columns.length,3);
+ for(const column of columns){const stories=all(column,n=>(attrs(n).class||'').split(' ').includes('info-story'));assert.equal(stories.length,3);assert.ok(stories.every(n=>!attrs(n)['data-news-id'].endsWith('-3')));}
+ assert.equal(f.read('rassegna.html'),before);
+});
