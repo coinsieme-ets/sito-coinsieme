@@ -9,14 +9,15 @@ test('notizia fissata resta prima nella colonna fino al giorno incluso senza sos
  const a=[article('principale',{date:'2026-11-16',rilevanza_home:'principale',ordine_home:0})];
  const n=[news('consulta',{data_fonte:'2026-11-15',posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'alta',mantieni_in_evidenza_fino_al:'2026-11-20'}),...['a','b','c','d','e'].map(id=>news(id))];
  for(const day of ['2026-11-16','2026-11-20']){
-  const s=state.publicState(a,n,day).selection;assert.equal(s.cover.id,'principale');assert.equal(s.news.length,5);assert.equal(s.news[0].id,'consulta');assert.equal(s.news.filter(x=>x.id==='consulta').length,1);
+  const s=state.publicState(a,n,day).selection;assert.equal(s.cover.id,'principale');assert.equal(s.news.length,3);assert.equal(s.news[0].id,'consulta');assert.equal(s.news.filter(x=>x.id==='consulta').length,1);
  }
  const expired=state.publicState(a,n,'2026-11-21').selection;assert.equal(expired.news[0].id,'a');assert.ok(!expired.news.some(x=>x.id==='consulta'));
 });
 
 test('colonna news rispetta posizione, ordine e priorita prima della recenza, senza bozze o solo archivio',()=>{
  const n=[news('normale'),news('seconda',{posizione_sito:'home_evidenza',ordine_editoriale:2}),news('media',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'media'}),news('alta',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'alta',data_fonte:'2026-11-10'}),news('bozza',{stato:'proposta'}),news('archivio',{posizione_sito:'solo_rassegna'})];
- assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n,'2026-11-16').selection.news.map(x=>x.id),['alta','media','seconda','normale']);
+ assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n,'2026-11-16').selection.news.map(x=>x.id),['alta','media','seconda']);
+ assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n.filter(x=>x.id!=='alta'),'2026-11-16').selection.news.map(x=>x.id),['media','seconda','normale']);
 });
 test('stato pubblico: nuovo articolo, bozza e priorita modificano solo lo stato pertinente',()=>{
  const original=[article('uno')],before=state.publicState(original,[],today).signature;

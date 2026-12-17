@@ -1,0 +1,53 @@
+/* Private layout study; original image and editorial content are unchanged. */
+.community-home #coinsieme-benvenuto .v5-main{padding:32px 0 24px}
+.community-home #coinsieme-benvenuto .hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:40px;position:relative}
+.community-home #coinsieme-benvenuto .hero>div{min-width:0}
+.community-home #coinsieme-benvenuto .hero h1{width:auto;font-size:64px;line-height:1.08;letter-spacing:0;margin:10px 0 22px}
+.community-home #coinsieme-benvenuto .kicker{width:auto;letter-spacing:0}
+.community-home #coinsieme-benvenuto .welcome{font-size:21px;line-height:1.55;max-width:43ch;margin:0 0 22px}
+.community-home #coinsieme-benvenuto .hero .art{position:static;width:100%;max-width:460px;height:auto;max-height:none;object-fit:contain;justify-self:end;border-radius:8px}
+.community-home #coinsieme-benvenuto .needs{margin-top:32px}
+.community-home #coinsieme-benvenuto .needs ul{gap:16px}
+.community-home #coinsieme-benvenuto .needs .card{padding:16px 18px;min-height:80px}
+.community-home .community-tools{column-gap:28px;row-gap:24px;padding-top:32px;padding-bottom:32px}
+.community-home .community-tool{padding:28px}
+.community-home .community-tool-heading{margin:0 0 16px}
+.community-home .community-tool h2{margin:0 0 16px}
+.community-home .community-tool>p:not(.community-note){margin:0 0 24px}
+.community-home .community-tool .community-note{margin:18px 0 0;min-block-size:3.2em}
+.community-home .community-search{padding-top:0;padding-bottom:40px}
+.community-home .community-editorial{padding-top:12px}
+@supports(grid-template-rows:subgrid){
+ .community-home .community-tools{grid-template-rows:auto auto 1fr auto auto;row-gap:0}
+ .community-home .community-tool{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-items:start;justify-items:start}
+ .community-home .community-tool .tool-link{margin-top:0}
+}
+@media(min-width:761px) and (max-width:1023px){
+ .community-home #coinsieme-benvenuto .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px}
+ .community-home #coinsieme-benvenuto .hero h1{font-size:50px}
+ .community-home #coinsieme-benvenuto .hero .art{max-width:360px}
+ .community-home .community-tool{padding:24px}
+}
+@media(max-width:760px){
+ .community-home #coinsieme-benvenuto .v5-main{padding:24px 0 20px}
+ .community-home #coinsieme-benvenuto .hero{--preview-photo:clamp(120px,36vw,144px);display:grid;grid-template-columns:minmax(0,1fr) var(--preview-photo);grid-template-areas:'kicker kicker' 'title photo' 'welcome welcome' 'voice voice';column-gap:20px;row-gap:20px}
+ .community-home #coinsieme-benvenuto .hero>div{display:contents}
+ .community-home #coinsieme-benvenuto .hero .kicker{grid-area:kicker;width:auto;margin:0}
+ .community-home #coinsieme-benvenuto .hero h1{grid-area:title;width:auto;font-size:34px;line-height:1.15;margin:0;overflow-wrap:anywhere}
+ .community-home #coinsieme-benvenuto .hero .art{grid-area:photo;position:static;align-self:center;width:100%;height:auto;max-width:none;max-height:none}
+ .community-home #coinsieme-benvenuto .welcome{grid-area:welcome;font-size:19px;line-height:1.55;max-width:none;margin:0}
+ .community-home #coinsieme-benvenuto .voice-strip{grid-area:voice;margin:0}
+ .community-home #coinsieme-benvenuto .needs{margin-top:28px}
+ .community-home #coinsieme-benvenuto .needs ul{gap:14px}
+ .community-home #coinsieme-benvenuto .needs .card{padding:16px;min-height:68px}
+ .community-home .community-tools{grid-template-columns:1fr;grid-template-rows:none;gap:24px;padding-top:28px;padding-bottom:28px}
+ .community-home .community-tool{display:flex;grid-row:auto;padding:24px}
+ .community-home .community-tool .tool-link{margin-top:0}
+ .community-home .community-tool .community-note{min-block-size:0}
+ .community-home .community-search{padding-bottom:32px}
+ .community-home .community-editorial{padding-top:8px}
+}
+@media(max-width:360px){
+ .community-home #coinsieme-benvenuto .hero h1{font-size:32px}
+ .community-home .community-tool{padding:20px}
+}

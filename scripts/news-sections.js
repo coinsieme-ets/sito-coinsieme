@@ -64,7 +64,9 @@ function band(records,selected=[]){
  return '<section class="info-band" data-news-sections="v1" aria-label="Le tre sezioni informative"><div class="info-wrap info-columns">'+GROUPS.map(([key,title,intro,url])=>{
   const rows=records.filter(x=>x.group===key),wanted=new Set(selected.map(x=>normalized(x.url)));
   const preferred=rows.filter(x=>wanted.has(normalized(x.sourceUrl))||wanted.has(normalized(new URL(x.href,ORIGIN).href)));
-  const news=[...preferred,...rows.filter(x=>!preferred.includes(x))].slice(0,Math.max(4,preferred.length));
+  const limit=require('../preview/home-dinamica/policy.json').homeNewsLimit;
+  if(!Number.isInteger(limit)||limit<1||limit>10)throw Error('Limite notizie per sezione non valido');
+  const news=[...preferred,...rows.filter(x=>!preferred.includes(x))].slice(0,limit);
   return `<section class="info-column" aria-labelledby="section-${key}"><h2 id="section-${key}">${title}</h2><p class="info-intro">${intro}</p>${news.map(x=>renderCard(x)).join('')}<a class="info-more" href="${url}">Tutte le ${key==='news-utili'?'news utili':key==='rassegna'?'notizie della rassegna':'notizie tecnologiche'} →</a></section>`;
  }).join('')+'</div></section>';
 }

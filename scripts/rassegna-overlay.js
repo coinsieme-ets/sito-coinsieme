@@ -95,6 +95,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
    fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(generated,asset),target);allowed.add(asset);
   }
   require('./news-sections').apply(output,{dataset,selection:manifest.dynamicHome.selection.news,allowed});
+  require('./home-layout').apply(output,allowed);
   require('./check-news-rights').verify(output);
   if(!require('./homepage-state').verify(read(output,'index.html'),manifest.dynamicHome))throw Error('Homepage a tre sezioni incoerente con lo snapshot');
  }
