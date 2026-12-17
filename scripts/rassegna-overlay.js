@@ -105,7 +105,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  const removed=Object.keys(before).filter(n=>!after[n]);
  const changed=Object.keys(after).filter(n=>before[n]!==after[n]);
  if(removed.some(n=>!modern||!allowed.has(n)||!/^assets\/news\/(?:generated|source-cache)\/[a-f0-9]+\.(?:png|jpe?g|webp)$/i.test(n))||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
- return {before,after,changed,added:changed.filter(n=>!before[n]),removed,unchanged:Object.keys(before).length-changed.filter(n=>before[n]).length};
+ return {before,after,changed,added:changed.filter(n=>!before[n]),removed,unchanged:Object.keys(before).filter(n=>before[n]===after[n]).length};
 }
 module.exports={patchHome,patchArchive,assemble,imageItems};
 if(require.main===module){
