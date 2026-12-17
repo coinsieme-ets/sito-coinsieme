@@ -1,0 +1,79 @@
+name: Collaudo tre sezioni e diritti - senza deploy
+on:
+  push:
+    branches: [feat/tre-sezioni-diritti-20261217]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza esclusioni
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Simula solo i dieci record approvati senza scritture Airtable
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/validate-news-sections.js
+      - name: Costruisci candidato e verifica i controlli SEO esistenti
+        env:
+          RASSEGNA_TARGETED_BUILD: '1'
+        run: |
+          node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+          node scripts/check-publication-build.js
+      - name: Acquisisci l'ultimo artefatto distribuito e confrontalo con il sito pubblico
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Prepara il pacchetto da isolare
+        run: |
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+      - name: Isola le differenze autorizzate e conserva integralmente la base restante
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/home-image-dependencies.js _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+          retention-days: 35
+      - uses: actions/download-artifact@v4
+        with:
+          name: github-pages
+          path: _site-packed
+      - name: Ricontrolla pacchetto esatto e freschezza della base - nessun deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: news-sections-validation
+          path: |
+            scratch/news-sections-validation.json
+            scratch/publication-manifest.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
+          retention-days: 35

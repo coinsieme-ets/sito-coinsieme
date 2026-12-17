@@ -1,0 +1,102 @@
+[
+  {
+    "recordId": "recAzgwR3Vv8dCREB",
+    "source": "https://techstories.it/2026/12/15/mammotion-luba-4-awd-preordini-prezzi-luba-mini-2-1000x/",
+    "section": "domotica_innovazione",
+    "title": "Robot rasaerba: si aprono i preordini della nuova generazione LUBA",
+    "summary": "Mammotion apre i preordini di LUBA 4 AWD. La novità riguarda la cura del giardino: le consegne annunciate sono successive all'ordine, non immediate. Prima di considerarlo vanno valutati terreno, ostacoli e manutenzione. Non è un robot per gli ambienti interni.",
+    "date": "2026-12-15",
+    "nature": "Preordine",
+    "houseAnchor": null
+  },
+  {
+    "recordId": "recpBxFP4G1yrOCr8",
+    "source": "https://news.samsung.com/global/interview-making-tv-viewing-more-inclusive-for-everyone-how-sensory-friendly-mode-is-transforming-the-viewing-experience",
+    "section": "domotica_innovazione",
+    "title": "Una TV meno invadente per chi è sensibile ai suoni",
+    "summary": "Samsung racconta lo sviluppo della modalità Sensory-Friendly con ricercatori clinici: l'obiettivo è rendere meno fastidiosi alcuni stimoli sonori. È un approfondimento su una funzione di accessibilità, non una terapia. Modelli e disponibilità italiana vanno verificati prima di estendere l'indicazione a ogni televisore.",
+    "date": "2026-12-14",
+    "nature": "Ricerca e funzione esistente",
+    "houseAnchor": "soggiorno"
+  },
+  {
+    "recordId": "recDsxh8Th2P56K8u",
+    "source": "https://www.tuttotech.net/news/2026/12/14/shelly-inkbird-iam-t1-monitor-qualita-aria-co2.html",
+    "section": "domotica_innovazione",
+    "title": "La qualità dell'aria entra nelle automazioni di casa",
+    "summary": "Il nuovo Inkbird IAM-T1 integra misure di CO2, temperatura, umidità e pressione con Shelly Smart Control. Puo collegare una lettura ambientale a una routine domestica. Misurare, pero, non significa depurare l'aria: contano posizione del sensore e azioni effettivamente collegate.",
+    "date": "2026-12-14",
+    "nature": "Nuovo dispositivo",
+    "houseAnchor": null
+  },
+  {
+    "recordId": "reclFjnqu6GS8gcwN",
+    "source": "https://www.androidcentral.com/accessories/smart-home/xiaomis-latest-smart-speaker-is-a-serious-homepod-competitor-that-looks-like-a-cute-robot-from-wall-e",
+    "section": "domotica_innovazione",
+    "title": "Comandare la casa con la voce: Xiaomi presenta un nuovo speaker in Cina",
+    "summary": "Smart Speaker 2 Pro aggiunge funzioni dell'assistente Xiaoai e un piccolo schermo. La notizia riguarda il mercato cinese: il lancio occidentale non è confermato. Non va quindi presentato come soluzione già disponibile in italiano, né come robot capace di svolgere lavori domestici.",
+    "date": "2026-12-14",
+    "nature": "Commercializzato in Cina; Italia non confermata",
+    "houseAnchor": "comandi-vocali"
+  },
+  {
+    "recordId": "recPQWMFeYY19Nla2",
+    "source": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+    "section": "domotica_innovazione",
+    "title": "Home Assistant: un aggiornamento importante per la sicurezza",
+    "summary": "Il progetto invita ad aggiornare alla versione 2026.12.2 dopo la divulgazione di vulnerabilità in una libreria utilizzata dal sistema. Il comunicato e dell'11 dicembre; divulgazione e correzione risalgono al 10. La manutenzione software è parte della sicurezza di una casa connessa.",
+    "date": "2026-12-11",
+    "nature": "Avviso di sicurezza",
+    "houseAnchor": "tutta-la-casa"
+  },
+  {
+    "recordId": "recvX8Nu3sYW0cB1m",
+    "source": "https://www.home-assistant.io/blog/2026/12/10/wago-joins-works-with-home-assistant/",
+    "section": "domotica_innovazione",
+    "title": "Luci e tapparelle: nuovi moduli Matter nell'ecosistema Home Assistant",
+    "summary": "WAGO entra nel programma Works with Home Assistant con sei dispositivi per relè e tapparelle, nelle varianti Thread o Wi-Fi. La notizia riguarda l'integrazione di moduli nell'impianto, non una compatibilità universale. Collegamenti elettrici e requisiti della rete richiedono verifica professionale.",
+    "date": "2026-12-10",
+    "nature": "Nuova integrazione certificata",
+    "houseAnchor": "prova-tapparelle"
+  },
+  {
+    "recordId": "reccHFdwjZb2dAnbv",
+    "source": "https://www.home-assistant.io/blog/2026/12/10/friction-as-a-feature-new-research-on-home-assistant-energy-management/",
+    "section": "domotica_innovazione",
+    "title": "Risparmio energetico: la ricerca guarda anche alla fatica di configurare la casa",
+    "summary": "Una nuova segnalazione del progetto Home Assistant presenta una ricerca sulla gestione domestica dell'energia. Lo studio si è svolto tra ottobre 2025 e febbraio 2026: il 10 dicembre è la data della notizia, non dell'inizio della sperimentazione. Non dimostra un risparmio garantito per ogni famiglia.",
+    "date": "2026-12-10",
+    "nature": "Ricerca: non un nuovo prodotto",
+    "houseAnchor": "tutta-la-casa"
+  },
+  {
+    "recordId": "recPjZMRc4eGn8qKh",
+    "source": "https://techstories.it/2026/12/04/miele-lavatrici-w2-asciugatrici-t2-nuovi-modelli-prezzi/",
+    "section": "domotica_innovazione",
+    "title": "Bucato connesso: Miele amplia le gamme di lavatrici e asciugatrici",
+    "summary": "L'ampliamento W2 e T2 comprende nuovi modelli con dosaggio automatico e funzioni connesse. La gamma mescola disponibilità attuali e arrivi annunciati: va controllato il singolo modello. Per l'uso quotidiano restano importanti carico del bucato, leggibilita dei comandi e manutenzione, oltre all'app.",
+    "date": "2026-12-04",
+    "nature": "Gamma ampliata; disponibilità per modello",
+    "houseAnchor": null
+  },
+  {
+    "recordId": "recVIRaSD08a3MM0x",
+    "source": "https://techstories.it/2026/12/02/shelly-ir-controller-gen4/",
+    "section": "domotica_innovazione",
+    "title": "Integrare i vecchi telecomandi senza sostituire tutti gli apparecchi",
+    "summary": "Shelly presenta IR Controller Gen4 per apprendere comandi a infrarossi e integrarli in automazioni. Puo essere un ponte per alcuni apparecchi già presenti. La compatibilità va provata: il supporto Matter citato dalla fonte e annunciato per il futuro, non una funzione da dare già per attiva.",
+    "date": "2026-12-02",
+    "nature": "Nuovo dispositivo; Matter annunciato",
+    "houseAnchor": "soggiorno"
+  },
+  {
+    "recordId": "recTpAcooCZpuczjO",
+    "source": "https://techstories.it/2026/12/01/tedee-control-module-smart-door-module-cancelli-garage/",
+    "section": "domotica_innovazione",
+    "title": "Cancelli e garage: il controllo connesso va oltre la serratura",
+    "summary": "Tedee annuncia moduli per estendere il controllo degli accessi. La fonte distingue Control Module in prevendita da Smart Door Module atteso nel 2027. Aprire un relè non equivale a rendere accessibile una porta: servono compatibilità dell'impianto, accesso alternativo e gestione dei permessi.",
+    "date": "2026-12-01",
+    "nature": "Prevendita / annuncio 2027",
+    "houseAnchor": "ingresso"
+  }
+]

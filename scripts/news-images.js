@@ -41,11 +41,14 @@ async function inspectSource(source,{fetcher=fetch,cache}={}){
  }return report;
 }
 async function refreshNewsImages(items,root=ROOT){
- const reports=[];for(const item of items){const r=await inspectSource(item.url_fonte);reports.push(r);}
+ const reports=[];for(const item of items){
+  const grant=require('./news-image-rights').authorization(item.url_fonte,root);
+  reports.push({source:item.url_fonte,displayed:grant?.path||PLACEHOLDER,kind:grant?'documented-permission':'rights-unverified',credit:grant?.credit||'',reason:grant?'Autorizzazione documentata':'Nessuna autorizzazione verificabile: tema e icona'});
+ }
  const counts=new Map();for(const r of reports)if(r.hash)counts.set(r.hash,(counts.get(r.hash)||0)+1);
  fs.mkdirSync(path.join(root,'assets/news/generated'),{recursive:true});const map={};
- for(const r of reports){if(r.buffer&&counts.get(r.hash)===1){r.displayed='/assets/news/generated/'+r.hash.slice(0,24)+'.'+r.format;fs.writeFileSync(path.join(root,r.displayed.slice(1)),r.buffer);}else if(r.buffer){r.kind='placeholder';r.reason='Immagine condivisa da piu notizie: evita riciclo';}delete r.buffer;map[r.source]=r;}
+ for(const r of reports){map[r.source]=r;}
  fs.mkdirSync(path.join(root,'scratch'),{recursive:true});fs.writeFileSync(path.join(root,'scratch/news-images.json'),JSON.stringify(map,null,2));console.log('Immagini news: '+Object.values(map).filter(r=>r.displayed!==PLACEHOLDER).length+' originali, '+Object.values(map).filter(r=>r.displayed===PLACEHOLDER).length+' placeholder');return map;
 }
-function resolveNewsImage(item,root=ROOT){const file=path.join(root,'scratch/news-images.json');if(!fs.existsSync(file))return PLACEHOLDER;return JSON.parse(fs.readFileSync(file,'utf8'))[item.url_fonte]?.displayed||PLACEHOLDER;}
+function resolveNewsImage(item,root=ROOT){return require('./news-image-rights').authorization(item.url_fonte,root)?.path||PLACEHOLDER;}
 module.exports={imageCandidates,inspectSource,refreshNewsImages,resolveNewsImage,PLACEHOLDER};

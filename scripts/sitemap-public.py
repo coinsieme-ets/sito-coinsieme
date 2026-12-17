@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 
 ORIGIN='https://www.coinsieme.it'
 NS='http://www.sitemaps.org/schemas/sitemap/0.9'
-PUBLIC=['/anteprima-sportello/','/anteprima-sportello/municipio-vi/']+[
+PUBLIC=['/rassegna/attualita/','/rassegna/notizie-utili/','/rassegna/domotica-e-innovazione/','/anteprima-sportello/','/anteprima-sportello/municipio-vi/']+[
     '/anteprima-sportello/municipio-vi/'+n+'.html'
     for n in ('caregiver','card-giver','sollievo','progetto-di-vita')]
 
