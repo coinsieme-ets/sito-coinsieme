@@ -3,8 +3,8 @@ const fs=require('node:fs'), path=require('node:path'), crypto=require('node:cry
 const {TABLE,decision,inventory}=require('./articles-editorial');
 const {privateArticles}=require('./editorial-calendar');
 const stateModule=require('./homepage-state');
-const slug='il-rientro-a-casa-dopo-un-grave-incidente';
-const valenti='la-salute-vicino-a-casa-dove-andare-a-roma-est';
+const slug='tecnologie-assistive-e-autonomia-domestica';
+const lead='roma-est-comitati-di-quartiere';
 const origin='https://www.coinsieme.it';
 async function records(table,fields){
  const rows=[];let offset;
@@ -20,12 +20,12 @@ async function records(table,fields){
 }
 async function main(folder){
  const rows=await records(TABLE,['id_cms','stato','contenuto_riservato_json','data_pubblicazione','rilevanza_home','ordine_home','mantieni_in_evidenza_fino_al','programmato_il']);
- const record=rows.find(x=>x.id==='recO9WvD6yK6j2a7c');assert.ok(record);
+ const record=rows.find(x=>x.id==='recwaTiNPbhn10mz3');assert.ok(record);
  const fields=record.fields,item=JSON.parse(fields.contenuto_riservato_json);
- assert.equal(crypto.createHash('sha256').update(JSON.stringify(item)+'\n').digest('hex'),'29c3ac4aca019ea6a7a6af7b075670759ff71bbf992939c1cc8c5989a51a962d');
+ assert.equal(crypto.createHash('sha256').update(JSON.stringify(item)+'\n').digest('hex'),'5ce87ba424351d008453fa8e2ad105cbb6c28187c35d4635f278394a0768e20a');
  assert.equal(item.slug,slug);assert.equal(item.posizione_home,'spalla');
  assert.equal(fields.rilevanza_home,'solo_archivio');assert.equal(fields.stato,'pubblica');
- const today='2026-12-15',when='2026-12-15T08:00:00.000Z';
+ const today='2026-12-17',when='2026-12-17T08:00:00.000Z';
  assert.equal(Date.parse(fields.programmato_il),Date.parse(when));
  const privateItems=privateArticles(rows);
  const items=[...inventory().filter(x=>!privateItems.some(y=>y.name===x.name)),...privateItems];
@@ -41,20 +41,21 @@ async function main(folder){
  });
  const state=stateModule.publicState(articles,news,today);
  const feature=require('./silvia-feste-editoriale');
- assert.equal(state.selection.cover?.id,feature.slug);
+ assert.equal(state.selection.cover?.id,lead);
  assert.equal(state.selection.articles[0]?.id,slug);
- assert.equal(state.selection.articles[1]?.id,valenti);
+ assert.ok(state.selection.articles.some(x=>x.id===feature.slug));
  assert.ok(decision(fields).visible && item.author==='Massimo Lorusso');
  const site=path.join(folder,'rassegna-base');
  const homeFile=path.join(site,'index.html'),archiveFile=path.join(site,'articoli.html');
  const before=fs.readFileSync(homeFile,'utf8'),archive=fs.readFileSync(archiveFile,'utf8');
  const dest=path.join(site,'articoli',slug,'index.html');
  assert.ok(!before.includes(slug)&&!archive.includes(slug)&&!fs.existsSync(dest));
- assert.ok(before.includes('data-cover="'+feature.slug+'"'));
+ assert.ok(before.includes('data-cover="'+lead+'"'));
+ assert.ok(before.includes('/articoli/'+feature.slug+'/'));
  const image=item.image.slice(1);
  assert.equal(image,'assets/editoriale/generated/'+slug+'.jpg');
  const bytes=Buffer.from(item._private_image_base64,'base64');
- assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'16c485a51e0f4a3039ad4ecedfbf6fddca6d54daffb7c8259da14a346e6ccca6');
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),'25a43f7055fcd93c800f6b954c1adff13730794e6722ae58bdb21e47ad22233d');
  await require('sharp')(bytes).stats();
  fs.mkdirSync(path.dirname(image),{recursive:true});fs.writeFileSync(image,bytes);
  fs.mkdirSync(path.dirname(path.join(site,image)),{recursive:true});
