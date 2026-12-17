@@ -1,0 +1,97 @@
+name: Sportello bambini e ricerca - rilascio isolato
+on:
+  push:
+    branches: [preview/sportello-famiglie-20261217, release/sportello-famiglie-20261217]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: ${{ github.ref == 'refs/heads/release/sportello-famiglie-20261217' && 'github-pages' || 'collaudo-sportello-famiglie' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza esclusioni
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Snapshot riservatezza editoriale senza scritture Airtable
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/sportello-editorial-snapshot.js capture
+      - name: Acquisisci e verifica ogni file della base pubblica attuale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Pacchetto differenziale - solo Sportello e tre nuovi asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/sportello-famiglie-release.py "$RUNNER_TEMP"
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Collaudo browser 320-1440 px e testo 200 percento
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m http.server 8883 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/sportello-famiglie-browser.cjs
+      - uses: actions/upload-pages-artifact@v3
+        id: package
+        with:
+          path: _site
+          retention-days: 90
+      - name: Recupera pacchetto esatto e verifica SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Ultima verifica base e pacchetto esatto
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+      - name: Impedisci pubblicazioni da codice non integrato o obsoleto
+        if: github.ref == 'refs/heads/release/sportello-famiglie-20261217'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          git fetch origin main
+          node scripts/sportello-editorial-snapshot.js check
+          DRY_SHA=$(git rev-parse origin/main^2)
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$DRY_SHA&per_page=100" --jq '[.workflow_runs[] | select(.path == ".github/workflows/sportello-famiglie.yml" and .head_branch == "preview/sportello-famiglie-20261217" and .conclusion == "success")] | length')" -ge 1
+          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse origin/main^{tree})"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$(git rev-parse origin/main)"
+      - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/release/sportello-famiglie-20261217'
+      - name: Pubblica su GitHub Pages
+        if: github.ref == 'refs/heads/release/sportello-famiglie-20261217'
+        uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verifica integrale online dopo il rilascio
+        if: steps.deployment.outcome == 'success'
+        run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sportello-famiglie-verifica
+          path: |
+            scratch/sportello-famiglie-browser.json
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
+          retention-days: 90
