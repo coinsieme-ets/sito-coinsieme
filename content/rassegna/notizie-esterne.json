@@ -3803,13 +3803,76 @@
     "sintesi_editoriale": "Nel 2024 il non profit italiano contava quasi 940 mila dipendenti e 4,6 milioni di volontari. La ricerca di Intesa Sanpaolo e Censis segnala una crescita particolarmente forte nelle cooperative sociali. Dall’indagine su 128 organizzazioni emerge anche una difficoltà concreta per chi offre servizi sul territorio. I bandi per singoli progetti rendono difficile programmare il lavoro a lungo termine. Gli enti chiedono di poter definire insieme ai finanziatori le priorità delle comunità.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "solo_rassegna",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recMkdGKX5lyA310x"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-17-b8471bae547e98eb",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-16",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Donne con disabilità e attiviste femministe: lavorare insieme",
+    "titolo_editoriale": "Donne con disabilità e attiviste femministe: lavorare insieme",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/16/donne-con-disabilita-e-attiviste-femministe-lavorare-insieme/",
+    "sintesi_editoriale": "Rafforzare la collaborazione tra il movimento delle persone con disabilità e il movimento femminista, sostenere e valorizzare la capacità delle donne con disabilità di partecipare e intervenire nei processi legislativi e nelle attività di tutela: sono i principali obiettivi del programma “Disabil...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recCA29hmnrHCzd84"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-17-193589c82db3419f",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-16",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "Giovani, Terzo Settore e Servizio Civile insieme per costruire la pace",
+    "titolo_editoriale": "Giovani, Terzo Settore e Servizio Civile insieme per costruire la pace",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/16/giovani-terzo-settore-e-servizio-civile-insieme-per-costruire-la-pace/",
+    "sintesi_editoriale": "Il ruolo dei giovani e dell’impegno civico nella costruzione della pace, confrontandosi su temi quali la nonviolenza, l’obiezione alla guerra e la difesa civile non armata: si parlerà di questo, domani, 17 dicembre, a Roma, all’incontro “L’Italia ripudia la guerra. Giovani, Terzo Settore e Serviz...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recIhjdS2gyCCCwC1"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-17-fdb306aad5dfef38",
+    "categoria": "Welfare e autonomia",
+    "data_fonte": "2026-12-16",
+    "data_pubblicazione": "2026-12-17",
+    "titolo_originale": "“Sensuability”: dieci anni per cambiare le parole della disabilità e del desiderio",
+    "titolo_editoriale": "“Sensuability”: dieci anni per cambiare le parole della disabilità e del desiderio",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/16/sensuability-dieci-anni-per-cambiare-le-parole-della-disabilita-e-del-desiderio/",
+    "sintesi_editoriale": "Anche le parole contribuiscono a costruire la realtà, come ben sanno le persone con disabilità, la cui dimensione affettiva e sessuale è ancora troppo spesso raccontata attraverso stereotipi, pregiudizi e omissioni. Ed è proprio dal potere delle parole che prende le mosse “Abracadabra”, nuova cam...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recTuCNkPlHuz30Gv"
     ]
   }
 ]
