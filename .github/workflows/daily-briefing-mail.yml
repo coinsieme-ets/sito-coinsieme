@@ -7,16 +7,18 @@ on:
       mode:
         description: preview crea il batch reale e verifica HTML, senza inviare email
         type: choice
-        options: [preview, send, verify-date]
-        default: preview
+        options: [simulate, preview, send, verify-date]
+        default: simulate
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: daily-briefing
   cancel-in-progress: false
 jobs:
   briefing:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,24 +30,42 @@ jobs:
       - name: Installazione dipendenze deterministica (npm ci)
         run: npm ci
       - name: Test limite, provenienza, duplicati e isolamento
-        run: node --test scripts/briefing.test.js scripts/publish-segnalazioni.test.js scripts/verify-publication.test.js
+        run: node -r ./scripts/test-support/offline.js --test scripts/briefing.test.js scripts/briefing-unified*.test.js scripts/publish-segnalazioni.test.js scripts/verify-publication.test.js
+      - name: Simulazione in sola lettura senza invio
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'simulate'
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          BRIEFING_PHASE: simulate
+        run: node scripts/daily-briefing.js --simulate
       - name: Verifica scrittura automatica data briefing su record tecnico
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-date'
         env:
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
         run: node scripts/verify-briefing-date-live.js
       - name: Batch reale e anteprima senza invio
-        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'preview'
+        id: prepared
+        if: github.event_name == 'schedule' || inputs.mode == 'preview' || inputs.mode == 'send'
         env:
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
-          AUDIT_PREVIOUS_BRIEFING: 'true'
+          BRIEFING_SENDER_EMAIL: ${{ secrets.BRIEFING_SENDER_EMAIL || 'onboarding@resend.dev' }}
+          BRIEFING_PHASE: prepare
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/daily-briefing.js --preview
+      - name: Conserva manifest privato prima di qualsiasi invio
+        if: steps.prepared.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: briefing-prepared-${{ steps.prepared.outputs.date }}
+          path: scratch/briefing-prepared.json
+          retention-days: 35
+          if-no-files-found: error
       - name: Selezione quotidiana e invio delle sole notizie appena registrate
-        if: github.event_name == 'schedule' || inputs.mode == 'send'
+        if: steps.prepared.outputs.ready == 'true' && (github.event_name == 'schedule' || inputs.mode == 'send')
         env:
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           BRIEFING_SENDER_EMAIL: ${{ secrets.BRIEFING_SENDER_EMAIL || 'onboarding@resend.dev' }}
+          BRIEFING_PHASE: send
         run: node scripts/daily-briefing.js
       - name: Conserva verifica privata e anteprima
         if: always()
