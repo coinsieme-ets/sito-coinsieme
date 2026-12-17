@@ -1,0 +1,17 @@
+name: Avvio rilascio Buoni Lazio date
+on:
+  push:
+    branches: [release/buoni-lazio-date-20261217]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Accetta solo il codice gia integrato in main
+        run: |
+          git fetch origin main
+          test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse origin/main^{tree})"
