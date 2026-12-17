@@ -1,4 +1,4 @@
-name: Homepage tre notizie - rilascio isolato
+name: Homepage respiro e tre notizie - rilascio isolato
 on:
   push:
     branches: [fix/home-three-news-20261217]
@@ -122,4 +122,6 @@ jobs:
             _site-packed/readback.json
             ${{ runner.temp }}/rassegna-base.json
             ${{ runner.temp }}/rassegna-diff.json
+            _site/index.html
+            _site/assets/home-dinamica/home-respiro.css
           retention-days: 90

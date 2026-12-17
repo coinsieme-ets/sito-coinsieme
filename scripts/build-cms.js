@@ -673,6 +673,7 @@ async function main() {
   assert(fs.existsSync(path.join(root,'content/seo-priorita.json')), 'Configurazione SEO persistente mancante');
   console.log('SEO:', require('./build-seo').build(root, allArticles));
   console.log('Sezioni news e diritti:',require('./news-sections').apply(root,{dataset:require('./home-feature').loadHomeItems(rassegnaItems)}));
+  console.log('Impaginazione homepage:',require('./home-layout').apply(root));
   console.log('Controllo diritti news:',require('./check-news-rights').verify(root));
   require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[path.join(__dirname,'sitemap-public.py'),root]);
 
