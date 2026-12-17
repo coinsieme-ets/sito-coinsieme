@@ -1,9 +1,9 @@
 name: Sportello bambini e ricerca - rilascio isolato
 on:
   push:
-    branches: [preview/sportello-famiglie-20261217, release/sportello-famiglie-20261217]
+    branches: [preview/sportello-famiglie-20261217]
   workflow_run:
-    workflows: [Sportello bambini e ricerca - rilascio isolato]
+    workflows: [Avvio rilascio Sportello bambini]
     branches: [release/sportello-famiglie-20261217]
     types: [completed]
 permissions:
