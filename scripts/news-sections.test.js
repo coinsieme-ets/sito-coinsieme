@@ -55,3 +55,31 @@ test('ripetizione automatica idempotente: nessuna duplicazione o ricomparsa dell
 test('il colore distingue la sezione ma tema e icona rimangono testuali e accessibili',()=>{for(const group of ['rassegna','news-utili','domotica-e-innovazione']){const html=card({id:'x',title:'Legge 104',href:'/rassegna/example.html',sourceUrl:'https://source.example',source:'Fonte',group});assert.ok(html.includes('data-section="'+group+'"'));assert.ok(html.includes('data-topic-icon="FileCheck"'));assert.ok(html.includes('aria-label="Apri: Legge 104"'));assert.ok(html.includes('aria-hidden="true" focusable="false"'));}});
 test('il validatore blocca la ricomparsa di una foto non autorizzata',()=>{const f=fixture();apply(f.root,{dataset:f.records});const check=require('./check-news-rights').verify;assert.equal(check(f.root).unverifiedImages,0);const name='rassegna/'+f.records[0].notizie[0]+'.html',file=path.join(f.root,name);fs.writeFileSync(file,f.read(name).replace('</article>','<img src="/assets/immagine-non-autorizzata.jpg"></article>'));assert.throws(()=>check(f.root),/priva di autorizzazione/);});
 test('una vecchia associazione nel CMS privato non mantiene pubblica una foto senza permesso',()=>{const f=fixture();fs.mkdirSync(path.join(f.root,'content'));fs.writeFileSync(path.join(f.root,'content','old-image-cache.json'),JSON.stringify({local:'/assets/news/generated/'+'0'.repeat(24)+'.jpg'}));const result=apply(f.root,{dataset:f.records});assert.equal(result.removedImages.length,3);});
+
+test('ripristino documentato da tema e icona: stessa copertina su home, archivio e pagina, crediti e idempotenza',()=>{
+ const f=fixture();apply(f.root,{dataset:f.records});
+ const grant=require('../content/rassegna/image-rights.json').authorizations[0];assert.ok(grant,'Registro Superando richiesto');
+ const destination=path.join(f.root,grant.path.slice(1));fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(__dirname,'..',grant.path.slice(1)),destination);
+ f.records[0].url_fonte=grant.source;
+ const fixturePage=path.join(f.root,'rassegna',f.records[0].notizie[0]+'.html');fs.writeFileSync(fixturePage,fs.readFileSync(fixturePage,'utf8').replaceAll('https://example.org/news-0',grant.source));
+ const result=apply(f.root,{dataset:f.records});assert.equal(result.photos,1);assert.equal(result.graphics,2);
+ for(const name of ['index.html','rassegna.html','rassegna/attualita/index.html','rassegna/'+f.records[0].notizie[0]+'.html']){
+  const html=f.read(name);assert.ok(html.includes(grant.path),name);assert.ok(html.includes('Immagine: Superando.it'),name);
+ }
+ const page=f.read('rassegna/'+f.records[0].notizie[0]+'.html');assert.match(page,/class="news-page-cover"/);assert.doesNotMatch(page,/class="news-page-graphic"/);
+ assert.ok(require('./check-news-rights').verify(f.root).authorizedImages>=4);
+ assert.ok(page.includes('content="https://www.coinsieme.it'+grant.path+'"'));assert.ok(page.includes(f.records[0].sintesi_editoriale));
+ assert.ok(f.read('rassegna/'+f.records[1].notizie[0]+'.html').includes('info-topic-icon'));
+ const before=f.read('index.html');const again=apply(f.root,{dataset:f.records});assert.equal(f.read('index.html'),before);assert.equal(again.changed.length,0);
+});
+
+test('copertina con licenza di terzi verificata: attribuzione, licenza e immagine originale senza duplicazioni',()=>{
+ const f=fixture();apply(f.root,{dataset:f.records});
+ const grant=require('../content/rassegna/image-rights.json').authorizations.find(x=>x.basis==='license');assert.ok(grant);
+ const destination=path.join(f.root,grant.path.slice(1));fs.mkdirSync(path.dirname(destination),{recursive:true});fs.copyFileSync(path.join(__dirname,'..',grant.path.slice(1)),destination);
+ const page=path.join(f.root,'rassegna',f.records[0].notizie[0]+'.html');fs.writeFileSync(page,fs.readFileSync(page,'utf8').replaceAll(f.records[0].url_fonte,grant.source));f.records[0].url_fonte=grant.source;
+ apply(f.root,{dataset:f.records});
+ for(const name of ['index.html','rassegna.html','rassegna/'+f.records[0].notizie[0]+'.html']){const html=f.read(name);assert.ok(html.includes('Luis García'));assert.ok(html.includes('href="'+grant.licenseUrl+'"'));assert.ok(html.includes('href="'+grant.originalImage+'"'));assert.ok(html.includes('Ridimensionata senza ritagli'));}
+ assert.ok(require('./check-news-rights').verify(f.root).authorizedImages>=4);
+ assert.equal(apply(f.root,{dataset:f.records}).changed.length,0);
+});
