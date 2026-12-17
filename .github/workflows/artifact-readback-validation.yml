@@ -1,0 +1,65 @@
+name: Collaudo recupero artefatto esatto - senza deploy
+on:
+  push:
+    branches: [fix/artifact-readback-20261217]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza esclusioni
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Acquisisci base pubblica e verifica ogni file online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - uses: actions/upload-pages-artifact@v3
+        id: pages_package
+        with:
+          path: ${{ runner.temp }}/rassegna-base
+          retention-days: 35
+      - name: Recupera soltanto l'ID appena caricato e verifica SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Verifica pacchetto identico alla base e sito pubblico invariato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import importlib.util, json, os, tarfile
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('pages', 'scripts/pages-rassegna.py')
+          pages = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(pages)
+          receipt = json.loads((Path(os.environ['RUNNER_TEMP']) / 'rassegna-base.json').read_text())
+          with tarfile.open('_site-packed/artifact.tar') as package:
+              pages.require(pages.entries(package) == receipt['before'], 'Pacchetto differente dalla base')
+          pages.fresh(receipt)
+          pages.live(receipt['before'])
+          print('PASS: pacchetto esatto e ogni file pubblico invariato; nessun deploy')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifact-readback-verification
+          path: |
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+          retention-days: 35

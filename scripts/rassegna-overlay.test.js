@@ -85,10 +85,12 @@ test('pacchetto: niente perdite, immagini storiche preservate, modifiche estrane
 });
 test('workflow: base corrente, verifica byte, guardie editoriali e controlli pubblici non aggirabili',()=>{
  const text=fs.readFileSync(path.join(__dirname,'../.github/workflows/sync-rassegna.yml'),'utf8');
- const sequence=['pages-rassegna.py capture','pages-rassegna.py assemble','actions/upload-pages-artifact@','actions/download-artifact@','pages-rassegna.py recheck','deploy-safety.js verify','actions/deploy-pages@','pages-rassegna.py post'];
+ const sequence=['pages-rassegna.py capture','pages-rassegna.py assemble','actions/upload-pages-artifact@','pages-artifact-readback.py _site-packed','pages-rassegna.py recheck','deploy-safety.js verify','actions/deploy-pages@','pages-rassegna.py post'];
  let previous=-1;for(const marker of sequence){const found=text.indexOf(marker);assert(found>previous,marker);previous=found;}
  assert.match(text,/cron: '7,22,37,52 \* \* \* \*'/);
  assert.match(text,/node -r .\/scripts\/test-support\/offline.js --test scripts\/\*\.test.js/);
  assert.equal((text.match(/node scripts\/check-pages-sportello.js _site/g)||[]).length,2);
  assert.match(text,/group: pages/);assert.match(text,/cancel-in-progress: false/);
+ assert.match(text,/PAGES_ARTIFACT_ID: \$\{\{ steps.pages_package.outputs.artifact_id \}\}/);
+ assert.match(text,/id: pages_package/);
 });

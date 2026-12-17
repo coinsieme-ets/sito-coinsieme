@@ -148,16 +148,17 @@ jobs:
       - uses: actions/configure-pages@v5
         if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
       - uses: actions/upload-pages-artifact@v3
+        id: pages_package
         if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
         with:
           path: _site
           retention-days: 90
       - name: Rileggi esattamente il pacchetto caricato su Pages
         if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
-        uses: actions/download-artifact@v4
-        with:
-          name: github-pages
-          path: _site-packed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
       - name: Verifica pacchetto, base online e distribuzioni concorrenti
         if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
         env:
@@ -211,6 +212,7 @@ jobs:
           path: |
             scratch/publication-manifest.json
             scratch/publication-result.json
+            _site-packed/readback.json
             ${{ runner.temp }}/rassegna-base.json
             ${{ runner.temp }}/rassegna-diff.json
           if-no-files-found: ignore
