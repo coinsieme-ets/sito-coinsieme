@@ -40,17 +40,19 @@ function model(html,root,dataset=[]){
   const group=section(item)||(GROUPS.some(x=>x[0]===stored)?stored:'')||(clean(node).includes('NOTIZIA UTILE')||item?.fonte==='COINSIEME · Notizia utile'?'news-utili':'rassegna');
   const grant=authorization(sourceUrl,root);
   const image=first(node,n=>n.tagName==='img');
-  const cover=grant&&image&&new URL(attrs(image).src,ORIGIN).pathname===grant.path?{src:grant.path,width:Number(attrs(image).width)||0,height:Number(attrs(image).height)||0}:null;
-  const extraLinks=all(node,n=>n.tagName==='a'&&n!==link&&n!==sourceLink&&attrs(n).href&&new URL(attrs(n).href,ORIGIN).href!==new URL(sourceUrl,ORIGIN).href).filter(n=>!has(n,'info-thumbnail')).map(n=>({href:attrs(n).href,label:clean(n)}));
+  const cover=grant?{src:grant.path,width:grant.width||Number(attrs(image||{}).width)||0,height:grant.height||Number(attrs(image||{}).height)||0}:null;
+  const extraLinks=all(node,n=>n.tagName==='a'&&n!==link&&n!==sourceLink&&attrs(n).href&&new URL(attrs(n).href,ORIGIN).href!==new URL(sourceUrl,ORIGIN).href).filter(n=>{if(has(n,'info-thumbnail'))return false;for(let p=n.parentNode;p&&p!==node;p=p.parentNode)if(has(p,'info-photo-credit'))return false;return true;}).map(n=>({href:attrs(n).href,label:clean(n)}));
   const initial=launch.find(x=>x.source===sourceUrl);
+  const storedId=attrs(first(node,n=>attrs(n)['data-news-id'])||{})['data-news-id'];
   if(initial?.houseAnchor){const href='/casa-che-si-prende-cura/#'+initial.houseAnchor;if(!extraLinks.some(x=>x.href===href))extraLinks.push({href,label:'Nella Casa che si prende cura'});}
-  records.push({id:item?.id||recordId||'legacy-'+crypto.createHash('sha256').update(sourceUrl).digest('hex').slice(0,16),title:clean(heading),summary:clean(summary),source,sourceUrl,href,group,date,portalDate:item?.data_pubblicazione||attrs(dates[0]||{}).datetime?.slice(0,10)||'',cover,credit:cover?grant.credit:'',nature:item?.natura||initial?.nature||clean(first(node,n=>has(n,'info-nature'))),extraLinks,recordId});
+  records.push({id:item?.id||storedId||recordId||'legacy-'+crypto.createHash('sha256').update(sourceUrl).digest('hex').slice(0,16),title:clean(heading),summary:clean(summary),source,sourceUrl,href,group,date,portalDate:item?.data_pubblicazione||attrs(dates[0]||{}).datetime?.slice(0,10)||'',cover,credit:cover?grant.credit:'',articleAuthor:grant?.articleAuthor||'',licenseUrl:grant?.licenseUrl||'',licenseLabel:grant?.licenseLabel||'',originalImage:grant?.originalImage||'',changeNotice:grant?.changeNotice||'',nature:item?.natura||initial?.nature||clean(first(node,n=>has(n,'info-nature'))),extraLinks,recordId});
  }
  if(!records.length)throw Error('Archivio pubblico vuoto');
  if(new Set(records.map(x=>x.id)).size!==records.length)throw Error('ID duplicati negli archivi');
  return records;
 }
-function renderCard(item,options){const html=card(item,options);return item.cover&&item.credit?html.replace('</div></article>','<p class="info-photo-credit">Foto: '+esc(item.credit)+'</p></div></article>'):html;}
+function creditMarkup(item){return '<p class="info-photo-credit">Immagine: '+esc(item.credit)+(item.licenseUrl?' · <a href="'+esc(item.licenseUrl)+'">'+esc(item.licenseLabel||'Licenza')+'</a>'+(item.originalImage?' · <a href="'+esc(item.originalImage)+'">Immagine originale</a>':''):'')+(item.changeNotice?' · '+esc(item.changeNotice):'')+(item.articleAuthor?' · Testo originale: '+esc(item.articleAuthor):'')+'</p>';}
+function renderCard(item,options){const html=card(item,options);return item.cover&&item.credit?html.replace('</div></article>',creditMarkup(item)+'</div></article>'):html;}
 function archiveCard(item){
  const html=renderCard(item,{heading:'h2'}).replace(/^<article /,'<div ').replace(/<\/article>$/,'</div>');
  const extras=(item.extraLinks||[]).filter(x=>x.label).map(x=>`<p><a href="${esc(x.href)}">${esc(x.label)}</a></p>`).join('');
@@ -91,19 +93,28 @@ function sanitizePage(html,item,root){
   const src=attrs(img).src;if(grant&&new URL(src,ORIGIN).pathname===grant.path)continue;
   let node=img;for(let p=img.parentNode;p&&p!==article;p=p.parentNode)if(p.tagName==='figure'){node=p;break;}
   if(seen.has(node))continue;seen.add(node);
-  const graphic=inserted?'':card({...item,cover:null},{heading:'h2'}).match(/<a class="info-thumbnail info-graphic"[\s\S]*?<\/a>/)[0];inserted=true;
+  const graphic=inserted||grant?'':card({...item,cover:null},{heading:'h2'}).match(/<a class="info-thumbnail info-graphic"[\s\S]*?<\/a>/)[0];inserted=true;
   changes.push(replace(node,graphic?`<div class="news-page-graphic" data-section="${esc(item.group)}">${graphic}</div>`:''));
  }
- if(!grant)for(const meta of all(doc,n=>n.tagName==='meta'&&/^(og:image(?::.*)?|twitter:image(?::.*)?)$/.test(attrs(n).property||attrs(n).name||'')))changes.push(replace(meta,''));
+ const imageMeta=all(doc,n=>n.tagName==='meta'&&/^(og:image(?::.*)?|twitter:image(?::.*)?)$/.test(attrs(n).property||attrs(n).name||''));
+ for(const meta of imageMeta)if(!grant||attrs(meta).content!==ORIGIN+grant.path)changes.push(replace(meta,''));
+ if(grant&&!imageMeta.some(n=>attrs(n).property==='og:image'&&attrs(n).content===ORIGIN+grant.path)){
+  const head=first(doc,n=>n.tagName==='head');
+  if(head?.sourceCodeLocation?.endTag)changes.push({start:head.sourceCodeLocation.endTag.startOffset,end:head.sourceCodeLocation.endTag.startOffset,value:'<meta property="og:image" content="'+esc(ORIGIN+grant.path)+'">'});
+ }
  const credit=first(article,n=>has(n,'info-photo-credit'));
  const permittedPhoto=grant&&all(article,n=>n.tagName==='img').some(n=>new URL(attrs(n).src,ORIGIN).pathname===grant.path);
- if(permittedPhoto){
-  const value='<p class="info-photo-credit">Foto: '+esc(grant.credit)+'</p>';
+ const existingGraphics=all(article,n=>has(n,'news-page-graphic'));
+ if(grant){
+  const figure='<figure class="news-page-cover" style="max-width:360px;margin:1rem auto"><img src="'+esc(grant.path)+'" alt="'+esc(grant.alt||item.title)+'"'+(grant.width&&grant.height?' width="'+Number(grant.width)+'" height="'+Number(grant.height)+'"':'')+' loading="lazy" decoding="async" style="max-width:100%;height:auto"></figure>';
+  for(const [index,graphic] of existingGraphics.entries())changes.push(replace(graphic,!permittedPhoto&&index===0?figure:''));
+  if(!permittedPhoto&&!existingGraphics.length){const heading=first(article,n=>n.tagName==='h1');if(!heading)throw Error('Copertina senza titolo news');changes.push({start:heading.sourceCodeLocation.endOffset,end:heading.sourceCodeLocation.endOffset,value:figure});}
+  const value=creditMarkup(grant);
   if(credit&&slice(html,credit)!==value)changes.push(replace(credit,value));
   else if(!credit)changes.push({start:article.sourceCodeLocation.endTag.startOffset,end:article.sourceCodeLocation.endTag.startOffset,value});
  }else if(credit)changes.push(replace(credit,''));
  const existing=first(article,n=>has(n,'news-page-graphic'));
- if(existing&&!changes.length){
+ if(!grant&&existing&&!changes.length){
   const graphic=card({...item,cover:null},{heading:'h2'}).match(/<a class="info-thumbnail info-graphic"[\s\S]*?<\/a>/)[0];
   const next=`<div class="news-page-graphic" data-section="${esc(item.group)}">${graphic}</div>`;
   if(slice(html,existing)!==next)changes.push(replace(existing,next));

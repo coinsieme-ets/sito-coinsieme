@@ -86,6 +86,14 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  require('./home-image-dependencies').repair(generated,output,allowed,manifest.dynamicHome.selection);
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
  if(modern){
+  const registry=require('../content/rassegna/image-rights.json');
+  for(const row of registry.authorizations){
+   const grant=require('./news-image-rights').authorization(row.source,generated);
+   if(!grant)continue;
+   const asset=grant.path.slice(1),target=path.join(output,asset);
+   if(fs.existsSync(target)){if(digest(fs.readFileSync(target))!==grant.sha256)throw Error('Collisione asset autorizzato');continue;}
+   fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(generated,asset),target);allowed.add(asset);
+  }
   require('./news-sections').apply(output,{dataset,selection:manifest.dynamicHome.selection.news,allowed});
   require('./check-news-rights').verify(output);
   if(!require('./homepage-state').verify(read(output,'index.html'),manifest.dynamicHome))throw Error('Homepage a tre sezioni incoerente con lo snapshot');
