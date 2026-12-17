@@ -80,10 +80,15 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  }
  const opening=require('./comitati-release').insert(read(base,'index.html'),generated,output,allowed,manifest.dynamicHome);
  const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection,scheduled);
- const home=patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
+ const modern=require('./news-sections').newsBand(read(generated,'index.html'))||require('./news-sections').newsBand(initial);
+ const home=modern?initial.replace(meta(initial),meta(read(generated,'index.html'))):patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
  require('./home-image-dependencies').repair(generated,output,allowed,manifest.dynamicHome.selection);
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
+ if(modern){
+  require('./news-sections').apply(output,{dataset,selection:manifest.dynamicHome.selection.news,allowed});
+  if(!require('./homepage-state').verify(read(output,'index.html'),manifest.dynamicHome))throw Error('Homepage a tre sezioni incoerente con lo snapshot');
+ }
  if(fs.existsSync(path.join(output,'sitemap.xml'))){
   require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[path.join(__dirname,'sitemap-public.py'),output]);
   allowed.add('sitemap.xml');
@@ -98,7 +103,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  const before=inventory(base),after=inventory(output);
  const removed=Object.keys(before).filter(n=>!after[n]);
  const changed=Object.keys(after).filter(n=>before[n]!==after[n]);
- if(removed.length||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
+ if(removed.some(n=>!modern||!allowed.has(n)||!/^assets\/news\/(?:generated|source-cache)\/[a-f0-9]+\.(?:png|jpe?g|webp)$/i.test(n))||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
  return {before,after,changed,added:changed.filter(n=>!before[n]),removed,unchanged:Object.keys(before).length-changed.filter(n=>before[n]).length};
 }
 module.exports={patchHome,patchArchive,assemble,imageItems};

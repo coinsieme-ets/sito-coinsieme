@@ -15,6 +15,7 @@ async function main() {
   if(matches.length!==1)throw new Error('Corrispondenza editoriale assente o ambigua: '+item.id);
   const f=matches[0].fields;
   overlay[item.id]={posizione_sito:f.posizione_sito||'home_normale',priorita:f.priorita||'media',ordine_editoriale:f.ordine_editoriale??999,mantieni_in_evidenza_fino_al:f.mantieni_in_evidenza_fino_al||'',stato:f.stato||'da_valutare',data_pubblicazione:f.data_pubblicazione||item.data_pubblicazione};
+  if(f.sezione)overlay[item.id].sezione=f.sezione;
  }
  fs.mkdirSync('scratch',{recursive:true});fs.writeFileSync('scratch/home-editorial.json',JSON.stringify(overlay,null,2));
  console.log('Metadati homepage aggiornati via GET Airtable: '+data.length+' notizie gia nel dataset pubblico');

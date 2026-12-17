@@ -10,12 +10,14 @@ const NEWS='tblonsfQ2mnaelCAn', DATA='content/rassegna/notizie-esterne.json';
 async function all(api){const records=[];let offset;do{const r=await api(NEWS+'?pageSize=100'+(offset?'&offset='+encodeURIComponent(offset):''));records.push(...r.records);offset=r.offset;}while(offset);return records;}
 const signature=n=>crypto.createHash('sha256').update(JSON.stringify(seg.publicItem(n))).digest('hex');
 const section=html=>(html.match(/<section id="cosa-si-muove"[\s\S]*?<\/section>/)||[])[0]||'';
-async function prepare(api,{recordId,pages,dynamicHome=false,articleInventory,today=require('./home-feature').todayRome(),fetcher=fetchPublished,prepareSegments=seg.prepare,read=()=>JSON.parse(fs.readFileSync(DATA,'utf8')),write=items=>fs.writeFileSync(DATA,JSON.stringify(items,null,2)+'\n')}={}){
+async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,articleInventory,today=require('./home-feature').todayRome(),fetcher=fetchPublished,prepareSegments=seg.prepare,read=()=>JSON.parse(fs.readFileSync(DATA,'utf8')),write=items=>fs.writeFileSync(DATA,JSON.stringify(items,null,2)+'\n')}={}){
  pages=pages||await fetchPublicPages();
  const submissions=await prepareSegments(api,{recordId,pages});
  const records=await all(api), dataset=read();
+ const scope=newsRecordIds?new Set(newsRecordIds):null;
+ if(scope&&(!Array.isArray(newsRecordIds)||!scope.size||[...scope].some(id=>!/^rec[A-Za-z0-9]{14}$/.test(id)||!records.some(r=>r.id===id))))throw Error('Perimetro record news non valido');
  const manifest={...submissions,news:[],newsErrors:[]};
- for(const record of records.filter(r=>r.fields.stato==='pubblica')){
+ for(const record of records.filter(r=>r.fields.stato==='pubblica'&&(!scope||scope.has(r.id)))){
   try{
    await require('./news-editorial-guard').quarantine(api,record);
    if(record.fields.stato==='da_verificare')throw Error('Titolo di pagina di errore: inviato alla verifica editoriale');
@@ -36,12 +38,12 @@ async function prepare(api,{recordId,pages,dynamicHome=false,articleInventory,to
   const matches=records.filter(r=>sourceUrl(r.fields.url_fonte)===sourceUrl(item.url_fonte));
   if(matches.length!==1)return item;
   const f=matches[0].fields;
-  return {...item,stato:f.stato||'da_valutare',posizione_sito:f.posizione_sito||'home_normale',
+  return {...item,...(f.sezione?{sezione:f.sezione}:{}),stato:f.stato||'da_valutare',posizione_sito:f.posizione_sito||'home_normale',
    priorita:f.priorita||'media',ordine_editoriale:f.ordine_editoriale??999,
    mantieni_in_evidenza_fino_al:f.mantieni_in_evidenza_fino_al||'',data_pubblicazione:f.data_pubblicazione||item.data_pubblicazione};
  });
  const published=x=>['pubblica','pubblicata'].includes(x.stato);
- const editorialChanged=home.some((item,i)=>published(item)!==published(dataset[i]));
+ const editorialChanged=home.some((item,i)=>published(item)!==published(dataset[i])||item.sezione!==dataset[i].sezione);
  manifest.homeTitles=selectHomeNews(home).map(n=>n.titolo_editoriale||n.titolo_originale);
  manifest.homeHtml=renderHomeNews(selectHomeNews(home));
  manifest.homeChanged=section(pages.find(p=>p.url==='https://www.coinsieme.it/')?.html||'')!==manifest.homeHtml;
@@ -106,7 +108,17 @@ async function main(mode){
  const file='scratch/publication-manifest.json';
  if(mode==='prepare'){
   const calendarChanged=await require('./editorial-calendar').changed(api);
-  const manifest=await prepare(api,{recordId:process.env.SEGNALAZIONE_RECORD_ID||'',dynamicHome:true});
+  const pages=await fetchPublicPages();
+  const bootstrap=!require('./news-sections').newsBand(pages.find(x=>x.url==='https://www.coinsieme.it/')?.html||'');
+  let newsRecordIds;
+  if(bootstrap){
+   const launch=require('../content/rassegna/launch-20261217.json'),records=await all(api);
+   for(const expected of launch){const f=records.find(r=>r.id===expected.recordId)?.fields;
+    if(!f||!['pubblica','pubblicata'].includes(f.stato)||f.url_fonte!==expected.source||f.sezione!==expected.section||f.titolo_editoriale!==expected.title||f.sintesi_editoriale!==expected.summary)throw Error('Primo rilascio sospeso: record approvato non pronto '+expected.recordId);
+   }
+   newsRecordIds=launch.map(x=>x.recordId);
+  }
+  const manifest=await prepare(api,{pages,recordId:process.env.SEGNALAZIONE_RECORD_ID||'',newsRecordIds,dynamicHome:true,...(bootstrap?{prepareSegments:async()=>({items:[],errors:[]})}:{})});
   if(calendarChanged)manifest.count=Math.max(1,manifest.count);
   // Retry a pending status confirmation without rebuilding an already correct site.
   if(manifest.count===0&&(manifest.items.length||manifest.news.length)){

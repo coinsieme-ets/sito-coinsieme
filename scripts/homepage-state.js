@@ -12,6 +12,8 @@ function normalize(articles,news,today=todayRome()){
  news=news.filter(x=>!require('./news-editorial-guard').needsReview(x));
  const a=articles.map(require("./silvia-feste-editoriale").article).map(x=>({id:slug(x),kind:'article',published:x.visible!==false&&x.date_verified!==false,date:day(x.date||x.data),title:x.title,summary:x.home_summary||x.summary||'',url:'/articoli/'+slug(x)+'/',image:x.image||'',alt:x.image_alt||x.imageAlt||'',position:x.image_position||'center',prominence:x.posizione_home==='spalla'&&x.rilevanza_home==='solo_archivio'?'spalla':x.rilevanza_home||'normale',order:order(x.ordine_home),until:x.mantieni_in_evidenza_fino_al||'',source:x.author||'COINSIEME',category:x.category||'Approfondimento'}));
  const n=news.map(x=>({id:x.id,kind:'news',priority:x.priorita||'media',published:['pubblica','pubblicata'].includes(x.stato)&&day(x.data_pubblicazione||x.data_fonte)<=today,date:day(x.data_fonte),portalDate:day(x.data_pubblicazione),title:x.titolo_editoriale||x.titolo_originale,summary:x.sintesi_editoriale||'',url:x.url_fonte,image:x.immagine_in_evidenza||x.immagine_news||'',alt:'',position:'center',prominence:({home_principale:'principale',home_evidenza:'evidenza',home_normale:'normale'})[x.posizione_sito]||'solo_archivio',order:order(x.ordine_editoriale),until:x.mantieni_in_evidenza_fino_al||'',source:x.fonte,category:x.categoria})).filter(x=>/^https?:\/\//.test(x.url));
+ const sections=new Map(news.filter(x=>x.sezione).map(x=>[x.id,x.sezione]));
+ for(const item of n)if(sections.has(item.id))item.sezione=sections.get(item.id);
  return {articles:a,news:n};
 }
 function select(model,today=todayRome()){
@@ -40,7 +42,7 @@ function publicState(articles,news,today=todayRome()){
  const rendered=({order,until,prominence,published,priority,...item})=>item;
  const publicNews=model.news.filter(visible).map(rendered).sort((a,b)=>a.id.localeCompare(b.id));
  const publicSelection={cover:selection.cover&&rendered(selection.cover),articles:selection.articles.map(rendered),news:selection.news.map(rendered)};
- const signature=hash({policy,articles:publicArticles,news:publicNews,selection:publicSelection});
+ const signature=hash({policy,newsPresentation:'topics-icons-documentary-rights-v1',articles:publicArticles,news:publicNews,selection:publicSelection});
  return {signature,selection,model};
 }
 async function readArticles(api,items=require('./articles-editorial').inventory(),today=todayRome()){

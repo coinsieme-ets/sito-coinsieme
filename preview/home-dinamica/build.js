@@ -31,9 +31,8 @@ async function build({withoutImages=false,outputDir=__dirname,articlesInput,news
   const articles=rawModel.articles.map(x=>({...x,title:plain(x.title),summary:short(x.summary),image:localImage(x.image)}));
   const cache=JSON.parse(fs.readFileSync(path.join(root,'content/rassegna/source-image-cache.json'),'utf8'));
   const news=rawModel.news.map(x=>{
-    const known=cache[x.url],cached=localImage(known?.local);
-    const verifiedCache=cached&&crypto.createHash('sha256').update(fs.readFileSync(path.join(root,cached))).digest('hex')===known.hash?cached:'';
-    const image=localImage(x.image)||verifiedCache;
+    const grant=require('../../scripts/news-image-rights').authorization(x.url,root);
+    const image=grant?localImage(grant.path):'';
     return {...x,title:plain(x.title),summary:short(x.summary),image};
   }).filter(x=>/^https?:\/\//.test(x.url));
   const all=[...articles,...news];

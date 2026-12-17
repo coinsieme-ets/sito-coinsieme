@@ -167,6 +167,7 @@ function validateAndNormalizeRecord(fields, recordId = '', rawRecord = {}) {
   return {
     id,
     categoria,
+    ...(fields.sezione ? {sezione:fields.sezione} : {}),
     data_fonte,
     data_pubblicazione,
     titolo_originale,
