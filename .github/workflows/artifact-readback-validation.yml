@@ -24,6 +24,29 @@ jobs:
       - run: npm ci
       - name: Suite completa senza esclusioni
         run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Leggi soltanto le autorizzazioni editoriali attuali per il controllo privacy
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          node <<'JS'
+          const fs=require('node:fs');
+          const editorial=require('./scripts/articles-editorial');
+          const api=require('./scripts/publish-segnalazioni').createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN);
+          (async()=>{
+            const records=[];let offset;
+            do{const page=await api(editorial.TABLE+'?pageSize=100'+(offset?'&offset='+encodeURIComponent(offset):''),'GET');records.push(...page.records);offset=page.offset;}while(offset);
+            require('./scripts/editorial-calendar').cachePrivate(records);
+            const snapshot={generatedAt:new Date().toISOString(),articles:{}};
+            for(const article of editorial.inventory()){
+              const matches=records.filter(r=>r.fields.id_cms===article.name);
+              if(matches.length!==1)throw Error('Autorizzazione mancante o duplicata: '+article.name);
+              snapshot.articles[article.name]={hash:article.hash,recordId:matches[0].id,...editorial.decision(matches[0].fields)};
+            }
+            fs.mkdirSync('scratch',{recursive:true});
+            fs.writeFileSync('scratch/articles-editorial.json',JSON.stringify(snapshot));
+            console.log('Snapshot privacy attuale; zero scritture Airtable');
+          })().catch(error=>{console.error(error.message);process.exitCode=1;});
+          JS
       - name: Acquisisci base pubblica e verifica ogni file online
         env:
           GH_TOKEN: ${{ github.token }}
