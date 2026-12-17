@@ -1,0 +1,97 @@
+name: Collaudo recupero artefatto esatto - senza deploy
+on:
+  push:
+    branches: [fix/artifact-readback-20261217]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza esclusioni
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Leggi soltanto le autorizzazioni editoriali attuali per il controllo privacy
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          node <<'JS'
+          const fs=require('node:fs');
+          const editorial=require('./scripts/articles-editorial');
+          const api=require('./scripts/publish-segnalazioni').createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN);
+          (async()=>{
+            const records=[];let offset;
+            do{const page=await api(editorial.TABLE+'?pageSize=100'+(offset?'&offset='+encodeURIComponent(offset):''),'GET');records.push(...page.records);offset=page.offset;}while(offset);
+            require('./scripts/editorial-calendar').cachePrivate(records);
+            const snapshot={generatedAt:new Date().toISOString(),articles:{}};
+            for(const article of editorial.inventory()){
+              const matches=records.filter(r=>r.fields.id_cms===article.name);
+              if(matches.length!==1)throw Error('Autorizzazione mancante o duplicata: '+article.name);
+              snapshot.articles[article.name]={hash:article.hash,recordId:matches[0].id,...editorial.decision(matches[0].fields)};
+            }
+            fs.mkdirSync('scratch',{recursive:true});
+            fs.writeFileSync('scratch/articles-editorial.json',JSON.stringify(snapshot));
+            console.log('Snapshot privacy attuale; zero scritture Airtable');
+          })().catch(error=>{console.error(error.message);process.exitCode=1;});
+          JS
+      - name: Acquisisci base pubblica e verifica ogni file online
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Prepara copia identica della base e verifica Sportello e privacy
+        run: |
+          mkdir _site
+          cp -R "$RUNNER_TEMP/rassegna-base/." _site/
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
+            test -d "_site/$dir"
+          done
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - uses: actions/upload-pages-artifact@v3
+        id: pages_package
+        with:
+          path: _site
+          retention-days: 35
+      - name: Recupera soltanto l'ID appena caricato e verifica SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Verifica pacchetto identico alla base e sito pubblico invariato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import importlib.util, json, os, tarfile
+          from pathlib import Path
+          spec = importlib.util.spec_from_file_location('pages', 'scripts/pages-rassegna.py')
+          pages = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(pages)
+          receipt = json.loads((Path(os.environ['RUNNER_TEMP']) / 'rassegna-base.json').read_text())
+          with tarfile.open('_site-packed/artifact.tar') as package:
+              pages.require(pages.entries(package) == receipt['before'], 'Pacchetto differente dalla base')
+          pages.fresh(receipt)
+          pages.live(receipt['before'])
+          print('PASS: pacchetto esatto e ogni file pubblico invariato; nessun deploy')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artifact-readback-verification
+          path: |
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+          retention-days: 35
