@@ -29,6 +29,10 @@ jobs:
       - run: npm ci
       - name: Suite completa senza esclusioni
         run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Snapshot riservatezza editoriale senza scritture Airtable
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/sportello-editorial-snapshot.js capture
       - name: Acquisisci e verifica ogni file della base pubblica attuale
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,8 +68,10 @@ jobs:
         if: github.ref == 'refs/heads/release/sportello-famiglie-20261217'
         env:
           GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
         run: |
           git fetch origin main
+          node scripts/sportello-editorial-snapshot.js check
           DRY_SHA=$(git rev-parse origin/main^2)
           test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$DRY_SHA&per_page=100" --jq '[.workflow_runs[] | select(.path == ".github/workflows/sportello-famiglie.yml" and .head_branch == "preview/sportello-famiglie-20261217" and .conclusion == "success")] | length')" -ge 1
           test "$(git rev-parse HEAD^{tree})" = "$(git rev-parse origin/main^{tree})"
