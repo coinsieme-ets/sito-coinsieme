@@ -68,9 +68,10 @@ function loadDispatchLog(customPath = dispatchLogPath) {
       const raw = fs.readFileSync(customPath, 'utf8').replace(/^\uFEFF/, '');
       const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) return parsed;
+      throw new Error('Formato del registro invii non valido');
     }
   } catch (e) {
-    console.warn('[Briefing Log] Attenzione nella lettura del log dispatch:', e.message);
+    throw new Error('[Briefing Log] Lettura del registro fallita: '+e.message);
   }
   return [];
 }
@@ -79,9 +80,11 @@ function saveDispatchLog(entries, customPath = dispatchLogPath) {
   try {
     const dir = path.dirname(customPath);
     if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(customPath, JSON.stringify(entries, null, 2) + '\n', 'utf8');
+    const temporary=customPath+'.tmp-'+process.pid;
+    fs.writeFileSync(temporary, JSON.stringify(entries, null, 2) + '\n', 'utf8');
+    fs.renameSync(temporary,customPath);
   } catch (e) {
-    console.warn('[Briefing Log] Impossibile salvare il log dispatch:', e.message);
+    throw new Error('[Briefing Log] Persistenza ricevuta fallita: '+e.message);
   }
 }
 
@@ -171,7 +174,7 @@ function renderEmailHtml(records, viewUrl, dateStr) {
                   📲 Apri le proposte da decidere
                 </a>
                 <p style="margin:8px 0 0 0; font-size:12px; color:#887766;">
-                  Scegli «Pubblica» per ogni notizia che desideri mettere in coda. Puoi sceglierne più di una. Le altre passano in archivio al prossimo briefing inviato.
+                  Scegli «Pubblica» per mettere una notizia in coda. La selezione nel briefing non autorizza la pubblicazione. Le proposte non selezionate restano da valutare.
                 </p>
               </div>
 
@@ -194,7 +197,7 @@ function renderEmailHtml(records, viewUrl, dateStr) {
   `.trim();
 }
 
-async function sendViaResend(apiKey, sender, recipient, subject, html) {
+async function sendViaResend(apiKey, sender, recipient, subject, html, options={}) {
   let fromAddress = sender || 'onboarding@resend.dev';
   const toList = [String(recipient).trim()];
   const replyTo = 'segreteria@coinsieme.it';
@@ -204,7 +207,7 @@ async function sendViaResend(apiKey, sender, recipient, subject, html) {
     headers: {
       'Authorization': `Bearer ${apiKey}`,
       'Content-Type': 'application/json',
-      'Idempotency-Key': 'coinsieme-briefing-'+getIsoDateRome()
+      'Idempotency-Key': 'coinsieme-briefing-'+(options.date||getIsoDateRome())
     },
     body: JSON.stringify({
       from: fromAddress,
@@ -218,7 +221,7 @@ async function sendViaResend(apiKey, sender, recipient, subject, html) {
   let responseBody = '';
   if (!res.ok) {
     responseBody = await res.text();
-    if (fromAddress !== 'onboarding@resend.dev' && (responseBody.includes('domain') || responseBody.includes('validation') || res.status === 403 || res.status === 422)) {
+    if (!options.fixedPayload && fromAddress !== 'onboarding@resend.dev' && (responseBody.includes('domain') || responseBody.includes('validation') || res.status === 403 || res.status === 422)) {
       console.warn(`[Briefing Mail] Mittente "${fromAddress}" richiede verifica dominio su Resend. Fallback su "onboarding@resend.dev"...`);
       fromAddress = 'onboarding@resend.dev';
       res = await fetch('https://api.resend.com/emails', {
@@ -279,5 +282,5 @@ async function main(options={}) {
  saveDispatchLog(log,customLogPath);
  return {sent:true,resendCalled:true,httpStatus:result.httpStatus,messageId:result.id,sender:result.senderUsed,count:records.length};
 }
-if(require.main===module)main({preview:process.argv.includes('--preview')}).catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={main,renderEmailHtml,isRomeTimeWindow,getFormattedDateRome,getIsoDateRome,loadDispatchLog,saveDispatchLog,findExistingSuccessfulDispatch};
+if(require.main===module)require('./briefing-unified').main().catch(e=>{console.error(e.message);process.exitCode=1;});
+module.exports={main,renderEmailHtml,isRomeTimeWindow,getFormattedDateRome,getIsoDateRome,loadDispatchLog,saveDispatchLog,findExistingSuccessfulDispatch,sendViaResend};

@@ -270,9 +270,9 @@ async function createAirtableRecords(token, baseId, tableName, records) {
 
 async function ingestCandidates(options = {}) {
  // All automatic ingestion now goes through the same daily, bounded batch.
- const {prepareBatch}=require('./daily-briefing');
  if(options.dryRun || options.mock) throw new Error('Usare i test di selezione senza scritture o il workflow preview');
- return prepareBatch(options);
+ const {createApi}=require('./publish-segnalazioni');
+ return require('./briefing-unified').prepare({api:options.api||createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN),date:require('./home-feature').todayRome(),runId:process.env.GITHUB_RUN_ID,...options});
 }
 
 async function fetchSegnalazioniDaValutare(token, baseId, tableName = 'Segnalazioni Maurizio') {

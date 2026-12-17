@@ -74,5 +74,5 @@ async function main(options={}){
  outcome({sources:batch.sources||[],eligible:batch.eligible??batch.records.length,candidates:batch.total??null,selected:batch.records.length,inserted:batch.reused?0:batch.records.length,exclusionCounts,...result});
  console.log('BATCH',JSON.stringify({date:batch.date,total:batch.total,excluded:batch.excluded,reused:batch.reused,records:batch.records.map(r=>({id:r.id,title:r.fields.titolo_editoriale,source:r.fields.fonte,reason:r.fields.rilevanza||r.fields.rilevanza_coinsieme}))}));
 }
-if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
+if(require.main===module)require('./briefing-unified').main().catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports={main,saveSelected,prepareBatch,readBatch,assertBatch,prefix,todayRomeDate};
