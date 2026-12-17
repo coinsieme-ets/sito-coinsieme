@@ -11,6 +11,11 @@ const main = read('anteprima-sportello/index.html');
 // Compare the historical content byte-for-byte, allowing only the separately
 // approved SEO robots transition. Do not rewrite the historical receipt.
 function historicalRobots(html){
+  // Remove only the three separately approved dependencies, exactly once each.
+  for(const tag of ['<link rel="stylesheet" href="/anteprima-sportello/styles/famiglie.css">','<script src="/anteprima-sportello/app/nidi-data.js" defer></script>','<script src="/anteprima-sportello/app/famiglie.js" defer></script>']){
+    assert.equal(html.split(tag).length,2);
+    html=html.replace(tag+'\n','');
+  }
   const tag='<meta name="robots" content="index,follow">';
   assert.equal(html.split(tag).length,2);
   return html.replace(tag,'<meta name="robots" content="noindex,nofollow">');
