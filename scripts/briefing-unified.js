@@ -8,12 +8,13 @@ const root=path.resolve(__dirname,'..'),file=path.join(root,'scratch/briefing-pr
 const digest=x=>crypto.createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const romeDate=now=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
 function sendAllowed(now){const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);return parts>='06:30';}
+function prepareAllowed(now){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now)>='05:30';}
 async function rows(api,table){let records=[],offset;do{const r=await api(table+'?pageSize=100'+(offset?'&offset='+encodeURIComponent(offset):''));records.push(...r.records);offset=r.offset;}while(offset);return records;}
 function save(value,p=file){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(value,null,2));}
 function output(ready,date){if(process.env.GITHUB_OUTPUT)fs.appendFileSync(process.env.GITHUB_OUTPUT,`ready=${ready}\ndate=${date}\n`);}
 function receipt(date){return mail.loadDispatchLog().find(x=>x.status==='sent'&&x.dateIso===date);}
 function seal(batch){return {...batch,checksum:digest(batch)};}
-function verify(batch,date){const {checksum,...payload}=batch;if(batch.date!==date||checksum!==digest(payload)||batch.version!==1)throw Error('Manifest non odierno o corrotto');if(batch.records.length>5||new Set(batch.records.map(x=>x.id)).size!==batch.records.length)throw Error('Manifest duplicato o oltre limite');return batch;}
+function verify(batch,date){const {checksum,...payload}=batch;if(batch.date!==date||checksum!==digest(payload)||batch.version!==1)throw Error('Manifest non odierno o corrotto');if(batch.records.length>5||new Set(batch.records.map(x=>x.id)).size!==batch.records.length)throw Error('Manifest duplicato o oltre limite');if(!/^\d+$/.test(batch.runId||'')||batch.records.some(r=>r.fields.data_briefing!==date||r.fields.gruppo_briefing!=='preparato:'+date+':'+batch.runId||!['proposta','da_valutare','segnalata'].includes(r.fields.stato)))throw Error('Manifest senza provenienza o decisione coerente');return batch;}
 async function readback(api,batch){
  const records=[];for(const old of batch.records){const r=await api(NEWS+'/'+old.id);if(selector.fingerprint(r)!==selector.fingerprint(old)||!['proposta','da_valutare','segnalata'].includes(r.fields.stato))throw Error('Decisione o contenuto cambiato dopo selezione: '+old.id);records.push(r);}
  const selected=records.map(r=>({...r.fields,recordId:r.id,canonicalUrl:selector.canonical(r.fields.url_fonte),fingerprint:selector.fingerprint(r)}));
@@ -31,6 +32,7 @@ async function prepare({api,candidates,date,runId,simulate=false,restoreBatch=re
  if(!simulate&&markers.length){
   if(markers.length!==1)throw Error('Batch concorrenti da riconciliare');
   const batch=await restoreBatch(markers[0].split(':')[2],date);verify(batch,date);
+  if(batch.runId!==markers[0].split(':')[2])throw Error('Run del manifest diverso dalla preparazione');
   if(JSON.stringify(existing.filter(r=>r.fields.gruppo_briefing===markers[0]).map(r=>r.id).sort())!==JSON.stringify(batch.records.map(r=>r.id).sort()))throw Error('Preparazione incompleta: nessun invio');
   await readback(api,batch);return batch;
  }
@@ -77,6 +79,7 @@ async function send({api,batch,now=new Date(),transport=mail.sendViaResend,loadL
 }
 async function main(){
  const now=new Date(),date=romeDate(now),phase=process.env.BRIEFING_PHASE||(process.argv.includes('--simulate')?'simulate':process.argv.includes('--preview')?'prepare':'send');
+ if(!process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN)throw Error('Credenziale Airtable mancante');
  const api0=createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN),api=(endpoint,method='GET',body)=>{if(phase==='simulate'&&method!=='GET')throw Error('Simulazione: scrittura vietata');return api0(endpoint,method,body);};
  if(phase!=='simulate'&&process.env.GITHUB_REF!=='refs/heads/main')throw Error('Attivazione consentita solo su main');
  const sent=receipt(date);
@@ -85,10 +88,10 @@ async function main(){
   const result=await prepare({api,date,simulate:true});save(result,path.join(root,'scratch/briefing-simulation.json'));
   const rs=result.selection.selected.map((r,i)=>({id:r.recordId||'RSS-NON-PERSISTITO-'+i,fields:r}));fs.writeFileSync(path.join(root,'scratch/briefing-preview.html'),mail.renderEmailHtml(rs,require('./briefing-view').url,mail.getFormattedDateRome(now)));console.log(JSON.stringify({selected:rs.map(r=>({id:r.id,title:r.fields.titolo_editoriale})),writes:0,emailRequests:0}));return;
  }
- if(phase==='prepare'){const batch=await prepare({api,date,runId:process.env.GITHUB_RUN_ID});save(batch);output(batch.records.length>0,date);console.log('Batch preparato e riletto: '+batch.records.length+' record; nessun invio');return;}
+ if(phase==='prepare'){if(!prepareAllowed(now)){output(false,date);console.log('Prima delle 05:30 Rome: nessuna preparazione anticipata');return;}const batch=await prepare({api,date,runId:process.env.GITHUB_RUN_ID});save(batch);output(batch.records.length>0,date);console.log('Batch preparato e riletto: '+batch.records.length+' record; nessun invio');return;}
  if(phase!=='send')throw Error('Fase non valida');
  if(!process.env.RESEND_API_KEY)throw Error('Credenziale Resend mancante');
  const batch=verify(JSON.parse(fs.readFileSync(file,'utf8')),date);console.log(JSON.stringify(await send({api,batch,now})));
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={prepare,send,rotate,readback,seal,verify,sendAllowed,romeDate,main};
+module.exports={prepare,send,rotate,readback,seal,verify,sendAllowed,prepareAllowed,romeDate,main};
