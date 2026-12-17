@@ -1,6 +1,16 @@
 [build]
-  command = "npm run build"
-  publish = "."
+  command = "node scripts/build-netlify-preview.js"
+  publish = "_netlify-preview"
 
 [build.environment]
   NODE_VERSION = "20"
+
+# Netlify is preview-only. GitHub Pages remains the sole production publisher.
+[context.production]
+  ignore = "exit 0"
+
+[context.branch-deploy]
+  ignore = "exit 0"
+
+[context.deploy-preview]
+  ignore = "exit 1"
