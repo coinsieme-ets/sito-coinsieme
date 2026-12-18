@@ -304,6 +304,20 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "licenseLabel": "CC BY-SA 3.0",
       "changeNotice": "Ridimensionata senza ritagli; immagine riutilizzabile secondo la medesima licenza."
+    },
+    {
+      "source": "https://soluzionimobilita.it/wayup/",
+      "basis": "permission",
+      "credit": "Soluzioni Mobilità (soluzionimobilita.it)",
+      "reviewedBy": "Presidenza COINSIEME",
+      "reviewedAt": "2026-12-18",
+      "evidenceReference": "private:Sentinel_13b8b1fd5fe88191b6141c1321b6a53f",
+      "path": "/assets/rassegna/wayup-5.webp",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Verticalizzatore Wayup 5 blu e bianco, con maniglie, poggiapiedi e base su ruote",
+      "originalImage": "https://soluzionimobilita.it/wp-content/uploads/2026/10/Verticalizzatore-Wayup-5.webp",
+      "sha256": "8e767e31a475eb5c046d6e724f140cae34a5d3edc73e93a32687f14840c6cc2d"
     }
   ]
 }
