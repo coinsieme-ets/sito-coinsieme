@@ -4109,13 +4109,55 @@
     "sintesi_editoriale": "Accendere le luci del corridoio al tramonto e spegnerle a un’ora diversa nel fine settimana. Con la funzione Schedules dell’app Homey si possono programmare i dispositivi compatibili giorno per giorno e adattare le regole alla presenza di persone in casa.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rec7jERkpYobJqyD5"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-18-563d72d0d04b080c",
+    "categoria": "Riforma disabilita",
+    "data_fonte": "2026-12-17",
+    "data_pubblicazione": "2026-12-18",
+    "titolo_originale": "Un modello di riferimento nazionale per l’accoglienza in ospedale delle persone con disabilità",
+    "titolo_editoriale": "Un modello di riferimento nazionale per l’accoglienza in ospedale delle persone con disabilità",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/17/un-modello-di-riferimento-nazionale-per-laccoglienza-in-ospedale-delle-persone-con-disabilita/",
+    "sintesi_editoriale": "La Conferenza Stato-Regioni e le Province Autonome hanno condiviso e sostenuto il Decreto che ha approvato gli indirizzi per l’adozione del Protocollo DAMA (“Assistenza medica avanzata alle persone con disabilità”). Le Linee Guida per l’adozione di DAMA, dunque, mettono ora a disposizione delle R...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rec9DRNcqOsNuMteI"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-18-1515581edc8cf1dc",
+    "categoria": "Domotica & Tecnologia",
+    "data_fonte": "2026-12-17",
+    "data_pubblicazione": "2026-12-18",
+    "titolo_originale": "Sintonie invisibili: l’intelligenza artificiale come ponte e supporto oltre ogni barriera. Un’intervista tra il reale e il virtuale",
+    "titolo_editoriale": "Sintonie invisibili: l’intelligenza artificiale come ponte e supporto oltre ogni barriera. Un’intervista tra il reale e il virtuale",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/17/sintonie-invisibili-lintelligenza-artificiale-come-ponte-e-supporto-oltre-ogni-barriera-unintervista-tra-il-reale-e-il-virtuale/",
+    "sintesi_editoriale": "«Come psicoterapeuta e persona con disabilità visiva – scrive Laura Bonanni -, oltreché fruitrice della tecnologia, sono stata spinta dal desiderio e dalla curiosità di entrare un po’ nel dettaglio delle dimensioni “ausilio/risorsa”, “dipendenza/passività” che uno strumento come l’intelligenza ar...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rectrhNATXUjwEqfW"
     ]
   }
 ]
