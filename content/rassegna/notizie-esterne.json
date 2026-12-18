@@ -4130,7 +4130,7 @@
     "sintesi_editoriale": "La Conferenza Stato-Regioni e le Province Autonome hanno condiviso e sostenuto il Decreto che ha approvato gli indirizzi per l’adozione del Protocollo DAMA (“Assistenza medica avanzata alle persone con disabilità”). Le Linee Guida per l’adozione di DAMA, dunque, mettono ora a disposizione delle R...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -4151,13 +4151,35 @@
     "sintesi_editoriale": "«Come psicoterapeuta e persona con disabilità visiva – scrive Laura Bonanni -, oltreché fruitrice della tecnologia, sono stata spinta dal desiderio e dalla curiosità di entrare un po’ nel dettaglio delle dimensioni “ausilio/risorsa”, “dipendenza/passività” che uno strumento come l’intelligenza ar...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rectrhNATXUjwEqfW"
+    ]
+  },
+  {
+    "id": "mondosanita-118610",
+    "categoria": "Welfare e autonomia",
+    "sezione": "notizie_utili",
+    "data_fonte": "2026-12-16",
+    "data_pubblicazione": "2026-12-18",
+    "titolo_originale": "Anziani, vivere da soli non è più l’unica alternativa. Arrivano gli appartamenti da 500 euro al mese con assistenza e compagnia",
+    "titolo_editoriale": "Anziani, abitare in autonomia con assistenza e compagnia",
+    "fonte": "MondoSanità",
+    "url_fonte": "https://www.mondosanita.it/news/salute/118610/anziani-vivere-da-soli-non-e-piu-l-unica-alternativa-arrivano-gli-appartamenti-da-500-euro-al-mese-con-assistenza-e-compagnia.html",
+    "sintesi_editoriale": "MondoSanità segnala una soluzione abitativa per le persone anziane che desiderano mantenere la propria autonomia e avere occasioni di compagnia e assistenza. Il titolo indica un costo a partire da 500 euro al mese.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recuaXDYcboLr6KlG"
     ]
   }
 ]
