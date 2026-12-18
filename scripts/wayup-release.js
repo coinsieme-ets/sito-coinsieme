@@ -46,7 +46,12 @@ if(process.argv[2]==='assemble'){
  fs.copyFileSync(photo,site+'/'+photo);fs.writeFileSync(site+'/'+file,page);
  const edits=['rassegna.html',dir+'index.html'];
  for(const k of edits){
-  const p=site+'/'+k,s=fs.readFileSync(p,'utf8'),at=s.indexOf('<article class="rassegna-card"');
+  const p=site+'/'+k,s=fs.readFileSync(p,'utf8'),doc=sections.parse(s);
+  const main=sections.first(doc,n=>n.tagName==='main');
+  assert(main,k);
+  const first=sections.first(main,n=>n.tagName==='article'||(sections.attrs(n).class||'').split(/\s+/).includes('info-story'));
+  console.log(k,first?.tagName,first&&sections.attrs(first).class,s.length);
+  const at=first?.sourceCodeLocation.startOffset??main.sourceCodeLocation.endTag.startOffset;
   assert(at>0);const next=s.slice(0,at)+card+'\n'+s.slice(at);
   assert.equal(next.replace(card+'\n',''),s);
   const matches=sections.model(next,site,dataset).filter(n=>n.recordId===id);

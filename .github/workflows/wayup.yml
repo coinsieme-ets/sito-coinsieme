@@ -86,6 +86,11 @@ jobs:
           node scripts/wayup-release.js assemble
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
+      - name: Percorso dalla home alla scheda su telefono e desktop
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          python3 -m http.server 8883 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/wayup-browser.cjs http://127.0.0.1:8883
       - uses: actions/upload-pages-artifact@v3
         id: pages_package
         with:
@@ -126,6 +131,9 @@ jobs:
       - name: Confronta ogni file del sito pubblico dopo il rilascio
         if: steps.deployment.outcome == 'success'
         run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+      - name: Verifica anonima foto e navigazione sul sito
+        if: steps.deployment.outcome == 'success'
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/wayup-browser.cjs https://www.coinsieme.it
       - uses: actions/upload-artifact@v4
         if: always()
         with:
