@@ -402,7 +402,8 @@ function inizializzaTrackingEventi() {
 
     const href = anchor.getAttribute('href') || '';
     if (!href) return;
-    if (window.coinsiemeMeasurement && (/^(mailto:|tel:)/i.test(href) || /wa\.me|whatsapp\.com/.test(href))) return;
+    const emailShare = /^mailto:\s*\?/i.test(href) || anchor.classList.contains('share-email');
+    if (window.coinsiemeMeasurement && ((/^mailto:/i.test(href) && !emailShare) || /^tel:/i.test(href) || /wa\.me|whatsapp\.com/.test(href))) return;
 
     const linkText = (anchor.innerText || anchor.textContent || '').trim().replace(/\s+/g, ' ');
     const pageLocation = window.location.href;

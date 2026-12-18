@@ -43,5 +43,5 @@ test('three contact events exactly once each with no numbers emails messages has
 });
 test('external WhatsApp sharing and newsletter are not contact conversions',()=>{
  const f=fixture();f.allow(true);f.window.coinsiemeMeasurement.start();f.click('https://api.whatsapp.com/send?text=article');f.click('mailto:other@example.org');f.click('tel:112');f.click('tel:800440022');
- assert.equal(f.calls.filter(x=>x[0]==='event').length,1);assert(!JSON.stringify(f.calls).includes('newsletter'));
+ assert.deepEqual(f.calls.filter(x=>x[0]==='event').map(x=>x[1]),['page_view','contact_email']);assert(!JSON.stringify(f.calls).includes('newsletter'));assert(!JSON.stringify(f.calls).includes('other@example.org'));
 });

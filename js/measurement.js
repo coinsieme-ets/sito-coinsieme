@@ -23,7 +23,7 @@
   function send(name, values) {
     if (!consent() || !started || typeof window.gtag !== 'function') return false;
     var safe = {};
-    ['method','content_type','item_id','file_extension','contact_position'].forEach(function (key) {
+    ['method','content_type','item_id','file_extension','contact_position','email_type'].forEach(function (key) {
       var value = values && values[key];
       if (typeof value === 'string' && /^[a-z0-9_-]{1,120}$/i.test(value)) safe[key] = value;
     });
@@ -56,8 +56,9 @@
   document.addEventListener('click', function (event) {
     var a = event.target.closest && event.target.closest('a[href]');
     if (!a) return;
-    var href = a.getAttribute('href'), name;
+    var href = a.getAttribute('href'), name, extra = {};
     if (/^mailto:segreteria@coinsieme\.it(?:\?|$)/i.test(href)) name = 'contact_email_segreteria';
+    else if (/^mailto:[^?\s]+@/i.test(href)) { name = 'contact_email'; extra.email_type = /^mailto:coinonlus@pec\.it(?:\?|$)/i.test(href) ? 'pec' : 'other'; }
     else if (/^tel:/i.test(href) && !/^(?:112|113|115|118|800440022)$/.test(href.slice(4).replace(/\D/g, ''))) name = 'contact_phone';
     else {
       try {
@@ -67,7 +68,7 @@
            (u.hostname === 'api.whatsapp.com' && u.searchParams.get('phone') === '393757869684'))) name = 'contact_whatsapp_sportello';
       } catch (_) {}
     }
-    if (name) send(name, { contact_position: a.closest('.unico-whatsapp') ? 'sticky' : 'content' });
+    if (name) { extra.contact_position = a.closest('.unico-whatsapp') ? 'sticky' : 'content'; send(name, extra); }
   });
   window.coinsiemeMeasurement = { consent: consent, start: start, send: send, safeUrl: safeUrl };
 })();
