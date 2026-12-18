@@ -61,19 +61,30 @@ html=(site/page).read_text()
 require('Andrea Valenti' in html and 'Più organizzati, meno solidali' in html,'Articolo diverso')
 require('rel="canonical" href="https://www.coinsieme.it'+URI+'"' in html,'Canonical non valido')
 require('_private_image_base64' not in html and 'In fondo, è proprio così che tutto era cominciato.' in html,'Testo non conforme')
-cover_pattern=r'<article\b[^>]*data-cover="[^"]+"[^>]*>.*?</article>'
-rows_pattern=r'<div class="articles-column"><h3>Le riflessioni di COINSIEME</h3>.*?(?=<div class="news-column">)'
+def home_parts(file):
+    script=r'''
+const fs=require('node:fs'),s=require('./scripts/news-sections');
+const html=fs.readFileSync(process.argv[1],'utf8'),doc=s.parse(html);
+function one(test){const nodes=s.all(doc,test);if(nodes.length!==1)throw Error('Struttura editoriale non univoca');return s.slice(html,nodes[0]);}
+const cover=one(n=>n.tagName==='article'&&s.attrs(n)['data-cover']);
+const rows=one(n=>n.tagName==='div'&&(s.attrs(n).class||'').split(/\s+/).includes('articles-column'));
+const band=s.newsBand(html);if(!band)throw Error('Tre sezioni informative assenti');
+process.stdout.write(JSON.stringify({cover,rows,band}));
+'''
+    return json.loads(subprocess.check_output(['node','-e',script,str(file)],text=True,encoding='utf-8'))
+
 for name in ['index.html']:
     old=(site/name).read_text()
     new=(base/name).read_text()
-    cover=unique(cover_pattern,new).group()
+    old_parts=home_parts(site/name)
+    new_parts=home_parts(base/name)
+    cover=new_parts['cover']
     require('data-cover="'+SLUG+'"' in cover,'Principale non approvato')
-    rows=unique(rows_pattern,new).group()
+    rows=new_parts['rows']
     require('/articoli/roma-est-comitati-di-quartiere/' in rows,'Comitati assenti dalla spalla')
-    patched=old.replace(unique(cover_pattern,old).group(),cover).replace(unique(rows_pattern,old).group(),rows)
-    band_script="const fs=require('fs'),s=require('./scripts/news-sections');const b=s.newsBand(fs.readFileSync(process.argv[1],'utf8'));if(!b)throw Error('Tre sezioni informative assenti');process.stdout.write(b);"
-    old_band=subprocess.check_output(['node','-e',band_script,str(site/name)],text=True,encoding='utf-8')
-    current_band=subprocess.check_output(['node','-e',band_script,str(base/name)],text=True,encoding='utf-8')
+    patched=old.replace(old_parts['cover'],cover).replace(old_parts['rows'],rows)
+    old_band=old_parts['band']
+    current_band=new_parts['band']
     require(patched.count(old_band)==1,'Tre sezioni informative non univoche')
     patched=patched.replace(old_band,current_band)
     meta=r'<meta name="coinsieme-public-state" content="[a-f0-9]+">'
