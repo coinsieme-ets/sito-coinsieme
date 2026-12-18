@@ -116,14 +116,19 @@ for(const workflow of ['build-articoli.yml','sync-rassegna.yml'])test('artefatto
  require('./sportello-unico-build').apply(site);
  check(workspace,site);
  for(const name of ['sportello','anteprima-sportello']){
-  const expected=inventory(path.join(workspace,name)).map(([file,hash])=>[file,file==='index.html'?crypto.createHash('sha256').update(name==='sportello'?require('./sportello-unico-build').render():require('./sportello-unico-build').bridge()).digest('hex'):hash]);
-  assert.deepEqual(inventory(path.join(site,name)),expected);
+  const expected=new Map(inventory(path.join(workspace,name)));
+  for(const [file,bytes] of require('./sportello-unico-build').outputs())if(file.startsWith(name+'/'))expected.set(file.slice(name.length+1),crypto.createHash('sha256').update(bytes).digest('hex'));
+  assert.deepEqual(inventory(path.join(site,name)),[...expected].sort((a,b)=>a[0].localeCompare(b[0])));
  }
- assert.deepEqual(inventory(path.join(site,'casa-che-si-prende-cura')),initialProtected.find(([name])=>name==='casa-che-si-prende-cura')[1]);
+ for(const [file,hash]of initialProtected.find(([name])=>name==='casa-che-si-prende-cura')[1]){
+  const actual=fs.readFileSync(path.join(site,'casa-che-si-prende-cura',file));
+  if(file.endsWith('.html'))assert.equal(actual.toString('utf8'),require('./public-refinements').rewrite(fs.readFileSync(path.join(workspace,'casa-che-si-prende-cura',file),'utf8'),'casa-che-si-prende-cura/'+file));
+  else assert.equal(crypto.createHash('sha256').update(actual).digest('hex'),hash);
+ }
  assert.ok(fs.existsSync(path.join(site,'assets/home-dinamica/clock.js')));
  assert.match(fs.readFileSync(path.join(site,'index.html'),'utf8'),/Aggiornamento locale di collaudo/);
  assert.ok(!fs.existsSync(path.join(site,'preview')));
- for(const [url,hash]of initialArticles)assert.equal(digest(path.join(site,url,'index.html')),hash,'Articolo mancante/alterato nel pacchetto: '+url);
+ for(const [url]of initialArticles)assert.equal(fs.readFileSync(path.join(site,url,'index.html'),'utf8'),require('./public-refinements').rewrite(fs.readFileSync(path.join(workspace,url,'index.html'),'utf8'),url.slice(1)+'index.html'),'Articolo mancante/alterato oltre link e footer: '+url);
  assert.match(fs.readFileSync(path.join(site,'articolo.html'),'utf8'),/noindex,follow/);
  const xml=fs.readFileSync(path.join(site,'sitemap.xml'),'utf8'),locations=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
  assert.equal(new Set(locations).size,locations.length);

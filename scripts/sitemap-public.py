@@ -12,6 +12,7 @@ NS='http://www.sitemaps.org/schemas/sitemap/0.9'
 PUBLIC=['/sportello/','/rassegna/attualita/','/rassegna/notizie-utili/','/rassegna/domotica-e-innovazione/','/anteprima-sportello/','/anteprima-sportello/municipio-vi/']+[
     '/anteprima-sportello/municipio-vi/'+n+'.html'
     for n in ('caregiver','card-giver','sollievo','progetto-di-vita')]
+PUBLIC += ['/sostienici/']+[u.replace('/anteprima-sportello/','/sportello/') for u in PUBLIC if u.startswith('/anteprima-sportello/')]
 
 class Page(HTMLParser):
     def __init__(self, data):

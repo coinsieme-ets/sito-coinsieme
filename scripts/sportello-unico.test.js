@@ -2,8 +2,8 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const root=path.resolve(__dirname,'..'),build=require('./sportello-unico-build');
 test('Sportello unico: canonical pubblico privacy e nota onesta',()=>{
  const html=build.render();assert.match(html,/content="index,follow"/);assert.doesNotMatch(html,/noindex|Anteprima privata/);
- assert.match(html,/rel="canonical" href="https:\/\/www.coinsieme.it\/sportello\/"/);assert.match(html,/connect-src 'none'/);assert.match(html,/nomi di fantasia e date esemplificative/);
- assert.equal((html.match(/class="sp-example"/g)||[]).length,6);assert.match(html,/src="\/anteprima-sportello\/audio\//);assert.match(html,/href="\/anteprima-sportello\/municipio-vi\/caregiver.html"/);
+ assert.match(html,/rel="canonical" href="https:\/\/www.coinsieme.it\/sportello\/"/);assert.match(html,/connect-src 'none'/);assert.match(html,/Esempi ispirati a richieste reali, nomi di fantasia\./);assert.equal((html.match(/data esemplificativa/g)||[]).length,6);
+ assert.equal((html.match(/class="sp-example"/g)||[]).length,6);assert.match(html,/src="\/sportello\/audio\//);assert.match(html,/href="\/sportello\/municipio-vi\/caregiver.html"/);
 });
 test('Sportello unico: redirect conserva parametri e ancore senza richieste remote',()=>{
  const js=fs.readFileSync(path.join(root,'sportello/app/redirect.js'),'utf8');

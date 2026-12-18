@@ -8,20 +8,35 @@ function render(){
   if(n.tagName==='meta'&&['description','og:description'].includes(attr(n,'name')||attr(n,'property')))n.attrs.find(a=>a.name==='content').value='Trova servizi e riferimenti per la tua zona, oppure scrivi ai collaboratori della Fondazione su WhatsApp. Solo messaggi.';
   if(n.tagName==='link'&&attr(n,'rel')==='canonical')n.attrs.find(a=>a.name==='href').value='https://www.coinsieme.it/sportello/';
   if(n.tagName==='meta'&&attr(n,'property')==='og:url')n.attrs.find(a=>a.name==='content').value='https://www.coinsieme.it/sportello/';
-  if(attr(n,'id')==='sp-examples-note')n.childNodes=[{nodeName:'#text',value:'Esempi ricostruiti da richieste ricevute, con nomi di fantasia e date esemplificative. Non sono recensioni.',parentNode:n}];
+  if(attr(n,'id')==='sp-examples-note')n.childNodes=[{nodeName:'#text',value:'Esempi ispirati a richieste reali, nomi di fantasia.',parentNode:n}];
   for(const a of n.attrs||[])if(['href','src'].includes(a.name)&&a.value&&!/^(#|\/|[a-z]+:)/i.test(a.value))a.value='/anteprima-sportello/'+a.value;
   for(const c of [...(n.childNodes||[])])walk(c);
   if(n.tagName==='head')for(const c of parse5.parseFragment('<link rel="stylesheet" href="/sportello/styles/unico.css"><script src="/sportello/app/unico.js" defer></script>').childNodes){c.parentNode=n;n.childNodes.push(c);}
  }
- walk(doc);return parse5.serialize(doc);
+ walk(doc);return require('./public-refinements').rewrite(parse5.serialize(doc),'sportello/index.html');
 }
-function bridge(){return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sportello COINSIEME: nuovo indirizzo</title><link rel="canonical" href="https://www.coinsieme.it/sportello/"><meta name="robots" content="noindex,follow"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; object-src \'none\'; base-uri \'none\'"><script src="/sportello/app/redirect.js"></script><meta http-equiv="refresh" content="3;url=/sportello/"></head><body><h1>Lo Sportello COINSIEME ha un indirizzo definitivo</h1><p><a href="/sportello/">Apri lo Sportello</a>. Se il passaggio non avviene automaticamente, usa questo collegamento.</p></body></html>\n';}
-function apply(root){
- for(const [name,text] of [['sportello/index.html',render()],['anteprima-sportello/index.html',bridge()]]){fs.mkdirSync(path.dirname(path.join(root,name)),{recursive:true});fs.writeFileSync(path.join(root,name),text);}
- for(const name of ['sportello/app/unico.js','sportello/app/redirect.js','sportello/styles/unico.css']){
-  if(path.resolve(root)!==source){fs.mkdirSync(path.dirname(path.join(root,name)),{recursive:true});fs.copyFileSync(path.join(source,name),path.join(root,name));}
+function bridge(tail=''){const target='/sportello/'+tail;return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sportello COINSIEME: nuovo indirizzo</title><link rel="canonical" href="https://www.coinsieme.it'+target+'"><meta name="robots" content="noindex,follow"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; object-src \'none\'; base-uri \'none\'"><script src="/sportello/app/redirect.js"></script><meta http-equiv="refresh" content="3;url='+target+'"></head><body><h1>Lo Sportello COINSIEME ha un indirizzo definitivo</h1><p><a href="'+target+'">Apri lo Sportello</a>. Se il passaggio non avviene automaticamente, usa questo collegamento.</p></body></html>\n';}
+function outputs(){
+ const out=new Map(),ref=require('./public-refinements'),base=path.join(source,'anteprima-sportello');
+ for(const file of ref.files(base)){
+  const rel=path.relative(base,file).split(path.sep).join('/');let bytes=fs.readFileSync(file);
+  if(rel==='index.html'){out.set('sportello/index.html',Buffer.from(render()));out.set('anteprima-sportello/index.html',Buffer.from(bridge()));continue;}
+  if(rel.endsWith('.html')){
+   out.set('anteprima-sportello/'+rel,Buffer.from(bridge(rel.endsWith('/index.html')?rel.slice(0,-10):rel)));
+   bytes=Buffer.from(ref.rewrite(bytes.toString('utf8'),'sportello/'+rel));
+   if(rel.endsWith('facsimile.html')&&!bytes.toString('utf8').includes('noindex'))bytes=Buffer.from(bytes.toString('utf8').replace('</head>','<meta name="robots" content="noindex,nofollow"></head>'));
+  }else if(rel.endsWith('.js')||rel.endsWith('.css'))bytes=Buffer.from(bytes.toString('utf8').replaceAll('/anteprima-sportello/','/sportello/'));
+  out.set('sportello/'+rel,bytes);
  }
+ for(const name of ['sportello/app/unico.js','sportello/app/redirect.js','sportello/styles/unico.css'])out.set(name,fs.readFileSync(path.join(source,name)));
+ out.set('assets/rifiniture.css',fs.readFileSync(path.join(source,'content/sportello/rifiniture.css')));
+ out.set('sostienici/index.html',Buffer.from(ref.rewrite(ref.support(),'sostienici/index.html')));
+ return out;
+}
+function apply(root){
+ for(const [name,bytes] of outputs()){fs.mkdirSync(path.dirname(path.join(root,name)),{recursive:true});fs.writeFileSync(path.join(root,name),bytes);}
+ require('./public-refinements').apply(root);
  return {public:'/sportello/',redirect:'/anteprima-sportello/',anchorsPreserved:true};
 }
-module.exports={render,bridge,apply};
+module.exports={render,bridge,apply,outputs};
 if(require.main===module)console.log(apply(path.resolve(process.argv[2]||source)));
