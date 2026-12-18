@@ -16,7 +16,7 @@ const origin=process.argv[2],reports=[];
   await page.locator('#servizio-vicinato').check();
   assert((await page.locator('#servizi-risultati').innerText()).includes('Informazione orientativa'));
   await page.getByRole('link',{name:'Esplora i nidi e le informazioni per le famiglie',exact:true}).click();
-  assert(await page.locator('#bambini-famiglie').isVisible());assert.equal(await page.locator('.family-list>details').count(),115);
+  await page.locator('#bambini-famiglie').waitFor({state:'visible'});assert.equal(await page.locator('.family-list>details').count(),115);
   await page.getByRole('link',{name:'Torna a Famiglia e quartieri',exact:true}).focus();
   await page.keyboard.press('Enter');assert(await page.locator('#servizio-vicinato').isChecked());
   await page.locator('.sp-examples-button').focus();await page.keyboard.press('Tab');assert.notEqual(await page.locator('body').evaluate(()=>document.activeElement?.className),'btn sp-examples-button');
