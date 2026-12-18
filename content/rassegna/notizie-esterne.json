@@ -4173,7 +4173,7 @@
     "sintesi_editoriale": "MondoSanità segnala una soluzione abitativa per le persone anziane che desiderano mantenere la propria autonomia e avere occasioni di compagnia e assistenza. Il titolo indica un costo a partire da 500 euro al mese.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -4202,6 +4202,28 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recy1grtn1GsGAsqO"
+    ]
+  },
+  {
+    "id": "mf-istat-202612171132034244",
+    "categoria": "Welfare e autonomia",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-17",
+    "data_pubblicazione": "2026-12-18",
+    "titolo_originale": "Istat, Paese sempre più di anziani, prosegue l’invecchiamento della popolazione",
+    "titolo_editoriale": "L’Italia invecchia. Quasi 2,5 milioni di persone hanno almeno 85 anni",
+    "fonte": "Milano Finanza",
+    "url_fonte": "https://www.milanofinanza.it/mfnewswires/istat-paese-sempre-piu-di-anziani-prosegue-l-invecchiamento-della-popolazione-202612171132034244",
+    "sintesi_editoriale": "Secondo il censimento Istat, alla fine del 2025 in Italia vivevano 2 milioni e 499 mila persone di almeno 85 anni, 89 mila in più rispetto a un anno prima. L’età media della popolazione è salita a 47,1 anni.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rec38cjcQ9h0YK2Lz"
     ]
   }
 ]
