@@ -1,0 +1,32 @@
+.sportello-shell .sp-whatsapp{width:100%;margin:12px 0 0;padding:22px 0 8px;border-top:2px solid #42785b;min-width:0;scroll-margin-top:110px}
+.sportello-shell .sp-whatsapp h2{font-size:1.35rem;line-height:1.35;margin:0 0 14px}
+.sportello-shell .sp-whatsapp p{font-size:1rem;line-height:1.65;margin:0 0 14px;max-width:52ch;overflow-wrap:anywhere}
+.sportello-shell .sp-whatsapp .sp-whatsapp-button{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;padding:14px 18px;min-height:48px;max-width:100%;box-sizing:border-box;white-space:normal;background:#225c40;color:#fff;border:2px solid #225c40;text-align:center;text-decoration:none;font-size:1rem;line-height:1.5}
+.sportello-shell .sp-whatsapp-button:hover{background:#17452f;border-color:#17452f}
+.sportello-shell .sp-whatsapp-button:focus-visible{outline:3px solid #153f5e;outline-offset:4px}
+.sp-whatsapp .sp-new-window{font-size:1em;font-weight:400}
+.sportello-shell .sp-whatsapp .sp-whatsapp-number{margin:12px 0 0}
+.sp-family-path{padding:16px 0;border-bottom:1px solid #8eac9d;margin-bottom:16px;min-width:0}
+.sp-family-path h4{font-size:1.15rem;line-height:1.4;margin:0 0 10px}
+.sp-family-path p,.sp-family-path a{font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.sp-family-path a{display:inline-block;padding-block:10px;text-decoration:underline;text-underline-offset:3px;color:#225c40}
+.sp-family-path a:focus-visible{outline:3px solid #153f5e;outline-offset:3px}
+.sportello-shell .sp-examples{margin:36px 0;padding:28px 0;border-top:2px solid #42785b;border-bottom:1px solid #9bb7a7;scroll-margin-top:110px}
+.sportello-shell .sp-examples h2{font-size:1.55rem;line-height:1.35;margin:0 0 12px}
+.sportello-shell .sp-examples .sp-examples-eyebrow{font-weight:650;color:#225c40;margin:0 0 8px}
+.sportello-shell .sp-examples p{font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+.sp-examples-intro{max-width:65ch}
+.sportello-shell .sp-examples .sp-examples-note{padding:16px;border-left:4px solid #42785b;background:#edf5f0;color:#1f4333;margin:20px 0 24px}
+.sp-examples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:22px 28px}
+.sp-example{min-width:0;padding:6px 0 18px;border-bottom:1px solid #afc3b7}
+.sportello-shell .sp-example h3{font-size:1.2rem;line-height:1.4;margin:0 0 10px}
+.sportello-shell .sp-example .sp-example-person{font-weight:650;color:#225c40;margin:0 0 8px}
+.sportello-shell .sp-example .sp-example-date{font-size:.95rem;color:#42574b;margin:0 0 12px}
+.sp-examples-contact{margin-top:24px;max-width:68ch}
+.sportello-shell .sp-examples-button{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 8px;background:#225c40;color:#fff;border:2px solid #225c40;padding:14px 18px;min-height:48px;max-width:100%;box-sizing:border-box;white-space:normal;text-align:center;text-decoration:none;font-size:1rem;line-height:1.5}
+.sp-examples-button span{font-weight:400}
+.sportello-shell .sp-examples-button:hover{background:#17452f;border-color:#17452f}
+.sp-examples-button:focus-visible{outline:3px solid #153f5e;outline-offset:4px}
+.sp-examples-contact p{margin:14px 0 0}
+@media(max-width:600px){.sportello-shell .sp-examples h2{font-size:1.35rem}.sportello-shell .sp-examples-button{width:100%;padding:12px}}
+@media(max-width:600px){.sportello-shell .sp-whatsapp h2{font-size:1.2rem}.sportello-shell .sp-whatsapp .sp-whatsapp-button{width:100%;padding:12px}}

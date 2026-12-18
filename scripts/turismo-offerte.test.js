@@ -3,7 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const root=path.join(__dirname,'..'),data=require('../anteprima-sportello/app/turismo-offerte-data'),{reviewState,checkSource}=require('./turismo-monitor.cjs');
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 test('Turismo: pacchetto approvato e import esatti, altri contenuti HTML invariati',()=>{
- const receipt=require('../release-turismo/approved.json');for(const [file,hash]of Object.entries(receipt.after))assert.equal(sha(fs.readFileSync(path.join(root,file))),hash,file);
+ const receipt=require('../release-turismo/approved.json');for(const [file,hash]of Object.entries(receipt.after)){const bytes=fs.readFileSync(path.join(root,file));const historical=file==='anteprima-sportello/index.html'?require('./sportello-contact-content').restore(bytes.toString('utf8')):bytes;assert.equal(sha(historical),hash,file);}
  assert.equal(sha(require('./turismo-imports').restore(fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8'))),receipt.before['anteprima-sportello/index.html']);
 });
 test('Turismo: quattro proposte, prezzi indicativi e fonti dirette senza duplicati',()=>{

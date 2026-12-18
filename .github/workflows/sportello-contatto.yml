@@ -1,0 +1,108 @@
+name: Sportello WhatsApp famiglie ed esempi - rilascio isolato
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+      expected:
+        description: SHA256 del manifesto verificato nel collaudo
+        type: string
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: ${{ inputs.dry_run && 'collaudo-sportello-contatto' || 'github-pages' }}
+    env:
+      EXPECTED: ${{ inputs.expected }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consenti pubblicazione solo da main con manifesto collaudato
+        if: ${{ !inputs.dry_run }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Snapshot decisioni editoriali in sola lettura
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/sportello-editorial-snapshot.js capture
+      - name: Acquisisci e verifica integralmente la base pubblica corrente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Isola soltanto le cinque risorse approvate dello Sportello
+        run: |
+          python3 scripts/sportello-contact-isolate.py "$RUNNER_TEMP"
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura articoli rassegna; do
+            if [ "$dir" = anteprima-sportello ]; then
+              node scripts/check-pages-sportello.js _site
+            else
+              diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+            fi
+          done
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Collaudo browser desktop tablet e 320 px con testo ingrandito
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium --with-deps
+          python3 -m http.server 8883 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/sportello-contact-browser.cjs http://127.0.0.1:8883
+      - uses: actions/upload-pages-artifact@v3
+        id: package
+        with:
+          path: _site
+          retention-days: 90
+      - name: Rilettura del pacchetto esatto e verifica digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Ultimo controllo base pacchetto decisioni e codice aggiornati
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+          node scripts/sportello-editorial-snapshot.js check
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+      - uses: actions/configure-pages@v5
+        if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+      - name: Verifica integrale dei file pubblicati
+        if: steps.deployment.outcome == 'success'
+        run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+      - name: Collaudo browser sul sito online
+        if: steps.deployment.outcome == 'success'
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/sportello-contact-browser.cjs https://www.coinsieme.it
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sportello-contatto-verifica
+          retention-days: 90
+          path: |
+            _site-packed/readback.json
+            scratch/sportello-contatto-*.png
+            scratch/sportello-contatto-browser.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json

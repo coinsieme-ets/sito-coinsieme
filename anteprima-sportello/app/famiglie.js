@@ -17,7 +17,8 @@
   const welcome=main.querySelector('.sp-home-lead')||main.querySelector('.coinsieme-welcome-audio');
   if(welcome)welcome.after(panel);else main.prepend(panel);
   const family=el('section');family.id='bambini-famiglie';family.className='family-preview';
-  family.append(el('p','BAMBINI E FAMIGLIE'),el('h2','Un nido vicino a casa'),el('p','Nidi capitolini e privati della rete capitolina nei Municipi V, VI e VII. Anno educativo 2026/27.'));
+  const familyParent=el('p');familyParent.append(link('Famiglia e quartieri','#famiglia-quartieri'),document.createTextNode(' › Bambini e famiglie'));
+  family.append(familyParent,el('h2','Un nido vicino a casa'),el('p','Nidi capitolini e privati della rete capitolina nei Municipi V, VI e VII. Anno educativo 2026/27.'));
   const intro=el('div');intro.className='family-answers';
   for(const [h,p] of [
     ['Quanto costa?','La quota dipende da ISEE del minore e fascia oraria. Stesse quote per posti della rete a gestione diretta e indiretta. Per 8:00–16:30: 0 euro/mese fino a 5.000 euro ISEE; 100 euro da 10.000,01 a 15.000; 285 euro da 25.000,01 a 30.000; 518 euro oltre 50.000,01. Sono esempi della tabella, non preventivi personali.'],
@@ -40,9 +41,8 @@
   for(const [m,email,src] of [['V','asilinido.mun05@comune.roma.it','https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1685129'],['VI','gestioneasilinido.mun06@comune.roma.it','https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134330'],['VII','ufficionidi.mun07@comune.roma.it','https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1627945']]){const p=el('p','Municipio '+m+': ');p.append(link(email,'mailto:'+email),el('br'),link('Recapiti e aggiornamenti ufficiali',src));contacts.append(p);}
   contacts.append(el('p','Municipio VII: il vecchio indirizzo gestione0-6 non è più attivo secondo l’avviso del 6 agosto 2026. Orari e accesso agli uffici da verificare nei collegamenti ufficiali.'));family.append(contacts);
   family.append(el('p','Fonti consultate il 17 dicembre 2026. Censimento delle 115 voci nido nel prospetto ufficiale: 33 nel V, 41 nel VI, 41 nel VII. Non comprende sezioni ponte e spazi gioco. Non è un elenco di posti oggi disponibili.'),link('Elenco ufficiale e aggiornamenti Roma Capitale',official+'INF40142'));
-  family.append(el('br'),link('Torna alle categorie dello Sportello','#esplora-servizi'));
+  family.append(el('br'),link('Torna a Famiglia e quartieri','#famiglia-quartieri'));
   panel.after(family);
-  const category=el('a','Bambini e famiglie · Nidi 0–3');category.className='family-category';category.href='#bambini-famiglie';document.querySelector('#servizi-scelte')?.prepend(category);
   function card(r){const d=el('details');d.id=r.id;const s=el('summary');s.append(el('strong',r.name),el('span','Municipio '+r.municipio+' · '+(r.management==='CAPITOLINA'?'Capitolina':r.management==='PRIVATA'?'Privata nella rete capitolina':r.management.toLowerCase())));d.append(s);
     for(const [h,t] of [['Sede',r.address+', Roma'],['Orario da prospetto',r.hours+' · variazioni da confermare'],['Retta','Quota comunale per ISEE e fascia scelta; importo personale da confermare con il simulatore e l’ufficio. Non è una tariffa privata di accesso diretto.'],['Requisiti','Regole del bando 2026/27 e fascia di età della struttura; verifica domanda fuori termine e disponibilità con il Municipio.'],['Telefono da prospetto',r.phone],['Da confermare','Posti attuali, calendario, eventuali costi extra, accessibilità fisica e modalità di inclusione personalizzata.']]){const p=el('p');p.append(el('strong',h+': '),document.createTextNode(t));d.append(p);}
     if(r.municipio==='VII'&&r.name.includes('GERMOGLIO'))d.append(el('p','Nota del prospetto: Germoglio Verde riservato a bambini con 13 mesi compiuti entro il 31 agosto 2026; età inferiori non accettate.'));
@@ -77,6 +77,7 @@
   results.addEventListener('click',e=>{const a=e.target.closest('a');if(a?.hash.startsWith('#nido-')){const d=document.getElementById(a.hash.slice(1));if(d)d.open=true;}});
   if(Array.isArray(window.SportelloNidiPreview)){data=window.SportelloNidiPreview;render();}else count.textContent='Elenco non disponibile. Consulta la fonte ufficiale.';
   function route(){const hash=location.hash;family.hidden=!(hash==='#bambini-famiglie'||hash.startsWith('#nido-'));
+    if(hash==='#famiglia-quartieri'){const category=document.getElementById('servizio-vicinato');if(category){category.checked=true;category.dispatchEvent(new Event('change',{bubbles:true}));category.scrollIntoView({block:'center'});category.focus();}}
     if(hash.startsWith('#nido-')){muni.value='';kind.value='';name.value='';render();const item=document.getElementById(hash.slice(1));if(item){item.open=true;item.scrollIntoView();}}
   }
   window.addEventListener('hashchange',route);route();

@@ -43,6 +43,11 @@
     if(window.SportelloConsegne)resources.push(...window.SportelloConsegne.choose(ids));
     resources.splice(0,resources.length,...accessibility.select(resources,ids));
     results.replaceChildren();
+    if(ids.includes('vicinato')){
+      const family=make('section',null,'sp-family-path');
+      family.append(make('h4','Bambini e famiglie'),make('p','Nidi comunali e privati della rete capitolina nei Municipi V, VI e VII: sedi, orari, requisiti e rette, con i dati da confermare in evidenza.'));
+      const entry=make('a','Esplora i nidi e le informazioni per le famiglie');entry.href='#bambini-famiglie';family.append(entry);results.append(family);
+    }
     root.querySelector('#servizi-empty').hidden=ids.length>0;
     root.querySelector('.sp-results-shortcut').hidden=!ids.length;
     const hasSocialRepertoire=ids.some(id=>['socialita','vicinato'].includes(id))&&window.SportelloSocialita?.available;
@@ -119,7 +124,7 @@
         details.addEventListener('toggle',()=>{summary.querySelector('.sp-service-invite').textContent=details.open?'Chiudi i dettagli':'Approfondisci';});
       }
       const isVerified=catalog.isVerifiedResource(resource);
-      const badge=resource.verificationScope==='psicologia-online'?'Servizio da remoto documentato · Condizioni e credenziali individuali da verificare':isVerified?(resource.verificationScope==='consegne'?'Consegna dichiarata · Copertura e disponibilità da verificare':resource.verificationScope==='mobilita'?'Trasporto documentato · Condizioni e disponibilità da confermare':resource.verificationScope==='operatore'?'Operatore censito · Servizi e copertura dichiarati, disponibilità non verificata':resource.verificationScope==='riferimento'?'Riferimento istituzionale · Accesso specifico da verificare':resource.verificationScope==='servizio'?'Servizio documentato · Disponibilità non verificata':'Sede documentata · Disponibilità delle prestazioni non verificata'):resource.status==='in_preparazione'?'Progetto in preparazione · Non è un servizio attivabile':'Informazione orientativa · Non è un servizio attivabile';
+      const badge=resource.verificationScope==='psicologia-online'?'Servizio da remoto documentato · Condizioni e credenziali individuali da verificare':isVerified?(resource.verificationScope==='consegne'?'Consegna dichiarata · Copertura e disponibilità da verificare':resource.verificationScope==='mobilita'?'Trasporto documentato · Condizioni e disponibilità da confermare':resource.verificationScope==='operatore'?'Operatore censito · Servizi e copertura dichiarati, disponibilità non verificata':resource.verificationScope==='riferimento'?'Riferimento istituzionale · Accesso specifico da verificare':resource.verificationScope==='servizio'?'Servizio documentato · Disponibilità non verificata':'Sede documentata · Disponibilità delle prestazioni non verificata'):resource.status==='in_preparazione'?'Progetto in preparazione · Non è un servizio attivabile':'Informazione orientativa';
       details.append(make('p',badge,'sp-service-badge'),make('p',resource.description));
       if(isVerified){
       const dl=make('dl');

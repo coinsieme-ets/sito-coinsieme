@@ -1,0 +1,9 @@
+{
+  "before": {
+    "anteprima-sportello/index.html": "893e9543ed4a225072b0754893c3fcf42816e51933a92a1d61717c1ede106601",
+    "anteprima-sportello/app/servizi.js": "467d1e0658bca10add8d3c334489cfd8f3d2aeec454036bab1daf50a1df697ab",
+    "anteprima-sportello/app/esplora.js": "781f0f8cba69b2a237a8d62b3f024617e4094fde48e79b4df521360b58c3cdd0",
+    "anteprima-sportello/app/famiglie.js": "eecb51287938ed2edb53706932e56d2aab06b565643d7477eefc7c4edd7ab7e4"
+  },
+  "added": ["anteprima-sportello/styles/contatto.css"]
+}
