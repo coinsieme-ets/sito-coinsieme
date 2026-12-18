@@ -5,7 +5,7 @@
  const dateLabel=value=>new Intl.DateTimeFormat('it-IT',{dateStyle:'long',timeZone:'Europe/Rome'}).format(new Date(value+'T12:00:00+01:00'));
  function mount(){
   const intro=document.querySelector('.sp-social-intro');if(!intro)return false;
-  const panel=make('section');panel.id='turismo-offerte';panel.className='travel-offers';panel.setAttribute('aria-labelledby','travel-offers-title');
+  const panel=make('section');panel.id='turismo-offerte';panel.className='travel-offers';panel.tabIndex=-1;panel.setAttribute('aria-labelledby','travel-offers-title');
   panel.append(make('p','Selezione del '+dateLabel(data.checkedAt)));
   const title=make('h3','Viaggi e crociere: proposte da valutare');title.id='travel-offers-title';panel.append(title);
   panel.append(make('p','Priorità Roma e Civitavecchia. Offerte pubblicate dagli operatori: disponibilità dei posti e adeguatezza alle tue esigenze richiedono conferma. COINSIEME non vende viaggi e non ha effettuato prenotazioni.'));
@@ -34,7 +34,8 @@
     details.append(make('p','Consultazione web: '+data.checkedAt+'. Prezzi variabili, non preventivi vincolanti; nessun contatto diretto con l’operatore effettuato.'));article.append(details);list.append(article);
    }
   }
-  function visibility(){panel.hidden=!document.querySelector('[data-journey="turismo"][aria-pressed="true"]');}
+  let wasVisible=false;
+  function visibility(){const shown=!!document.querySelector('[data-journey="turismo"][aria-pressed="true"]');panel.hidden=!shown;if(shown&&!wasVisible&&location.hash==='#turismo-accessibile')requestAnimationFrame(()=>{panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});});wasVisible=shown;}
   new MutationObserver(visibility).observe(intro.closest('.sp-social-catalog')||intro.parentElement,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();});window.addEventListener('pageshow',draw);setInterval(draw,60000);draw();visibility();return true;
  }
