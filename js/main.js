@@ -371,12 +371,12 @@ function evidenziaNavAttivo() {
    ============================================================ */
 
 function inviaEventoGA4(nomeEvento, parametri) {
+  if (window.coinsiemeMeasurement) return window.coinsiemeMeasurement.send(nomeEvento, parametri);
   if (typeof window.gtag !== 'function') return;
 
   // Verifica stato consenso iubenda per finalità 4 (Misurazione / Statistica) se la CMP è presente
-  if (window._iub && window._iub.cs && window._iub.cs.api && typeof window._iub.cs.api.isConsentGiven === 'function') {
-    if (!window._iub.cs.api.isConsentGiven(4)) return;
-  }
+  try { if (window._iub.cs.api.getPreferences().purposes['4'] !== true) return; }
+  catch (_) { return; }
 
   window.gtag('event', nomeEvento, parametri);
 }
@@ -402,6 +402,7 @@ function inizializzaTrackingEventi() {
 
     const href = anchor.getAttribute('href') || '';
     if (!href) return;
+    if (window.coinsiemeMeasurement && (/^(mailto:|tel:)/i.test(href) || /wa\.me|whatsapp\.com/.test(href))) return;
 
     const linkText = (anchor.innerText || anchor.textContent || '').trim().replace(/\s+/g, ' ');
     const pageLocation = window.location.href;
