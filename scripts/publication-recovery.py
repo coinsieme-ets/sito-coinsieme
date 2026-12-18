@@ -15,6 +15,12 @@ PHASES={
  'Verifica sito pubblico e conferma i record ancora autorizzati',
  'Confronta tutti i file dopo la pubblicazione'}
 def moment(value):return datetime.datetime.fromisoformat(value.replace('Z','+00:00'))
+def read_job_logs(repo,job_id):
+ assert re.fullmatch(r'\d+',str(job_id))
+ # Capture trusted job logs without rendering terminal controls in the runner.
+ command=['gh','api','repos/'+repo+'/actions/jobs/'+str(job_id)+'/logs','--allow-escape-sequences']
+ data=subprocess.run(command,stdout=subprocess.PIPE,check=True,timeout=120).stdout.decode('utf-8',errors='replace')
+ return re.sub(r'\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)', '', data)
 def retryable(step,logs):
  if step['name'] not in PHASES:return False
  start,end=moment(step['started_at']),moment(step['completed_at'])
@@ -67,7 +73,7 @@ def main():
   for job in jobs:
    failed=[s for s in job.get('steps',[]) if s.get('conclusion')=='failure']
    if not failed:continue
-   logs=raw('actions/jobs/'+str(job['id'])+'/logs').decode('utf-8',errors='replace')
+   logs=read_job_logs(repo,job['id'])
    if retryable(failed[0],logs):
     api('actions/workflows/sync-rassegna.yml/dispatches',{'ref':'main','inputs':inputs(origin)})
     return report('retry_accepted','Errore tecnico transitorio; controlli integrali mantenuti, tentativo '+str(origin['retry']+1))

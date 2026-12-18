@@ -28,6 +28,20 @@ assert not r.retryable(step,'2026-12-16T07:59:05Z HTTP 503')
 assert not r.retryable(step,'2026-12-16T08:00:05Z Contenuto pubblico differente: HTTP 503')
 assert not r.retryable({**step,'name':'Test regole di pubblicazione e isolamento RSS'},'2026-12-16T08:00:05Z HTTP 503')
 assert not r.retryable(step,'2026-12-16T08:00:05Z HTTP 401')
+from unittest.mock import patch
+from types import SimpleNamespace
+import subprocess
+with patch.object(r.subprocess,'run',return_value=SimpleNamespace(stdout=b'2026-12-16T08:00:05Z \\x1b[31mHTTP 503\\x1b[0m')) as call:
+ logs=r.read_job_logs('coinsieme-ets/sito-coinsieme',123)
+ assert '\\x1b' not in logs and r.retryable(step,logs)
+ assert call.call_args.args[0][-1]=='--allow-escape-sequences'
+ assert call.call_args.kwargs['stdout']==subprocess.PIPE
+ assert call.call_args.kwargs['check'] and call.call_args.kwargs['timeout']==120
+with patch.object(r.subprocess,'run',return_value=SimpleNamespace(stdout=b'2026-12-16T08:00:05Z \\x1b[31mContenuto pubblico differente: HTTP 503\\x1b[0m')):
+ assert not r.retryable(step,r.read_job_logs('coinsieme-ets/sito-coinsieme',123))
+with patch.object(r.subprocess,'run',side_effect=subprocess.CalledProcessError(1,['gh'])):
+ try:r.read_job_logs('coinsieme-ets/sito-coinsieme',123);assert False
+ except subprocess.CalledProcessError:pass
 repo='coinsieme-ets/sito-coinsieme'
 run={'head_branch':'main','repository':{'full_name':repo},'head_repository':{'full_name':repo},'event':'workflow_dispatch'}
 assert r.trusted(run,repo)
