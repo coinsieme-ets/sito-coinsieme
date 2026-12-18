@@ -1,0 +1,15 @@
+.travel-offers{margin-block:1.5rem 2rem;border-top:3px solid #176a54;padding-top:1rem;overflow-wrap:anywhere;line-height:1.6;font-size:1rem}
+.travel-offers[hidden]{display:none}
+.travel-offers h3{font-size:1.5rem;line-height:1.3}
+.travel-offers h4{font-size:1.25rem;line-height:1.35;margin-block:.6rem}
+.travel-filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:1.2rem}
+.travel-filters button{white-space:normal;max-width:100%;height:auto;min-height:44px;font:inherit;letter-spacing:0;padding:.6rem .8rem}
+.travel-filters button[aria-pressed=true]{background:#176a54;color:#fff}
+.travel-offers :focus-visible{outline:3px solid #1d59aa;outline-offset:3px}
+.travel-offer{padding-block:1.3rem;border-bottom:1px solid #acbfb8;min-width:0}
+.travel-price{font-size:1.3rem;font-weight:700;margin-bottom:.3rem}
+.travel-warning{border-left:4px solid #8a4b00;padding:.65rem .85rem;background:#fff3db;color:#503000;font-weight:600}
+.travel-offer summary{cursor:pointer;padding-block:.7rem;font-weight:600;min-height:44px}
+.travel-offer dt{font-weight:700;margin-top:.8rem}
+.travel-offer dd{margin:.25rem 0 1rem}
+.travel-review{font-size:1rem}

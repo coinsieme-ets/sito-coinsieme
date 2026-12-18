@@ -1,0 +1,38 @@
+{
+  "original": {
+    "id": "social-turismo-accessibile",
+    "name": "Italia.it — Orientamento al turismo accessibile",
+    "description": "Risorsa informativa nazionale per conoscere guide e strumenti di pianificazione del turismo accessibile. Non è un’offerta di viaggio né un servizio di accompagnamento.",
+    "website": "https://www.italia.it/it/italia/cosa-fare/turismo-accessibile",
+    "fields": [
+      "Turismo senza barriere"
+    ],
+    "journey": "turismo",
+    "mode": "senza-barriere",
+    "details": [
+      "Le informazioni sui servizi e sulle strutture vanno confrontate con le proprie esigenze, anche contattando direttamente il gestore.",
+      "Prima di prenotare chiedi dettagli su trasporto, percorso senza gradini, ascensore, bagno e camera, accessibilità sensoriale e cognitiva, ausili e assistenza eventualmente necessaria. Verifica misure, condizioni, costi e data delle informazioni: un’etichetta “accessibile” non garantisce l’adeguatezza per ogni persona."
+    ],
+    "categories": [
+      "socialita"
+    ],
+    "groups": [],
+    "municipalities": [],
+    "neighborhood": null,
+    "legalStatus": "Portale informativo nazionale",
+    "territoryBasis": "Risorsa online: non equivale a una sede o a un’attività verificata nei Municipi di Roma Est.",
+    "sources": [
+      {
+        "url": "https://www.italia.it/it/italia/cosa-fare/turismo-accessibile",
+        "label": "Italia.it — Orientamento al turismo accessibile · fonte ufficiale",
+        "checkedAt": "2026-11-07"
+      }
+    ],
+    "caution": "COINSIEME segnala a scopo informativo: nessuna partnership, iscrizione o prenotazione gestita dalla Fondazione. Nessun profilo, annuncio o recensione viene raccolto nello Sportello."
+  },
+  "hashes": {
+    "social-turismo-accessibile": "bd0477880bac8bc4601cd4c0e199d73b3a18345e0eb29a1de594b0a0584e1fc6",
+    "social-handy-superabile": "f996035bd830047cadbf71d24c10a15677a7eda60874c7520c26107557cb379f",
+    "social-village-for-all": "6277c02f1d2c1adc0838ce07216266ebd51c85d7fedc2af7e22bedaf724e1008"
+  }
+}
