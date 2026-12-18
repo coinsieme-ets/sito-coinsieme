@@ -9,12 +9,17 @@ const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:
   if(fs.existsSync(f)&&fs.statSync(f).isFile())return route.fulfill({path:f});return route.abort();
  });
  page.on('request',req=>{if(/google-analytics\.com\/(?:g\/)?collect/.test(req.url()))requests.push({url:req.url(),body:req.postData()||''});});
- page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text());});
+ page.on('console',msg=>{if(msg.type()==='error'){errors.push(msg.text());console.log('BROWSER ERROR:',msg.text());}});
+ page.on('requestfailed',req=>console.log('REQUEST FAILED:',req.url(),req.failure()));
  const query='?utm_source=whatsapp&utm_medium=invito&utm_campaign=inviti-dicembre&coinsieme_debug=1';
  await page.goto(origin+'/sportello/'+query,{waitUntil:'networkidle'});
  assert.equal(requests.length,0,'Nessuna raccolta prima del consenso');
  await page.screenshot({path:'scratch/measurement-before-consent.png',fullPage:false});
- const banner=page.locator('#iubenda-cs-banner');await banner.waitFor({timeout:30000});
+ const banner=page.locator('#iubenda-cs-banner');
+ try{await banner.waitFor({timeout:30000});}catch(e){
+  const diagnostic=await page.evaluate(()=>({scripts:[...document.scripts].map(x=>({src:x.src,type:x.type})),cmp:!!window._iub?.cs?.api,gdpr:window._iub?.cs?.api?.gdprApplies?.(),siteId:window._iub?.csConfiguration?.siteId}));
+  console.log('CMP DIAGNOSTIC:',JSON.stringify(diagnostic));fs.writeFileSync('scratch/measurement-browser.json',JSON.stringify({errors,diagnostic},null,2));throw e;
+ }
  await banner.getByRole('button',{name:/Accetta|Accept all/i}).click();
  await page.waitForFunction(()=>window.coinsiemeMeasurement&&typeof window.gtag==='function'&&window._iub.cs.api.getPreferences().purposes[4]===true,{timeout:30000});
  await page.waitForTimeout(3000);
