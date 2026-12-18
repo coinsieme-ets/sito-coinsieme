@@ -16,7 +16,7 @@ SLUG='piu-organizzati-meno-solidali'
 URI='/articoli/'+SLUG+'/'
 ORIGINAL_ARTIFACT=17210247377
 ORIGINAL_DIGEST='37a5828033f61b8f4c1111cc1538ec81da1b7359d1a1eb2e6dc460274c0e465c'
-CURRENT_MANIFEST='f9f814ea1008ebe74a7890c14f06af6ad06e2be53612f3214d3e6be59df22aa3'
+CURRENT_MANIFEST='949048393993f2efc605dfd9b85c2600f31aa0b29946e99f4829810ef8c2a3d9'
 spec=importlib.util.spec_from_file_location('pages',Path(__file__).with_name('pages-rassegna.py'))
 pages=importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pages)
@@ -41,7 +41,7 @@ with zipfile.ZipFile(archive) as z,z.open('artifact.tar') as stream,tarfile.open
 
 current=json.loads((folder/'rassegna-base.json').read_text())['before']
 require(sha(json.dumps(current,sort_keys=True,separators=(',',':')).encode())==CURRENT_MANIFEST,
-        'Base cambiata dopo Wayup: sospendere senza sovrascrivere nuovi aggiornamenti')
+        'Base cambiata dopo la sincronizzazione verificata: sospendere senza sovrascrivere aggiornamenti')
 allowed=set()
 def copy(name):
     require('..' not in Path(name).parts and not Path(name).is_absolute(),'Percorso non sicuro')
@@ -71,6 +71,11 @@ for name in ['index.html']:
     rows=unique(rows_pattern,new).group()
     require('/articoli/roma-est-comitati-di-quartiere/' in rows,'Comitati assenti dalla spalla')
     patched=old.replace(unique(cover_pattern,old).group(),cover).replace(unique(rows_pattern,old).group(),rows)
+    band_script="const fs=require('fs'),s=require('./scripts/news-sections');const b=s.newsBand(fs.readFileSync(process.argv[1],'utf8'));if(!b)throw Error('Tre sezioni informative assenti');process.stdout.write(b);"
+    old_band=subprocess.check_output(['node','-e',band_script,str(site/name)],text=True,encoding='utf-8')
+    current_band=subprocess.check_output(['node','-e',band_script,str(base/name)],text=True,encoding='utf-8')
+    require(patched.count(old_band)==1,'Tre sezioni informative non univoche')
+    patched=patched.replace(old_band,current_band)
     meta=r'<meta name="coinsieme-public-state" content="[a-f0-9]+">'
     patched=patched.replace(unique(meta,patched).group(),unique(meta,new).group())
     (site/name).write_text(patched)
@@ -82,31 +87,23 @@ for name in ['index.html']:
             if not (site/name_part).exists(): copy(name_part)
 copy('assets/editoriale/generated/'+SLUG+'.jpg')
 
-# Preserve the independently authorized Wayup release, without regenerating news.
+# News published after the original baseline remain byte-for-byte current.
+def news_path(name):
+    return name=='rassegna.html' or name.startswith(('rassegna/','assets/news/','assets/rassegna/'))
+for name in original.keys()-current.keys():
+    if news_path(name):
+        (site/name).unlink()
+        allowed.add(name)
+for name in current:
+    if news_path(name):
+        target=site/name
+        target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(base/name,target)
+        require(sha(target.read_bytes())==current[name],'News non preservata: '+name)
+        allowed.add(name)
 wayup='recy1grtn1GsGAsqO'
-copy('rassegna/'+wayup+'.html')
-copy('assets/rassegna/wayup-5.webp')
+require((site/('rassegna/'+wayup+'.html')).read_bytes()==(base/('rassegna/'+wayup+'.html')).read_bytes(),'Scheda Wayup diversa')
 require(sha((site/'assets/rassegna/wayup-5.webp').read_bytes())=='8e767e31a475eb5c046d6e724f140cae34a5d3edc73e93a32687f14840c6cc2d','Foto Wayup diversa')
-for name in ['rassegna.html','rassegna/domotica-e-innovazione/index.html']:
-    script=r'''
-const fs=require('node:fs'),s=require('./scripts/news-sections');
-const [file,id]=process.argv.slice(1),html=fs.readFileSync(file,'utf8');
-const cards=s.all(s.parse(html),n=>n.tagName==='article'&&(s.attrs(n).class||'').split(/\s+/).includes('rassegna-card'));
-const found=cards.filter(n=>s.all(n,c=>c.tagName==='a'&&(s.attrs(c).href||'').includes('/'+id+'.html')).length);
-if(found.length!==1)throw Error('Scheda Wayup assente o duplicata');
-process.stdout.write(s.slice(html,found[0]));
-'''
-    card=subprocess.check_output(['node','-e',script,str(base/name),wayup],text=True,encoding='utf-8')
-    old=(site/name).read_text()
-    require(wayup not in old and 'soluzionimobilita.it/wayup/' in card,'Inserimento Wayup non conforme')
-    anchor=unique(r'<main\b[^>]*>.*?</main>',old)
-    first=re.search(r'<article\b|<div\b[^>]*class="[^"]*info-story',anchor.group())
-    require(first,'Archivio senza punto di inserimento')
-    at=anchor.start()+first.start()
-    patched=old[:at]+card+'\n'+old[at:]
-    require(patched.replace(card+'\n','',1)==old,'Archivio alterato oltre Wayup')
-    (site/name).write_text(patched)
-    allowed.add(name)
 
 name='articoli.html'
 old=(site/name).read_text()
@@ -131,19 +128,16 @@ require(len(addition)==1 and not any(r['url']==URI for r in old),'Indice duplica
 (site/name).write_text(prefix+json.dumps(old+addition,ensure_ascii=False)+';\n')
 allowed.add(name)
 name='sitemap.xml'
-ET.register_namespace('','http://www.sitemaps.org/schemas/sitemap/0.9')
-tree=ET.parse(site/name)
+tree=ET.parse(base/name)
 ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
 locations=[e.findtext(ns+'loc') for e in tree.getroot()]
-require('https://www.coinsieme.it'+URI not in locations,'Sitemap duplicata')
-entry=ET.SubElement(tree.getroot(),ns+'url')
-ET.SubElement(entry,ns+'loc').text='https://www.coinsieme.it'+URI
-tree.write(site/name,encoding='utf-8',xml_declaration=True)
+require(locations.count('https://www.coinsieme.it'+URI)==1,'Nuovo articolo assente o duplicato in sitemap')
+shutil.copyfile(base/name,site/name)
 allowed.add(name)
 after={p.relative_to(site).as_posix():sha(p.read_bytes()) for p in site.rglob('*') if p.is_file()}
 changed=sorted(n for n in original if after.get(n)!=original[n])
 require(all(n in allowed for n in changed),'Modifica fuori perimetro editoriale')
-require(not original.keys()-after.keys(),'Rimozione di un file preesistente')
+require(all(news_path(n) and n not in current for n in original.keys()-after.keys()),'Rimozione di un file preesistente fuori dalle decisioni news correnti')
 require(all(after[n]==digest for n,digest in original.items() if n not in allowed),'Base pubblica alterata')
 digest=sha(json.dumps(after,sort_keys=True,separators=(',',':')).encode())
 expected=os.environ.get('EXPECTED','')

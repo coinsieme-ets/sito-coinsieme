@@ -53,6 +53,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/organizzati-release.py "$RUNNER_TEMP"
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
+            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+          done
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
       - uses: actions/upload-pages-artifact@v3
