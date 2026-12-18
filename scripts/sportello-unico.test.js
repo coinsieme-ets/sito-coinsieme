@@ -1,5 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),vm=require('node:vm');
 const root=path.resolve(__dirname,'..'),build=require('./sportello-unico-build');
+process.env.MEASUREMENT_CANDIDATE='1';
 test('Sportello unico: canonical pubblico privacy e nota onesta',()=>{
  const html=build.render();assert.match(html,/content="index,follow"/);assert.doesNotMatch(html,/noindex|Anteprima privata/);
  assert.match(html,/rel="canonical" href="https:\/\/www.coinsieme.it\/sportello\/"/);assert.match(html,/connect-src https:\/\/\*\.iubenda.com https:\/\/\*\.google-analytics.com https:\/\/\*\.analytics.google.com/);assert.match(html,/form-action 'none'/);assert.match(html,/data-iub-purposes="4"/);assert.doesNotMatch(html,/script-src[^;]*unsafe-inline/);assert.match(html,/Esempi ispirati a richieste reali, nomi di fantasia\./);assert.equal((html.match(/data esemplificativa/g)||[]).length,6);

@@ -1,4 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+process.env.MEASUREMENT_CANDIDATE='1';
 const m=require('./measurement-build');
 const html='<html><head><link rel="canonical" href="https://www.coinsieme.it/sportello/"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; form-action \'none\'; object-src \'none\'"></head><body>Testo intatto</body></html>';
 test('measurement adds one consent-gated tag and preserves content/security boundaries',()=>{

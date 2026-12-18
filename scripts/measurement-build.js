@@ -1,9 +1,11 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),parse5=require('parse5');
 const assets=['js/measurement.js','js/measurement-start.js','js/measurement-consent.js'];
+const enabled=()=>process.env.MEASUREMENT_CANDIDATE==='1'||fs.existsSync(path.join(__dirname,'../content/measurement/approved.json'));
 const attr=(n,k)=>n.attrs?.find(a=>a.name===k)?.value;
 function walk(n,fn){fn(n);for(const c of n.childNodes||[])walk(c,fn);}
 function rewrite(html,name){
+ if(!enabled())return html;
  if(!name.endsWith('.html')||/(?:^|\/)(?:preview|private|scratch|anteprima-sportello)(?:\/|$)|facsimile\.html$/.test(name))return html;
  const doc=parse5.parse(html,{sourceCodeLocationInfo:true}),edits=[];let head,canonical,blocked=false,cmp=false,installed=false;
  walk(doc,n=>{
@@ -38,5 +40,5 @@ function rewrite(html,name){
  for(const e of edits.sort((a,b)=>b.start-a.start))html=html.slice(0,e.start)+e.text+html.slice(e.end);
  return html;
 }
-function outputs(){return new Map(assets.map(n=>[n,fs.readFileSync(path.join(__dirname,'..',n))]));}
+function outputs(){return new Map(enabled()?assets.map(n=>[n,fs.readFileSync(path.join(__dirname,'..',n))]):[]);}
 module.exports={rewrite,outputs,assets};

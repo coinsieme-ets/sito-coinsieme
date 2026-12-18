@@ -26,6 +26,7 @@ jobs:
       name: ${{ inputs.dry_run && 'collaudo-misurazione' || 'github-pages' }}
     env:
       EXPECTED: ${{ inputs.expected }}
+      MEASUREMENT_CANDIDATE: '1'
     steps:
       - uses: actions/checkout@v4
       - name: Consenti pubblicazione solo da main con manifesto collaudato
