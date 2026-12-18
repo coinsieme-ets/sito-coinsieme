@@ -1,10 +1,10 @@
 name: Turismo accessibile - rilascio isolato
 on:
   push:
-    branches: [preview/turismo-accessibile-20261218]
+    branches: [preview/turismo-accessibile-20261218-finale]
   workflow_run:
     workflows: [Avvio rilascio Turismo accessibile]
-    branches: [release/turismo-accessibile-20261218]
+    branches: [release/turismo-accessibile-20261218-finale]
     types: [completed]
 permissions:
   contents: read

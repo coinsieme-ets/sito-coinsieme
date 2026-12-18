@@ -1,7 +1,7 @@
 name: Avvio rilascio Turismo accessibile
 on:
   push:
-    branches: [release/turismo-accessibile-20261218]
+    branches: [release/turismo-accessibile-20261218-finale]
 permissions:
   contents: read
 jobs:
