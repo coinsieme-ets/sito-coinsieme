@@ -1,0 +1,27 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const origin=process.argv[2],folder='/rassegna/domotica-e-innovazione/',href='/rassegna/recy1grtn1GsGAsqO.html';
+const item=require('../content/rassegna/notizie-esterne.json').find(n=>n.notizie?.includes('recy1grtn1GsGAsqO'));
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+  for(const width of [390,1280]){
+   const p=await browser.newPage({viewport:{width,height:844},serviceWorkers:'block'});
+   await p.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+   assert((await p.goto(origin+'/',{waitUntil:'domcontentloaded'})).ok());
+   const category=p.locator('a[href="'+folder+'"],a[href="'+origin+folder+'"]').filter({hasText:/notizie tecnologiche/i});
+   await category.click();
+   await p.waitForURL(origin+folder);
+   const story=p.locator('h2 a[href="'+href+'"]');
+   assert.equal(await story.count(),1);
+   assert.equal(await story.innerText(),item.titolo_editoriale);
+   await story.click();await p.waitForURL(origin+href);
+   const article=p.locator('article');
+   assert((await article.textContent()).includes(item.sintesi_editoriale));
+   assert((await article.textContent()).includes('Soluzioni Mobilità (soluzionimobilita.it)'));
+   assert.equal(await article.getByText('Scheda del Wayup 5',{exact:true}).getAttribute('href'),item.url_fonte);
+   const img=article.locator('img');await img.scrollIntoViewIfNeeded();
+   assert.deepEqual(await img.evaluate(async el=>{await el.decode();return [el.naturalWidth,el.naturalHeight,el.getAttribute('src')]}),[1024,1024,'/assets/rassegna/wayup-5.webp']);
+   assert(await img.isVisible());console.log('OK',width,p.url());await p.close();
+  }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
