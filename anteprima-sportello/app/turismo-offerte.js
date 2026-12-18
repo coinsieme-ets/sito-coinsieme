@@ -37,7 +37,9 @@
   let wasVisible=false;
   function visibility(){const shown=!!document.querySelector('[data-journey="turismo"][aria-pressed="true"]');panel.hidden=!shown;if(shown&&!wasVisible&&location.hash==='#turismo-accessibile')requestAnimationFrame(()=>{panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});});wasVisible=shown;}
   new MutationObserver(visibility).observe(intro.closest('.sp-social-catalog')||intro.parentElement,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw();});window.addEventListener('pageshow',draw);setInterval(draw,60000);draw();visibility();return true;
+  let lastDay;
+  function refreshDate(){const day=today();if(day!==lastDay){lastDay=day;draw();}}
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate();});window.addEventListener('pageshow',refreshDate);setInterval(refreshDate,60000);refreshDate();visibility();return true;
  }
  if(!mount()){const observer=new MutationObserver(()=>{if(mount())observer.disconnect();});observer.observe(document.body,{childList:true,subtree:true});}
 })();

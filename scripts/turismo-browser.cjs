@@ -13,6 +13,9 @@ fs.mkdirSync(__dirname+'/../scratch',{recursive:true});
   await panel.locator('[data-offer-filter=viaggi]').click();assert.equal(await panel.locator('[data-travel-offer]').count(),2);assert.match(await panel.innerText(),/Milano/);
   await panel.locator('[data-offer-filter=tutte]').click();
   for(const summary of await panel.locator('summary').all()){await summary.focus();await p.keyboard.press('Enter');assert.equal(await summary.evaluate(e=>e.parentElement.open),true);}
+  const reading=panel.locator('summary').last();await reading.focus();
+  await p.clock.fastForward(60001);await p.evaluate(()=>{window.dispatchEvent(new Event('pageshow'));document.dispatchEvent(new Event('visibilitychange'));});
+  assert.equal(await panel.locator('details[open]').count(),4,'Controllo date non deve richiudere gli approfondimenti');assert.equal(await reading.evaluate(e=>e===document.activeElement),true,'Focus di lettura conservato');
   for(const text of [100,200]){await p.evaluate(z=>document.documentElement.style.fontSize=z===200?'200%':'',text);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' '+text);checks.push({width,text,reflow:true});}
   await panel.scrollIntoViewIfNeeded();await p.screenshot({path:__dirname+'/../scratch/OFFERTE-'+width+'-200.png'});
   await p.evaluate(()=>document.documentElement.style.fontSize='');
