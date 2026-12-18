@@ -58,7 +58,7 @@
     if (!a) return;
     var href = a.getAttribute('href'), name;
     if (/^mailto:segreteria@coinsieme\.it(?:\?|$)/i.test(href)) name = 'contact_email_segreteria';
-    else if (/^tel:/i.test(href)) name = 'contact_phone';
+    else if (/^tel:/i.test(href) && !/^(?:112|113|115|118|800440022)$/.test(href.slice(4).replace(/\D/g, ''))) name = 'contact_phone';
     else {
       try {
         var u = new URL(href, location.href);
