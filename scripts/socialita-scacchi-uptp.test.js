@@ -5,7 +5,7 @@ const ids=['social-scuola-popolare-scacchi','social-universita-popolare-torpigna
 const [chess,uptp]=ids.map(id=>model.additions.find(r=>r.id===id));
 test('Scacchi e UPTP: schede uniche, fonti e dati non presunti',()=>{
  for(const r of [chess,uptp]){
-  assert.ok(r);assert.equal(model.additions.filter(x=>x.id===r.id).length,1);
+  assert.ok(r);assert.equal(require('./test-support/turismo-history')(model.additions).filter(x=>x.id===r.id).length,1);
   assert.equal(model.forCategories([r],['socialita']).length,1);
   assert.equal(r.phone,null);assert.equal(r.hours,undefined);assert.equal(r.costs,undefined);
   assert.ok(r.sources.every(s=>s.checkedAt==='2026-11-13'&&s.url.startsWith('https://')));
@@ -29,6 +29,6 @@ test('Scacchi e UPTP: indicizzazione senza duplicazioni',()=>{
  for(const id of ids)assert.equal(entries.filter(e=>e.url.endsWith('/sociale/'+id)).length,1);
 });
 test('Scacchi e UPTP: le 34 aggiunte non interessate dalla verifica FlaBArt conservate integralmente',()=>{
- const legacy=model.additions.filter(r=>!ids.includes(r.id)&&!['social-ballo-flabart','social-cidp-italia'].includes(r.id));assert.equal(legacy.length,34);
+ const legacy=require('./test-support/turismo-history')(model.additions).filter(r=>!ids.includes(r.id)&&!['social-ballo-flabart','social-cidp-italia'].includes(r.id));assert.equal(legacy.length,34);
  assert.equal(crypto.createHash('sha256').update(JSON.stringify(legacy)).digest('hex'),'b18d81f4a3bdb2f411be3cfabeb9efdc72263d09d5d81a7d9d0039dd92938b9f');
 });

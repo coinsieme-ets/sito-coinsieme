@@ -1,0 +1,30 @@
+name: Controllo mensile Turismo accessibile
+on:
+  schedule:
+    - cron: '20 7 15 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: turismo-monthly-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Controlla le fonti e registra la revisione mensile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/turismo-monitor.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: turismo-monthly-review
+          path: scratch/turismo-monitor.json
+          retention-days: 90

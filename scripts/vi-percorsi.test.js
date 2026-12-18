@@ -11,6 +11,7 @@ const main = read('anteprima-sportello/index.html');
 // Compare the historical content byte-for-byte, allowing only the separately
 // approved SEO robots transition. Do not rewrite the historical receipt.
 function historicalRobots(html){
+  html=require('./turismo-imports').restore(html);
   html=require('./buoni-lazio-card').restoreHistorical(html);
   // Remove only the three separately approved dependencies, exactly once each.
   for(const tag of ['<link rel="stylesheet" href="/anteprima-sportello/styles/famiglie.css">','<script src="/anteprima-sportello/app/nidi-data.js" defer></script>','<script src="/anteprima-sportello/app/famiglie.js" defer></script>']){

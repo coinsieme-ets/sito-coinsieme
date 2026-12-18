@@ -9,7 +9,7 @@ test('date ambigue, inesistenti, invertite o orologio invalido falliscono in sic
 test('termine online: passaggio esatto il 30 dicembre alle 12 italiane',()=>{const d='2026-12-30T12:00:00+01:00';assert.match(deadline(d,Date.parse('2026-12-30T10:59:59Z')),/non ancora trascorso/);assert.match(deadline(d,Date.parse('2026-12-30T11:00:00Z')),/^Termine trascorso/);});
 test('scheda esatta approvata; nessuna modifica alle altre schede',()=>{
  const path=require('node:path'),root=path.join(__dirname,'..'),helper=require('./buoni-lazio-card'),a=JSON.parse(fs.readFileSync(path.join(root,'release-buoni-date/approved.json')));
- const current=fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8'),restored=helper.restoreHistorical(current),card=helper.extract(current),old=fs.readFileSync(path.join(root,'release-buoni-date/original-card.html'),'utf8');
+ const current=require('./turismo-imports').restore(fs.readFileSync(path.join(root,'anteprima-sportello/index.html'),'utf8')),restored=helper.restoreHistorical(current),card=helper.extract(current),old=fs.readFileSync(path.join(root,'release-buoni-date/original-card.html'),'utf8');
  assert.equal(helper.sha(current),a.pageAfter);assert.equal(helper.sha(restored),a.pageBefore);
  assert.equal(card.slice(0,card.indexOf('<h5>')),old.slice(0,old.indexOf('<h5>')));
  assert.doesNotMatch(card,/10 dicembre|8 dicembre|prossimo turno/);assert.match(card,/lunedì e mercoledì/);assert.match(card,/non confermata come ultimo turno/);
