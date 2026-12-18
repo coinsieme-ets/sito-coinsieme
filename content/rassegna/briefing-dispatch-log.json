@@ -1093,5 +1093,25 @@
     "sender": "onboarding@resend.dev",
     "candidateCount": 5,
     "status": "sent"
+  },
+  {
+    "timestamp": "2026-12-18T05:30:33.757Z",
+    "dateIso": "2026-12-18",
+    "dateStr": "18 dicembre 2026",
+    "recipient": "segreteria@coinsieme.it",
+    "subject": "Briefing notizie COINSIEME - 18 dicembre 2026",
+    "resendMessageId": "01a287a1-7292-74a8-851c-f3d6cae7bbdd",
+    "httpStatus": 200,
+    "sender": "onboarding@resend.dev",
+    "candidateCount": 5,
+    "recordIds": [
+      "recG4kxf27gxVr5nh",
+      "rechfycLDMCQOgIl5",
+      "rectrhNATXUjwEqfW",
+      "recO4SDnTFaqEAXiC",
+      "rec9DRNcqOsNuMteI"
+    ],
+    "manifestChecksum": "f0b8081715b80c75b59a0cea29c203338d4a515a1cabe9a68d094214de0e42c2",
+    "status": "sent"
   }
 ]
