@@ -1,0 +1,7 @@
+{
+  "before": {
+    "sportello/index.html": "e007f83c0805a7ff2e5b9907d5431fc347296e2361c0b63005b824c4d3d82fd5",
+    "anteprima-sportello/index.html": "f6103081fdab1c030657eba5f33fd54cf99fb102051be63849136c9cd5dfd4f5"
+  },
+  "added": ["sportello/app/unico.js", "sportello/app/redirect.js", "sportello/styles/unico.css"]
+}

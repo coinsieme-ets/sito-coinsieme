@@ -126,6 +126,7 @@ test('aggiornamento rassegna preserva Sportello; dipendenza assente blocca rilas
    const target=path.join(site,relative);fs.mkdirSync(path.dirname(target),{recursive:true});
    fs.cpSync(path.join(root,relative),target,{recursive:true});
   }
+  require('./sportello-unico-build').apply(site);
   const before=check(root,site);
   fs.writeFileSync(path.join(site,'index.html'),'<main>Rassegna aggiornata</main>');
   assert.equal(check(root,site),before);

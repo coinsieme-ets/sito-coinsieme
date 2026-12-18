@@ -97,6 +97,8 @@ jobs:
 
           # 4. Copia eventuali file di servizio se presenti (robots, sitemap, favicon)
           cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+          node scripts/sportello-unico-build.js _site
+          python3 scripts/sitemap-public.py _site
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
 

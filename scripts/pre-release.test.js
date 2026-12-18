@@ -113,9 +113,13 @@ for(const workflow of ['build-articoli.yml','sync-rassegna.yml'])test('artefatto
   if(fs.statSync(path.join(workspace,name)).isFile())fs.copyFileSync(path.join(workspace,name),path.join(site,name));
  }
  for(const dir of dirs)if(fs.existsSync(path.join(workspace,dir)))fs.cpSync(path.join(workspace,dir),path.join(site,dir),{recursive:true});
+ require('./sportello-unico-build').apply(site);
  check(workspace,site);
- assert.deepEqual(inventory(path.join(site,'anteprima-sportello')),inventory(path.join(workspace,'anteprima-sportello')));
- assert.deepEqual(protectedFiles(site),initialProtected);
+ for(const name of ['sportello','anteprima-sportello']){
+  const expected=inventory(path.join(workspace,name)).map(([file,hash])=>[file,file==='index.html'?crypto.createHash('sha256').update(name==='sportello'?require('./sportello-unico-build').render():require('./sportello-unico-build').bridge()).digest('hex'):hash]);
+  assert.deepEqual(inventory(path.join(site,name)),expected);
+ }
+ assert.deepEqual(inventory(path.join(site,'casa-che-si-prende-cura')),initialProtected.find(([name])=>name==='casa-che-si-prende-cura')[1]);
  assert.ok(fs.existsSync(path.join(site,'assets/home-dinamica/clock.js')));
  assert.match(fs.readFileSync(path.join(site,'index.html'),'utf8'),/Aggiornamento locale di collaudo/);
  assert.ok(!fs.existsSync(path.join(site,'preview')));

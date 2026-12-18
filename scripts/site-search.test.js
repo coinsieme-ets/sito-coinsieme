@@ -65,6 +65,7 @@ test('Ricerca: due rigenerazioni e pacchetti Pages conservano indice e dipendenz
    assert.ok(dirs.includes('assets'));
    for(const m of sportello.matchAll(/(?:src|href)="(\/assets\/[^"#?]+)"/g)){const file=m[1];fs.mkdirSync(path.dirname(path.join(site,file)),{recursive:true});fs.copyFileSync(path.join(root,file),path.join(site,file));}
    for(const file of fs.readdirSync(root).filter(n=>n.endsWith('.html')))fs.copyFileSync(path.join(root,file),path.join(site,file));
+   require('./sportello-unico-build').apply(site);
    require('./check-pages-sportello').check(root,site);
    for(const file of ['assets/home-dinamica/search-index.js','css/site-search.css','js/site-search.js','js/search-target.js'])assert.ok(fs.existsSync(path.join(site,file)),name+': '+file);
   }

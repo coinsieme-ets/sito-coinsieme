@@ -134,6 +134,8 @@ jobs:
             if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
           done
           cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+          node scripts/sportello-unico-build.js _site
+          python3 scripts/sitemap-public.py _site
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
       - name: Isola le sole differenze news sul pacchetto pubblico verificato
