@@ -4217,13 +4217,35 @@
     "sintesi_editoriale": "Secondo il censimento Istat, alla fine del 2025 in Italia vivevano 2 milioni e 499 mila persone di almeno 85 anni, 89 mila in più rispetto a un anno prima. L’età media della popolazione è salita a 47,1 anni.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rec38cjcQ9h0YK2Lz"
+    ]
+  },
+  {
+    "id": "italiaoggi-jhwuv0nc",
+    "categoria": "Welfare e autonomia",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-19",
+    "data_pubblicazione": "2026-12-19",
+    "titolo_originale": "Disabilità e viaggi nell’UE, che cosa cambia con la Carta europea e il contrassegno di parcheggio",
+    "titolo_editoriale": "Disabilità e viaggi nell’UE, che cosa cambia con la Carta europea e il contrassegno di parcheggio",
+    "fonte": "ItaliaOggi",
+    "url_fonte": "https://www.italiaoggi.it/diritto-e-fisco/lavoro-e-previdenza/disabilita-senza-barriere-nellue-con-la-ced-contrassegno-europeo-per-il-parcheggio-jhwuv0nc",
+    "sintesi_editoriale": "Chi viaggia per brevi soggiorni in un altro Paese dell’UE potrà usare la Carta europea della disabilità per accedere alle agevolazioni previste per i residenti con disabilità. Per la sosta servirà il contrassegno europeo di parcheggio. Le regole locali restano diverse da Paese a Paese. Le nuove disposizioni si applicheranno dal 5 giugno 2028.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recd7L5hx05VyX1IU"
     ]
   }
 ]
