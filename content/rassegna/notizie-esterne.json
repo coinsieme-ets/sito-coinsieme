@@ -4239,13 +4239,56 @@
     "sintesi_editoriale": "Chi viaggia per brevi soggiorni in un altro Paese dell’UE potrà usare la Carta europea della disabilità per accedere alle agevolazioni previste per i residenti con disabilità. Per la sosta servirà il contrassegno europeo di parcheggio. Le regole locali restano diverse da Paese a Paese. Le nuove disposizioni si applicheranno dal 5 giugno 2028.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 100,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recd7L5hx05VyX1IU"
+    ]
+  },
+  {
+    "id": "rssbrief-2026-12-20-084655486116f42b",
+    "categoria": "Domotica & Tecnologia",
+    "data_fonte": "2026-12-18",
+    "data_pubblicazione": "2026-12-20",
+    "titolo_originale": "“Il bilancio dell’indifferenza”: un giallo futuribile ambientato nel mondo della disabilità",
+    "titolo_editoriale": "“Il bilancio dell’indifferenza”: un giallo futuribile ambientato nel mondo della disabilità",
+    "fonte": "Superando",
+    "url_fonte": "https://superando.it/2026/12/18/il-bilancio-dellindifferenza-un-giallo-futuribile-ambientato-nel-mondo-della-disabilita/",
+    "sintesi_editoriale": "Sarà capace, nel 2120, una società ipertecnologica, super-efficiente, organizzata per risolvere tutti i problemi a vedere realmente le persone con le loro reali esigenze? È il quesito fondamentale del libro di Vincenzo Fanale “Il bilancio dell’indifferenza”, un giallo sociale futuribile, ambienta...",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recMEEEFPLpOTG7fY"
+    ]
+  },
+  {
+    "id": "garantedisabilita-dama-20261218",
+    "categoria": "Welfare e cura",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-18",
+    "data_pubblicazione": "2026-12-20",
+    "titolo_originale": "Disabilità e accesso alle cure, via libera della Conferenza Unificata alle Linee guida nazionali DAMA",
+    "titolo_editoriale": "Disabilità e cure in ospedale, via libera alle linee guida nazionali DAMA",
+    "fonte": "Garante nazionale dei diritti delle persone con disabilità",
+    "url_fonte": "https://www.garantedisabilita.it/announcements/disabilita-e-accesso-alle-cure-via-libera-della-conferenza-unificata-alle-linee-guida-nazionali-dama/",
+    "sintesi_editoriale": "Per chi ha difficoltà a comunicare il dolore o a sostenere lunghe attese, anche una visita in ospedale può diventare un ostacolo. Le linee guida nazionali DAMA, approvate dalla Conferenza Unificata, prevedono un’accoglienza dedicata e un’équipe che coordina visite ed esami per ridurre i disagi e i viaggi in ospedale.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "receF0GcxzewJk4Z0"
     ]
   }
 ]
