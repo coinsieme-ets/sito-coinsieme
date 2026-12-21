@@ -40,7 +40,8 @@ async function build({withoutImages=false,outputDir=__dirname,articlesInput,news
   const selected=select({articles,news},today);
   const cover=selected.cover||{id:'nessun-contenuto',kind:'empty',title:'Informazioni per vivere meglio, insieme',summary:'Casa e servizi restano disponibili. I contenuti editoriali saranno visibili dopo la pubblicazione.',url:'/articoli.html',image:'',date:'',reason:'COINSIEME'};
   const recentArticles=selected.articles;
-  const recentNews=selected.news;
+  // The private preview has one news column; production splits the selection into three.
+  const recentNews=production?selected.news:selected.news.slice(0,require('./policy.json').homeNewsLimit);
   const media=path.join(outputDir,'media');fs.mkdirSync(media,{recursive:true});
   async function picture(x,hero=false){
     if(!x.image)return '';
