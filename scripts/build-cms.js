@@ -401,6 +401,10 @@ function loadRassegnaNews() {
     return {
       id: item.id ? String(item.id).trim() : `notizia-${idx + 1}`,
       categoria: item.categoria ? String(item.categoria).trim() : 'Welfare',
+      // Keep the same section and record links used by the incremental news overlay.
+      sezione: item.sezione || '',
+      notizie: Array.isArray(item.notizie) ? item.notizie : [],
+      segnalazioni: Array.isArray(item.segnalazioni) ? item.segnalazioni : [],
       data_fonte,
       data_pubblicazione,
       titolo_originale: item.titolo_originale ? String(item.titolo_originale).trim() : '',
