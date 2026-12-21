@@ -363,8 +363,53 @@
     "https://www.muralatine.it/contatti/"
   ]
 ];
+  // CSAQ VI e VII: ricognizione istituzionale 21 dicembre 2026.
+  // Non confondere recapiti degli uffici municipali con quelli delle singole sedi.
+  const csaqTerritoriali=[
+    ["VI","ai-pini","Ai Pini","Via Vico Viganò 10","Ai Pini APS"],
+    ["VI","aristide-staroccia","Aristide Staroccia","Via Avella 31","Aristide Staroccia APS"],
+    ["VI","borghesiana","Borghesiana","Via Antonio Puccinelli 11","Centro Anziani Borghesiana APS"],
+    ["VI","corcolle","Corcolle","Via Frontone 239","Centro Anziani Corcolle APS"],
+    ["VI","giardinetti","Giardinetti","Via Casilina 1312","Centro Sociale Anziani Nuova Età Aneta Giardinetti APS"],
+    ["VI","giovanni-xxiii","Giovanni XXIII","Via di Torrenova 160/A","Centro Anziani Giovanni XXIII APS"],
+    ["VI","nuova-ponte-di-nona","Nuova Ponte di Nona","Via Raoul Chiodelli 246","Centro Anziani Nuova Ponte di Nona APS"],
+    ["VI","pierino-emili","Pierino Emili","Via Bompietro 16","Amici di Pierino APS"],
+    ["VI","san-vittorino","San Vittorino","Via di San Vittorino 305","San Vittorino APS"],
+    ["VI","torrenova-tor-vergata","Torrenova Tor Vergata","Via della Tenuta di Torrenova 124/126","Torrenova-Tor Vergata APS"],
+    ["VI","villaggio-breda","Villaggio Breda","Via Grotte Celoni 27","Villaggio Breda APS"],
+    ["VII","villa-lais","Villa Lais","Via G. Cagliero 20","Associazione Viviamo la Vita APS","067851951"],
+    ["VII","san-giovanni","San Giovanni","Via La Spezia 30","San Giovanni APS","0677206030"],
+    ["VII","via-iberia","Via Iberia","Via Iberia 71","Iberiasettantuno APS","067000540"],
+    ["VII","villa-fiorelli","Villa Fiorelli","Piazza di Villa Fiorelli 15","Villa Fiorelli APS","0670304645"],
+    ["VII","largo-spartaco","Largo Spartaco","Largo Spartaco 13","Largo Spartaco APS","0676961602"],
+    ["VII","cinecitta-est","Cinecittà Est","Largo Zappalà 2","Centro Anziani Cinecittà Est APS","067223535"],
+    ["VII","iv-miglio","IV Miglio","Via di Quarto Miglio 39","IV Miglio APS","067188054"],
+    ["VII","centroni","Centroni","Via del Fosso di Sant’Andrea 81","Centroni APS","0679819625"],
+    ["VII","romanina","Romanina","Via Gregoracci 140","Romanina APS","067230618"],
+    ["VII","morena","Morena","Via Stazione di Ciampino 31","Morenamici APS","0679819987"],
+    ["VII","torre-spaccata","Torre Spaccata","Via di Torre Spaccata 157","Centro Anziani Luigi Petroselli-Torre Spaccata APS"],
+    ["VII","via-siderno","Via Siderno","Via Siderno 1/3","Terzo Millennio APS"],
+    ["VII","villa-lazzaroni","Villa Lazzaroni","Via Appia Nuova 522/A","Oasi APS"],
+    ["VII","la-torretta","La Torretta","Piazza dei Consoli 1","La Torretta APS"]
+  ].map(([m,slug,n,address,gestore,phone])=>({
+    id:'csaq-'+m.toLowerCase()+'-'+slug,name:'CSAQ '+n,groups:['csaq'],
+    legalAddress:null,operationalAddress:address+', Roma',seatMunicipio:m,
+    municipalities:[m],neighborhood:null,
+    territoryBasis:'Sede nel Municipio '+m+' indicata nell’elenco capitolino',
+    fields:['Socialità e partecipazione'],
+    description:'Casa sociale delle persone anziane e del quartiere. Gestore riportato da Roma Capitale: '+gestore+'.',
+    legalStatus:'Centro municipale; iscrizione RUNTS del gestore non verificata',
+    runts:null,website:null,email:null,phone:phone||null,
+    sources:[
+      {url:'https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5',label:'Roma Capitale · elenco CSAQ, sede e gestore',checkedAt:'2026-12-21'},
+      ...(phone?[{url:'https://www.comune.roma.it/web/it/municipio-vii-uffici-e-contatti.page?contentId=UFF24175',label:'Municipio VII · telefono pubblicato, da riconfermare',checkedAt:'2026-12-21'}]:[])
+    ],
+    links:[{label:'Ufficio municipale di riferimento (non recapito diretto del centro)',url:m==='VI'?'https://www.comune.roma.it/web/it/rubrica-uffici.page?mun=municipio_vi&pagina=5':'https://www.comune.roma.it/web/it/municipio-vii-uffici-e-contatti.page?contentId=UFF24175'}],
+    caution:'Presenza e sede documentate dalla fonte istituzionale; orari, accessibilità, recapiti e operatività da riconfermare. Nessuna conferma diretta del gestore né partnership con COINSIEME attestata.'+(phone?'':' Recapito diretto non verificato.')
+  }));
   function integrateDirectory(records){
     const map=new Map(records.map(r=>[r.id,r]));
+    for(const r of csaqTerritoriali)if(!map.has(r.id))map.set(r.id,r);
     for(const [id,m,zone,name,email,ref] of civicDirectory){
       const existing=map.get(id);
       const municipal=ref==='municipale';
@@ -404,7 +449,7 @@
     return records.filter(r=>inJourney(r,options.journey,options.mode)&&(!(options.journey==='turismo'&&r.trip&&!options.past)||r.trip.start>=(options.today||localDay()))&&(!options.group||r.groups.includes(options.group))&&(!options.municipio||(options.journey==='quartiere'&&r.id==='albo-58'?options.municipio==='VII':r.municipalities.includes(options.municipio)))&&(!options.neighborhood||r.neighborhood===options.neighborhood||(options.journey==='quartiere'&&r.civic&&r.name.replaceAll(' – ',' ').replaceAll('’',"'").includes(options.neighborhood.replaceAll('’',"'"))))&&(!options.field||r.fields.includes(options.field))&&[r.name,r.description,...r.fields,...(r.mode==='musei'?[r.neighborhood,r.legalStatus,r.operationalAddress]:[]),...(options.journey==='quartiere'?[r.aliases,r.neighborhood]:[])].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('it').includes(term)).sort((a,b)=>a.name.localeCompare(b.name,'it'));
   }
   function forCategories(records,ids){return records.filter(r=>(ids.includes('socialita')&&(journeys.some(j=>!['quartiere','solidarieta'].includes(j.id)&&inJourney(r,j.id))||inJourney(r,'solidarieta')||!neighborhoodRecord(r)))||(ids.includes('vicinato')&&neighborhoodRecord(r)));}
-  if(typeof module==='object'&&module.exports){module.exports={heritage,integrateDirectory,filter,groups,forCategories,journeys,neighborhoodJourneys,visibleJourneys,additions,inJourney,tripStatus};return;}
+  if(typeof module==='object'&&module.exports){module.exports={heritage,integrateDirectory,filter,groups,forCategories,journeys,neighborhoodJourneys,visibleJourneys,additions,csaqTerritoriali,inJourney,tripStatus};return;}
   const root=document.getElementById('esplora-servizi');
   if(!root)return;
   const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
