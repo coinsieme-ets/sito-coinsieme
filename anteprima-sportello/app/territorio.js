@@ -160,6 +160,908 @@
     {id:'vi-disabili-adulti',category:'salute',categories:['salute','diritti'],subcategory:'case-ambulatori',groupByCategory:{diritti:'servizi-sociali'},publicMunicipi:['VI'],coverageMunicipi:['VI'],seatMunicipio:'VI',name:'ASL Roma 2 — Disabili Adulti, Distretto 6',entity:'ASL Roma 2',providerType:'Pubblico',zone:'Municipio Roma VI · servizio territoriale del Distretto 6',address:'Via della Tenuta di Torrenova 138, Roma · piano 1, stanze 112, 119 e 121',description:'Servizio territoriale per persone adulte con disabilita: valutazione multidisciplinare e percorsi di presa in carico, secondo le competenze e le condizioni del servizio.',access:'Attivita su appuntamento. Contattare il riferimento del Distretto 6 per destinatari e modalita di accesso.',hours:'Lunedi–venerdi 9:00–12:00, su appuntamento.',phones:[phone('0641436264','Disabili Adulti Distretto 6'),phone('0641436265','Secondo recapito pubblicato dalla ASL')],emails:[],notes:[...viNotes,'Il testo generale della pagina ASL contiene anche riferimenti al Municipio V: non vengono estesi automaticamente al Distretto 6.'],sources:[viSource('https://www.aslroma2.it/index.php/adulti-6d/uos-disabili-adulti-6d','ASL Roma 2 · UOS territoriali, Distretto 6')],verifiedAt:'2026-11-24',verificationScope:'servizio'},
     {id:'vi-adi-distretto-6',category:'salute',categories:['salute','domicilio'],subcategory:'domiciliare-sanitaria',groupByCategory:{domicilio:'pubblico'},homeKind:'pubblico',publicMunicipi:['VI'],coverageMunicipi:['VI'],seatMunicipio:'VI',name:'ASL Roma 2 — Assistenza Domiciliare, Distretto 6',entity:'ASL Roma 2',providerType:'Pubblico',zone:'Municipio Roma VI · competenza Distretto 6',address:'Via della Tenuta di Torrenova 138, Roma · primo piano, stanza 119',description:'Percorso pubblico di assistenza domiciliare per persone non autosufficienti che hanno difficolta a raggiungere gli ambulatori. Non coincide con aiuto domestico o assistenza privata prenotabile direttamente.',recipients:'Residenti o domiciliati nel Distretto, secondo valutazione del bisogno e requisiti ASL.',access:'Il medico curante invia la richiesta alla COT del Distretto; seguono valutazione e percorso assistenziale. La casella della COT non e un servizio di prenotazione privata per i cittadini.',hours:'Sportello: mercoledi e venerdi 8:30–12:30. Non sono gli orari delle prestazioni domiciliari.',phones:[phone('0651002043','Assistenza Domiciliare Distretto 6')],emails:[email('adi.distretto6@aslroma2.it','Segreteria ADI Distretto 6: informazioni sul percorso')],notes:[...viNotes],sources:[viSource('https://www.aslroma2.it/index.php/component/pagebuilderck/?Itemid=1188&id=12&view=page','ASL Roma 2 · Assistenza Domiciliare, accesso e Distretto 6')],verifiedAt:'2026-11-24',verificationScope:'servizio'}
   );
+  // Integrazione documentale VI/VII del 21 dicembre 2026; non conferma diretta.
+  resources.push(...[
+  {
+    "id": "vi-cdc-torrenova",
+    "name": "Casa della Comunità Torrenova",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Via della Tenuta di Torrenova 138, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0641436293",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D6",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vi-cdc-villaggio-prenestino",
+    "name": "Casa della Comunità Villaggio Prenestino",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Via Torricella Sicura 4, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0641436438",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D6",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vii-cdc-appio-claudio",
+    "name": "Casa della Comunità Appio Claudio",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Cartagine 85, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0641436165",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D7",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vii-cdc-tuscolano",
+    "name": "Casa della Comunità Tuscolano",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Monza 2, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0651008058",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D7",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vii-cdc-antistio",
+    "name": "Casa della Comunità Antistio",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Antistio 15, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0641435024",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D7",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vii-cdc-morena",
+    "name": "Casa della Comunità Morena",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via della Stazione di Ciampino 31, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0641435123",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D7",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vii-ambulatorio-nocera-umbra",
+    "name": "Ambulatorio infermieristico · Nocera Umbra",
+    "category": "salute",
+    "subcategory": "case-ambulatori",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Nocera Umbra 110, Roma",
+    "description": "Presidio presente nell’elenco ASL degli ambulatori infermieristici. Il recapito riguarda tale servizio, non il centralino generale.",
+    "access": "Contattare l’ambulatorio per prestazioni, requisiti e orari aggiornati.",
+    "phones": [
+      {
+        "number": "0651008408",
+        "label": "Ambulatorio infermieristico"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/strutture-7d/ambulatori-infermieristici-7d",
+        "label": "ASL Roma 2 · Ambulatori infermieristici D7",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Ambulatorio infermieristico"
+    ]
+  },
+  {
+    "id": "vi-consultorio-canapiglie",
+    "name": "Consultorio familiare · Via delle Canapiglie 88",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Via delle Canapiglie 88, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0641436121",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vi-consultorio-cambellotti",
+    "name": "Consultorio familiare · Via Duilio Cambellotti 7",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Via Duilio Cambellotti 7, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0641436130",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità.",
+      "La pagina ASL indica anche attività temporaneamente trasferite qui dal consultorio Agudio; verificare situazione corrente."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vi-consultorio-agudio",
+    "name": "Consultorio familiare · Via Tommaso Agudio 5",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Via Tommaso Agudio 5, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0641436420",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità.",
+      "La ASL segnala attività limitate e trasferimenti per lavori. Consultare la pagina prima di prenotare; non si presume piena operatività."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vii-consultorio-monza",
+    "name": "Consultorio familiare · Via Monza 2",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Monza 2, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0651006518",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vii-consultorio-denina",
+    "name": "Consultorio familiare · Via Carlo Denina 7",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Carlo Denina 7, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0651008571",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vii-consultorio-iberia",
+    "name": "Consultorio familiare · Via Iberia 73",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Iberia 73, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0651008580",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vii-consultorio-levii",
+    "name": "Consultorio familiare · Via dei Levii 10",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via dei Levii 10, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0641436830",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vii-consultorio-rizzieri",
+    "name": "Consultorio familiare · Viale Bruno Rizzieri 226",
+    "category": "salute",
+    "subcategory": "prevenzione",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Viale Bruno Rizzieri 226, Roma",
+    "description": "Sede del consultorio indicata dalla ASL. Le specifiche attività disponibili vanno confermate.",
+    "access": "Per informazioni e modalità di prenotazione consultare la pagina ASL e contattare la sede.",
+    "phones": [
+      {
+        "number": "0641434012",
+        "label": "Accoglienza consultorio, numero pubblicato ASL"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://aslroma2.it/index.php/donne-bambini-e-adolescenti/consultori-familiari?id=2&view=page",
+        "label": "ASL Roma 2 · Consultori familiari",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "sede",
+    "notes": [
+      "Recapito pubblicato dalla ASL, non confermato direttamente.",
+      "Non è attestata apertura per ogni prestazione; verificare orari e accessibilità."
+    ],
+    "services": [
+      "Consultorio familiare"
+    ]
+  },
+  {
+    "id": "vi-protesica",
+    "name": "Assistenza protesica ASL Roma 2 · Distretto 6",
+    "category": "salute",
+    "subcategory": "protesica",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Viale Duilio Cambellotti 11, Roma",
+    "description": "Ufficio distrettuale per informazioni e procedimenti relativi alla fornitura di ausili e protesi.",
+    "access": "Verificare il percorso, la documentazione e i requisiti con l’ufficio o la fonte ASL; nessuna fornitura garantita.",
+    "phones": [
+      {
+        "number": "0641436269",
+        "label": "Ufficio assistenza protesica"
+      },
+      {
+        "number": "0641436267",
+        "label": "Ufficio assistenza protesica"
+      }
+    ],
+    "emails": [
+      {
+        "address": "assistenzaprotesicad6@aslroma2.it",
+        "label": "Email di servizio"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/servizi/medicina-legale/medicina-protesica?id=11&view=page",
+        "label": "ASL Roma 2 · Assistenza protesica e integrativa",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Assistenza protesica e integrativa"
+    ]
+  },
+  {
+    "id": "vii-protesica",
+    "name": "Assistenza protesica ASL Roma 2 · Distretto 7",
+    "category": "salute",
+    "subcategory": "protesica",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Viale Bruno Rizzieri 226, Roma",
+    "description": "Ufficio distrettuale per informazioni e procedimenti relativi alla fornitura di ausili e protesi.",
+    "access": "Verificare il percorso, la documentazione e i requisiti con l’ufficio o la fonte ASL; nessuna fornitura garantita.",
+    "phones": [
+      {
+        "number": "0641434057",
+        "label": "Ufficio assistenza protesica"
+      },
+      {
+        "number": "0641434068",
+        "label": "Ufficio assistenza protesica"
+      }
+    ],
+    "emails": [
+      {
+        "address": "assistenzaprotesicad7@aslroma2.it",
+        "label": "Email di servizio"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/servizi/medicina-legale/medicina-protesica?id=11&view=page",
+        "label": "ASL Roma 2 · Assistenza protesica e integrativa",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Assistenza protesica e integrativa"
+    ]
+  },
+  {
+    "id": "vii-adi-distretto-7",
+    "name": "ASL Roma 2 — Assistenza Domiciliare, Distretto 7",
+    "category": "salute",
+    "subcategory": "domiciliare-sanitaria",
+    "entity": "ASL Roma 2",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Viale Bruno Rizzieri 226, Roma · piano 5",
+    "description": "Percorso sanitario di assistenza domiciliare distinto dall’assistenza privata domestica.",
+    "access": "Rivolgersi al medico curante e all’ufficio distrettuale per informazioni sul percorso e la valutazione di competenza.",
+    "phones": [
+      {
+        "number": "0651008490",
+        "label": "Segreteria ADI Distretto 7"
+      }
+    ],
+    "emails": [
+      {
+        "address": "adi.distretto7@aslroma2.it",
+        "label": "Email di servizio"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/servizi/assistenza-domiciliare-mn",
+        "label": "ASL Roma 2 · Assistenza domiciliare",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Assistenza domiciliare sanitaria"
+    ],
+    "categories": [
+      "salute",
+      "domicilio"
+    ],
+    "groupByCategory": {
+      "domicilio": "pubblico"
+    },
+    "homeKind": "pubblico",
+    "publicMunicipi": [
+      "VII"
+    ],
+    "coverageMunicipi": [
+      "VII"
+    ]
+  },
+  {
+    "id": "vii-pua-antistio",
+    "name": "PUA Distretto 7 — Antistio",
+    "category": "diritti",
+    "subcategory": "servizi-sociali",
+    "entity": "ASL Roma 2 e Roma Capitale · Municipio VII",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": null,
+    "description": "Punto di orientamento ai servizi sociali e sociosanitari del Distretto 7.",
+    "access": "Telefonare prima della visita per confermare ingresso, orario e necessità di appuntamento.",
+    "phones": [
+      {
+        "number": "0641435066",
+        "label": "PUA Distretto 7"
+      },
+      {
+        "number": "0641435065",
+        "label": "Secondo recapito pubblicato dal Municipio"
+      }
+    ],
+    "emails": [
+      {
+        "address": "pua.distretto7@aslroma2.it",
+        "label": "Email di servizio"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.aslroma2.it/index.php/servizi-5d/punto-unico-di-accesso-pua-2",
+        "label": "ASL Roma 2 · PUA",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "url": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF24521",
+        "label": "Roma Capitale · PUA e Segretariato",
+        "checkedAt": "2026-12-21"
+      },
+      {
+        "url": "https://poloaccoglienzamun7roma.it/punto-unico-di-accesso-pua/",
+        "label": "Polo accoglienza · PUA",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Civico e modalità di accesso non univoci nelle fonti; nessun indirizzo completo o orario garantito.",
+      "Dati istituzionali, senza conferma diretta."
+    ],
+    "services": [
+      "Orientamento sociosanitario"
+    ],
+    "categories": [
+      "diritti",
+      "salute",
+      "domicilio"
+    ],
+    "groupByCategory": {
+      "salute": "case-ambulatori",
+      "domicilio": "pubblico"
+    },
+    "homeKind": "pubblico",
+    "publicMunicipi": [
+      "VII"
+    ],
+    "coverageMunicipi": [
+      "VII"
+    ],
+    "addressNote": "Via Antistio, Roma: ASL indica civico 12, Polo e Carta dei servizi civico 15. Confermare l’ingresso con il PUA."
+  },
+  {
+    "id": "vi-segretariato-balbiani",
+    "name": "Segretariato sociale · Municipio VI",
+    "category": "diritti",
+    "subcategory": "servizi-sociali",
+    "entity": "Roma Capitale · Municipio VI",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VI",
+    "municipio": "VI",
+    "zone": "Municipio Roma VI · riferimento territoriale del Distretto 6",
+    "address": "Via Natale Balbiani snc, Roma",
+    "description": "Sportello municipale di accoglienza e orientamento verso i servizi sociali.",
+    "access": "La Carta 2026 indica ricevimento su appuntamento. Contattare lo sportello per confermare.",
+    "phones": [
+      {
+        "number": "0669608942",
+        "label": "Recapito ufficio Accoglienza-PUA"
+      }
+    ],
+    "emails": [],
+    "sources": [
+      {
+        "url": "https://www.comune.roma.it/web-resources/cms/documents/Carta_della_qualita_dei_servizi_SOCIALE_Mun_VI_2026.pdf#page=7",
+        "label": "Municipio VI · Carta dei servizi sociali 2026",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Accoglienza e orientamento sociale"
+    ]
+  },
+  {
+    "id": "vii-segretariato-tuscolano",
+    "name": "Segretariato sociale · Tuscolano",
+    "category": "diritti",
+    "subcategory": "servizi-sociali",
+    "entity": "Roma Capitale · Municipio VII",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Tuscolana 950, piano 4, Roma",
+    "description": "Sportello municipale di accoglienza e orientamento verso i servizi sociali.",
+    "access": "La pagina municipale indica accesso allo sportello o contatto per appuntamento. Verificare giorni e modalità.",
+    "phones": [
+      {
+        "number": "3394632505",
+        "label": "Numero accoglienza (non WhatsApp)"
+      }
+    ],
+    "emails": [
+      {
+        "address": "segretariatosocialetuscolano.mun07@comune.roma.it",
+        "label": "Email sportello"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF24521",
+        "label": "Municipio VII · Segretariato sociale",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Accoglienza e orientamento sociale"
+    ]
+  },
+  {
+    "id": "vii-segretariato-appio",
+    "name": "Segretariato sociale · Appio",
+    "category": "diritti",
+    "subcategory": "servizi-sociali",
+    "entity": "Roma Capitale · Municipio VII",
+    "providerType": "Pubblico",
+    "seatMunicipio": "VII",
+    "municipio": "VII",
+    "zone": "Municipio Roma VII · riferimento territoriale del Distretto 7",
+    "address": "Via Tommaso Fortifiocca 71, Roma",
+    "description": "Sportello municipale di accoglienza e orientamento verso i servizi sociali.",
+    "access": "La pagina municipale indica accesso allo sportello o contatto per appuntamento. Verificare giorni e modalità.",
+    "phones": [
+      {
+        "number": "0669609650",
+        "label": "Numero accoglienza (non WhatsApp)"
+      }
+    ],
+    "emails": [
+      {
+        "address": "segretariatosocialeappio.mun07@comune.roma.it",
+        "label": "Email sportello"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF24521",
+        "label": "Municipio VII · Segretariato sociale",
+        "checkedAt": "2026-12-21"
+      }
+    ],
+    "verifiedAt": "2026-12-21",
+    "verificationScope": "servizio",
+    "notes": [
+      "Dati ricavati da fonti istituzionali; nessuna conferma diretta del servizio o partnership attestata.",
+      "Prima della visita verificare orari, accesso e accessibilità fisica."
+    ],
+    "services": [
+      "Accoglienza e orientamento sociale"
+    ]
+  }
+]);
   for(const resource of resources){
     Object.assign(resource,{kind:'territoriale',status:'presenza_documentata',verifiedAt:resource.verifiedAt||checked,source:resource.sources[0].url,zone:resource.zone||'Municipio Roma V · copertura della singola prestazione da verificare',links:resource.links||[],costs:resource.costs||null,availability:'La presenza documentata non garantisce disponibilità, accesso, gratuità o presa in carico per la singola prestazione.'});
   }
