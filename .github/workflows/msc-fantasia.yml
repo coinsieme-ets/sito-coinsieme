@@ -7,6 +7,7 @@ on:
       - release-turismo/approved.json
       - scripts/msc-fantasia-release.py
       - scripts/msc-fantasia-browser.cjs
+      - scripts/check-pages-sportello.test.js
       - .github/workflows/msc-fantasia.yml
 permissions:
   contents: read
