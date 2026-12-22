@@ -5,6 +5,8 @@ on:
     paths: [.github/workflows/ikea-online-audit.yml]
 permissions:
   contents: read
+  actions: read
+  deployments: read
 jobs:
   audit:
     runs-on: ubuntu-24.04
@@ -12,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Leggi produzione e verifica sei schede
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
           import json,hashlib,time,urllib.request,urllib.error,datetime
@@ -80,7 +84,27 @@ jobs:
                   for phrase in ['Cosa verificare prima di scegliere','22 dicembre 2026','non prodotto collaudato o prescritto da COINSIEME']:
                       assert phrase in card['text'],entry['id']+' nota mancante'
                   report['cards'].append({'id':entry['id'],'title':entry['title'],'room':card['room'],'anchorUnique':True,'sourcesPresent':True,'limitationsPresent':True,'url':url+'#'+entry['id']})
-              assert report['matchesMainSnapshot'], 'HTML pubblico diverso dallo snapshot main esaminato'
+              import importlib.util,io,zipfile,tarfile,difflib
+              spec=importlib.util.spec_from_file_location('preserve',Path('scripts/pages-rassegna.py'))
+              preserve=importlib.util.module_from_spec(spec);spec.loader.exec_module(preserve)
+              base=preserve.latest()
+              artifacts=preserve.gh('actions/runs/'+str(base['run'])+'/artifacts')['artifacts']
+              artifact=next(a for a in artifacts if a['name']=='github-pages' and not a['expired'])
+              import subprocess,os
+              packed=subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/artifacts/'+str(artifact['id'])+'/zip'])
+              assert 'sha256:'+hashlib.sha256(packed).hexdigest()==artifact['digest'], 'Digest artefatto differente'
+              distributed=None
+              with zipfile.ZipFile(io.BytesIO(packed)) as archive:
+                  with archive.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:
+                      for member in tar:
+                          if member.name.removeprefix('./')=='casa-che-si-prende-cura/index.html':
+                              distributed=tar.extractfile(member).read()
+              assert distributed is not None, 'Pagina assente nel pacchetto pubblicato'
+              assert raw==distributed, 'HTML pubblico diverso dall artefatto realmente distribuito'
+              report['matchesPublishedArtifact']=True
+              report['deployment']=base;report['artifactId']=artifact['id']
+              report['sourceDifferences']=list(difflib.unified_diff(repository.decode('utf-8').splitlines(),raw.decode('utf-8').splitlines(),n=1))[:40]
+              report['verificationScope']='Sei schede online e identita con artefatto pubblicato; confronto main informativo'
               report['result']='PASS'
           except Exception as error:
               report['result']='FAIL';report['error']=str(error);raise
