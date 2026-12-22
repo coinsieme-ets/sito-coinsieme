@@ -1,0 +1,110 @@
+name: Casa - catalogo per tipologia
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+      expected:
+        description: SHA256 del manifesto approvato nel collaudo
+        type: string
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EXPECTED: ${{ inputs.expected }}
+    environment:
+      name: ${{ inputs.dry_run && 'collaudo-catalogo-casa' || 'github-pages' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consenti pubblicazione solo da main con pacchetto collaudato
+        if: ${{ !inputs.dry_run }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Verifica editoriale in sola lettura capture
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          umask 077
+          node scripts/family-pausa-snapshot.js capture
+      - name: Verifica integrale base pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Isola solo catalogo Casa
+        run: |
+          python3 scripts/catalogo-casa.py "$RUNNER_TEMP"
+          for dir in sportello anteprima-sportello articoli; do
+            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+          done
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Prova mobile isolata
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium --with-deps
+          python3 -m http.server 8883 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/catalogo-casa-mobile.cjs http://127.0.0.1:8883
+      - uses: actions/upload-pages-artifact@v3
+        id: package
+        with:
+          path: _site
+          retention-days: 90
+      - name: Rilettura pacchetto esatto
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Verifica editoriale in sola lettura check
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          umask 077
+          node scripts/family-pausa-snapshot.js check
+      - name: Ultimo controllo base pacchetto e autorizzazioni
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Elimina dati temporanei del controllo
+        if: always()
+        run: rm -f scratch/articles-editorial.json scratch/private-editorial-articles.json
+      - uses: actions/configure-pages@v5
+        if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        if: ${{ !inputs.dry_run && github.ref == 'refs/heads/main' }}
+      - name: Verifica integrale sito online
+        if: steps.deployment.outcome == 'success'
+        run: |
+          python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/catalogo-casa-mobile.cjs https://www.coinsieme.it
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogo-casa-verifica
+          retention-days: 90
+          path: |
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
