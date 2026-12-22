@@ -40,4 +40,27 @@ jobs:
                       p=e.name.removeprefix('./')
                       if p in changes and e.isfile() and e.size<50000 and not p.endswith(('.html','.js')):
                           print('CHANGED_CONTENT',p,tar.extractfile(e).read().decode('utf8',errors='replace')[:1000])
+          def report(raw):
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  with z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:
+                      for e in tar:
+                          if e.name.removeprefix('./')=='assets/home-dinamica/build-report.json':
+                              return json.loads(tar.extractfile(e).read())
+              raise RuntimeError('Report assente')
+          current_report=report(raw)
+          prior=gh('actions/artifacts/'+str(old['artifact'])+'/zip')
+          assert 'sha256:'+hashlib.sha256(prior).hexdigest()==old['digest']
+          previous_report=report(prior)
+          report_delta=[k for k in set(current_report)|set(previous_report) if current_report.get(k)!=previous_report.get(k)]
+          assert set(report_delta)<= {'generatedAt','publicationCheckedAt'}, report_delta
+          targets={'anteprima-sportello/app/turismo-offerte-data.js','sportello/app/turismo-offerte-data.js'}
+          assert set(changes)==targets|{'assets/home-dinamica/build-report.json'},changes
+          import urllib.request
+          expected='8113103dc07b2fad7e8702f6d1106699ca7ec850fd5b82e401979b61b91da0ab'
+          for path in targets:
+              assert new['before'][path]==expected
+              request=urllib.request.Request('https://www.coinsieme.it/'+path,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache'})
+              assert hashlib.sha256(urllib.request.urlopen(request,timeout=60).read()).hexdigest()==expected
+          print('PASS: due file Fantasia online esatti; report cambia solo timestamp; tutti gli altri file identici')
+          print('REPORT_DELTA',json.dumps(report_delta))
           PY
