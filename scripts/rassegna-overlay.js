@@ -81,7 +81,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  const opening=require('./comitati-release').insert(read(base,'index.html'),generated,output,allowed,manifest.dynamicHome);
  const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection,scheduled);
  const modern=require('./news-sections').newsBand(read(generated,'index.html'))||require('./news-sections').newsBand(initial);
- const home=modern?initial.replace(meta(initial),meta(read(generated,'index.html'))):patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
+ const home=modern?initial.replace(meta(initial),require('./rassegna-opening').metadata(initial,meta(read(generated,'index.html')),manifest.dynamicHome)):patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
  require('./home-image-dependencies').repair(generated,output,allowed,manifest.dynamicHome.selection);
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));

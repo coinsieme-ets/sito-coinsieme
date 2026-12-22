@@ -52,8 +52,9 @@ async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,artic
   const state=require('./homepage-state');
   const articles=await state.readArticles(api,articleInventory,today);
   const current=state.publicState(articles,home,today);
-  manifest.dynamicHome={signature:current.signature,selection:current.selection};
-  manifest.homeChanged=!state.verify(pages.find(p=>p.url==='https://www.coinsieme.it/')?.html||'',current);
+  const baseline=pages.find(p=>p.url==='https://www.coinsieme.it/')?.html||'';
+  manifest.dynamicHome=require('./rassegna-opening').project(current,baseline);
+  manifest.homeChanged=!state.verify(baseline,manifest.dynamicHome);
   let pendingPagesChanged=false;
   if(!manifest.homeChanged)for(const item of [...manifest.items,...manifest.news]){
    const response=await fetcher(item.publicUrl,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});
