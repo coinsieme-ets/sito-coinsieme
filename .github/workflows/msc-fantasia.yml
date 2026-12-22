@@ -1,0 +1,98 @@
+name: MSC Fantasia - correzione isolata
+on:
+  push:
+    branches: [preview/msc-fantasia-20261222, main]
+    paths:
+      - anteprima-sportello/app/turismo-offerte-data.js
+      - release-turismo/approved.json
+      - scripts/msc-fantasia-release.py
+      - scripts/msc-fantasia-browser.cjs
+      - .github/workflows/msc-fantasia.yml
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment:
+      name: ${{ github.ref == 'refs/heads/main' && 'github-pages' || 'collaudo-msc-fantasia' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Snapshot editoriale in sola lettura
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: node scripts/sportello-editorial-snapshot.js capture
+      - name: Acquisisci e verifica base pubblica aggiornata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Applica solo correzione MSC Fantasia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/msc-fantasia-release.py "$RUNNER_TEMP"
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Browser mobile testo 200 percento tastiera e invarianti
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium --with-deps
+          python3 -m http.server 8883 --bind 127.0.0.1 --directory _site > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/msc-fantasia-browser.cjs
+      - uses: actions/upload-pages-artifact@v3
+        id: package
+        with:
+          path: _site
+          retention-days: 90
+      - name: Rileggi pacchetto esatto e verifica digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Ultima verifica base decisioni e codice
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+          node scripts/sportello-editorial-snapshot.js check
+          if [ "$GITHUB_REF" = refs/heads/main ]; then
+            test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"
+          fi
+      - uses: actions/configure-pages@v5
+        if: github.ref == 'refs/heads/main'
+      - name: Pubblica su GitHub Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Verifica integrale online
+        if: steps.deployment.outcome == 'success'
+        run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: msc-fantasia-verifica
+          retention-days: 90
+          path: |
+            scratch/msc-*.png
+            scratch/msc-browser.json
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
