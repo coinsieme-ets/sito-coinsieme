@@ -1,0 +1,97 @@
+name: Verifica online sei schede IKEA - sola lettura
+on:
+  push:
+    branches: [audit/ikea-online-20261222]
+    paths: [.github/workflows/ikea-online-audit.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Leggi produzione e verifica sei schede
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,time,urllib.request,urllib.error,datetime
+          from pathlib import Path
+          from html.parser import HTMLParser
+          expected=json.loads(r'''[{"id":"prodotti-doccia-seduta","room":"bagno","title":"Seduta da doccia: BÄSINGEN","products":["https://www.ikea.com/it/it/p/baesingen-sgabello-doccia-antracite-10595967/"]},{"id":"prodotti-bagno-appoggi","room":"bagno","title":"Supporti nel bagno: BÄSINGEN","products":["https://www.ikea.com/it/it/p/baesingen-portasciugamani-antracite-20595976/","https://www.ikea.com/it/it/p/baesingen-portarotolo-antracite-10595986/"]},{"id":"prodotti-cucina-apertura","room":"cucina","title":"Apertura a pressione: UTRUSTA elettrico","products":["https://www.ikea.com/it/it/p/utrusta-sistema-apertura-pressione-elettr-70227236/"]},{"id":"prodotti-cucina-piano-estraibile","room":"cucina","title":"Piano estraibile: UTRUSTA","products":["https://www.ikea.com/it/it/p/utrusta-superficie-di-lavoro-estraibile-00510577/"]},{"id":"prodotti-postazione-regolabile","room":"soggiorno","title":"Scrivania regolabile elettricamente: TROTTEN e MITTZON","products":["https://www.ikea.com/it/it/p/trotten-scrivania-regolabile-in-altezza-elettrico-bianco-s49621871/","https://www.ikea.com/it/it/p/mittzon-scrivania-regolabile-in-altezza-elettrico-bianco-nero-s59527552/"]},{"id":"prodotti-guardaroba-estraibile","room":"camera","title":"Ripiano estraibile per il guardaroba: KOMPLEMENT","products":["https://www.ikea.com/it/it/p/komplement-ripiano-estraibile-bianco-70246386/"]}]''')
+          url='https://www.coinsieme.it/casa-che-si-prende-cura/'
+          report={'checkedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'url':url,'cards':[],'readOnly':True}
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.sections=[]
+                  self.ids={}
+                  self.cards=[]
+                  self.card=None
+                  self.heading=False
+                  self.heading_text=[]
+                  self.heading_count=0
+                  self.normal_count=0
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if a.get('id'): self.ids[a['id']]=self.ids.get(a['id'],0)+1
+                  if tag=='section': self.sections.append(a.get('id',''))
+                  if tag=='article':
+                      classes=a.get('class','').split()
+                      if 'solution' in classes and 'product-example' not in classes:self.normal_count+=1
+                      if 'product-example' in classes:
+                          self.card={'id':a.get('id'),'room':self.sections[-1] if self.sections else None,'links':[],'text':[],'headings':[]}
+                  if self.card is not None:
+                      if tag=='a':self.card['links'].append(a.get('href',''))
+                      if tag=='h3':self.heading=True;self.heading_text=[]
+              def handle_data(self,data):
+                  if self.card is not None:
+                      self.card['text'].append(data)
+                      if self.heading:self.heading_text.append(data)
+              def handle_endtag(self,tag):
+                  if tag=='h3' and self.card is not None:
+                      self.card['headings'].append(''.join(self.heading_text).strip());self.heading=False
+                  if tag=='article' and self.card is not None:
+                      self.card['text']=' '.join(self.card['text']);self.cards.append(self.card);self.card=None
+                  if tag=='section' and self.sections:self.sections.pop()
+          try:
+              for attempt in range(4):
+                  try:
+                      request=urllib.request.Request(url,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache','Pragma':'no-cache','User-Agent':'COINSIEME-read-only-verification/1.0'})
+                      with urllib.request.urlopen(request,timeout=60) as response:
+                          report['status']=response.status;report['finalUrl']=response.url;raw=response.read()
+                      break
+                  except (urllib.error.URLError,TimeoutError):
+                      if attempt==3:raise
+                      time.sleep(2*(attempt+1))
+              assert report['status']==200
+              assert report['finalUrl']==url
+              report['sha256']=hashlib.sha256(raw).hexdigest()
+              repository=Path('casa-che-si-prende-cura/index.html').read_bytes()
+              report['matchesMainSnapshot']=raw==repository
+              page=Page();page.feed(raw.decode('utf-8'))
+              assert len(page.cards)==6, 'Schede prodotto online: '+str(len(page.cards))
+              assert page.normal_count==38, 'Schede soluzione alterate'
+              for entry in expected:
+                  assert page.ids.get(entry['id'])==1, 'Ancora assente o duplicata: '+entry['id']
+                  card=next(c for c in page.cards if c['id']==entry['id'])
+                  assert card['room']==entry['room'],entry['id']+' ambiente'
+                  assert entry['title'] in card['headings'],entry['id']+' titolo'
+                  assert all(p in card['links'] for p in entry['products']),entry['id']+' fonte IKEA'
+                  for phrase in ['Cosa verificare prima di scegliere','22 dicembre 2026','non prodotto collaudato o prescritto da COINSIEME']:
+                      assert phrase in card['text'],entry['id']+' nota mancante'
+                  report['cards'].append({'id':entry['id'],'title':entry['title'],'room':card['room'],'anchorUnique':True,'sourcesPresent':True,'limitationsPresent':True,'url':url+'#'+entry['id']})
+              assert report['matchesMainSnapshot'], 'HTML pubblico diverso dallo snapshot main esaminato'
+              report['result']='PASS'
+          except Exception as error:
+              report['result']='FAIL';report['error']=str(error);raise
+          finally:
+              Path('audit').mkdir(exist_ok=True)
+              Path('audit/ikea-online.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+              print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verifica-ikea-online
+          path: audit/ikea-online.json
+          retention-days: 30
