@@ -52,10 +52,11 @@ jobs:
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
       - name: Isola solo catalogo Casa
         run: |
-          python3 scripts/catalogo-casa.py "$RUNNER_TEMP"
-          for dir in sportello anteprima-sportello articoli; do
+          cp -a "$RUNNER_TEMP/rassegna-base" _site
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura articoli; do
             diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
           done
+          python3 scripts/catalogo-casa.py "$RUNNER_TEMP"
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
       - name: Prova mobile isolata
