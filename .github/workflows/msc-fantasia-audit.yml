@@ -1,0 +1,43 @@
+name: Audit differenze MSC Fantasia - sola lettura
+on:
+  push:
+    branches: [preview/msc-fantasia-20261222]
+    paths: [.github/workflows/msc-fantasia-audit.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confronta ricevute senza modificare produzione
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import subprocess,json,zipfile,io,hashlib,os
+          def gh(endpoint):
+              return subprocess.check_output(['gh','api','repos/'+os.environ['GITHUB_REPOSITORY']+'/'+endpoint])
+          def receipt(run):
+              files=json.loads(gh('actions/runs/'+str(run)+'/artifacts'))['artifacts']
+              a=next(x for x in files if x['name']=='msc-fantasia-verifica')
+              raw=gh('actions/artifacts/'+str(a['id'])+'/zip')
+              assert 'sha256:'+hashlib.sha256(raw).hexdigest()==a['digest']
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  n=next(n for n in z.namelist() if n.endswith('rassegna-base.json'))
+                  return json.loads(z.read(n))
+          old=receipt(51012390624);new=receipt(51014202055)
+          changes=[p for p in set(old['before'])|set(new['before']) if old['before'].get(p)!=new['before'].get(p)]
+          print(json.dumps({'oldBase':old['base'],'newBase':new['base'],'changes':changes,'added':[p for p in changes if p not in old['before']],'removed':[p for p in changes if p not in new['before']]},indent=2))
+          a=json.loads(gh('actions/runs/'+str(new['base']['run'])+'/artifacts'))['artifacts']
+          public=next(x for x in a if x['name']=='github-pages')
+          raw=gh('actions/artifacts/'+str(public['id'])+'/zip')
+          assert 'sha256:'+hashlib.sha256(raw).hexdigest()==public['digest']
+          import tarfile
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              with z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:
+                  for e in tar:
+                      p=e.name.removeprefix('./')
+                      if p in changes and e.isfile() and e.size<50000 and not p.endswith(('.html','.js')):
+                          print('CHANGED_CONTENT',p,tar.extractfile(e).read().decode('utf8',errors='replace')[:1000])
+          PY
