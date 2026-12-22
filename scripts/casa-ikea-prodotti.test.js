@@ -5,7 +5,6 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'casa-che-si-prende-cura/index.html'), 'utf8');
-const item = JSON.parse(fs.readFileSync(path.join(root, 'content/articoli/ikea-arredamento-accessibile-autonomia-in-casa.json'), 'utf8'));
 const context = {window:{}};
 vm.runInNewContext(fs.readFileSync(path.join(root, 'casa-che-si-prende-cura/house-data.js'), 'utf8'), context);
 const paths = Object.values(context.window.CASA_PREVIEW_DATA.paths).flatMap(p=>p.terms);
@@ -73,16 +72,13 @@ test('IKEA: 38 schede delle soluzioni restano distinte da 6 schede prodotto',()=
   const card=html.slice(cardStart,html.indexOf('</article>',cardStart));
   assert.ok(card.includes('Cosa verificare prima di scegliere'));
   assert.ok(card.includes('22 dicembre 2026'));
-  assert.ok(card.includes('/articoli/ikea-arredamento-accessibile-autonomia-in-casa/'));
-  assert.ok(item.body.includes('/casa-che-si-prende-cura/#'+entry.id));
+  assert.ok(card.includes('/articoli.html'));
+  assert.match(card,/non prodotto collaudato o prescritto da COINSIEME/);
   assert.ok(paths.some(term=>entry.title.includes(term)),entry.title);
-  for(const url of entry.products){assert.ok(card.includes(url));assert.ok(item.body.includes(url));}
+  for(const url of entry.products)assert.ok(card.includes(url));
  }
 });
 test('IKEA: informazione non promozionale e limiti di utilizzo espliciti',()=>{
- assert.match(item.body,/non garantisce la disponibilità/);
- assert.match(item.body,/non abbiamo effettuato prove dirette/i);
- assert.match(item.body,/né sostituiscono gli ausili specialistici/);
  assert.match(html,/Non considerarli equivalenti a maniglioni specifici/);
  assert.match(html,/Non usarla per sostenere il peso del corpo/);
  assert.match(html,/non coincide con l’altezza dichiarata/);
