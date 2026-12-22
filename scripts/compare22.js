@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('node:assert/strict'),dir=process.env.RUNNER_TEMP;
+const {newsBand}=require('./news-sections');
+const read=f=>fs.readFileSync(f+'/index.html','utf8');
+const strip=html=>{const band=newsBand(html);assert.ok(band);return html.replace(band,'NEWS').replace(/<meta name="coinsieme-public-state" content="[a-f0-9]{64}">/,'STATE')};
+assert.ok(strip(read(dir+'/rassegna-base'))===strip(read('_site')),'Differenze oltre il riquadro e la firma');
+const receipt=require(dir+'/rassegna-base.json');
+console.log('Base verificata',receipt.base.run,receipt.artifact,Object.keys(receipt.before).length);
+const m=require('../scratch/publication-manifest.json');
+assert.ok(require('./homepage-state').verify(read('_site'),m.dynamicHome));
+assert.equal(m.dynamicHome.generatedSignature,require('../scratch/previous.json').dynamicHome.signature);
+console.log('Verificati apertura, spalle e sezioni estranee alla Rassegna');

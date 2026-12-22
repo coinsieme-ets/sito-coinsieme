@@ -62,6 +62,7 @@ jobs:
         run: |
           python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
           node scripts/mismatch22.js "$RUNNER_TEMP/rassegna-base"
+          node -e "const pending=require('./scripts/scheduled-shoulder').pending(require('./scripts/articles-editorial').readSnapshot(),require('./scratch/publication-manifest.json').dynamicHome.selection,new Date(),name=>require('fs').existsSync(process.env.RUNNER_TEMP+'/rassegna-base/'+name));require('assert').equal(pending.length,0)"
           python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
           node scripts/home-image-dependencies.js _site
           node scripts/check-pages-sportello.js _site
@@ -69,3 +70,4 @@ jobs:
           mkdir _site-packed
           tar -cf _site-packed/artifact.tar -C _site .
           python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+          node scripts/compare22.js
