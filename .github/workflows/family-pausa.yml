@@ -49,8 +49,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/family-pausa.py "$RUNNER_TEMP"
-          for dir in anteprima-sportello casa-che-si-prende-cura; do
-            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ "$dir" = sportello ]; then
+              diff -qr "$RUNNER_TEMP/family-build/$dir" "_site/$dir"
+            else
+              diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+            fi
           done
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
