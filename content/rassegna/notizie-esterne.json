@@ -35,7 +35,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -56,7 +56,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -77,7 +77,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -98,7 +98,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -119,7 +119,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -140,7 +140,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -164,7 +164,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -188,7 +188,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -212,7 +212,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -236,7 +236,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -260,7 +260,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -284,7 +284,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -308,7 +308,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -332,7 +332,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -380,7 +380,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -404,7 +404,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -953,7 +953,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1313,7 +1313,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1379,7 +1379,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 2,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -1403,7 +1403,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 1,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -1529,7 +1529,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1553,7 +1553,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1682,7 +1682,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1853,7 +1853,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1877,7 +1877,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1922,7 +1922,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -1988,7 +1988,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2052,7 +2052,7 @@
     "sintesi_editoriale": "Fino a 12.000 euro una tantum, più una componente mensile fino a 1.000 euro, per assunzioni stabili di persone con disabilità under 35 negli ETS. Domande via PEC entro il 31 dicembre 2026. Requisiti, part-time e adempimenti nelle FAQ aggiornate al 27 ottobre.",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 1,
     "mantieni_in_evidenza_fino_al": "",
     "immagine_in_evidenza": "",
@@ -2075,7 +2075,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 1,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2276,7 +2276,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2503,7 +2503,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2698,7 +2698,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2764,7 +2764,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2809,7 +2809,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2833,7 +2833,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2857,7 +2857,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2902,7 +2902,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -2926,7 +2926,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -3037,7 +3037,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -3085,7 +3085,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -3151,7 +3151,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 1,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -3235,7 +3235,7 @@
     "immagine_news": "https://www.coinsieme.it/assets/uploads/gite-natalizie-municipio-v-2026.webp",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 1,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -3319,7 +3319,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "alta",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 10,
     "mantieni_in_evidenza_fino_al": "",
     "segnalazioni": [
@@ -3490,7 +3490,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -3532,7 +3532,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -3679,7 +3679,7 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
+    "posizione_sito": "home_normale",
     "ordine_editoriale": 0,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
@@ -3722,8 +3722,8 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
-    "ordine_editoriale": -4,
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recFmIIsS15zXhRoj"
@@ -3743,8 +3743,8 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
-    "ordine_editoriale": -3,
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recLN7L3hF0TknqMs"
@@ -3764,8 +3764,8 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
-    "ordine_editoriale": -2,
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recTqp6De2NBL0CXd"
@@ -3785,8 +3785,8 @@
     "immagine_news": "",
     "stato": "pubblicata",
     "priorita": "media",
-    "posizione_sito": "home_evidenza",
-    "ordine_editoriale": -1,
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recW4HjyOkNam582a"
@@ -4282,7 +4282,7 @@
     "sintesi_editoriale": "Per chi ha difficoltà a comunicare il dolore o a sostenere lunghe attese, anche una visita in ospedale può diventare un ostacolo. Le linee guida nazionali DAMA, approvate dalla Conferenza Unificata, prevedono un’accoglienza dedicata e un’équipe che coordina visite ed esami per ridurre i disagi e i viaggi in ospedale.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 100,
@@ -4304,7 +4304,7 @@
     "sintesi_editoriale": "Nel 2025 gli enti iscritti al Registro unico nazionale del Terzo settore hanno dato lavoro a 855.887 persone, il 25,3% in più rispetto al 2019. Secondo l’analisi dell’INPS e della Fondazione Terzjus, la crescita più forte si registra nel Mezzogiorno. In tutta Italia, oltre la metà degli occupati del settore lavora nella sanità e nell’assistenza sociale.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 100,
@@ -4326,7 +4326,7 @@
     "sintesi_editoriale": "La quarta edizione del premio valorizza i progetti in cui lavoratori e volontari mettono le proprie competenze professionali a disposizione della comunità. Accanto alle imprese e agli enti del Terzo settore, quest’anno una nuova categoria accoglie anche gli organismi associativi senza qualifica di ETS. Le candidature sono aperte fino alle 23.59 del 30 marzo 2027.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 100,
@@ -4348,13 +4348,35 @@
     "sintesi_editoriale": "La cabina ha spazio sufficiente per muoversi in carrozzina? Come si richiede assistenza all’imbarco? Si può scendere a terra in ogni porto dell’itinerario? Sono alcune delle domande da rivolgere alla compagnia prima di prenotare. A chi sta organizzando un viaggio segnaliamo la guida di SuperAbile INAIL sulle crociere accessibili.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 100,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rec8A3eNjNFlhLP5d"
+    ]
+  },
+  {
+    "id": "shelly-2pm-gen4-tapparelle",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-22",
+    "data_pubblicazione": "2026-12-22",
+    "titolo_originale": "Shelly 2PM Gen4",
+    "titolo_editoriale": "Alzare le tapparelle senza alzarsi dalla poltrona con Shelly 2PM Gen4",
+    "fonte": "Shelly Europe",
+    "url_fonte": "https://www.shelly.com/it/products/shelly-2pm-gen4",
+    "sintesi_editoriale": "Per chi fatica a raggiungere l’interruttore, il modulo Shelly 2PM Gen4 permette di regolare e programmare le tapparelle già motorizzate e compatibili. Misura anche i consumi elettrici. Il produttore indica 29,90 euro per il solo modulo. La verifica dell’impianto e l’installazione vanno affidate a un elettricista.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 100,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recDuqWke9eFiEBMk"
     ]
   }
 ]
