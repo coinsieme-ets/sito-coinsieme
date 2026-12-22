@@ -18,7 +18,7 @@ async function main(){
 
  const prev=require('../scratch/previous.json');
  const manifest=await require('./publish-rassegna').prepare(readonly,{dynamicHome:true,prepareSegments:async()=>({items:[],errors:[]})});
- console.log('snapshot identico',manifest.dynamicHome.signature===prev.dynamicHome.signature,'notizie',manifest.news.length, 'segnalazioni originali',prev.items.length);
+ console.log('snapshot identico',(manifest.dynamicHome.generatedSignature||manifest.dynamicHome.signature)===prev.dynamicHome.signature,'notizie',manifest.news.length, 'segnalazioni originali',prev.items.length);
  fs.writeFileSync('scratch/publication-manifest.json',JSON.stringify(manifest));
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
