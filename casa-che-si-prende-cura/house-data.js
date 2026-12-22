@@ -179,11 +179,11 @@ window.CASA_PREVIEW_DATA = {
     }
   },
   paths: {
-    fatica: { label: 'Fare meno fatica', terms: ['Luci accessibili', 'Tapparelle', 'Comandi vocali', 'Robot per la pulizia', 'Utensili', 'Apribarattoli', 'Ausili per vestirsi', 'Vedere chi arriva', 'Serrature intelligenti', 'Motorizzazione della porta'] },
+    fatica: { label: 'Fare meno fatica', terms: ['Luci accessibili', 'Tapparelle', 'Comandi vocali', 'Robot per la pulizia', 'Utensili', 'Apribarattoli', 'Ausili per vestirsi', 'Vedere chi arriva', 'Serrature intelligenti', 'Motorizzazione della porta', 'Apertura a pressione', 'Scrivania regolabile'] },
     movimento: { label: 'Muoversi meglio dentro casa', terms: ['Prevenzione delle cadute', 'Deambulatore', 'Maniglioni e soglie', 'Rimozione di ostacoli', 'Porte scorrevoli', 'Corrimano', 'Doccia accessibile', 'Motorizzazione della porta'] },
-    raggiungere: { label: 'Raggiungere meglio gli oggetti', terms: ['Pinza prensile', 'Piani di lavoro', 'Utensili', 'Oggetti a portata', 'Ausili per vestirsi'] },
-    bagno: { label: 'Rendere il bagno più comodo e sicuro', terms: ['Maniglioni correttamente', 'Doccia accessibile', 'Sollevatore', 'Sedia o sgabello', 'Doccetta', 'Rialzo WC', 'Vasca con sportello', 'WC con bidet'] },
+    raggiungere: { label: 'Raggiungere meglio gli oggetti', terms: ['Pinza prensile', 'Piani di lavoro', 'Utensili', 'Oggetti a portata', 'Ausili per vestirsi', 'Piano estraibile', 'Apertura a pressione', 'Ripiano estraibile'] },
+    bagno: { label: 'Rendere il bagno più comodo e sicuro', terms: ['Maniglioni correttamente', 'Doccia accessibile', 'Sollevatore', 'Sedia o sgabello', 'Doccetta', 'Rialzo WC', 'Vasca con sportello', 'WC con bidet', 'Seduta da doccia', 'Supporti nel bagno'] },
     tranquillita: { label: 'Sentirsi più tranquilli a casa', terms: ['Chiamata di aiuto', 'Rilevatori', 'Prevenzione delle cadute', 'Vedere chi arriva', 'Serrature intelligenti', 'Videocomunicazione'] },
-    condivisione: { label: 'Usare la casa insieme ad altre persone', terms: ['Comandi vocali', 'Videocomunicazione', 'Piani di lavoro', 'Vassoio e stoviglie', 'Telecomando'] }
+    condivisione: { label: 'Usare la casa insieme ad altre persone', terms: ['Comandi vocali', 'Videocomunicazione', 'Piani di lavoro', 'Vassoio e stoviglie', 'Telecomando', 'Scrivania regolabile', 'Piano estraibile'] }
   }
 };
