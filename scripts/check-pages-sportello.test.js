@@ -70,6 +70,12 @@ function requireLines(part,lines,label){
 function verifyWorkflow(name,body){
  const upload=uploadLine.exec(body);
  assert.ok(upload,`${name}: manca il caricamento Pages`);
+ if(name==='msc-fantasia.yml'){
+  const deployment=deployLine.exec(body);assert.ok(deployment&&deployment.index>upload.index,'Deploy prima del pacchetto');
+  requireLines(body.slice(0,upload.index),['run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js','run: node scripts/sportello-editorial-snapshot.js capture','run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"','python3 scripts/msc-fantasia-release.py "$RUNNER_TEMP"','node scripts/check-pages-sportello.js _site','node scripts/check-editorial-privacy.js _site','NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/msc-fantasia-browser.cjs'],name);
+  requireLines(body.slice(upload.index,deployment.index),['path: _site','run: python3 scripts/pages-artifact-readback.py _site-packed','python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"','node scripts/sportello-editorial-snapshot.js check','test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "$GITHUB_SHA"'],name);
+  requireLines(body.slice(deployment.index),['run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"'],name);return;
+ }
  if(name==='measurement.yml'){
   const deployment=deployLine.exec(body);assert.ok(deployment&&deployment.index>upload.index,'Deploy prima del pacchetto');
   requireLines(body.slice(0,upload.index),['run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js','run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"','node scripts/measurement-isolate.cjs "$RUNNER_TEMP"','node scripts/check-pages-sportello.js _site','node scripts/check-editorial-privacy.js _site','python3 scripts/measurement-audit.py _site','NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/measurement-browser.cjs'],name);
@@ -143,4 +149,9 @@ test('aggiornamento rassegna preserva Sportello; dipendenza assente blocca rilas
   fs.unlinkSync(path.join(site,'anteprima-sportello/index.html'));
   assert.throws(()=>check(root,site),/mancante/);
  }finally{fs.rmSync(site,{recursive:true,force:true});}
+});
+
+test('MSC Fantasia: guardie obbligatorie senza indebolire gli altri rilasci',()=>{
+ const name='msc-fantasia.yml',body=fs.readFileSync(path.join(root,'.github/workflows',name),'utf8');
+ for(const line of ['run: node scripts/sportello-editorial-snapshot.js capture','python3 scripts/msc-fantasia-release.py "$RUNNER_TEMP"','node scripts/check-pages-sportello.js _site','node scripts/check-editorial-privacy.js _site','NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/msc-fantasia-browser.cjs','run: python3 scripts/pages-artifact-readback.py _site-packed','python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"','node scripts/sportello-editorial-snapshot.js check','run: python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"'])assert.throws(()=>verifyWorkflow(name,body.replace(line,'# rimosso')),/manca/);
 });
