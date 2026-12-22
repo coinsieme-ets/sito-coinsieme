@@ -18,6 +18,9 @@ const page=await browser.newPage({viewport:{width,height:960}});
 await page.clock.install({time:new Date('2026-12-22T09:00:00+01:00')});
 await page.route('https://**/*',r=>r.abort());
 const res=await page.goto('http://127.0.0.1:8883/sportello/#turismo-accessibile');assert.ok(res.ok());
+const journey=page.locator('[data-journey=turismo]');await journey.waitFor({state:'attached'});
+await journey.evaluate(e=>{for(let p=e.parentElement;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;});
+await journey.click();
 const panel=page.locator('#turismo-offerte');await panel.waitFor({state:'visible'});
 assert.equal(await panel.locator('[data-travel-offer]').count(),4);
 for(const summary of await panel.locator('summary').all()){await summary.focus();await page.keyboard.press('Enter');assert.equal(await summary.evaluate(e=>e.parentElement.open),true);}
