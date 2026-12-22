@@ -1,0 +1,72 @@
+name: Collaudo sincronizzazione Rassegna - senza deploy
+on:
+  push:
+    branches: [verifica/rassegna-221226]
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa senza esclusioni
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+
+      - name: Recupera manifest verificato ed esegui solo letture
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          mkdir -p scratch
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17567909316/zip > "$RUNNER_TEMP/failed.zip"
+          echo "46f04e6267cf19b82034089a34b622894f00564f9ee612ef96d5984049f176a5  $RUNNER_TEMP/failed.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/failed.zip" '*publication-manifest.json' > scratch/previous.json
+          node scripts/replay22.js
+          node scripts/refresh-home-editorial.js
+      - name: Build isolata
+        env:
+          RASSEGNA_TARGETED_BUILD: '1'
+        run: |
+          node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+          node scripts/check-publication-build.js
+      - name: Prepara artefatto pubblico
+        run: |
+          node scripts/build-legacy-redirects.js
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+          node scripts/sportello-unico-build.js _site
+          python3 scripts/sitemap-public.py _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+
+      - name: Confronto pubblico e prova senza pubblicazione
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+          node scripts/mismatch22.js "$RUNNER_TEMP/rassegna-base"
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          node scripts/home-image-dependencies.js _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+          mkdir _site-packed
+          tar -cf _site-packed/artifact.tar -C _site .
+          python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
