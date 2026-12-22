@@ -35,7 +35,6 @@ jobs:
           echo "46f04e6267cf19b82034089a34b622894f00564f9ee612ef96d5984049f176a5  $RUNNER_TEMP/failed.zip" | sha256sum -c -
           unzip -p "$RUNNER_TEMP/failed.zip" '*publication-manifest.json' > scratch/previous.json
           node scripts/replay22.js
-          node scripts/refresh-home-editorial.js
       - name: Build isolata
         env:
           RASSEGNA_TARGETED_BUILD: '1'
