@@ -35,8 +35,10 @@ function insert(home,generated,output,allowed,selection,snapshot,now){
  assert(entries.length===1&&entries[0].url===canonical&&entries[0].cover_image_url==='https://www.coinsieme.it/'+logo);
  const social='assets/editoriale/generated/'+slug+'.jpg';
  assert(entries[0].social_image_url==='https://www.coinsieme.it/'+social);
+ const media=require('./opening-media'),player=media.figure(768,720);
  const again=old.includes('data-cover="'+slug+'"');
  if(again){
+  media.check(output);assert(old.includes(player)&&read(output,article).includes(player));
   assert(old.includes(uri)&&archive.split('href="'+uri+'"').length===2);
   assert(feed.articles.filter(a=>a.id===slug).length===1);
   assert(sha(fs.readFileSync(path.join(output,logo)))===digest&&read(output,article).includes(canonical));
@@ -57,12 +59,15 @@ function insert(home,generated,output,allowed,selection,snapshot,now){
   const dest=path.join(output,name);
   if(name===logo&&fs.existsSync(dest)){assert(sha(fs.readFileSync(dest))===digest);continue;}
   fs.mkdirSync(path.dirname(dest),{recursive:true});
-  fs.copyFileSync(path.join(generated,name),dest,fs.constants.COPYFILE_EXCL);allowed.add(name);
+  if(name===article)fs.writeFileSync(dest,media.replaceHero(page,player),{flag:'wx'});
+  else fs.copyFileSync(path.join(generated,name),dest,fs.constants.COPYFILE_EXCL);
+  allowed.add(name);
  }
  feed.articles.unshift(entries[0]);
  fs.writeFileSync(path.join(output,feedName),JSON.stringify(feed,null,2)+'\n');allowed.add(feedName);
  fs.writeFileSync(path.join(output,'articoli.html'),(archive.slice(0,pos)+added[0][0]+'\n'+archive.slice(pos)).replace(count,count.replace(String(cards.length),String(cards.length+1))));
  allowed.add('articoli.html');
- return home.replace(old,()=>next);
+ media.install(output,allowed);
+ return home.replace(old,()=>media.opening(next));
 }
 module.exports={insert,due};
