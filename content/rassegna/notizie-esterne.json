@@ -4378,5 +4378,49 @@
     "notizie": [
       "recDuqWke9eFiEBMk"
     ]
+  },
+  {
+    "id": "hdblog-680956-google-home-gemini",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-22",
+    "titolo_originale": "Google Home, con Gemini si creano le automazioni conversando",
+    "titolo_editoriale": "Google Home: con Gemini le automazioni si impostano conversando",
+    "fonte": "HDblog",
+    "url_fonte": "https://www.hdblog.it/google/articoli/n680956/google-home-gemini-automazioni-conversazionali/",
+    "sintesi_editoriale": "Nell’app Google Home, Gemini permette di descrivere a parole una routine e poi modificarla rispondendo alle domande di «Chiedi a Home». Per esempio, puoi chiedere di accendere una luce compatibile a un orario preciso e poi cambiare l’orario senza rifare tutto da capo. La funzione richiede Google Home Premium ed è in distribuzione graduale: prima di abbonarti verifica che sia disponibile nell’app per la tua casa. Controlla che la routine funzioni prima di farci affidamento.",
+    "stato": "pubblicata",
+    "posizione_sito": "solo_rassegna",
+    "data_pubblicazione": "2026-12-23",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "priorita": "media",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rechyWHOnxcOEpr1W"
+    ]
+  },
+  {
+    "id": "immobiliare-609841-cyber-resilience-act-domotica",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-22",
+    "titolo_originale": "Videocitofoni e termostati smart: cosa cambia dal 2027",
+    "titolo_editoriale": "Videocitofoni e termostati smart: dal 2027 sarà più chiaro fino a quando saranno aggiornati",
+    "fonte": "Immobiliare.it News",
+    "url_fonte": "https://www.immobiliare.it/news/progettare-casa/smart-home-e-domotica/videocitofoni-e-termostati-smart-cosa-cambia-dal-2027-609841/",
+    "sintesi_editoriale": "Dall’11 dicembre 2027 si applicheranno in via generale le nuove regole europee sulla sicurezza dei prodotti digitali. Per dispositivi coperti dal regolamento, come videocitofoni Wi-Fi e termostati connessi, al momento dell’acquisto il produttore dovrà rendere visibili almeno il mese e l’anno in cui termina il supporto di sicurezza. Di norma il periodo è di almeno cinque anni, salvo prodotti con una vita d’uso prevista più breve. La nuova regola non estende automaticamente il supporto dei dispositivi già sul mercato.",
+    "stato": "pubblicata",
+    "posizione_sito": "solo_rassegna",
+    "data_pubblicazione": "2026-12-23",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "priorita": "media",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recXUxZBgQeUfMBo3"
+    ]
   }
 ]
