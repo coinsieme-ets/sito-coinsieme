@@ -18,7 +18,8 @@ const origin=process.argv[2],folder='/rassegna/domotica-e-innovazione/';
    const article=p.locator('article');
    assert((await article.textContent()).includes(item.sintesi_editoriale));
    assert((await article.textContent()).includes(item.fonte));
-   assert.equal(await article.locator('a[href="'+item.url_fonte+'"]').count(),1);
+   assert.equal(await article.getByText('Leggi l’articolo sulla fonte originale',{exact:true}).getAttribute('href'),item.url_fonte);
+   assert.equal(await article.locator('a[href="'+item.url_fonte+'"]').count(),2);
    assert.equal(await article.locator('img').count(),0);
    console.log('OK',width,p.url());await p.close();
   }
