@@ -60,7 +60,13 @@ async function prepare({api,candidates,date,runId,simulate=false,restoreBatch=re
 async function rotate(api,date,ids){
  const all=await rows(api,NEWS),old=all.filter(r=>r.fields.gruppo_briefing==='corrente'&&!ids.includes(r.id));
  if(old.length>5||new Set(old.map(r=>r.fields.data_briefing)).size>1||old.some(r=>!/^\d{4}-\d{2}-\d{2}$/.test(r.fields.data_briefing||'')||r.fields.data_briefing>=date))throw Error('Gruppo precedente incoerente');
- const changes=[...old.map(r=>({id:r.id,fields:{gruppo_briefing:'archivio'}})),...ids.map(id=>({id,fields:{gruppo_briefing:'corrente'}}))];
+ if(!ids.length||ids.length>5||new Set(ids).size!==ids.length)throw Error('Ricevuta gruppo non valida');
+ const pending=ids.filter(id=>{
+  const row=all.find(r=>r.id===id);
+  if(!row||row.fields.data_briefing!==date)throw Error('Data del gruppo non coerente con la ricevuta');
+  return row.fields.gruppo_briefing!=='corrente';
+ });
+ const changes=[...old.map(r=>({id:r.id,fields:{gruppo_briefing:'archivio'}})),...pending.map(id=>({id,fields:{gruppo_briefing:'corrente'}}))];
  if(changes.length)await api(NEWS,'PATCH',{records:changes});
  const active=(await rows(api,NEWS)).filter(r=>r.fields.gruppo_briefing==='corrente');if(JSON.stringify(active.map(r=>r.id).sort())!==JSON.stringify([...ids].sort()))throw Error('Verifica gruppo corrente fallita');
 }
