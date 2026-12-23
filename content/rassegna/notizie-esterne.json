@@ -4370,7 +4370,7 @@
     "sintesi_editoriale": "Per chi fatica a raggiungere l’interruttore, il modulo Shelly 2PM Gen4 permette di regolare e programmare le tapparelle già motorizzate e compatibili. Misura anche i consumi elettrici. Il produttore indica 29,90 euro per il solo modulo. La verifica dell’impianto e l’installazione vanno affidate a un elettricista.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 100,
@@ -4465,6 +4465,28 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recLYiSL0CPGBzyoY"
+    ]
+  },
+  {
+    "id": "larena-13217408-disabilita-burocrazia",
+    "categoria": "Welfare e autonomia",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-23",
+    "data_pubblicazione": "2026-12-23",
+    "titolo_originale": "Disabili e burocrazia, inclusione a parole: viaggio nella giungla dei codici",
+    "titolo_editoriale": "Disabilità e burocrazia: quando anche le pratiche diventano barriere",
+    "fonte": "L’Arena (ripreso da GALM il 22 dicembre 2026)",
+    "url_fonte": "https://www.larena.it/territorio-veronese/citta/disabili-e-burocrazia-inclusione-a-parole-viaggio-nella-giungla-dei-codici-1.13217408",
+    "sintesi_editoriale": "A Verona, le testimonianze raccolte da Camilla Ferro per L’Arena raccontano quanto possa essere difficile per le persone con disabilità ottenere protesi, carrozzine e altri ausili. Pratiche complesse, ritardi e risposte poco chiare pesano anche sulle famiglie. La richiesta è concreta: avere informazioni comprensibili, conoscere lo stato delle domande e trovare un interlocutore che aiuti a risolvere i problemi. La testimonianza è ripresa dall’associazione GALM il 22 dicembre 2026: https://www.galm.it/disabili-e-burocrazia-linclusione-a-parole/",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rectfWSplDLLsLBmo"
     ]
   }
 ]
