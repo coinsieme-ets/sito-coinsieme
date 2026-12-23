@@ -49,6 +49,21 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
  const allowed=new Set(['index.html','rassegna.html']);
  const rows=[...(manifest.items||[]),...(manifest.news||[])];
  const ids=[];
+ // The deployed package can contain a release missing from the source dataset.
+ const seen=new Map();
+ const {sourceUrl}=require('./verify-publication');
+ for(const row of manifest.news||[]){
+  const source=sourceUrl(row.source);
+  if(!source||seen.has(source))throw Error('Fonte news non univoca nel pacchetto');
+  seen.set(source,row.recordId);
+ }
+ if(seen.size)for(const name of fs.readdirSync(path.join(base,'rassegna'))){
+  if(!/^rec[A-Za-z0-9]{14}\.html$/.test(name))continue;
+  for(const link of read(base,'rassegna/'+name).matchAll(/\bhref=["']([^"']+)["']/gi)){
+   const owner=seen.get(sourceUrl(link[1]));
+   if(owner&&name!==owner+'.html')throw Error('Fonte già online con altro identificativo');
+  }
+ }
  for(const row of rows){
   const url=new URL(row.publicUrl);
   if(url.origin!=='https://www.coinsieme.it')throw Error('Pagina pubblica esterna non supportata dal rilascio mirato');
@@ -75,6 +90,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
    if(!fs.existsSync(path.join(base,name)))continue;
    const tombstone=read(generated,name);
    if(!tombstone.includes('name="robots" content="noindex,follow"')||!tombstone.includes('<h1>Segnalazione in verifica editoriale</h1>'))throw Error('Ritiro non sicuro: '+id);
+   if(fs.readFileSync(path.join(base,name)).equals(fs.readFileSync(path.join(generated,name))))continue;
    allowed.add(name);withdrawn.push(id);fs.writeFileSync(path.join(output,name),tombstone);
   }
  }
@@ -94,13 +110,16 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
    if(fs.existsSync(target)){if(digest(fs.readFileSync(target))!==grant.sha256)throw Error('Collisione asset autorizzato');continue;}
    fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(generated,asset),target);allowed.add(asset);
   }
-  require('./news-sections').apply(output,{dataset,selection:manifest.dynamicHome.selection.news,allowed});
+  if(withdrawn.length)throw Error('Ritiro da verificare separatamente');
+  require('./incremental-news').add(output,dataset,ids,manifest.dynamicHome.selection.news,allowed);
+  require('./preserve-domotica').retain(base,output,dataset);
   require('./home-layout').apply(output,allowed);
   require('./check-news-rights').verify(output);
   if(!require('./homepage-state').verify(read(output,'index.html'),manifest.dynamicHome))throw Error('Homepage a tre sezioni incoerente con lo snapshot');
  }
  if(fs.existsSync(path.join(output,'sitemap.xml'))){
-  require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[path.join(__dirname,'sitemap-public.py'),output]);
+  const additions=[...allowed].filter(k=>!fs.existsSync(path.join(base,k))&&/^(?:articoli\/[a-z0-9-]+\/index\.html|rassegna\/rec[A-Za-z0-9]{14}\.html)$/.test(k));
+  require('node:child_process').execFileSync(process.platform==='win32'?'python':'python3',[path.join(__dirname,'sitemap-public.py'),output,'--incremental',...additions]);
   allowed.add('sitemap.xml');
  }
  const inventory=root=>{

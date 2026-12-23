@@ -9,7 +9,21 @@ const slots=new Map([
 function pending(snapshot,selection,now,exists,dates=slots){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);
  return Object.entries(snapshot.articles).flatMap(([name,f])=>{
-  if(! dates.has(f.date)||digest(f.recordId||'')!==dates.get(f.date)||f.date>today||!f.visible)return [];
+  if(f.date>today||!f.visible)return [];
+  if(!dates.has(f.date)){
+   const slug=name.replace(/\.json$/,''),n=selection.articles.findIndex(x=>x.id===slug);
+   if(n<0||selection.articles[n].prominence!=='spalla'||exists('articoli/'+slug+'/index.html'))return [];
+   const x=selection.articles[n];
+   assert.match(slug,/^[a-z0-9]+(-[a-z0-9]+)*$/);
+   assert.equal(name,slug+'.json');
+   assert.match(f.recordId,/^rec[A-Za-z0-9]{14}$/);
+   assert.match(f.hash,/^[a-f0-9]{64}$/);
+   assert.equal(f.rilevanza_home,'solo_archivio');
+   assert(x.date===f.date&&x.url==='/articoli/'+slug+'/'&&x.kind==='article');
+   if(!f.programmato_il||!require('./articles-editorial').decision({...f,data_pubblicazione:f.date},today,now).visible)return [];
+   return [{slug,n,rotating:true}];
+  }
+  if(digest(f.recordId||'')!==dates.get(f.date))return [];
   if(Date.parse(f.programmato_il)!==Date.parse(f.date+'T08:00:00Z')||
      !require('./articles-editorial').decision({...f,data_pubblicazione:f.date},today,now).visible)return [];
   const slug=name.replace(/\.json$/,'');
@@ -23,17 +37,41 @@ function pending(snapshot,selection,now,exists,dates=slots){
 function insert(home,generated,output,allowed,selection,items){
  const read=(dir,name)=>fs.readFileSync(path.join(dir,name),'utf8');
  const marker='<div class="articles-column"><h3>Le riflessioni di COINSIEME</h3>';
- for(const {slug} of items){
+ const patternRow=/<article class="editorial-row">[\s\S]*?<\/article>/g;
+ const incoming=new Map();
+ for(const {slug,n,rotating} of items){
   const uri='/articoli/'+slug+'/',article=uri.slice(1)+'index.html',image='assets/editoriale/generated/'+slug+'.jpg';
   const archive=read(output,'articoli.html');
   assert.ok(!home.includes(uri)&&!archive.includes(uri)&&home.split(marker).length===2);
   assert.ok(selection.cover&&home.includes('data-cover="'+selection.cover.id+'"'));
   const page=read(generated,article);
-  assert.ok(page.includes('Massimo Lorusso')&&page.includes(image)&&page.includes('rel="canonical" href="https://www.coinsieme.it'+uri+'"'));
+  const selected=selection.articles[n];
+  const files=[article];
+  if(rotating){
+   assert.equal(selected.id,slug);
+   assert(page.includes('rel="canonical" href="https://www.coinsieme.it'+uri+'"'));
+   assert(!/<meta[^>]*noindex/i.test(page));
+   const doc=require('./news-sections'),nodes=doc.all(doc.parse(page),x=>x.tagName==='h1');
+   assert.equal(nodes.length,1);
+   const text=x=>x.value??(x.childNodes||[]).map(text).join('');
+   assert.equal(text(nodes[0]).trim(),selected.title);
+   if(selected.image){
+    assert.equal(selected.image,'/'+image);
+    assert(page.includes(image));
+    files.push(image);
+   }
+  }else{
+   files.push(image);
+   assert.ok(page.includes('Massimo Lorusso')&&page.includes(image)&&page.includes('rel="canonical" href="https://www.coinsieme.it'+uri+'"'));
+  }
   const rows=[...read(generated,'index.html').matchAll(/<article class="editorial-row">[\s\S]*?<\/article>/g)].filter(m=>m[0].includes(uri));
   assert.equal(rows.length,1);
-  const row=rows[0][0].replace(/<img [^>]*src="[^"]+"[^>]*>/,'<img src="/'+image+'" loading="lazy" alt="">');
-  assert.ok(row.includes('/'+image));
+  const row=rotating?rows[0][0]:rows[0][0].replace(/<img [^>]*src="[^"]+"[^>]*>/,'<img src="/'+image+'" loading="lazy" alt="">');
+  if(rotating){
+   assert(row.includes('datetime="'+selected.date+'"'));
+   assert(row.includes(selected.source)||row.includes(selected.source.replaceAll('&','&amp;')));
+   assert.equal(/<img\b/.test(row),!!selected.image);
+  }else assert.ok(row.includes('/'+image));
   const pattern=/<a href="\/articoli\/[^"]+\/" class="archivio-card archivio-card-link"[^>]*data-title="([^"]+)"[\s\S]*?<\/a>/g;
   const cards=[...archive.matchAll(pattern)];
   const added=[...read(generated,'articoli.html').matchAll(pattern)].filter(m=>m[0].includes('"'+uri+'"'));
@@ -43,7 +81,7 @@ function insert(home,generated,output,allowed,selection,items){
   const last=cards.at(-1);
   const pos=cards.find(m=>m[1].localeCompare(added[0][1],'it')>0)?.index??last.index+last[0].length;
   const updated=(archive.slice(0,pos)+added[0][0]+'\n'+archive.slice(pos)).replace(count,count.replace(String(cards.length),String(cards.length+1)));
-  for(const name of [article,image]){
+  for(const name of files){
    const dest=path.join(output,name);
    fs.mkdirSync(path.dirname(dest),{recursive:true});
    fs.copyFileSync(path.join(generated,name),dest,fs.constants.COPYFILE_EXCL);
@@ -51,8 +89,21 @@ function insert(home,generated,output,allowed,selection,items){
   }
   fs.writeFileSync(path.join(output,'articoli.html'),updated);
   allowed.add('articoli.html');
-  home=home.replace(marker,()=>marker+row);
+  incoming.set(uri,row);
  }
- return home;
+ if(!items.length)return home;
+ const rows=[...home.matchAll(patternRow)];
+ const start=home.indexOf(marker)+marker.length,old=rows.map(m=>m[0]).join('');
+ assert.equal(home.slice(start,start+old.length),old);
+ const chosen=selection.articles.map(x=>{
+  const matches=rows.filter(m=>m[0].includes(x.url));
+  if(incoming.has(x.url))return incoming.get(x.url);
+  assert.equal(matches.length,1);
+  return matches[0][0];
+ });
+ assert.equal(new Set(chosen).size,chosen.length);
+ assert.equal(incoming.size,items.length);
+ assert(chosen.length<=3&&chosen.length===Math.min(3,rows.length+items.length));
+ return home.slice(0,start)+chosen.join('')+home.slice(start+old.length);
 }
 module.exports={pending,insert};

@@ -14,6 +14,7 @@ async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,artic
  pages=pages||await fetchPublicPages();
  const submissions=await prepareSegments(api,{recordId,pages});
  const records=await all(api), dataset=read();
+ const verified=new Set();
  const scope=newsRecordIds?new Set(newsRecordIds):null;
  if(scope&&(!Array.isArray(newsRecordIds)||!scope.size||[...scope].some(id=>!/^rec[A-Za-z0-9]{14}$/.test(id)||!records.some(r=>r.id===id))))throw Error('Perimetro record news non valido');
  const manifest={...submissions,news:[],newsErrors:[]};
@@ -23,8 +24,18 @@ async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,artic
    if(record.fields.stato==='da_verificare')throw Error('Titolo di pagina di errore: inviato alla verifica editoriale');
    if(String(record.fields.data_pubblicazione||'').slice(0,10)>today)continue;
    const item=seg.publicItem(record),source=sourceUrl(item.url_fonte);
-   if(records.filter(r=>sourceUrl(r.fields.url_fonte)===source).length!==1)throw Error('URL fonte duplicato in Airtable: verifica editoriale richiesta');
+   require('./source-decision').check(records,dataset,record,source,pages);
    const previous=dataset.find(n=>sourceUrl(n.url_fonte)===source);
+   if(previous?.stato==='pubblicata'&&previous.notizie?.length===1&&previous.notizie[0]===record.id){
+    const url=seg.publicUrl(record.id);
+    const response=await fetcher(url,{headers:{'Cache-Control':'no-cache'},signal:AbortSignal.timeout(30000)});
+    const html=response.ok?await response.text():'';
+    if(!seg.verifyPage(html,{recordId:record.id,publicUrl:url,source,title:item.titolo_editoriale})||
+       !require('./verify-publication').title(html).includes(require('./verify-publication').title(item.sintesi_editoriale))||
+       ['titolo_editoriale','sintesi_editoriale','fonte','sezione','url_fonte','data_pubblicazione'].some(k=>previous[k]!==item[k]))
+      throw Error('Corrispondenza pubblica incompleta');
+    verified.add(record.id);continue;
+   }
    const merged={...item,id:previous?.id||item.id,data_pubblicazione:previous?.data_pubblicazione||item.data_pubblicazione,
      ...(previous?.segnalazioni?{segnalazioni:previous.segnalazioni}:{}),
      notizie:[...new Set([...(previous?.notizie||[]),record.id])]};
@@ -33,11 +44,13 @@ async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,artic
    manifest.news.push({recordId:record.id,source,title:merged.titolo_editoriale,portalDate:merged.data_pubblicazione,publicUrl:isUsefulNews(merged)?merged.url_fonte:seg.publicUrl(record.id),canonicalUrl:canonicalUrl(merged,record.id),signature:signature(record)});
   }catch(e){manifest.newsErrors.push({recordId:record.id,error:e.message});}
  }
+ manifest.alreadyOnline=[...verified];
  // Read-only editorial overlay also enables expiry/rotation without a new submission.
  const home=dataset.map(item=>{
-  const matches=records.filter(r=>sourceUrl(r.fields.url_fonte)===sourceUrl(item.url_fonte));
+  const matches=require('./source-decision').matches(records,item);
   if(matches.length!==1)return item;
-  const f=matches[0].fields;
+  if(verified.has(matches[0].id))return item;
+  const f=require('./preserve-domotica').editorial(matches[0],item).fields;
   return {...item,...(f.sezione?{sezione:f.sezione}:{}),stato:f.stato||'da_valutare',posizione_sito:f.posizione_sito||'home_normale',
    priorita:f.priorita||'media',ordine_editoriale:f.ordine_editoriale??999,
    mantieni_in_evidenza_fino_al:f.mantieni_in_evidenza_fino_al||'',data_pubblicazione:f.data_pubblicazione||item.data_pubblicazione};

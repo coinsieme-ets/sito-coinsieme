@@ -2,6 +2,10 @@ name: Sincronizzazione Rassegna News da Airtable
 on:
   workflow_dispatch:
     inputs:
+      align_only:
+        description: Verifica transizione della firma del 23 dicembre
+        default: false
+        type: boolean
       dry_run:
         description: Collaudo completo senza deploy
         default: false
@@ -62,11 +66,23 @@ jobs:
       name: ${{ inputs.dry_run && 'collaudo-rassegna' || 'github-pages' }}
       url: ${{ steps.deployment.outputs.page_url }}
     env:
+      ALIGN_ONLY: ${{ inputs.align_only || 'false' }}
       SEGNALAZIONE_RECORD_ID: ${{ inputs.record_id || '' }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Collaudo del candidato sul main esatto, senza distribuzione
+        if: github.ref != 'refs/heads/main'
+        env:
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          test "$DRY" = true
+          test "$ALIGN_ONLY" = true
+          git fetch --depth=2 origin "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_SHA^")" = "$(git rev-parse HEAD)"
+          git restore --source="$GITHUB_SHA" --staged --worktree -- .
+          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^{tree}")"
       - name: Registra origine verificabile della richiesta
         run: node scripts/publication-origin.js
       - uses: actions/setup-node@v4
@@ -94,6 +110,7 @@ jobs:
         if: steps.entry.outputs.run == 'true'
         env:
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: ${{ (inputs.dry_run || inputs.align_only) && '1' || '0' }}
           DEPLOY_SAFETY_OBSERVE: '1'
           NODE_OPTIONS: --require=./scripts/deploy-safety.js
         run: node scripts/publish-rassegna.js prepare
@@ -102,6 +119,7 @@ jobs:
         env:
           RASSEGNA_TARGETED_BUILD: '1'
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: ${{ (inputs.dry_run || inputs.align_only) && '1' || '0' }}
           DEPLOY_SAFETY_OBSERVE: '1'
         run: |
           node --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
@@ -144,6 +162,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          python3 scripts/check-signature-transition.py "$RUNNER_TEMP"
           node scripts/home-image-dependencies.js _site
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
@@ -177,9 +196,16 @@ jobs:
           SAFETY_RETRY: ${{ inputs.safety_retry || '0' }}
           ORIGIN_REQUEST: ${{ inputs.origin_request || github.run_id }}
         run: node scripts/deploy-safety.js verify
+      - name: Verifica integrale finale della transizione
+        if: inputs.align_only
+        env:
+          FRESH: ${{ steps.freshness.outputs.fresh }}
+        run: |
+          test "$FRESH" = true
+          python3 scripts/check-signature-transition.py "$RUNNER_TEMP"
       - name: Pubblica su GitHub Pages
         id: deployment
-        if: steps.prepare.outputs.count != '0' && steps.freshness.outputs.fresh == 'true' && !inputs.dry_run
+        if: steps.prepare.outputs.count != '0' && steps.freshness.outputs.fresh == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
         uses: actions/deploy-pages@v4
       - name: Verifica sito pubblico e conferma i record ancora autorizzati
         id: confirm

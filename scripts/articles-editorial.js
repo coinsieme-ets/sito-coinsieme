@@ -31,7 +31,13 @@ async function sync(api,articles=inventory()){
  let records=await read();
  // Explicit test inventories never write the production private cache.
  if(arguments.length<2){require('./editorial-calendar').cachePrivate(records);articles=inventory();}
- const ids=new Set();for(const r of records){if(ids.has(r.fields.id_cms))throw Error('id_cms duplicato');ids.add(r.fields.id_cms);}
+ const ids=new Set();
+ for(const {fields:f} of records){
+  if(!f.id_cms && f.stato_calendario==='approvato' && !f.stato && !f.programmato_il && !f.contenuto_riservato_json)continue;
+  if(!String(f.id_cms||'').trim())throw Error('id_cms mancante');
+  if(ids.has(f.id_cms))throw Error('id_cms duplicato');
+  ids.add(f.id_cms);
+ }
  const creates=[],updates=[];
  for(const a of articles){const record=records.find(r=>r.fields.id_cms===a.name);if(!record)creates.push({fields:initialFields(a)});else{const fields=Object.fromEntries(Object.entries(metadata(a)).filter(([k,v])=>(record.fields[k]||'')!==v));if(Object.keys(fields).length)updates.push({id:record.id,fields});}}
  for(const [method,rows] of [['POST',creates],['PATCH',updates]])for(let i=0;i<rows.length;i+=10)await api(TABLE,method,{records:rows.slice(i,i+10)});

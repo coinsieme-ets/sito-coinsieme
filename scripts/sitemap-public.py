@@ -46,7 +46,7 @@ def file_for(root, url):
         raise ValueError('Percorso fuori dal pacchetto')
     return p
 
-def refresh(root):
+def refresh(root, additions=None):
     root=Path(root)
     sitemap=root/'sitemap.xml'
     tree=ET.parse(sitemap)
@@ -83,6 +83,27 @@ def refresh(root):
             if not target.is_file() or Page(target.read_text(encoding='utf-8')).blocked:
                 raise ValueError('Canonical non pubblicabile: '+c)
         urls.add(c)
+    if additions is not None:
+        if len(old)!=len(set(old)) or not set(old)<=urls:
+            raise ValueError('Sitemap precedente duplicata o con ritiri non autorizzati')
+        requested=set()
+        for name in additions:
+            if not re.fullmatch(r'(?:articoli/[a-z0-9-]+/index\.html|rassegna/rec[A-Za-z0-9]{14}\.html)',name):
+                raise ValueError('Percorso incrementale non ammesso')
+            requested.add(ORIGIN+'/'+name.removesuffix('index.html'))
+        if not requested<=urls:
+            raise ValueError('Nuova destinazione non verificata')
+        delta=sorted(requested-set(old))
+        if delta:
+            raw=sitemap.read_bytes()
+            if raw.count(b'</urlset>')!=1:
+                raise ValueError('Chiusura sitemap ambigua')
+            insert=''.join('  <url>\n    <loc>'+u+'</loc>\n  </url>\n' for u in delta).encode()
+            out=raw.replace(b'</urlset>',insert+b'</urlset>')
+            if [x.text for x in ET.fromstring(out).findall('.//{'+NS+'}loc')]!=old+delta:
+                raise ValueError('Modifiche fuori perimetro')
+            sitemap.write_bytes(out)
+        return {'added':delta,'removed':[],'deferred':sorted(urls-set(old)-requested)}
     ET.register_namespace('',NS)
     out=ET.Element('{'+NS+'}urlset')
     for u in sorted(urls):
@@ -93,4 +114,4 @@ def refresh(root):
     return {'urls':len(urls),'added':sorted(urls-set(old)),'removed':sorted(set(old)-urls)}
 
 if __name__=='__main__':
-    print(json.dumps(refresh(sys.argv[1]),ensure_ascii=False))
+    print(json.dumps(refresh(sys.argv[1],sys.argv[3:] if sys.argv[2:3]==["--incremental"] else None),ensure_ascii=False))

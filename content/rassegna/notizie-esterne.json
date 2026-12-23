@@ -4422,5 +4422,49 @@
     "notizie": [
       "recXUxZBgQeUfMBo3"
     ]
+  },
+  {
+    "id": "milano-cura-anziani-domotici",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-07-31",
+    "data_pubblicazione": "2026-12-22",
+    "titolo_originale": "Avviso di istruttoria pubblica per il sostegno alle persone vulnerabili attraverso un sistema tecnologico innovativo",
+    "titolo_editoriale": "A Milano la casa protegge gli anziani soli: la sperimentazione CURA",
+    "fonte": "Comune di Milano",
+    "url_fonte": "https://servizi.comune.milano.it/web/guest/dettaglio-contenuto/-/asset_publisher/pqxq/content/avviso-di-istruttoria-pubblica-finalizzata-all-individuazione-di-soggetti-del-terzo-settore-per-il-sostegno-alle-persone-vulnerabili-attraverso-un-sistema-tecnologico-innovativo-comune-di-milano",
+    "sintesi_editoriale": "Se una persona anziana cade di notte e non riesce a chiedere aiuto, chi se ne accorge? A Milano il progetto CURA ha affiancato all’assistenza domiciliare sensori per rilevare cadute, fughe di gas e movimenti insoliti. Chi riceve l’allarme in centrale può telefonare, inviare un operatore a casa o chiamare i soccorsi. A ottobre il Comune ha ammesso due cooperative alla fase di co-progettazione per integrare il sistema nei servizi ordinari. Una domanda per «La casa che si prende cura» di COINSIEME a Roma è come garantire nel tempo una risposta a ogni segnalazione.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblicata",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rec3fZY9iWoQsBqdI"
+    ]
+  },
+  {
+    "id": "homey-portal-manopola",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-23",
+    "data_pubblicazione": "2026-12-23",
+    "titolo_originale": "Homey Portal - Controlla la tua casa smart in tutta semplicità",
+    "titolo_editoriale": "Homey Portal, una manopola per comandare la casa",
+    "fonte": "Homey",
+    "url_fonte": "https://homey.app/it-it/homey-portal/",
+    "sintesi_editoriale": "Luci, temperatura e volume si possono regolare con uno schermo personalizzabile e una manopola. Chi usa Homey può lasciare in vista solo i comandi che servono ogni giorno, senza dover aprire ogni volta l’app sul telefono. La prima serie è esaurita. Il produttore accetta prenotazioni a 299 euro, con spedizione prevista a marzo 2027.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblicata",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recLYiSL0CPGBzyoY"
+    ]
   }
 ]

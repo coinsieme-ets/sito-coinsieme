@@ -37,6 +37,7 @@ function publicItem(news) {
 }
 function createApi(token,fetcher=fetch,{sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms))}={}) {
   return async (endpoint,method='GET',body)=>{
+    if(process.env.RASSEGNA_READ_ONLY==='1'&&method!=='GET')throw Error('Scrittura vietata in collaudo');
     for(let attempt=0;attempt<4;attempt++){
       let r;
       try{r=await fetcher('https://api.airtable.com/v0/'+BASE+'/'+endpoint,{

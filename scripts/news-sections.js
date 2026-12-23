@@ -164,7 +164,7 @@ function apply(root,{dataset=[],selection=[],allowed=new Set()}={}){
   const links=all(main,n=>n.tagName==='a'&&attrs(n).href).map(n=>normalized(new URL(attrs(n).href,ORIGIN).href));
   const canonical=first(doc,n=>n.tagName==='link'&&attrs(n).rel==='canonical');
   const item=records.find(x=>links.includes(normalized(x.sourceUrl))||new URL(x.href,ORIGIN).href===attrs(canonical||{}).href);
-  pages.set(name,item||{id:path.basename(file,'.html'),title:clean(first(main,n=>n.tagName==='h1')),sourceUrl:ORIGIN+'/'+name,href:'/'+name,group:'rassegna'});
+  pages.set(name,item||require('./preserve-domotica').view(name,dataset)||{id:path.basename(file,'.html'),title:clean(first(main,n=>n.tagName==='h1')),sourceUrl:ORIGIN+'/'+name,href:'/'+name,group:'rassegna'});
  }
  for(const [name,item] of pages)write(name,sanitizePage(read(name),item,root));
  const removedImages=removeUnusedNewsImages(root,allowed);

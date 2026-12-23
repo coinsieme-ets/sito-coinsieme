@@ -11,9 +11,9 @@ async function main() {
  do {const r=await api('tblonsfQ2mnaelCAn?pageSize=100'+(offset?'&offset='+encodeURIComponent(offset):''));records.push(...r.records);offset=r.offset;}while(offset);
  const data=JSON.parse(fs.readFileSync('content/rassegna/notizie-esterne.json','utf8')),overlay={};
  for(const item of data) {
-  const matches=records.filter(r=>sourceUrl(r.fields.url_fonte)===sourceUrl(item.url_fonte));
+  const matches=require('./source-decision').matches(records,item);
   if(matches.length!==1)throw new Error('Corrispondenza editoriale assente o ambigua: '+item.id);
-  const f=matches[0].fields;
+  const f=require('./preserve-domotica').editorial(matches[0],item).fields;
   overlay[item.id]={posizione_sito:f.posizione_sito||'home_normale',priorita:f.priorita||'media',ordine_editoriale:f.ordine_editoriale??999,mantieni_in_evidenza_fino_al:f.mantieni_in_evidenza_fino_al||'',stato:f.stato||'da_valutare',data_pubblicazione:f.data_pubblicazione||item.data_pubblicazione};
   if(f.sezione)overlay[item.id].sezione=f.sezione;
  }

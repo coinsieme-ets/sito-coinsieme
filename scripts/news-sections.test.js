@@ -92,3 +92,33 @@ test('homepage: massimo tre per ciascuna sezione anche con quattro preferite, se
  for(const column of columns){const stories=all(column,n=>(attrs(n).class||'').split(' ').includes('info-story'));assert.equal(stories.length,3);assert.ok(stories.every(n=>!attrs(n)['data-news-id'].endsWith('-3')));}
  assert.equal(f.read('rassegna.html'),before);
 });
+test('Domotica 23: conservazione, retry e arresto su divergenza',t=>{
+ const keep=require('./preserve-domotica'),sections=require('./news-sections');
+ const {root,records,read}=fixture(),base=root+'-base';
+ t.after(()=>{for(const p of [root,base])fs.rmSync(p,{recursive:true,force:true});});
+ const index='rassegna/domotica-e-innovazione/index.html';
+ apply(root,{dataset:records});
+ const items=require('../content/rassegna/notizie-esterne.json').filter(n=>['hdblog-680956-google-home-gemini','immobiliare-609841-cyber-resilience-act-domotica'].includes(n.id));
+ assert.equal(items.length,2);
+ const dataset=[...records,...items],cards=[];
+ for(const item of items){
+  const id=item.notizie[0],key='rassegna/'+id+'.html';
+  const row={id,fields:{...item,stato:'approvata'}};
+  assert.deepEqual(keep.editorial(row,item).fields,item);
+  assert.equal(row.fields.stato,'approvata');
+  assert.throws(()=>keep.editorial({id,fields:{...row.fields,fonte:'altra'}},item));
+  row.fields.stato='archiviata';assert.equal(keep.editorial(row,item).fields.stato,'archiviata');
+  const v=keep.view(key,dataset);
+  fs.writeFileSync(path.join(root,key),sections.sanitizePage(require('./build-segnalazioni-pages').page(item,id),v,root));
+  cards.push(sections.archiveCard(v));
+ }
+ const previous=read(index).replace('<article',()=>cards.join('\n')+'\n<article');
+ fs.writeFileSync(path.join(root,index),previous);
+ fs.cpSync(root,base,{recursive:true});
+ for(let i=0;i<2;i++){
+  apply(root,{dataset});keep.retain(base,root,dataset);
+  assert.equal(read(index),previous);
+  for(const item of items)assert(!read('rassegna.html').includes(item.notizie[0]));
+ }
+ fs.appendFileSync(path.join(root,index),cards[0]);assert.throws(()=>keep.retain(base,root,dataset));
+});
