@@ -1,0 +1,112 @@
+name: Verifica privata apertura programmata
+on:
+  push:
+    branches: [check/opening-a-b432fb9]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b432fb9c4d8918075095d53d5b8226b20c6b0ba0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Suite completa offline
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Base verificata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          sha=$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)
+          [[ "$sha" == 62331fdbe0498b2558e84bd4dc063ec203c5cc43 || "$sha" == b432fb9c4d8918075095d53d5b8226b20c6b0ba0 ]]
+          echo "$sha" > "$RUNNER_TEMP/head"
+          python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+          node -e "const b=require(process.env.RUNNER_TEMP+'/rassegna-base.json');if(b.artifact!==17681611446||Object.keys(b.before).length!==871)process.exit(1)"
+      - name: Orario, compilazione e confronto senza distribuzione
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          T=$RUNNER_TEMP
+          export RASSEGNA_READ_ONLY=1 RASSEGNA_TARGETED_BUILD=1
+          cat >"$T/date.cjs" <<'JS'
+          const D=Date,time=D.parse('2026-12-24T'+process.env.CLOCK+'Z');
+          global.Date=class extends D{constructor(...a){super(...(a.length?a:[time]))}static now(){return time}};
+          const read=fetch;
+          global.fetch=(url,o={})=>{if((o.method||'GET')!=='GET'||o.body)throw Error('write denied');return read(url,o)};
+          JS
+          trap 'echo "Check stopped at line $LINENO"; grep -Eo "scripts/[A-Za-z0-9_.-]+[.]js:[0-9]+|ERR_ASSERTION|Scrittura vietata|Apertura non autorizzata|Homepage a tre sezioni incoerente" "$T/check.log" | tail -6 || true' ERR
+          export NODE_OPTIONS="--require=$T/date.cjs"
+          export CLOCK=07:59:59
+          node scripts/publish-rassegna.js prepare >"$T/check.log" 2>&1
+          node - <<'JS'
+          const m=require('./scratch/publication-manifest.json'),e=require('./articles-editorial');
+          const target=e.inventory().find(x=>x.hash==='c04758d505fc93c82601bd3c67790dce914e6db44c82aab629842aabec465d29');
+          if(!target||m.dynamicHome.selection.cover.id===target.slug||m.dynamicHome.model?.articles?.find(x=>x.id===target.slug)?.published)throw Error('early');
+          console.log('08:59:59 escluso');
+          JS
+          export CLOCK=08:00:00
+          node scripts/publish-rassegna.js prepare >"$T/check.log" 2>&1
+          node - <<'JS'
+          const m=require('./scratch/publication-manifest.json'),e=require('./articles-editorial');
+          if(!m.count||m.items.length||m.news.length||(m.errors||[]).length||m.newsErrors.length||!e.inventory().some(x=>x.hash==='c04758d505fc93c82601bd3c67790dce914e6db44c82aab629842aabec465d29'&&m.dynamicHome.selection.cover.id===x.slug))throw Error('selection');
+          console.log('09:00 principale selezionato senza news');
+          JS
+          node scripts/refresh-home-editorial.js >"$T/check.log" 2>&1
+          unset AIRTABLE_PERSONAL_ACCESS_TOKEN
+          node scripts/build-cms.js >"$T/check.log" 2>&1
+          node scripts/build-hybrid-index.js >"$T/check.log" 2>&1
+          node scripts/check-publication-build.js
+          node scripts/build-legacy-redirects.js >"$T/check.log" 2>&1
+          mkdir _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura;do if [ -d "$dir" ];then cp -R "$dir" _site/;fi;done
+          cp robots.txt sitemap.xml favicon* _site/
+          node scripts/sportello-unico-build.js _site >"$T/check.log" 2>&1
+          python3 scripts/sitemap-public.py _site >>"$T/check.log" 2>&1
+          node scripts/check-pages-sportello.js _site >>"$T/check.log" 2>&1
+          node scripts/check-editorial-privacy.js _site >>"$T/check.log" 2>&1
+          mkdir "$T/first"
+          export GITHUB_EVENT_NAME=schedule
+          node scripts/rassegna-overlay.js "$T/rassegna-base" _site "$T/first/_site" "$T/d1.json" >"$T/check.log" 2>&1
+          node scripts/rassegna-overlay.js "$T/first/_site" _site "$T/second" "$T/d2.json" >"$T/check.log" 2>&1
+          node scripts/check-editorial-privacy.js "$T/first/_site" >>"$T/check.log" 2>&1
+          node scripts/home-image-dependencies.js "$T/first/_site" >>"$T/check.log" 2>&1
+          node scripts/check-pages-sportello.js "$T/first/_site" >>"$T/check.log" 2>&1
+          node - <<'JS'
+          const fs=require('fs'),T=process.env.RUNNER_TEMP,assert=require('assert/strict'),d=require(T+'/d1.json'),r=require(T+'/d2.json'),base=require(T+'/rassegna-base.json');
+          assert.deepEqual(d.before,base.before);
+          const x=require('./scratch/publication-manifest.json').dynamicHome.selection.cover;
+          const read=n=>fs.readFileSync(T+'/first/_site/'+n,'utf8');
+          const page=x.url.slice(1)+'index.html',key='assets/home-dinamica/media/00ee3f7094ea0948-';
+          const expected=['index.html','articoli.html','sitemap.xml','assets/editoriale/registro-pubblico.json',page,'assets/official_logo.png','assets/editoriale/generated/'+x.id+'.jpg',key+'480.webp',key+'1120.webp'];
+          console.log('identical',d.unchanged,'added',d.added.length,'removed',d.removed.length,'retry',r.unchanged,'unexpected',d.changed.filter(n=>!expected.includes(n)).length);
+          assert(d.changed.every(n=>expected.includes(n))&&!d.removed.length&&d.added.includes(page)&&d.added.includes('assets/official_logo.png'));
+          assert.deepEqual(r.after,d.after);
+          assert(read('index.html').includes('data-cover="'+x.id+'"')&&read('articoli.html').includes(x.url)&&read('sitemap.xml').includes(x.url));
+          assert(read('articoli.html').includes('/articoli/cerchi-un-aiuto-vicino-a-casa-coinsieme-si-costruisce-con-te/'));
+          assert(read(page).includes('https://www.coinsieme.it'+x.url));
+          console.log('Verified link, archive, logo, previous opening in archive and full retry');
+          JS
+      - name: Controllo finale produzione invariata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$(cat "$RUNNER_TEMP/head")"
+          python3 - <<'PY'
+          import runpy,os,json
+          m=runpy.run_path('scripts/pages-rassegna.py')
+          b=json.load(open(os.environ['RUNNER_TEMP']+'/rassegna-base.json'))
+          m['fresh'](b)
+          m['live'](b['before'])
+          PY
