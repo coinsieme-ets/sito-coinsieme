@@ -42,7 +42,7 @@ function patchArchive(before,generated,ids,withdrawn=[]){
  }
  return result;
 }
-function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
+function assemble(base,generated,output,manifest,dataset=[],scheduled=[],snapshot=null){
  if(fs.existsSync(output))throw Error('Destinazione overlay gia esistente');
  fs.cpSync(base,output,{recursive:true});
  const read=(root,n)=>fs.readFileSync(path.join(root,n),'utf8');
@@ -94,8 +94,9 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[]){
    allowed.add(name);withdrawn.push(id);fs.writeFileSync(path.join(output,name),tombstone);
   }
  }
- const opening=require('./comitati-release').insert(read(base,'index.html'),generated,output,allowed,manifest.dynamicHome);
- const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection,scheduled);
+ const prior=require('./comitati-release').insert(read(base,'index.html'),generated,output,allowed,manifest.dynamicHome);
+ const opening=require('./scheduled-opening').insert(prior,generated,output,allowed,manifest.dynamicHome.selection,snapshot,new Date());
+ const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection ,scheduled);
  const modern=require('./news-sections').newsBand(read(generated,'index.html'))||require('./news-sections').newsBand(initial);
  const home=modern?initial.replace(meta(initial),require('./rassegna-opening').metadata(initial,meta(read(generated,'index.html')),manifest.dynamicHome)):patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
@@ -141,7 +142,7 @@ if(require.main===module){
  const manifest=JSON.parse(fs.readFileSync('scratch/publication-manifest.json','utf8'));
  const scheduled=process.env.GITHUB_EVENT_NAME==='schedule'
   ?require('./scheduled-shoulder').pending(require('./articles-editorial').readSnapshot(),manifest.dynamicHome.selection,new Date(),name=>fs.existsSync(path.join(base,name))):[];
- const result=assemble(base,generated,output,manifest,JSON.parse(fs.readFileSync('content/rassegna/notizie-esterne.json','utf8')),scheduled);
+ const result=assemble(base,generated,output,manifest,JSON.parse(fs.readFileSync('content/rassegna/notizie-esterne.json','utf8')),scheduled,process.env.GITHUB_EVENT_NAME==='schedule'?require('./articles-editorial').readSnapshot():null);
  fs.writeFileSync(receipt,JSON.stringify(result,null,2));
  console.log(JSON.stringify({changed:result.changed,added:result.added,removed:result.removed,unchanged:result.unchanged}));
 }
