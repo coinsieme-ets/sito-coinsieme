@@ -20,6 +20,9 @@ async function main(){
  }
  fs.mkdirSync('scratch',{recursive:true});fs.writeFileSync('scratch/articles-editorial.json',JSON.stringify(snapshot,null,2));
  await require('./editorial-calendar').materializeImages(editorial.inventory(),snapshot);
+ const file="content/rassegna/notizie-esterne.json",dataset=JSON.parse(fs.readFileSync(file));
+ for(const x of require("./cura23/input.json").slice(2)){if(dataset.some(y=>y.id===x.id||y.url_fonte===x.url_fonte))throw Error("Fonte già presente");dataset.push(x);}
+ fs.writeFileSync(file,JSON.stringify(dataset,null,2));
  const simulated=readonly;
  const manifest=await require('./publish-rassegna').prepare(simulated,{newsRecordIds:[...targets],dynamicHome:true,write:items=>{for(const {expected} of launch){const x=items.find(n=>n.id===expected.id);if(!x||x.sezione!==expected.sezione||x.sintesi_editoriale!==expected.sintesi_editoriale)throw Error("Snapshot incoerente");}},prepareSegments:async()=>({items:[],errors:[]})});
  if(manifest.newsErrors.length||manifest.news.length!==launch.length)throw Error('Collaudo lancio incompleto');
