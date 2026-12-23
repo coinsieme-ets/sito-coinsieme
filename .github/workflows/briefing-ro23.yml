@@ -1,0 +1,62 @@
+name: Briefing 23 - verifica sola lettura
+on:
+  push:
+    branches: [check/briefing-23-ro]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - name: Controllo commit e perimetro
+        run: |
+          test "$(git rev-parse HEAD^)" = 1fa81b14eb51a19e2b6315c7d537568ac78bfbb3
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/briefing-ro23.yml
+          test "$(git diff --name-only HEAD^^ HEAD^)" = "$(printf '%s\n' scripts/briefing-unified-retry.test.js scripts/briefing-unified.js scripts/verify-briefing-date-live.js)"
+          git checkout --detach 1fa81b14eb51a19e2b6315c7d537568ac78bfbb3
+          sha256sum content/rassegna/briefing-dispatch-log.json > /tmp/receipt.sha
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Suite offline integrale
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Ricevuta reale e doppia riconciliazione senza scritture
+        env:
+          READ_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: '1'
+        run: |
+          node <<'JS'
+          const assert=require('node:assert/strict'), flow=require('./scripts/briefing-unified');
+          const token=process.env.READ_TOKEN;delete process.env.READ_TOKEN;
+          assert(token);
+          const read=fetch;global.fetch=()=>{throw Error('rete non consentita')};
+          const date=flow.romeDate(new Date());
+          assert.equal(date,'2026-12-23');
+          const rows=require('./scripts/send-briefing-mail').loadDispatchLog().filter(x=>x.dateIso===date&&x.status==='sent');
+          assert.equal(rows.length,1);
+          const [receipt]=rows;
+          assert.equal(receipt.httpStatus,200);assert.equal(receipt.recordIds.length,5);
+          const table='tblonsfQ2mnaelCAn';
+          let reads=0;
+          async function api(path,method='GET'){
+            assert.equal(method,'GET');assert.equal(path,table+'?pageSize=100');
+            const u=new URL('https://api.airtable.com/v0/appPqa952bdRrQJNI/'+table);
+            u.searchParams.set('filterByFormula','{gruppo_briefing}="corrente"');
+            for(const f of ['data_briefing','gruppo_briefing','stato'])u.searchParams.append('fields[]',f);
+            const res=await read(u,{method:'GET',redirect:'error',headers:{Authorization:'Bearer '+token}});
+            assert.equal(res.status,200);const data=await res.json();
+            assert(!data.offset&&data.records.length===5&&data.records.every(r=>receipt.recordIds.includes(r.id)&&r.fields.stato==='archiviata'));
+            reads++;return data;
+          }
+          (async()=>{for(let i=0;i<2;i++)await flow.rotate(api,date,receipt.recordIds);
+          assert.equal(reads,4);console.log('5 archiviate, 0 pendenti, 4 GET, nessuna scrittura');})().catch(e=>{console.error(e.message);process.exitCode=1});
+          JS
+          sha256sum -c /tmp/receipt.sha
+          git diff --exit-code --quiet -- scripts/briefing-unified.js scripts/verify-briefing-date-live.js scripts/briefing-unified-retry.test.js
