@@ -17,7 +17,7 @@ if(process.argv[2]==='assemble'){
  const tmp=process.env.RUNNER_TEMP,base=tmp+'/rassegna-base',site='_site';
  const receipt=JSON.parse(fs.readFileSync(tmp+'/rassegna-base.json'));
  assert.equal(receipt.artifact,17557210232);
- assert.equal(receipt.digest,'sha256:e83dcfe5f8511b35887fa197bbe18bd7fd5e56e8f263bb86bce4a125dfe9de72');
+ assert.equal(receipt.digest,'sha256:1bd3a29be3b8da1b83e481682b0b445e4d8a0554dc40fbbc6f3608d4bc64933a');
  assert.equal(receipt.base.run,51080353673);
  const before=inventory(base);assert.deepEqual(before,receipt.before);
  assert(fs.readFileSync(base+'/index.html','utf8').includes(dir));
