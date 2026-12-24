@@ -19,7 +19,7 @@ const norm=x=>x.replace(/\s+/g,' ').trim();
  const expected=norm(item.body.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replaceAll('**',''));
  assert(norm(await body.innerText()).includes(expected),'Testo difforme');
  for(const m of item.body.matchAll(/\]\((https:[^)]+)\)/g))assert(await body.locator('a[href="'+m[1]+'"]').count());
- assert(await p.locator('main img[src="'+item.image+'"]').evaluateAll(nodes=>nodes.some(n=>n.naturalWidth>0)));
+ const logo=body.locator('figure img').first();await logo.scrollIntoViewIfNeeded();assert(await logo.evaluate(n=>n.naturalWidth>0&&new URL(n.src).pathname==='/assets/official_logo.png'));
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert((await p.goto(origin+'/articoli.html')).ok());
  assert.equal(await p.locator('a.archivio-card[href="'+uri+'"]').count(),1);
