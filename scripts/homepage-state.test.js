@@ -11,11 +11,11 @@ test('notizia fissata resta prima nella colonna fino al giorno incluso senza sos
  for(const day of ['2026-11-16','2026-11-20']){
   const s=state.publicState(a,n,day).selection;assert.equal(s.cover.id,'principale');assert.equal(s.news.length,3);assert.equal(s.news[0].id,'consulta');assert.equal(s.news.filter(x=>x.id==='consulta').length,1);
  }
- const expired=state.publicState(a,n,'2026-11-21').selection;assert.equal(expired.news[0].id,'a');assert.ok(!expired.news.some(x=>x.id==='consulta'));
+ const expired=state.publicState(a,n,'2026-11-21').selection;assert.equal(expired.news[0].id,'e');assert.ok(!expired.news.some(x=>x.id==='consulta'));
 });
 
-test('colonna news rispetta posizione, ordine e priorita prima della recenza, senza bozze o solo archivio',()=>{
- const n=[news('normale'),news('seconda',{posizione_sito:'home_evidenza',ordine_editoriale:2}),news('media',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'media'}),news('alta',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'alta',data_fonte:'2026-11-10'}),news('bozza',{stato:'proposta'}),news('archivio',{posizione_sito:'solo_rassegna'})];
+test('a parità di pubblicazione rispetta posizione, ordine e priorita, senza bozze o solo archivio',()=>{
+ const n=[news('normale'),news('seconda',{posizione_sito:'home_evidenza',ordine_editoriale:2}),news('media',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'media'}),news('alta',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'alta',data_fonte:'2026-11-10'}),news('bozza',{stato:'proposta'}),news('archivio',{posizione_sito:'solo_archivio'})];
  assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n,'2026-11-16').selection.news.map(x=>x.id),['alta','media','seconda']);
  assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n.filter(x=>x.id!=='alta'),'2026-11-16').selection.news.map(x=>x.id),['media','seconda','normale']);
 });
@@ -101,5 +101,17 @@ test('spalla riservata al gruppo secondario anche senza apertura',()=>{
   const selection=state.publicState(items,[],'2026-10-25').selection;
   assert.equal(selection.cover?.id,expected);
   assert.equal(selection.articles[0].id,'secondario');
+ }
+});
+
+test('Rotazione indipendente per data portale, fonte precedente, archivio e futura',()=>{
+ const keys=['rassegna','notizie_utili','domotica_innovazione'];
+ const rows=keys.flatMap(sezione=>[1,2,3].map(i=>news(sezione+i,{sezione,data_pubblicazione:'2026-11-1'+i,data_fonte:'2026-11-10',posizione_sito:'home_evidenza'})));
+ const pick=n=>state.publicState([article('cover')],n,'2026-11-16').selection.news;
+ const group=(n,k)=>pick(n).filter(x=>x.sezione===k).map(x=>x.id);
+ for(const k of keys){
+  const next=[...rows,news('new',{sezione:k,data_fonte:'2026-09-15',posizione_sito:'solo_rassegna'}),news('future',{sezione:k,data_pubblicazione:'2026-11-17'}),news('skip',{sezione:k,posizione_sito:'solo_archivio'}),news('draft',{sezione:k,stato:'bozza'})];
+  for(const j of keys)assert.deepEqual(group(next,j),j===k?['new',k+3,k+2]:group(rows,j));
+  assert.deepEqual(group([...next,news('same',{sezione:k})],k),['same','new',k+3]);
  }
 });

@@ -33,11 +33,11 @@ function add(root,dataset,ids,selection,allowed){
   }
   write(archive,next);
  }
- const home=read('index.html'),candidate=sections.patchHome(home,records,selection);
+ const home=read('index.html'),candidate=sections.patchHome(home,records,selection,true);
  let updated=home;
  const get=(h,k)=>{const a=sections.all(sections.parse(h),n=>sections.attrs(n)['aria-labelledby']==='section-'+k);assert.equal(a.length,1);return sections.slice(h,a[0]);};
  for(const k of Object.keys(indexes)){
-  if(!records.some(x=>x.group===k&&ids.includes(x.recordId)))continue;
+
   updated=updated.replace(get(home,k),()=>get(candidate,k));
  }
  write('index.html',updated);
