@@ -72,6 +72,27 @@
     access:home?'Telefonare per verificare se il proprio indirizzo è coperto, quali prestazioni sono disponibili e il costo con trasferta. Il Municipio indica la sede dello studio.':'Telefonare per confermare sede, accessibilità, prestazioni e costi.',
     availability:'Da concordare con lo studio.'
   }));
+  // La sede di ricevimento non prova la copertura domiciliare.
+  for(const [key,name,zone,address,seatMunicipio,coverageMunicipi,phone,source,channel,description,extra] of [
+    ['zappala','Gloria Zappalà','Casilina e Appio Latino','Via Casilina 1011 (Sanimed) e via Alfredo Baccarini 54, Roma',null,[],'0694358250','https://www.zappalapodologia.com/','Sanimed · centralino','Per chi non può raggiungere lo studio, la podologa indica la possibilità di richiedere telefonicamente una visita a casa. Chiedere al centro come contattarla.','https://www.sanimedroma.it/area-medica/podologia/'],
+    ['prosperini','Marco Prosperini','Statuario','Via Polia 47, Roma','VII',[],null,'https://www.doctolib.it/podologo/roma/marco-prosperini','Doctolib','Il profilo indica visite domiciliari su prenotazione. Il costo può variare in base al tragitto.'],
+    ['codispoti','Rebecca Codispoti','Roma',null,null,[],'3203942609','https://www.doctolib.it/podologo/roma/rebecca-codispoti','Visite domiciliari','Visite podologiche a domicilio a Roma, da confermare dopo la richiesta. Verificare che sia raggiunto il proprio quartiere.'],
+    ['leoni','Edoardo Leoni','Tutta Roma',null,null,['IV','V','VI','VII'],null,'https://www.medelit.com/it/chi-siamo/professionisti/leoni/','Medelit','Il profilo indica visite e trattamenti podologici a domicilio in tutta Roma. Controllare la disponibilità per indirizzo su Medelit.'],
+    ['colombo','Vincenzo Colombo','Roma',null,null,[],null,'https://www.medelit.com/it/chi-siamo/professionisti/colombo-podologo-roma/','Medelit','Il profilo indica assistenza podologica domiciliare a Roma. Controllare su Medelit se il proprio indirizzo è servito.'],
+    ['papi','Giulia Papi','Roma · viale Palmiro Togliatti','Viale Palmiro Togliatti 1575, Roma',null,[],null,'https://www.doctolib.it/podologo/roma/giulia-papi-roma','Doctolib','Il profilo dello studio Siravo indica visite a domicilio. I quartieri raggiunti sono da confermare.'],
+    ['appia','PrivatAssistenza Appia Tuscolana','Prenestino Centocelle','Via Assisi 97, Roma','VII',['V'],'0676967914','https://www.privatassistenza.it/podologo-a-domicilio/roma/prenestino-centocelle/','Centro Appia Tuscolana','Il centro organizza interventi di podologia a domicilio anche a Prenestino Centocelle. Chiedere il nominativo del podologo.'],
+    ['cinecitta','PrivatAssistenza Cinecittà','Cinecittà, Don Bosco, Giardinetti e Morena','Viale Spartaco 87, Roma','VII',['VI','VII'],'0689938137','https://www.privatassistenza.it/roma/centro-roma-cinecitta/podologo-a-domicilio/','Centro Cinecittà','Il centro organizza servizi di podologia a domicilio nelle zone indicate. Chiedere il nominativo del podologo.','https://www.privatassistenza.it/podologo-a-domicilio/roma/roma-morena/']
+  ]){
+    podiatry.push({
+      id:'podologia-'+key,name,entity:name,zone,address,seatMunicipio,coverageMunicipi,allRomeDeclared:key==='leoni',
+      category:'domicilio',subcategory:'podologia',homeKind:'podologia',kind:'territoriale',providerType:'Servizio privato',
+      status:'presenza_documentata',verificationScope:'servizio',source,verifiedAt:'2026-12-24',
+      sources:[source,extra].filter(Boolean).map((url,i)=>({url,label:i?(key==='zappala'?'Sanimed · podologia':'Servizio a Morena'):'Consulta la scheda · '+(key==='zappala'?name:channel),checkedAt:'2026-12-24'})),
+      phones:phone?[{number:phone,label:channel}]:[],links:[],keywords:['podologo','podologa','podologia','piede',zone,address,phone,channel,description].filter(Boolean),
+      description,services:['Podologia a domicilio'],access:'Contattare il servizio tramite '+channel+' per confermare indirizzo, prestazione e costo comprensivo di trasferta.',
+      availability:'Su richiesta, da concordare. La sede dello studio non determina la zona coperta.'
+    });
+  }
   resultGroups.push({id:'domicilio:psicoterapia',category:'domicilio',label:'Psicoterapeuti a domicilio e in studio'});
   const psychotherapy=[
     ['domus-salus','Domus Salus','','https://www.medicoadomicilioroma.it/servizi/psicologo-a-domicilio-roma/','3356891092'],

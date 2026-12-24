@@ -1,7 +1,7 @@
-name: Sportello - sette schede di podologia
+name: Sportello - otto ulteriori schede di podologia
 on:
   push:
-    branches: [fix/pod24]
+    branches: [fix/pod8]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -27,7 +27,7 @@ jobs:
     env:
       EXPECTED: ${{ inputs.expected }}
     environment:
-      name: ${{ (github.event_name == 'push' || inputs.dry_run) && 'collaudo-pod24' || 'github-pages' }}
+      name: ${{ (github.event_name == 'push' || inputs.dry_run) && 'collaudo-pod8' || 'github-pages' }}
     steps:
       - uses: actions/checkout@v4
       - name: Consenti pubblicazione solo da main con pacchetto collaudato
@@ -52,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
-      - name: Isola solo sette schede di podologia
+      - name: Isola solo otto ulteriori schede di podologia
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -62,7 +62,7 @@ jobs:
               diff -qr "$RUNNER_TEMP/family-build/$dir" "_site/$dir"
             elif [ "$dir" = anteprima-sportello ]; then
               cp -a "$RUNNER_TEMP/rassegna-base/$dir" "$RUNNER_TEMP/alias-expected"
-              for file in esplora servizi orientamento presentazione; do
+              for file in servizi; do
                 cp "$dir/app/$file.js" "$RUNNER_TEMP/alias-expected/app/$file.js"
               done
               diff -qr "$RUNNER_TEMP/alias-expected" "_site/$dir"
@@ -93,7 +93,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && 'aa97f12d808c613d1aa963e7097fb731b9bcf1bc' || github.sha }}"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && '9de234dad30302e08b925c94b89e9059cde967b7' || github.sha }}"
           test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/${GITHUB_REF_NAME} --jq .object.sha)" = "$GITHUB_SHA"
       - name: Elimina dati temporanei del controllo
         if: always()
@@ -113,7 +113,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pod24-verifica
+          name: pod8-verifica
           retention-days: 90
           path: |
             _site-packed/readback.json
