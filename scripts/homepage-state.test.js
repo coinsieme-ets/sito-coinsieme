@@ -115,3 +115,30 @@ test('Rotazione indipendente per data portale, fonte precedente, archivio e futu
   assert.deepEqual(group([...next,news('same',{sezione:k})],k),['same','new',k+3]);
  }
 });
+
+test('Apertura ore 09 Roma e riallineamento delle colonne senza nuovi ID',t=>{
+ const d=fs.mkdtempSync(path.join(os.tmpdir(),'columns-'));
+ t.after(()=>fs.rmSync(d,{recursive:true,force:true}));
+ const sections=require('./news-sections'),inc=require('./incremental-news');
+ const items=['a','b','c','d'].map(id=>news(id,{posizione_sito:'solo_rassegna'}));
+ const archive=items.map(n=>sections.archiveCard({id:n.id,title:n.id,source:'Fonte',href:n.url_fonte,sourceUrl:n.url_fonte,group:'rassegna',date:n.data_fonte})).join('');
+ fs.writeFileSync(d+'/rassegna.html',archive);
+ const model=sections.model(archive,d,items);
+ for(const [time,id] of [['07:59:59','prima'],['08:00:00','dopo']]){
+ const f=require('./articles-editorial').decision({stato:'pubblica',data_pubblicazione:'2026-11-16',programmato_il:'2026-11-16T08:00:00Z',rilevanza_home:'principale'},'2026-11-16',new Date('2026-11-16T'+time+'Z'));
+ const current=state.publicState([article('prima'),article('dopo',f)],items,'2026-11-16');
+ assert.equal(current.selection.cover.id,id);
+ const head='<h1 id="titolo">Di quale aiuto hai bisogno?</h1><a href="/anteprima-sportello/#esplora-servizi"></a><meta name="coinsieme-public-state" content="'+current.signature+'">';
+ const links=[current.selection.cover,...current.selection.articles].map(x=>'<a href="'+x.url+'"></a><time datetime="'+x.date+'"></time>').join('');
+ fs.writeFileSync(d+'/index.html',sections.patchHome(head+links+'<section data-news-sections="v1"></section>',model,[]));
+ let last;
+ for(let i=0;i<2;i++){
+ inc.add(d,items,[],current.selection.news,new Set());
+ const h=fs.readFileSync(d+'/index.html','utf8');
+ assert(state.verify(h,current));
+ assert.deepEqual([...h.matchAll(/data-news-id="([^"]+)"/g)].map(m=>m[1]),['d','c','b']);
+ if(last)assert.equal(h,last);last=h;
+ assert.equal(fs.readFileSync(d+'/rassegna.html','utf8'),archive);
+ }
+ }
+});
