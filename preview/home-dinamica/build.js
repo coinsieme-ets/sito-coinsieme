@@ -45,6 +45,8 @@ async function build({withoutImages=false,outputDir=__dirname,articlesInput,news
   const media=path.join(outputDir,'media');fs.mkdirSync(media,{recursive:true});
   async function picture(x,hero=false){
     if(!x.image)return '';
+    if(!hero&&x.id==='cup-del-lazio-una-nuova-speranza-per-1800-lavoratori'&&x.image==='/assets/official_logo.png')
+      return '<img src="/assets/official_logo.png" alt="'+escape(x.alt)+'" loading="lazy" decoding="async" style="object-fit:contain">';
     try {
     const buffer=fs.readFileSync(path.join(root,x.image));
     const key=crypto.createHash('sha256').update(buffer).digest('hex').slice(0,16);
