@@ -5,15 +5,15 @@ def check(ok,msg):
 def sha(data): return hashlib.sha256(data).hexdigest()
 folder=Path(sys.argv[1])
 receipt=json.loads((folder/'rassegna-base.json').read_text())
-check(receipt['artifact']==17786317667 and receipt['digest']=='sha256:6ef6d72d4998e9396d8e480a66a1dbda330d2178e3bb7f65930ff329835cbfc9','Base cambiata')
+check(receipt['artifact']==17787836541 and receipt['digest']=='sha256:546c64f4a6ca8be9919cae6750d45d7038f2f2bfa346b72f1bde52fd8b451798','Base cambiata')
 before=receipt['before']
 site=Path('_site')
 shutil.copytree(folder/'rassegna-base',site)
 build=folder/'family-build'
 subprocess.run(['node','scripts/sportello-unico-build.js',str(build)],check=True)
-targets={'sportello/app/esplora.js': ('35d8f43a6b6dc0d6cce899b5c01eb987c7d12c7ded7f67b1bf737ca0a47d777e', 'ba6b2da42e9be756f63115ec33c97b3130972e5e3109b4e3ab9c31719379c322'), 'sportello/app/servizi.js': ('406f2994171896cfc155d172e19de53b41d60888115e5e0ec03d3f3dd248cece', 'e03919e74416c7a6d37ac504842b1bdec23be664542dd729ebca63b844a3af8b'), 'sportello/app/orientamento.js': ('f5328b81b1c966047c50ec8ebcc59bdd88cdeb293ea60c153b46815d7a8662cb', '953a4e9f49d42cfefa0453bf066532e562ae766bdabdb03facc253f61c040078'), 'sportello/app/presentazione.js': ('e460461f4b8bdbce8566ee8043341d977e907d1710116a32bf92eeae277ffb87', '952e30155eee43e3a55eaf2ae53cb99bb081c64a4035e0bfe486189f1920a160')}
+targets={'sportello/app/esplora.js': ('ba6b2da42e9be756f63115ec33c97b3130972e5e3109b4e3ab9c31719379c322', 'f11c2b9f4c889e7cb22f34fbf34c2038c7da8fd14d5acd2be7d881c01dd00400'), 'sportello/app/servizi.js': ('e03919e74416c7a6d37ac504842b1bdec23be664542dd729ebca63b844a3af8b', 'fca4cf87c8354a8f7a422a3428628b9b30273c38b5f866df5b69d009ee33eb01')}
 # The legacy alias keeps source JS while the canonical path uses rewritten URLs.
-legacy={'anteprima-sportello/app/esplora.js': ('35d8f43a6b6dc0d6cce899b5c01eb987c7d12c7ded7f67b1bf737ca0a47d777e', 'ba6b2da42e9be756f63115ec33c97b3130972e5e3109b4e3ab9c31719379c322'), 'anteprima-sportello/app/servizi.js': ('406f2994171896cfc155d172e19de53b41d60888115e5e0ec03d3f3dd248cece', 'e03919e74416c7a6d37ac504842b1bdec23be664542dd729ebca63b844a3af8b'), 'anteprima-sportello/app/orientamento.js': ('f5328b81b1c966047c50ec8ebcc59bdd88cdeb293ea60c153b46815d7a8662cb', '953a4e9f49d42cfefa0453bf066532e562ae766bdabdb03facc253f61c040078'), 'anteprima-sportello/app/presentazione.js': ('e460461f4b8bdbce8566ee8043341d977e907d1710116a32bf92eeae277ffb87', '952e30155eee43e3a55eaf2ae53cb99bb081c64a4035e0bfe486189f1920a160')}
+legacy={'anteprima-sportello/app/esplora.js': ('ba6b2da42e9be756f63115ec33c97b3130972e5e3109b4e3ab9c31719379c322', 'f11c2b9f4c889e7cb22f34fbf34c2038c7da8fd14d5acd2be7d881c01dd00400'), 'anteprima-sportello/app/servizi.js': ('e03919e74416c7a6d37ac504842b1bdec23be664542dd729ebca63b844a3af8b', 'fca4cf87c8354a8f7a422a3428628b9b30273c38b5f866df5b69d009ee33eb01')}
 targets.update(legacy)
 for name in legacy:
     (build/name).parent.mkdir(exist_ok=True,parents=True)

@@ -52,7 +52,7 @@
     {id:'diritti:generale',category:'diritti',label:'Orientamento generale sui diritti'}
   ];
   const homeOperators=typeof module==='object'&&module.exports?require('./operatori-domicilio.js'):root.SportelloOperatoriDomicilio;
-  resultGroups.push({id:'domicilio:psicoterapia',category:'domicilio',label:'Psicoterapeuti a domicilio'});
+  resultGroups.push({id:'domicilio:psicoterapia',category:'domicilio',label:'Psicoterapeuti a domicilio e in studio'});
   const psychotherapy=[
     ['domus-salus','Domus Salus','','https://www.medicoadomicilioroma.it/servizi/psicologo-a-domicilio-roma/','3356891092'],
     ['giordano','Gaetano Giordano','Piazza dei Re di Roma 52','https://www.miodottore.it/profilo/gaetano-giordano-3',''],
@@ -77,6 +77,92 @@
     description:'Psicologa e psicoterapeuta bioenergetica. Il profilo indica lo studio, ma non conferma sedute a domicilio.',
     services:['Psicoterapia in studio'],access:'Scrivere tramite il profilo per verificare modalità, costi e zone raggiunte.',availability:'Disponibilità a domicilio da confermare.'
   });
+  const studios=[
+  [
+    "Antonio Malena",
+    "Malena",
+    "V",
+    "Centocelle",
+    "Via Giuseppe Lusina 22",
+    "3510259324",
+    "https://psicologiacentocelle.it/"
+  ],
+  [
+    "Oriana Perna",
+    "Perna",
+    "V",
+    "Centocelle",
+    "Via dei Pampini 6A",
+    "3398435038",
+    "https://orianaperna.it/"
+  ],
+  [
+    "Andrea Bragalone",
+    "Bragalone",
+    "VI",
+    "Giardinetti",
+    "Via Caprolano 36",
+    "3397402899",
+    "https://www.psicologoromasud.it/contatti/"
+  ],
+  [
+    "Silvia Clausi",
+    "Clausi",
+    "VI",
+    "Colle degli Abeti",
+    "Largo Monsignor Raffaele Dimiccoli 15",
+    "3283332266",
+    "https://www.silviaclausi.net/contatti/"
+  ],
+  [
+    "Catia Del Monte",
+    "Del Monte",
+    "VI",
+    "Torre Angela",
+    "Via del Torraccio di Torrenova 198",
+    "336783131",
+    "https://catiadelmonte.com/servizi/"
+  ],
+  [
+    "Olga Donato",
+    "Donato",
+    "VI",
+    "Giardinetti",
+    "Via Caprolano 36",
+    "3391069762",
+    "https://www.psicologoromasud.it/contatti/"
+  ],
+  [
+    "Vittorio Mendicino",
+    "Mendicino",
+    "VII",
+    "Tuscolano",
+    "Via Marco Decumio 15",
+    "3495760842",
+    "https://psicologiaeterapia.it/"
+  ],
+  [
+    "Adila Salman",
+    "Salman",
+    "VII",
+    "Tuscolano",
+    "Via Tuscolana 1000",
+    "3514044008",
+    "https://adilasalman.com/"
+  ]
+];
+  for(const [name,surname,seatMunicipio,zone,address,phone,source] of studios){
+    psychotherapy.push({
+      id:'psicoterapia-'+name.toLowerCase().replaceAll(' ','-'),name,surname,entity:name,
+      seatMunicipio,zone,address:address+', Roma',coverageMunicipi:[],homePending:true,studioOnly:true,
+      category:'domicilio',subcategory:'psicoterapia',homeKind:'psicoterapia',kind:'territoriale',providerType:'Studio privato',
+      status:'presenza_documentata',source,verifiedAt:'2026-12-24',sources:[{url:source,label:'Sito professionale',checkedAt:'2026-12-24'}],
+      keywords:['psicoterapia','psicoterapeuta',zone,address,phone],links:[],phones:[{number:phone,label:'Contatto professionale'}],
+      description:'Psicoterapia in studio a '+zone+'. Le prestazioni a domicilio non sono confermate.',
+      services:['Psicoterapia in studio'],access:'Contattare lo studio per modalità, costi e accessibilità della sede.',
+      availability:'Su appuntamento, da concordare con il professionista.'
+    });
+  }
   const nursingResources=typeof module==='object'&&module.exports?require('./infermieri-data.js'):root.SportelloInfermieriData;
   resultGroups.push({id:'domicilio:infermieristica',category:'domicilio',label:'Infermieri a domicilio'});
   resultGroups.push({id:'domicilio:badante',label:'Badanti e assistenti familiari'},{id:'domicilio:cooperativa',label:'Cooperative di assistenza domiciliare'},{id:'domicilio:pubblico',label:'Servizi pubblici e orientamento all’assistenza'});
