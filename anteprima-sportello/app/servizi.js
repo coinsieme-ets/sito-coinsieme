@@ -52,6 +52,26 @@
     {id:'diritti:generale',category:'diritti',label:'Orientamento generale sui diritti'}
   ];
   const homeOperators=typeof module==='object'&&module.exports?require('./operatori-domicilio.js'):root.SportelloOperatoriDomicilio;
+  resultGroups.push({id:'domicilio:podologia',category:'domicilio',label:'Podologi a domicilio e in studio'});
+  const podiatry=[
+    ['torrespaccata','Centro Medico Torrespaccata','Centro','VI','Torre Spaccata','Via Augusto Lupi 32–34','3518054271','https://www.centromedicotorrespaccata.com/services/podologo-roma-casilino/','Il centro indica il trattamento podologico anche a domicilio.'],
+    ['finocchio','Cura del Piede 2','Cura','VI','Finocchio','Via Casilina 2191/B','0689111599','https://www.curadelpiede2.it/','Lo studio di Cinzia Carloni ed Eleonora Ricci indica assistenza podologica domiciliare. Chiedere chi effettua la visita.'],
+    ['fallo','Emanuele Fallo','Fallo','V','Centocelle','Via Tor de’ Schiavi 218/A','0664771459','https://podologodiroma.it/contatti','Prestazioni a domicilio per persone allettate o fisicamente impossibilitate a raggiungere lo studio.'],
+    ['tuscolana','Podologia Tuscolana','Podologia','VII','Tuscolano','Via Tuscolana 695','0676964113','https://www.podologiatuscolana.it/podologo-a-domicilio-roma','Visita podologica a domicilio su appuntamento.'],
+    ['palocci','Alberto Palocci','Palocci','V','Pigneto','Via Prenestina 94, ingresso da via Bartolomeo d’Alviano 2','06290502','https://www.romaquovadis.com/Dott._Alberto_Palocci/'],
+    ['arcidiacono','Centro Medico Arcidiacono','Centro','VI','Borghesiana','Via di Prataporci 52','062070889','https://arcidiacono.care/visite-specialistiche/podologia/'],
+    ['di-vasta','Nicola Di Vasta','Di Vasta','VII','San Giovanni','Via Taranto 132 B/C','0670307249','https://www.podologoroma.com/contatti/']
+  ].map(([key,name,surname,seatMunicipio,zone,address,phone,source,home])=>({
+    id:'podologia-'+key,name,surname,entity:name,seatMunicipio,zone,address:address+', Roma',coverageMunicipi:[],
+    homePending:!home,studioOnly:!home,category:'domicilio',subcategory:'podologia',homeKind:'podologia',
+    kind:'territoriale',providerType:'Servizio privato',status:'presenza_documentata',source,verifiedAt:'2026-12-24',
+    sources:[{url:source,label:key==='palocci'?'Scheda Roma Quo Vadis':'Sito dello studio',checkedAt:'2026-12-24'}],
+    keywords:['podologo','podologa','podologia','piede',zone,address,phone,home||''],links:[],phones:[{number:phone,label:'Studio'}],
+    description:home||'Podologia in studio. Prestazioni a domicilio da confermare.',
+    services:home?['Podologia in studio e a domicilio']:['Podologia in studio'],
+    access:home?'Telefonare per verificare se il proprio indirizzo è coperto, quali prestazioni sono disponibili e il costo con trasferta. Il Municipio indica la sede dello studio.':'Telefonare per confermare sede, accessibilità, prestazioni e costi.',
+    availability:'Da concordare con lo studio.'
+  }));
   resultGroups.push({id:'domicilio:psicoterapia',category:'domicilio',label:'Psicoterapeuti a domicilio e in studio'});
   const psychotherapy=[
     ['domus-salus','Domus Salus','','https://www.medicoadomicilioroma.it/servizi/psicologo-a-domicilio-roma/','3356891092'],
@@ -174,6 +194,6 @@
   const accessibility=typeof module==='object'&&module.exports?require('./accessibilita.js'):root.SportelloAccessibilita;
   for(const group of accessibility.groups)resultGroups.push({id:'digitale:'+group.id,label:group.name});
   resources.push({id:'avi-vita-indipendente-anemoni',name:'Agenzia per la Vita Indipendente APS — Supporto per assistenti familiari',category:'domicilio',categories:['domicilio'],seatMunicipio:'V',subcategory:'badante',homeKind:'badante',groups:['badante'],entity:'Agenzia per la Vita Indipendente APS',providerType:'Associazione · orientamento e supporto nel lavoro domestico',address:'Via degli Anemoni 19, 00172 Roma',zone:'Sede nel Municipio V; copertura e disponibilità da concordare',municipio:'V',description:'Associazione per i diritti e l’autodeterminazione delle persone con disabilità. La sede di via degli Anemoni è anche indicata da DOMINA come punto di riferimento per le famiglie datori di lavoro domestico.',access:'Contattare l’associazione per chiarire ricerca di assistenti familiari, supporto amministrativo, appuntamenti e condizioni. Non è garantita la disponibilità di una badante né un’assunzione gestita da COINSIEME.',costs:'Quote associative, tariffe e condizioni dei singoli servizi da verificare direttamente.',phones:[{number:'0687930332',label:'Telefono riportato sui siti attuali AVI e DOMINA'}],emails:[{address:'info@vitaindipendente.org',label:'Email associativa pubblicata'}],status:'presenza_documentata',verificationScope:'fonti pubbliche; in attesa di conferma diretta',verifiedAt:'2026-11-24',source:'https://vitaindipendente.org/',notes:['In attesa di conferma dati da parte dell’associazione.','Il sito associativo indica Dino Barlaam come presidente; la conoscenza personale segnalata dal Presidente COINSIEME non costituisce una conferma dei singoli servizi. Non viene ripubblicata alcuna informazione personale sanitaria.','Il numero 06 88544572 compare in un PDF DOMINA, mentre le pagine attuali riportano 06 87930332: il primo resta da riconfermare.','Distinguere il servizio associativo per la vita indipendente dal supporto DOMINA per il lavoro domestico. Ricerca e selezione, gestione del contratto e prestazione domiciliare non sono automaticamente lo stesso servizio.','La presenza della sede in un complesso ASL non attesta convenzioni sanitarie o gratuità. Accessibilità specifica e assistenza necessaria da verificare prima dell’appuntamento.'],links:[{url:'https://vitaindipendente.org/',label:'Sito ufficiale dell’associazione'},{url:'https://www.vitaindipendenteroma.it/contatti/',label:'Sedi e contatti del servizio per la vita indipendente'},{url:'https://associazionedomina.it/dove-siamo/lazio/roma-5/',label:'DOMINA · punto di via degli Anemoni'}],sources:[{url:'https://vitaindipendente.org/',label:'AVI · denominazione, sede e contatti',checkedAt:'2026-11-24'},{url:'https://associazionedomina.it/dove-siamo/lazio/roma-5/',label:'DOMINA · punto operativo e recapito attuale',checkedAt:'2026-11-24'}]});
-  const data={version:5,pilot:'Municipio Roma V',territoryPriorities:['Municipio Roma V','ASL Roma 2'],areas,subcategories,resultGroups,resources,homeOperators,psychotherapy,nursingResources,technicalResources,sharedResources,isVerifiedResource};
+  const data={version:5,pilot:'Municipio Roma V',territoryPriorities:['Municipio Roma V','ASL Roma 2'],areas,subcategories,resultGroups,resources,homeOperators,psychotherapy,podiatry,nursingResources,technicalResources,sharedResources,isVerifiedResource};
   if(typeof module==='object'&&module.exports)module.exports=data;else root.SportelloServizi=data;
 })(typeof window==='undefined'?globalThis:window);

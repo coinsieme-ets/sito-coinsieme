@@ -25,7 +25,7 @@
     for(const [value,text] of items){const option=make('option',text);option.value=value;select.append(option);}
     wrapper.append(select);homeControls.append(wrapper);select.addEventListener('change',render);return select;
   }
-  const homeKind=selectControl('domicilio-tipo','Che cosa cerchi?',[['tutti','Tutte le tipologie'],['badante','Cerco una badante o un assistente familiare'],['cooperativa','Cerco una cooperativa di assistenza domiciliare'],['pubblico','Cerco i servizi sociali del Municipio'],['ausili','Assistenza tecnica per ausili domestici'],['psicoterapia','Psicoterapeuti a domicilio e in studio'],['psicologia','Sostegno psicologico online'],['fisioterapia','Fisioterapia e riabilitazione a domicilio'],['infermieristica','Infermieri a domicilio']]);
+  const homeKind=selectControl('domicilio-tipo','Che cosa cerchi?',[['tutti','Tutte le tipologie'],['badante','Cerco una badante o un assistente familiare'],['cooperativa','Cerco una cooperativa di assistenza domiciliare'],['pubblico','Cerco i servizi sociali del Municipio'],['ausili','Assistenza tecnica per ausili domestici'],['podologia','Podologi a domicilio e in studio'],['psicoterapia','Psicoterapeuti a domicilio e in studio'],['psicologia','Sostegno psicologico online'],['fisioterapia','Fisioterapia e riabilitazione a domicilio'],['infermieristica','Infermieri a domicilio']]);
   const homeTerritory=selectControl('domicilio-territorio','Territorio',[['tutti','Tutti gli operatori censiti'],['v','Municipio Roma V'],['vi','Municipio Roma VI delle Torri'],['est','Roma Est · Municipi IV, V, VI e VII'],['roma','Tutta Roma · solo copertura espressamente dichiarata']].filter(([value])=>value!=='roma'||engine.hasDocumentedRomeCoverage(catalog)));
   const national=make('option','Copertura nazionale dichiarata · intervento locale da concordare');national.value='nazionale';homeTerritory.append(national);
   const searchLabel=make('label','Cerca per nome, servizio o ausilio'),homeName=make('input');homeName.type='search';homeName.id='domicilio-nome';searchLabel.append(homeName);homeControls.append(searchLabel);homeName.addEventListener('input',render);
@@ -108,11 +108,11 @@
       return section(a)-section(b)||(a.surname||a.name.split(' ').at(-1)).localeCompare(b.surname||b.name.split(' ').at(-1),'it');
     }
     let previousTherapySection;
-    for(const current of groups)for(const resource of current.id==='domicilio:psicoterapia'?current.resources.slice().sort(therapyOrder):window.SportelloOrdine.show(destinations.get(current.resources[0]?.id)?.target||results,current.resources)){
+    for(const current of groups)for(const resource of ['domicilio:psicoterapia','domicilio:podologia'].includes(current.id)?current.resources.slice().sort(therapyOrder):window.SportelloOrdine.show(destinations.get(current.resources[0]?.id)?.target||results,current.resources)){
       const {target,group}=destinations.get(resource.id),presentation=engine.servicePresentation(resource,group,catalog);
-      if(current.id==='domicilio:psicoterapia'&&therapySection(resource)!==previousTherapySection){
-        previousTherapySection=therapySection(resource);
-        target.append(make('h4',previousTherapySection));
+      if(['domicilio:psicoterapia','domicilio:podologia'].includes(current.id)&&current.id+therapySection(resource)!==previousTherapySection){
+        previousTherapySection=current.id+therapySection(resource);
+        target.append(make('h4',therapySection(resource)));
       }
       const details=make(presentation.inline?'div':'details',null,'sp-service-result'+(presentation.inline?' sp-service-intro':''));
       details.setAttribute('data-resource-id',resource.id);
@@ -127,7 +127,7 @@
         if(presentation.showHeading)details.append(make('h4',resource.name));
       }else{
         const summary=make('summary',resource.name);summary.append(make('span','Approfondisci','sp-service-invite'));details.append(summary);
-        if(resource.homeKind==='psicoterapia')summary.append(make('span',resource.studioOnly?'In studio · '+resource.zone:resource.homePending?'Disponibilità a domicilio da confermare':'Anche a domicilio · zona da concordare','sp-service-badge'));
+        if(['psicoterapia','podologia'].includes(resource.homeKind))summary.append(make('span',resource.studioOnly?'In studio · '+resource.zone:resource.homePending?'Disponibilità a domicilio da confermare':'Anche a domicilio · zona da concordare','sp-service-badge'));
         if(resource.privatePaid)summary.append(make('span','Servizio professionale privato a pagamento','sp-service-badge'));
         if(resource.verificationScope==='psicologia-online'){
           details.classList.add('sp-psychology-'+resource.funding);

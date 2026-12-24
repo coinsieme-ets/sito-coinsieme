@@ -18,7 +18,7 @@
  const make=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;};
  const back=make('button','Tutti gli ambiti','q-back');back.type='button';results.before(back);
  back.addEventListener('click',()=>{document.getElementById('servizi-azzera').click();choices.querySelector('input').focus();choices.scrollIntoView({block:'start'});});
- function records(){const c=window.SportelloServizi;return [...c.resources,...c.homeOperators,...(c.psychotherapy||[]),...c.nursingResources,...c.technicalResources,...c.sharedResources,...window.SportelloFisioterapiaData.providers,...(window.SportelloSocialitaData?.records||[])];}
+ function records(){const c=window.SportelloServizi;return [...c.resources,...c.homeOperators,...(c.podiatry||[]),...(c.psychotherapy||[]),...c.nursingResources,...c.technicalResources,...c.sharedResources,...window.SportelloFisioterapiaData.providers,...(window.SportelloSocialitaData?.records||[])];}
  function enhanceCard(card,byId){
   const summary=card.querySelector(':scope > summary');if(!summary||summary.dataset.qEnhanced)return;
   summary.dataset.qEnhanced='true';
