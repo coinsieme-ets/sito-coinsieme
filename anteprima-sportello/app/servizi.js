@@ -52,6 +52,31 @@
     {id:'diritti:generale',category:'diritti',label:'Orientamento generale sui diritti'}
   ];
   const homeOperators=typeof module==='object'&&module.exports?require('./operatori-domicilio.js'):root.SportelloOperatoriDomicilio;
+  resultGroups.push({id:'domicilio:psicoterapia',category:'domicilio',label:'Psicoterapeuti a domicilio'});
+  const psychotherapy=[
+    ['domus-salus','Domus Salus','','https://www.medicoadomicilioroma.it/servizi/psicologo-a-domicilio-roma/','3356891092'],
+    ['giordano','Gaetano Giordano','Piazza dei Re di Roma 52','https://www.miodottore.it/profilo/gaetano-giordano-3',''],
+    ['canuleio','Studio Canuleio – Giulio de Felice','Via Caio Canuleio 81','https://www.miodottore.it/profilo/studio-canuleio-giulio-de-felice','']
+  ].map(([key,name,address,source,phone])=>{
+    const coverageStatus=address?'Studio nel VII. Zone delle visite da confermare.':'Copertura dichiarata in tutta Roma, inclusi Centocelle, Borghesiana e Tuscolana.';
+    return {id:'psicoterapia-'+key,name,entity:name,address,zone:address?'Roma · Municipio VII':'Roma e provincia',verificationScope:'servizio',source,declaredCoverage:coverageStatus,sources:[{url:source,checkedAt:'2026-12-24',label:phone?'Domus Salus — servizio a domicilio':'MioDottore — profilo e contatti'}],phone,phones:phone?[{number:phone,label:'Domus Salus'}]:[],emails:[],links:[],
+      category:'domicilio',subcategory:'psicoterapia',homeKind:'psicoterapia',kind:'territoriale',status:'presenza_documentata',providerType:'Servizio privato',
+      coverageStatus,seatMunicipio:address?'VII':null,coverageMunicipi:address?[]:['V','VI','VII'],publicMunicipi:[],allRomeDeclared:!address,
+      keywords:['psicoterapeuta','psicoterapia',address||'Centocelle Borghesiana Tuscolana'],verifiedAt:'2026-12-24',
+      description:(address?'Colloquio psicoterapeutico domiciliare indicato su MioDottore. Verificare se sono possibili sedute continuative. ':'Psicoterapia a domicilio dichiarata dal servizio. ')+coverageStatus,
+      services:[address?'Colloquio psicoterapeutico domiciliare':'Psicoterapia a domicilio'],access:phone?'Telefonare al servizio.':'Contattare tramite il profilo indicato nella fonte.',
+      costs:'Chiedere il costo comprensivo di trasferta.',availability:'Da concordare',notes:['Confermare zona, disponibilità e nominativo dello psicoterapeuta prima di prenotare.']};
+  });
+  const annaSource='https://www.miodottore.it/profilo/anna-paolantonio';
+  psychotherapy.push({
+    id:'psicoterapia-anna-paolantonio',name:'Anna Paolantonio',entity:'Dott.ssa Anna Paolantonio',
+    address:'Via Mario Ugo Guattari 60, Roma',zone:'Roma Est',seatMunicipio:'V',coverageMunicipi:[],
+    category:'domicilio',subcategory:'psicoterapia',homeKind:'psicoterapia',kind:'territoriale',providerType:'Studio privato',
+    status:'presenza_documentata',source:annaSource,verifiedAt:'2026-12-24',sources:[{url:annaSource,label:'MioDottore — profilo e contatti',checkedAt:'2026-12-24'}],
+    keywords:['psicoterapia','psicoterapeuta','Guattari','bioenergetica'],links:[],homePending:true,
+    description:'Psicologa e psicoterapeuta bioenergetica. Il profilo indica lo studio, ma non conferma sedute a domicilio.',
+    services:['Psicoterapia in studio'],access:'Scrivere tramite il profilo per verificare modalità, costi e zone raggiunte.',availability:'Disponibilità a domicilio da confermare.'
+  });
   const nursingResources=typeof module==='object'&&module.exports?require('./infermieri-data.js'):root.SportelloInfermieriData;
   resultGroups.push({id:'domicilio:infermieristica',category:'domicilio',label:'Infermieri a domicilio'});
   resultGroups.push({id:'domicilio:badante',label:'Badanti e assistenti familiari'},{id:'domicilio:cooperativa',label:'Cooperative di assistenza domiciliare'},{id:'domicilio:pubblico',label:'Servizi pubblici e orientamento all’assistenza'});
@@ -63,6 +88,6 @@
   const accessibility=typeof module==='object'&&module.exports?require('./accessibilita.js'):root.SportelloAccessibilita;
   for(const group of accessibility.groups)resultGroups.push({id:'digitale:'+group.id,label:group.name});
   resources.push({id:'avi-vita-indipendente-anemoni',name:'Agenzia per la Vita Indipendente APS — Supporto per assistenti familiari',category:'domicilio',categories:['domicilio'],seatMunicipio:'V',subcategory:'badante',homeKind:'badante',groups:['badante'],entity:'Agenzia per la Vita Indipendente APS',providerType:'Associazione · orientamento e supporto nel lavoro domestico',address:'Via degli Anemoni 19, 00172 Roma',zone:'Sede nel Municipio V; copertura e disponibilità da concordare',municipio:'V',description:'Associazione per i diritti e l’autodeterminazione delle persone con disabilità. La sede di via degli Anemoni è anche indicata da DOMINA come punto di riferimento per le famiglie datori di lavoro domestico.',access:'Contattare l’associazione per chiarire ricerca di assistenti familiari, supporto amministrativo, appuntamenti e condizioni. Non è garantita la disponibilità di una badante né un’assunzione gestita da COINSIEME.',costs:'Quote associative, tariffe e condizioni dei singoli servizi da verificare direttamente.',phones:[{number:'0687930332',label:'Telefono riportato sui siti attuali AVI e DOMINA'}],emails:[{address:'info@vitaindipendente.org',label:'Email associativa pubblicata'}],status:'presenza_documentata',verificationScope:'fonti pubbliche; in attesa di conferma diretta',verifiedAt:'2026-11-24',source:'https://vitaindipendente.org/',notes:['In attesa di conferma dati da parte dell’associazione.','Il sito associativo indica Dino Barlaam come presidente; la conoscenza personale segnalata dal Presidente COINSIEME non costituisce una conferma dei singoli servizi. Non viene ripubblicata alcuna informazione personale sanitaria.','Il numero 06 88544572 compare in un PDF DOMINA, mentre le pagine attuali riportano 06 87930332: il primo resta da riconfermare.','Distinguere il servizio associativo per la vita indipendente dal supporto DOMINA per il lavoro domestico. Ricerca e selezione, gestione del contratto e prestazione domiciliare non sono automaticamente lo stesso servizio.','La presenza della sede in un complesso ASL non attesta convenzioni sanitarie o gratuità. Accessibilità specifica e assistenza necessaria da verificare prima dell’appuntamento.'],links:[{url:'https://vitaindipendente.org/',label:'Sito ufficiale dell’associazione'},{url:'https://www.vitaindipendenteroma.it/contatti/',label:'Sedi e contatti del servizio per la vita indipendente'},{url:'https://associazionedomina.it/dove-siamo/lazio/roma-5/',label:'DOMINA · punto di via degli Anemoni'}],sources:[{url:'https://vitaindipendente.org/',label:'AVI · denominazione, sede e contatti',checkedAt:'2026-11-24'},{url:'https://associazionedomina.it/dove-siamo/lazio/roma-5/',label:'DOMINA · punto operativo e recapito attuale',checkedAt:'2026-11-24'}]});
-  const data={version:5,pilot:'Municipio Roma V',territoryPriorities:['Municipio Roma V','ASL Roma 2'],areas,subcategories,resultGroups,resources,homeOperators,nursingResources,technicalResources,sharedResources,isVerifiedResource};
+  const data={version:5,pilot:'Municipio Roma V',territoryPriorities:['Municipio Roma V','ASL Roma 2'],areas,subcategories,resultGroups,resources,homeOperators,psychotherapy,nursingResources,technicalResources,sharedResources,isVerifiedResource};
   if(typeof module==='object'&&module.exports)module.exports=data;else root.SportelloServizi=data;
 })(typeof window==='undefined'?globalThis:window);
