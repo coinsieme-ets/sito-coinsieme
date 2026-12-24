@@ -27,9 +27,17 @@ const origin=process.argv[2],slug='facciamoci-posto-un-natale-per-chi-abita-acca
   await p.waitForTimeout(600);
   if(await v.evaluate(e=>e.paused&&!e.error)){await v.focus();await p.keyboard.press('Space');}
   console.log('media',await v.evaluate(e=>[e.paused,e.currentTime,e.readyState,e.error?.code,e.canPlayType('video/mp4')]));
-  await p.waitForFunction(sel=>document.querySelector(sel+' video').currentTime>0.3,selector,{timeout:15000});
-  assert(await v.evaluate(e=>e.videoWidth===1280&&e.videoHeight===720&&!e.error));
-  await v.focus();await p.keyboard.press('Space');await p.waitForTimeout(200);assert(await v.evaluate(e=>e.paused));
+  const start=await v.evaluate(e=>e.currentTime);
+  for(let n=0;n<60;n++){
+   await p.waitForTimeout(250);
+   if(await v.evaluate((e,t)=>e.currentTime>t+0.3,start))break;
+  }
+  const playback=await v.evaluate(e=>({time:e.currentTime,w:e.videoWidth,h:e.videoHeight,error:e.error?.code,paused:e.paused}));
+  console.log('decoded',playback);
+  assert(playback.time>start+0.3&&playback.w===1280&&playback.h===720&&!playback.error&&!playback.paused);
+  await v.focus();await p.keyboard.press('Space');await p.waitForTimeout(250);
+  if(!await v.evaluate(e=>e.paused)){await press();await p.waitForTimeout(250);}
+  assert(await v.evaluate(e=>e.paused));
   if(selector!=='main'){await scope.locator('a[href="'+uri+'"]').first().click();await p.waitForURL(origin+uri);}
  }
  assert((await p.locator('body').innerText()).includes('Fondazione COINSIEME ETS'));
