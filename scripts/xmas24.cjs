@@ -1,0 +1,38 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const t=process.env.RUNNER_TEMP,hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const snapshot=require('./articles-editorial').readSnapshot(),state=require('./homepage-state');
+const news=require('./home-feature').loadHomeItems(require('../content/rassegna/notizie-esterne.json'));
+const {signature,selection}=state.publicState(state.snapshotArticles(snapshot),news);
+const x=selection.cover,slug='facciamoci-posto-un-natale-per-chi-abita-accanto',uri='/articoli/'+slug+'/',page=uri.slice(1)+'index.html';
+assert.equal(x.id,slug);assert.equal(x.url,uri);
+assert(require('./scheduled-opening').due(snapshot.articles[slug+'.json'],new Date()));
+const manifest={items:[],news:[],dynamicHome:{signature,selection}};
+if(process.argv[2]==='snapshot'){
+ fs.writeFileSync('scratch/publication-manifest.json',JSON.stringify(manifest));process.exit(0);
+}
+assert.deepEqual(require('../scratch/publication-manifest.json'),manifest);
+const b=require(t+'/rassegna-base.json');
+assert.equal(b.artifact,17743863118);assert.equal(b.base.run,51528416348);
+assert.equal(b.digest,'sha256:c0a86c42f3b13c7e49bf92af8e2db2745612a60a98f712f77f730a67a7630db4');
+const digest=a=>hash(JSON.stringify(Object.entries(a).sort()));
+assert.equal(digest(b.before),'1ec95c9713c39c5c1da91a8f3f93c7b49da4be5b07a9c7613da6ac17b2a64d5a');
+const root=t+'/first/_site',base=t+'/rassegna-base',read=(k,dir=root)=>fs.readFileSync(dir+'/'+k,'utf8');
+const run=(from,to)=>require('./rassegna-overlay').assemble(from,'_site',to,manifest,require('../content/rassegna/notizie-esterne.json'),[],snapshot);
+const d=run(base,root);assert.deepEqual(d.before,b.before);
+const added=[page,'assets/official_logo.png','assets/editoriale/generated/'+slug+'.jpg','assets/editoriale/auguri.mp4','assets/editoriale/auguri.jpg'];
+const expected=['index.html','articoli.html','sitemap.xml','assets/editoriale/registro-pubblico.json',...added];
+assert.deepEqual(d.changed.sort(),expected.sort());assert.deepEqual(d.added.sort(),added.sort());assert.equal(d.unchanged,868);assert(!d.removed.length);
+const media=require('./opening-media');media.check(root);
+for(const k of ['index.html',page])assert.equal(read(k).split(media.figure(768,720)).length,2);
+assert(read(page).includes('https://www.coinsieme.it'+uri)&&read(page).includes('Fondazione COINSIEME ETS'));
+assert.equal(read(page),media.replaceHero(read(page,'_site'),media.figure(768,720)));
+assert(read('articoli.html').includes('/articoli/cerchi-un-aiuto-vicino-a-casa-coinsieme-si-costruisce-con-te/'));
+assert(read('articoli.html').includes(uri)&&read('sitemap.xml').includes(uri));
+const strip=h=>h.replace(/<article\b[^>]*data-cover="[^"]+"[^>]*>[\s\S]*?<\/article>/,'').replace(/<meta name="coinsieme-public-state" content="[a-f0-9]{64}">/,'');
+assert.equal(hash(strip(read('index.html'))),hash(strip(read('index.html',base))));
+assert.equal(d.after['rassegna/recVIhRKdQEEtoeYH.html'],'77d7a454d9933dd3bd5224942b2fcdadaa5a11283318c30798ca45e385ea4801');
+const retry=run(root,t+'/second');assert.deepEqual(retry.after,d.after);
+console.log('inventory',d.unchanged,d.added.length,d.removed.length,retry.unchanged,digest(d.after));
+if(process.env.EXPECTED)assert.equal(digest(d.after),process.env.EXPECTED);
+fs.writeFileSync(t+'/rassegna-diff.json',JSON.stringify(d));

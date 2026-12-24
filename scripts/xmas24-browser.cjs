@@ -1,0 +1,28 @@
+const {chromium}=require('playwright'),assert=require('node:assert/strict');
+const origin=process.argv[2],slug='facciamoci-posto-un-natale-per-chi-abita-accanto',uri='/articoli/'+slug+'/';
+(async()=>{
+ const browser=await chromium.launch({channel:'chrome'});
+ try{
+ for(const width of [390,1280]){
+ const p=await browser.newPage({viewport:{width,height:844},javaScriptEnabled:false,serviceWorkers:'block'});
+ await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ assert((await p.goto(origin+'/')).ok());
+ for(const selector of ['[data-cover="'+slug+'"]','main']){
+  const scope=p.locator(selector),v=scope.locator('video');
+  assert.equal(await v.count(),1);
+  assert(await v.evaluate(e=>e.controls&&e.paused&&!e.autoplay&&!e.muted&&e.poster.endsWith('/assets/editoriale/auguri.jpg')));
+  assert(await v.evaluate(e=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth===768&&i.naturalHeight===720);i.onerror=()=>resolve(false);i.src=e.poster})));
+  const box=await v.boundingBox();assert(box.width>230&&box.x>=0&&box.x+box.width<=width+1);
+  await v.focus();await p.keyboard.press('Space');
+  await p.waitForFunction(()=>document.querySelector('video').currentTime>0.3,null,{timeout:15000});
+  assert(await v.evaluate(e=>e.videoWidth===1280&&e.videoHeight===720&&!e.error));
+  await p.keyboard.press('Space');assert(await v.evaluate(e=>e.paused));
+  if(selector!=='main'){await scope.locator('a[href="'+uri+'"]').first().click();await p.waitForURL(origin+uri);}
+ }
+ assert((await p.locator('body').innerText()).includes('Fondazione COINSIEME ETS'));
+ assert((await p.goto(origin+'/articoli.html')).ok());
+ for(const u of [uri,'/articoli/cerchi-un-aiuto-vicino-a-casa-coinsieme-si-costruisce-con-te/'])assert.equal(await p.locator('a[href="'+u+'"]').count(),1);
+ console.log('OK',width,origin+uri);await p.close();
+ }
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
