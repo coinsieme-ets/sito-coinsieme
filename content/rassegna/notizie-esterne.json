@@ -4523,13 +4523,57 @@
     "sintesi_editoriale": "Per la ministra Alessandra Locatelli «scriviamo una pagina importante nella legislatura del nostro Paese. Da questa legge, non si torna più indietro». Il mondo associativo ha avuto però - durante tutto l'iter del disegno di legge sul riconoscimento del caregiver... L'articolo Caregiver, la legge ...",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recZqv0whE6qdUt1n"
+    ]
+  },
+  {
+    "id": "eventinews-liguria-appalti-inclusivi-2026-12-22",
+    "categoria": "Lavoro e inclusione",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-22",
+    "data_pubblicazione": "2026-12-24",
+    "titolo_originale": "Consiglio regionale, nuovi criteri per gli appalti: attenzione a clausole sociali e persone svantaggiate",
+    "titolo_editoriale": "Liguria, dal 2027 appalti pubblici più inclusivi: spazio alle cooperative sociali",
+    "fonte": "Eventi e News (da Genova24)",
+    "url_fonte": "https://www.eventi.news/consiglio-regionale-nuovi-criteri-per-gli-appalti-attenzione-a-clausole-sociali-e-persone-svantaggiate",
+    "sintesi_editoriale": "Dal 2027 il Consiglio regionale della Liguria intende valorizzare l’inclusione lavorativa nelle proprie gare per servizi e forniture, coinvolgendo anche cooperative sociali che favoriscono il lavoro di persone in condizioni di svantaggio. I nuovi criteri riguarderanno anche la tutela dell’occupazione, le pari opportunità e la sostenibilità ambientale. Previsti controlli durante l’esecuzione dei contratti, oltre che nella fase di affidamento. Un esempio di come la spesa pubblica possa contribuire a creare opportunità di lavoro e autonomia. Non si tratta di un bando già aperto né di una misura applicabile automaticamente nel Lazio.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recV8pNClLuvNBEiO"
+    ]
+  },
+  {
+    "id": "pmi-478374-sollecito-red-2024",
+    "categoria": "Welfare e autonomia",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-23",
+    "data_pubblicazione": "2026-12-24",
+    "titolo_originale": "Sollecito RED INPS a 785mila pensionati: quattordicesima a rischio",
+    "titolo_editoriale": "INPS, sollecito RED ai pensionati: rispondere entro il 1° marzo 2027",
+    "fonte": "PMI.it",
+    "url_fonte": "https://www.pmi.it/economia/lavoro/478374/campagna-red-al-via-per-i-pensionati-istruzioni-e-scadenze-inps.html",
+    "sintesi_editoriale": "Dal 22 dicembre l’INPS sollecita circa 785 mila pensionati che non hanno ancora comunicato i redditi del 2024 necessari per prestazioni come integrazione al minimo, quattordicesima e maggiorazioni sociali. Il termine è il 1° marzo 2027: non rispondere può comportare la sospensione delle prestazioni collegate al reddito e il recupero delle somme. La lettera può arrivare entro l’8 gennaio; l’avviso e una guida video personale sono disponibili anche su MyINPS, INPS Mobile e IO. Per trasmettere il RED si può usare il servizio RED Precompilato, oppure rivolgersi a un CAF convenzionato. Chi ha ricevuto anche la richiesta ordinaria per i redditi 2025 deve distinguere i due adempimenti, con la stessa scadenza. Fonti ufficiali: comunicato INPS del 22 dicembre 2026 e messaggio n. 3697 del 12 novembre 2026.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recpuRG6EzFjMOGsk"
     ]
   }
 ]
