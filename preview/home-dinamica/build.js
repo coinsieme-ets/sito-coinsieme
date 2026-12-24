@@ -45,6 +45,8 @@ async function build({withoutImages=false,outputDir=__dirname,articlesInput,news
   const media=path.join(outputDir,'media');fs.mkdirSync(media,{recursive:true});
   async function picture(x,hero=false){
     if(!x.image)return '';
+    if(!hero&&x.id==='cup-del-lazio-una-nuova-speranza-per-1800-lavoratori'&&x.image==='/assets/official_logo.png')
+      return '<img src="/assets/official_logo.png" alt="'+escape(x.alt)+'" loading="lazy" decoding="async" style="object-fit:contain">';
     try {
     const buffer=fs.readFileSync(path.join(root,x.image));
     const key=crypto.createHash('sha256').update(buffer).digest('hex').slice(0,16);
@@ -69,7 +71,7 @@ async function build({withoutImages=false,outputDir=__dirname,articlesInput,news
   const external=x=>x.kind==='news'&&!isUsefulNews(x)?' target="_blank" rel="noopener noreferrer"':'';
   const meta=x=>(isUsefulNews(x)?usefulBadge+'<p class="meta">A cura di Fondazione COINSIEME ETS</p>':'')+(validDate(x.date)?`<p class="meta"><span>${escape(x.kind==='article'?'COINSIEME · '+x.category:x.source)}</span><span>${x.kind==='news'&&!isUsefulNews(x)?'Fonte: ':''}<time datetime="${x.date}">${date(x.date)}</time></span></p>`:'');
   const highlights=require("./richiami");
-  const articleCards=await Promise.all(recentArticles.map(async x=>`<article class="editorial-row">${community && x.id===highlights.valenti ? highlights.thumbnail : await picture(x)}<div>${meta(x)}<h3><a href="${escape(x.url)}">${escape(x.title)}</a></h3><p>${escape(x.summary)}</p><a class="read" href="${escape(x.url)}">Leggi l’approfondimento <span aria-hidden="true">→</span></a></div></article>`));
+  const articleCards=await Promise.all(recentArticles.map(async x=>`<article class="editorial-row">${community && x.id===highlights.valenti ? highlights.thumbnail : await picture(x)}<div>${meta(x)}${x.id==='cup-del-lazio-una-nuova-speranza-per-1800-lavoratori'?'<p class="meta">'+escape(x.source)+'</p>':''}<h3><a href="${escape(x.url)}">${escape(x.title)}</a></h3><p>${escape(x.summary)}</p><a class="read" href="${escape(x.url)}">Leggi l’approfondimento <span aria-hidden="true">→</span></a></div></article>`));
   const homeIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg>';
   const serviceIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 22s8-8 8-14a8 8 0 1 0-16 0c0 6 8 14 8 14Z"/><circle cx="12" cy="8" r="2.5"/></svg>';
   let html=`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>COINSIEME — Attualità, Casa e servizi · Anteprima</title><link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="style.css"></head><body><a class="skip-link" href="#main-content">Vai al contenuto principale</a><div class="preview-label">Anteprima locale · Proposta di homepage · Nessuna modifica al sito pubblico</div>${header}
