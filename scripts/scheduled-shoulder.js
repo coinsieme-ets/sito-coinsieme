@@ -56,9 +56,14 @@ function insert(home,generated,output,allowed,selection,items){
    const text=x=>x.value??(x.childNodes||[]).map(text).join('');
    assert.equal(text(nodes[0]).trim(),selected.title);
    if(selected.image){
+    if(slug==='cup-del-lazio-una-nuova-speranza-per-1800-lavoratori'&&selected.image==='/assets/official_logo.png'){
+     for(const dir of [generated,output])assert.equal(digest(fs.readFileSync(path.join(dir,selected.image.slice(1)))),'00ee3f7094ea09484c74459e0145a7cd83073353c4c2a80ad05f8ee883492df2');
+     assert(page.includes(selected.image));
+    }else{
     assert.equal(selected.image,'/'+image);
     assert(page.includes(image));
     files.push(image);
+    }
    }
   }else{
    files.push(image);

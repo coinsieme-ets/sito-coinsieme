@@ -3,8 +3,8 @@
 const fs=require('node:fs');
 const {sourceUrl}=require('./verify-publication');
 const {createApi}=require('./publish-segnalazioni');
-async function main() {
- await require("./articles-editorial").main();
+async function main(prepare=require("./articles-editorial").main) {
+ await prepare();
  const token=process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN;
  if(!token)throw new Error('Credenziale Airtable mancante');
  const api=createApi(token),records=[];let offset;
@@ -21,3 +21,5 @@ async function main() {
  console.log('Metadati homepage aggiornati via GET Airtable: '+data.length+' notizie gia nel dataset pubblico');
 }
 if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
+
+module.exports=main;
