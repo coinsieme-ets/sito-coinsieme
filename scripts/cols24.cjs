@@ -19,7 +19,17 @@ const digest=a=>hash(JSON.stringify(Object.entries(a).sort()));
 assert.equal(digest(b.before),'1d7c6177c69bdc020781cbee030b5cedbaa28fb2adcc6f7231c30437a941c1c9');
 const root=t+'/first/_site',base=t+'/rassegna-base',read=(k,dir=root)=>fs.readFileSync(dir+'/'+k,'utf8');
 const run=(from,to)=>require('./rassegna-overlay').assemble(from,'_site',to,manifest,require('../content/rassegna/notizie-esterne.json'),[],snapshot);
-const d=run(base,root);assert.deepEqual(d.before,b.before);
+let d;
+try{d=run(base,root)}catch(error){
+ if(fs.existsSync(root+'/index.html')){
+ const h=read('index.html'),s=require('./news-sections');
+ console.log('signature match',h.includes(signature));
+ for(const x of selection.news)console.log('check row',x.id,x.sezione,x.date,x.portalDate,h.includes(x.url),h.includes('datetime="'+x.date+'"'));
+ for(const n of s.all(s.parse(s.newsBand(h)),n=>s.attrs(n)['data-news-id']))console.log('card',s.attrs(n)['data-news-id'],s.attrs(n)['data-section']);
+ }
+ throw error;
+}
+assert.deepEqual(d.before,b.before);
 assert.deepEqual(d.changed,['index.html']);assert.equal(d.unchanged,876);assert(!d.added.length&&!d.removed.length);
 const band=require('./news-sections').newsBand;
 const strip=h=>h.replace(band(h),'').replace(/<meta name="coinsieme-public-state" content="[a-f0-9]{64}">/,'');
