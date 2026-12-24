@@ -6,12 +6,19 @@ const origin=process.argv[2],slug='facciamoci-posto-un-natale-per-chi-abita-acca
  for(const width of [390,1280]){
  const p=await browser.newPage({viewport:{width,height:844},javaScriptEnabled:false,serviceWorkers:'block'});
  await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ const poster=origin+'/assets/editoriale/auguri.jpg';
+ const loaded=p.waitForResponse(r=>r.url()===poster&&r.ok(),{timeout:20000});
  assert((await p.goto(origin+'/')).ok());
+ const bytes=await (await loaded).body();
+ assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),'457daf4006d7242200fe22f0c1244704ab8ba79b75e92b8d746fb9fe698bfb6b');
+ const info=await require('sharp')(bytes).metadata();
+ assert.equal(info.width,768);assert.equal(info.height,720);
  for(const selector of ['[data-cover="'+slug+'"]','main']){
   const scope=p.locator(selector),v=scope.locator('video');
   assert.equal(await v.count(),1);
   assert(await v.evaluate(e=>e.controls&&e.paused&&!e.autoplay&&!e.muted&&e.poster.endsWith('/assets/editoriale/auguri.jpg')));
-  assert(await v.evaluate(e=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth===768&&i.naturalHeight===720);i.onerror=()=>resolve(false);i.src=e.poster})));
+  assert.equal(await v.getAttribute('poster'),'/assets/editoriale/auguri.jpg');
+  assert(await v.isVisible());
   const box=await v.boundingBox();assert(box.width>230&&box.x>=0&&box.x+box.width<=width+1);
   await v.focus();await p.keyboard.press('Space');
   await p.waitForFunction(()=>document.querySelector('video').currentTime>0.3,null,{timeout:15000});
