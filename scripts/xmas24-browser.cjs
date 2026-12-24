@@ -20,10 +20,16 @@ const origin=process.argv[2],slug='facciamoci-posto-un-natale-per-chi-abita-acca
   assert.equal(await v.getAttribute('poster'),'/assets/editoriale/auguri.jpg');
   assert(await v.isVisible());
   const box=await v.boundingBox();assert(box.width>230&&box.x>=0&&box.x+box.width<=width+1);
-  await v.focus();await p.keyboard.press('Space');
-  await p.waitForFunction(()=>document.querySelector('video').currentTime>0.3,null,{timeout:15000});
+  console.log('playback',width,selector);
+  await v.scrollIntoViewIfNeeded();
+  const press=()=>v.click({position:{x:24,y:box.height-48},timeout:5000});
+  await press();
+  await p.waitForTimeout(600);
+  if(await v.evaluate(e=>e.paused&&!e.error)){await v.focus();await p.keyboard.press('Space');}
+  console.log('media',await v.evaluate(e=>[e.paused,e.currentTime,e.readyState,e.error?.code,e.canPlayType('video/mp4')]));
+  await p.waitForFunction(sel=>document.querySelector(sel+' video').currentTime>0.3,selector,{timeout:15000});
   assert(await v.evaluate(e=>e.videoWidth===1280&&e.videoHeight===720&&!e.error));
-  await p.keyboard.press('Space');assert(await v.evaluate(e=>e.paused));
+  await v.focus();await p.keyboard.press('Space');await p.waitForTimeout(200);assert(await v.evaluate(e=>e.paused));
   if(selector!=='main'){await scope.locator('a[href="'+uri+'"]').first().click();await p.waitForURL(origin+uri);}
  }
  assert((await p.locator('body').innerText()).includes('Fondazione COINSIEME ETS'));
