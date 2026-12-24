@@ -14,7 +14,7 @@ const origin=process.argv[2],expected=require(process.env.RUNNER_TEMP+'/columns.
  const a=row.locator('h3 a');assert(await a.isVisible());
  const box=await a.boundingBox();assert(box.width>0&&box.x>=0&&box.x+box.width<=width+1);
  }}
- for(const id of ['recVIhRKdQEEtoeYH','rectfWSplDLLsLBmo','rechyWHOnxcOEpr1W','recXUxZBgQeUfMBo3']){
+ for(const id of ['recZqv0whE6qdUt1n','recVIhRKdQEEtoeYH','rectfWSplDLLsLBmo','rechyWHOnxcOEpr1W','recXUxZBgQeUfMBo3']){
  const href='/rassegna/'+id+'.html';
  const a=p.locator('.info-column h3 a[href="'+href+'"]');
  const title=await a.innerText();

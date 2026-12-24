@@ -13,10 +13,19 @@ if(process.argv[2]==='snapshot'){
 }
 assert.deepEqual(require('../scratch/publication-manifest.json'),manifest);
 const b=require(t+'/rassegna-base.json');
-assert.equal(b.artifact,17750964058);assert.equal(b.base.run,51546310466);
-assert.equal(b.digest,'sha256:16b62443810a4a3c85cc4a7d4e9d4e14cfc02cb10838e0736fed7d53371b36cf');
+assert.equal(b.artifact,17752887225);assert.equal(b.base.run,51548110087);
+assert.equal(b.digest,'sha256:3d15a565111900d03cc21d7f272493c0c4777d34d59f3ec647b4d7933c8c736a');
 const digest=a=>hash(JSON.stringify(Object.entries(a).sort()));
-assert.equal(digest(b.before),'1d7c6177c69bdc020781cbee030b5cedbaa28fb2adcc6f7231c30437a941c1c9');
+assert.equal('sha256:'+hash(fs.readFileSync(t+'/rassegna-base.zip')),b.digest);
+const original=JSON.parse(require('node:child_process').execFileSync('python3',['-c',`
+import zipfile,tarfile,sys,runpy,json
+entries=runpy.run_path('scripts/pages-rassegna.py')['entries']
+with zipfile.ZipFile(sys.argv[1]) as z,z.open('artifact.tar') as f,tarfile.open(fileobj=f,mode='r|*') as tar:
+ print(json.dumps(entries(tar)))
+`,t+'/rassegna-base.zip']));
+assert.equal(Object.keys(original).length,878);
+assert.equal(digest(b.before),digest(original));
+console.log('base inventory',digest(original));
 const root=t+'/first/_site',base=t+'/rassegna-base',read=(k,dir=root)=>fs.readFileSync(dir+'/'+k,'utf8');
 const run=(from,to)=>require('./rassegna-overlay').assemble(from,'_site',to,manifest,require('../content/rassegna/notizie-esterne.json'),[],snapshot);
 let d;
@@ -30,7 +39,7 @@ try{d=run(base,root)}catch(error){
  throw error;
 }
 assert.deepEqual(d.before,b.before);
-assert.deepEqual(d.changed,['index.html']);assert.equal(d.unchanged,876);assert(!d.added.length&&!d.removed.length);
+assert.deepEqual(d.changed,['index.html']);assert.equal(d.unchanged,877);assert(!d.added.length&&!d.removed.length);
 const band=require('./news-sections').newsBand;
 const strip=h=>h.replace(band(h),'').replace(/<meta name="coinsieme-public-state" content="[a-f0-9]{64}">/,'');
 assert.equal(hash(strip(read('index.html'))),hash(strip(read('index.html',base))));
