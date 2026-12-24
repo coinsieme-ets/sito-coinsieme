@@ -60,6 +60,12 @@ jobs:
           for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
             if [ "$dir" = sportello ]; then
               diff -qr "$RUNNER_TEMP/family-build/$dir" "_site/$dir"
+            elif [ "$dir" = anteprima-sportello ]; then
+              cp -a "$RUNNER_TEMP/rassegna-base/$dir" "$RUNNER_TEMP/alias-expected"
+              for file in esplora servizi orientamento presentazione; do
+                cp "$dir/app/$file.js" "$RUNNER_TEMP/alias-expected/app/$file.js"
+              done
+              diff -qr "$RUNNER_TEMP/alias-expected" "_site/$dir"
             else
               diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
             fi
