@@ -94,3 +94,31 @@ test('Musei VI e VII: filtri, indirizzi e schede uniche',()=>{
  assert.equal(find('VII','via pescara')[0].id,find('VII','via taranto')[0].id);
  assert.equal(find('VI','Tor Vergata').length,1);assert.equal(find('VII','Gabii').length,0);
 });
+
+test('CSAQ VI e VII: 25 sedi documentate, filtri municipali e integrità del repertorio',()=>{
+ const old=original(),before=JSON.stringify(old);
+ const all=model.integrateDirectory([...old,...model.additions,...model.heritage]);
+ const centers=model.filter(all,{journey:'centri'});
+ assert.equal(centers.length,41);
+ for(const [municipio,count] of [['V',16],['VI',11],['VII',14]]){
+  const local=model.filter(centers,{journey:'centri',municipio});
+  assert.equal(local.length,count);assert.ok(local.every(r=>r.seatMunicipio===municipio));
+ }
+ const extra=centers.filter(r=>r.seatMunicipio!=='V');
+ assert.equal(new Set(extra.map(r=>r.id)).size,25);
+ assert.equal(new Set(extra.map(r=>r.operationalAddress)).size,25);
+ assert.equal(extra.filter(r=>r.phone).length,10);
+ assert.ok(extra.every(r=>r.email===null&&r.sources.length&&r.caution.includes('Nessuna conferma diretta')));
+ assert.ok(extra.every(r=>r.sources.every(s=>s.url.startsWith('https://www.comune.roma.it/'))));
+ assert.ok(extra.every(r=>model.forCategories([r],['socialita']).length===1));
+ assert.equal(model.filter(model.integrateDirectory(all),{journey:'centri'}).length,41);
+ assert.equal(JSON.stringify(old),before);
+});
+
+test('CSAQ VI e VII: ogni nuovo centro è indicizzato una sola volta',()=>{
+ const entries=require('./search-catalog').catalog();
+ for(const r of model.csaqTerritoriali){
+  const found=entries.filter(e=>e.url.endsWith('/sociale/'+r.id));
+  assert.equal(found.length,1);assert.equal(found[0].title,r.name);
+ }
+});
