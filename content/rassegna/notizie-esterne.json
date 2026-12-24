@@ -4545,7 +4545,7 @@
     "sintesi_editoriale": "Dal 2027 il Consiglio regionale della Liguria intende valorizzare l’inclusione lavorativa nelle proprie gare per servizi e forniture, coinvolgendo anche cooperative sociali che favoriscono il lavoro di persone in condizioni di svantaggio. I nuovi criteri riguarderanno anche la tutela dell’occupazione, le pari opportunità e la sostenibilità ambientale. Previsti controlli durante l’esecuzione dei contratti, oltre che nella fase di affidamento. Un esempio di come la spesa pubblica possa contribuire a creare opportunità di lavoro e autonomia. Non si tratta di un bando già aperto né di una misura applicabile automaticamente nel Lazio.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "solo_rassegna",
     "ordine_editoriale": 999,
@@ -4567,13 +4567,35 @@
     "sintesi_editoriale": "Dal 22 dicembre l’INPS sollecita circa 785 mila pensionati che non hanno ancora comunicato i redditi del 2024 necessari per prestazioni come integrazione al minimo, quattordicesima e maggiorazioni sociali. Il termine è il 1° marzo 2027: non rispondere può comportare la sospensione delle prestazioni collegate al reddito e il recupero delle somme. La lettera può arrivare entro l’8 gennaio; l’avviso e una guida video personale sono disponibili anche su MyINPS, INPS Mobile e IO. Per trasmettere il RED si può usare il servizio RED Precompilato, oppure rivolgersi a un CAF convenzionato. Chi ha ricevuto anche la richiesta ordinaria per i redditi 2025 deve distinguere i due adempimenti, con la stessa scadenza. Fonti ufficiali: comunicato INPS del 22 dicembre 2026 e messaggio n. 3697 del 12 novembre 2026.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "solo_rassegna",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recpuRG6EzFjMOGsk"
+    ]
+  },
+  {
+    "id": "corriere-manovra-2027-terzo-settore-20261222",
+    "categoria": "Terzo Settore",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-22",
+    "data_pubblicazione": "2026-12-24",
+    "titolo_originale": "Manovra, dal 5xmille alla disabilità: il non profit raccoglie (di nuovo) le briciole e gli tocca pure ringraziare",
+    "titolo_editoriale": "Manovra 2027: più risorse al non profit, ma il tetto del 5 per mille resta",
+    "fonte": "Corriere della Sera – Buone Notizie",
+    "url_fonte": "https://www.corriere.it/buone-notizie/26_dicembre_22/manovra-2027-terzo-settore-cinque-per-mille-disabilita-non-profit-07cdf02c-044a-4550-9386-6f43659e5xlk.shtml",
+    "sintesi_editoriale": "Il Corriere della Sera propone una lettura critica delle risorse destinate al non profit e alla disabilità. Nel testo della manovra approvato dalla Camera il 22 dicembre, il limite del 5 per mille sale da 610 a 635 milioni soltanto per il 2027, tornando a 610 milioni dal 2028. Sono previsti anche 15 milioni annui aggiuntivi per i progetti del Terzo settore e 2 milioni in più al Fondo per le non autosufficienze per ciascuno degli anni 2027 e 2028. Resta aperto il tema della continuità delle risorse per i servizi sociali e le famiglie. La manovra è ancora all’esame del Senato: le misure non sono definitive. Dati verificati nel dossier della Camera sui commi 273–275 e 285.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "solo_rassegna",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rec8t9wBVaajGSkQh"
     ]
   }
 ]
