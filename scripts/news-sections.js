@@ -60,24 +60,26 @@ function archiveCard(item){
 }
 function addStyle(html){if(html.includes('href="'+STYLE+'"'))return html;return html.replace('</head>','<link rel="stylesheet" href="'+STYLE+'"></head>');}
 function shell(title,url,body){return `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | COINSIEME</title><meta name="description" content="${esc(title)}: notizie selezionate da COINSIEME con sintesi, date e collegamenti alle fonti."><link rel="canonical" href="${ORIGIN+url}"><link rel="stylesheet" href="${STYLE}"></head><body><main class="info-archive"><nav><a href="/">COINSIEME · Homepage</a> · <a href="/rassegna.html">Tutte le notizie</a></nav><h1>${esc(title)}</h1>${body}</main></body></html>`;}
-function band(records,selected=[]){
+function band(records,selected=[],strict=false){
  return '<section class="info-band" data-news-sections="v1" aria-label="Le tre sezioni informative"><div class="info-wrap info-columns">'+GROUPS.map(([key,title,intro,url])=>{
-  const rows=records.filter(x=>x.group===key),wanted=new Set(selected.map(x=>normalized(x.url)));
+  const rows=records.filter(x=>x.group===key),wanted=new Map(selected.map((x,i)=>[normalized(x.url),i]));
   const preferred=rows.filter(x=>wanted.has(normalized(x.sourceUrl))||wanted.has(normalized(new URL(x.href,ORIGIN).href)));
+  const rank=x=>wanted.get(normalized(x.sourceUrl))??wanted.get(normalized(new URL(x.href,ORIGIN).href));
+  preferred.sort((a,b)=>rank(a)-rank(b));
   const limit=require('../preview/home-dinamica/policy.json').homeNewsLimit;
   if(!Number.isInteger(limit)||limit<1||limit>10)throw Error('Limite notizie per sezione non valido');
-  const news=[...preferred,...rows.filter(x=>!preferred.includes(x))].slice(0,limit);
-  return `<section class="info-column" aria-labelledby="section-${key}"><h2 id="section-${key}">${title}</h2><p class="info-intro">${intro}</p>${news.map(x=>renderCard(x)).join('')}<a class="info-more" href="${url}">Tutte le ${key==='news-utili'?'news utili':key==='rassegna'?'notizie della rassegna':'notizie tecnologiche'} →</a></section>`;
+  const news=(strict?preferred:[...preferred,...rows.filter(x=>!preferred.includes(x))]).slice(0,limit);
+  return `<section class="info-column" aria-labelledby="section-${key}"><h2 id="section-${key}">${title}</h2><p class="info-intro">${intro}</p>${news.map(x=>{const pick=selected[rank(x)];return renderCard(pick?.kind==='news'?{...x,portalDate:pick.portalDate,date:pick.missingSourceDate?'':pick.date}:x)}).join('')}<a class="info-more" href="${url}">Tutte le ${key==='news-utili'?'news utili':key==='rassegna'?'notizie della rassegna':'notizie tecnologiche'} →</a></section>`;
  }).join('')+'</div></section>';
 }
 function newsBand(html){const n=first(parse(html),n=>attrs(n)['data-news-sections']==='v1');return n?slice(html,n):null;}
-function patchHome(html,records,selected){
+function patchHome(html,records,selected,strict=false){
  const doc=parse(html),existing=first(doc,n=>attrs(n)['data-news-sections']==='v1'),changes=[];
- if(existing)changes.push(replace(existing,band(records,selected)));
+ if(existing)changes.push(replace(existing,band(records,selected,strict)));
  else{
   const column=first(doc,n=>has(n,'news-column')),marker=first(doc,n=>has(n,'contribute-callout'));
   if(!column||!marker)throw Error('Struttura homepage non riconosciuta');
-  changes.push(replace(column,''),{start:marker.sourceCodeLocation.startOffset,end:marker.sourceCodeLocation.startOffset,value:band(records,selected)});
+  changes.push(replace(column,''),{start:marker.sourceCodeLocation.startOffset,end:marker.sourceCodeLocation.startOffset,value:band(records,selected,strict)});
  }
  const output=addStyle(edit(html,changes));
  for(const cls of ['articles-column','cover']){
@@ -142,17 +144,17 @@ function removeUnusedNewsImages(root,allowed){
  }
  return removed;
 }
-function apply(root,{dataset=[],selection=[],allowed=new Set()}={}){
+function apply(root,{dataset=[],selection,allowed=new Set()}={}){
  const read=n=>fs.readFileSync(path.join(root,n),'utf8'),write=(n,s)=>{const file=path.join(root,n);fs.mkdirSync(path.dirname(file),{recursive:true});if(!fs.existsSync(file)||fs.readFileSync(file,'utf8')!==s){fs.writeFileSync(file,s);allowed.add(n);}};
  const archive=read('rassegna.html'),records=model(archive,root,dataset);
  const legacyHome=read('index.html');
- const selected=selection.length?selection:all(parse(legacyHome),n=>n.tagName==='a'&&n.parentNode?.tagName==='h4').map(n=>({url:new URL(attrs(n).href,ORIGIN).href}));
+ const selected=selection??all(parse(legacyHome),n=>n.tagName==='a'&&n.parentNode?.tagName==='h4').map(n=>({url:new URL(attrs(n).href,ORIGIN).href}));
  records.sort((a,b)=>(b.date||b.portalDate).localeCompare(a.date||a.portalDate)||a.id.localeCompare(b.id));
  const main=first(parse(archive),n=>n.tagName==='main');if(!main)throw Error('Archivio pubblico senza main');
  const intro='<h1>Rassegna stampa</h1><p>Le segnalazioni pubblicate da COINSIEME, con i collegamenti alle fonti.</p>';
  write('rassegna.html',addStyle(edit(archive,[{start:main.sourceCodeLocation.startTag.endOffset,end:main.sourceCodeLocation.endTag.startOffset,value:intro+records.map(archiveCard).join('\n')}])));
  for(const [key,title,,url] of GROUPS)write(url.slice(1)+'index.html',shell(title,url,records.filter(x=>x.group===key).map(archiveCard).join('\n')));
- write('index.html',patchHome(legacyHome,records,selected));
+ write('index.html',patchHome(legacyHome,records,selected,Array.isArray(selection)));
  write(STYLE.slice(1),fs.readFileSync(path.join(__dirname,'../preview/home-dinamica/news-sections.css'),'utf8'));
  const pages=new Map();for(const item of records){const file=fileFor(root,item.href);if(file&&fs.existsSync(file)&&path.relative(root,file).split(path.sep).join('/').startsWith('rassegna/'))pages.set(path.relative(root,file).split(path.sep).join('/'),item);}
  const newsFiles=[];

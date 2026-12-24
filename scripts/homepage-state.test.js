@@ -11,11 +11,11 @@ test('notizia fissata resta prima nella colonna fino al giorno incluso senza sos
  for(const day of ['2026-11-16','2026-11-20']){
   const s=state.publicState(a,n,day).selection;assert.equal(s.cover.id,'principale');assert.equal(s.news.length,3);assert.equal(s.news[0].id,'consulta');assert.equal(s.news.filter(x=>x.id==='consulta').length,1);
  }
- const expired=state.publicState(a,n,'2026-11-21').selection;assert.equal(expired.news[0].id,'a');assert.ok(!expired.news.some(x=>x.id==='consulta'));
+ const expired=state.publicState(a,n,'2026-11-21').selection;assert.equal(expired.news[0].id,'e');assert.ok(!expired.news.some(x=>x.id==='consulta'));
 });
 
-test('colonna news rispetta posizione, ordine e priorita prima della recenza, senza bozze o solo archivio',()=>{
- const n=[news('normale'),news('seconda',{posizione_sito:'home_evidenza',ordine_editoriale:2}),news('media',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'media'}),news('alta',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'alta',data_fonte:'2026-11-10'}),news('bozza',{stato:'proposta'}),news('archivio',{posizione_sito:'solo_rassegna'})];
+test('a parità di pubblicazione rispetta posizione, ordine e priorita, senza bozze o solo archivio',()=>{
+ const n=[news('normale'),news('seconda',{posizione_sito:'home_evidenza',ordine_editoriale:2}),news('media',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'media'}),news('alta',{posizione_sito:'home_evidenza',ordine_editoriale:1,priorita:'alta',data_fonte:'2026-11-10'}),news('bozza',{stato:'proposta'}),news('archivio',{posizione_sito:'solo_archivio'})];
  assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n,'2026-11-16').selection.news.map(x=>x.id),['alta','media','seconda']);
  assert.deepEqual(state.publicState([article('cover',{rilevanza_home:'principale'})],n.filter(x=>x.id!=='alta'),'2026-11-16').selection.news.map(x=>x.id),['media','seconda','normale']);
 });
@@ -101,5 +101,44 @@ test('spalla riservata al gruppo secondario anche senza apertura',()=>{
   const selection=state.publicState(items,[],'2026-10-25').selection;
   assert.equal(selection.cover?.id,expected);
   assert.equal(selection.articles[0].id,'secondario');
+ }
+});
+
+test('Rotazione indipendente per data portale, fonte precedente, archivio e futura',()=>{
+ const keys=['rassegna','notizie_utili','domotica_innovazione'];
+ const rows=keys.flatMap(sezione=>[1,2,3].map(i=>news(sezione+i,{sezione,data_pubblicazione:'2026-11-1'+i,data_fonte:'2026-11-10',posizione_sito:'home_evidenza'})));
+ const pick=n=>state.publicState([article('cover')],n,'2026-11-16').selection.news;
+ const group=(n,k)=>pick(n).filter(x=>x.sezione===k).map(x=>x.id);
+ for(const k of keys){
+  const next=[...rows,news('new',{sezione:k,data_fonte:'2026-09-15',posizione_sito:'solo_rassegna'}),news('future',{sezione:k,data_pubblicazione:'2026-11-17'}),news('skip',{sezione:k,posizione_sito:'solo_archivio'}),news('draft',{sezione:k,stato:'bozza'})];
+  for(const j of keys)assert.deepEqual(group(next,j),j===k?['new',k+3,k+2]:group(rows,j));
+  assert.deepEqual(group([...next,news('same',{sezione:k})],k),['same','new',k+3]);
+ }
+});
+
+test('Apertura ore 09 Roma e riallineamento delle colonne senza nuovi ID',t=>{
+ const d=fs.mkdtempSync(path.join(os.tmpdir(),'columns-'));
+ t.after(()=>fs.rmSync(d,{recursive:true,force:true}));
+ const sections=require('./news-sections'),inc=require('./incremental-news');
+ const items=['a','b','c','d'].map(id=>news(id,{posizione_sito:'solo_rassegna'}));
+ const archive=items.map(n=>sections.archiveCard({id:n.id,title:n.id,source:'Fonte',href:n.url_fonte,sourceUrl:n.url_fonte,group:'rassegna',date:n.data_fonte})).join('');
+ fs.writeFileSync(d+'/rassegna.html',archive);
+ const model=sections.model(archive,d,items);
+ for(const [time,id] of [['07:59:59','prima'],['08:00:00','dopo']]){
+ const f=require('./articles-editorial').decision({stato:'pubblica',data_pubblicazione:'2026-11-16',programmato_il:'2026-11-16T08:00:00Z',rilevanza_home:'principale'},'2026-11-16',new Date('2026-11-16T'+time+'Z'));
+ const current=state.publicState([article('prima'),article('dopo',f)],items,'2026-11-16');
+ assert.equal(current.selection.cover.id,id);
+ const head='<h1 id="titolo">Di quale aiuto hai bisogno?</h1><a href="/anteprima-sportello/#esplora-servizi"></a><meta name="coinsieme-public-state" content="'+current.signature+'">';
+ const links=[current.selection.cover,...current.selection.articles].map(x=>'<a href="'+x.url+'"></a><time datetime="'+x.date+'"></time>').join('');
+ fs.writeFileSync(d+'/index.html',sections.patchHome(head+links+'<section data-news-sections="v1"></section>',model,[]));
+ let last;
+ for(let i=0;i<2;i++){
+ inc.add(d,items,[],current.selection.news,new Set());
+ const h=fs.readFileSync(d+'/index.html','utf8');
+ assert(state.verify(h,current));
+ assert.deepEqual([...h.matchAll(/data-news-id="([^"]+)"/g)].map(m=>m[1]),['d','c','b']);
+ if(last)assert.equal(h,last);last=h;
+ assert.equal(fs.readFileSync(d+'/rassegna.html','utf8'),archive);
+ }
  }
 });

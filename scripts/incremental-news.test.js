@@ -24,3 +24,24 @@ test('Inserimento variabile preserva 104, immagine non referenziata e retry',t=>
   if(last)assert.deepEqual(values,last);last=values;
  }
 });
+test('Domotica presente solo in categoria, ordine della selezione anche a coda vuota',t=>{
+ const d=fs.mkdtempSync(path.join(require('os').tmpdir(),'test-only-tech-'));
+ t.after(()=>fs.rmSync(d,{recursive:true,force:true}));
+ fs.mkdirSync(d+'/rassegna/domotica-e-innovazione',{recursive:true});
+ const items=require('../content/rassegna/notizie-esterne.json').filter(x=>['rechyWHOnxcOEpr1W','recXUxZBgQeUfMBo3'].includes(x.notizie?.[0]));
+ assert.equal(items.length,2);
+ const tech='rassegna/domotica-e-innovazione/index.html';
+ const put=(k,v)=>fs.writeFileSync(d+'/'+k,v);
+ const archive=items.map(x=>{
+  const name='rassegna/'+x.notizie[0]+'.html',v=require('./preserve-domotica').view(name,items);
+  const card=s.archiveCard(v);put(name,card);return card;
+ }).join('');
+ put(tech,archive);put('rassegna.html',s.archiveCard({id:'altro',title:'Altro',href:'https://example.org/',sourceUrl:'https://example.org/',group:'rassegna'}));put('index.html',s.patchHome('<section data-news-sections="v1"></section>',[],[]));
+ const selected=require('./homepage-state').publicState([{slug:'test',title:'Test',date:'2026-12-23',rilevanza_home:'principale'}],items,'2026-12-24').selection.news;
+ for(let i=0;i<2;i++){
+ add(d,items,[],selected,new Set());
+ assert.deepEqual([...fs.readFileSync(d+'/index.html','utf8').matchAll(/data-news-id="([^"]+)"/g)].map(m=>m[1]),items.map(x=>x.id).reverse());
+ assert.equal(fs.readFileSync(d+'/'+tech,'utf8'),archive);
+ }
+ put(tech,archive+archive);assert.throws(()=>add(d,items,[],selected,new Set()));
+});

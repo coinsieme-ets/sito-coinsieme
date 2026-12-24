@@ -33,11 +33,25 @@ function add(root,dataset,ids,selection,allowed){
   }
   write(archive,next);
  }
- const home=read('index.html'),candidate=sections.patchHome(home,records,selection);
+ // Isolated category releases may deliberately have no general archive entry.
+ for(const item of selection){
+  if(item.sezione!=='domotica_innovazione'||records.some(x=>x.id===item.id))continue;
+  const row=dataset.find(x=>x.id===item.id);
+  if(!row||row.notizie?.length!==1)throw Error('Identità notizia tecnologica non verificata');
+  const name='rassegna/'+row.notizie[0]+'.html';
+  const v=require('./preserve-domotica').view(name,dataset);
+  assert(v&&v.id===item.id&&v.sourceUrl===item.url);
+  const index=read(indexes[v.group]);
+  const found=sections.all(sections.parse(index),n=>n.tagName==='article'&&sections.slice(index,n).includes(v.href));
+  assert.equal(found.length,1);
+  for(const value of [v.title,v.summary,v.sourceUrl])assert(sections.slice(index,found[0]).includes(value)&&read(name).includes(value));
+  records.push(v);
+ }
+ const home=read('index.html'),candidate=sections.patchHome(home,records,selection,true);
  let updated=home;
  const get=(h,k)=>{const a=sections.all(sections.parse(h),n=>sections.attrs(n)['aria-labelledby']==='section-'+k);assert.equal(a.length,1);return sections.slice(h,a[0]);};
  for(const k of Object.keys(indexes)){
-  if(!records.some(x=>x.group===k&&ids.includes(x.recordId)))continue;
+
   updated=updated.replace(get(home,k),()=>get(candidate,k));
  }
  write('index.html',updated);
