@@ -4720,13 +4720,35 @@
     "sintesi_editoriale": "Anche con un lieve raffreddore, se puoi rimanda le visite a persone fragili. Se il contatto è necessario, indossa una mascherina ben aderente, arieggia la stanza e lavati le mani. Un tampone Covid può aiutare, ma un risultato negativo non esclude l’infezione, la possibilità di contagiare altri o la presenza di altri virus. Se hai sintomi o sei fragile, senti il medico di famiglia. Valuta con lui le vaccinazioni contro Covid e influenza. Per la protezione antinfluenzale occorrono circa due settimane. Approfondimenti su https://salutelazio.it/it/servizi/campagna-di-vaccinazione-antinfluenzale e https://salutelazio.it/it/servizi/campagna-di-vaccinazione-anti-covid",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rec5K8VDgpJwXxETo"
+    ]
+  },
+  {
+    "id": "quicosenza-nonni-nipoti-20261225",
+    "categoria": "Welfare e autonomia",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-25",
+    "data_pubblicazione": "2026-12-26",
+    "titolo_originale": "Il paradosso della longevità: in Italia meno nonni ma più anziani. La Calabria sul podio: presenza radicata e diffusa",
+    "titolo_editoriale": "Nonni e nipoti: più anni insieme, ma cambiano i legami familiari",
+    "fonte": "QuiCosenza",
+    "url_fonte": "https://quicosenza.it/news/italia-meno-nonni-piu-longevi-calabria-podio/",
+    "sintesi_editoriale": "In Italia i nonni sono aumentati da circa 11 milioni nel 1998 a quasi 11,6 milioni nel 2024. È scesa invece la loro quota tra le persone di almeno 35 anni, dal 33,4% al 29,4%. Tra i 18–49enni, la quota di chi ha almeno un nonno in vita è passata dal 35,4% al 39,8%. L’aiuto va in entrambe le direzioni. Nelle quattro settimane precedenti l’intervista oltre un milione di nipoti tra 18 e 49 anni ha aiutato almeno un nonno, anche con gli spostamenti o con l’uso di Internet. Dati ISTAT su https://www.istat.it/comunicato-stampa/nonni-e-nipoti-in-una-societa-piu-longeva/",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recThA0YXczE6pMK6"
     ]
   }
 ]
