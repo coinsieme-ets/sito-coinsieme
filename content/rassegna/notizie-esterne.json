@@ -4698,13 +4698,35 @@
     "sintesi_editoriale": "Il Dipartimento comunica la pubblicazione delle prime assegnazioni del bando Vita & Opportunità: 100 progetti per circa 157,1 milioni di euro su una dotazione di 380 milioni. Gli interventi riguardano progetti di vita, agricoltura sociale, attività ricreative e territori interni o insulari. La valutazione delle altre candidature prosegue. La notizia riguarda finanziamenti a progetti già presentati, non un nuovo contributo individuale richiedibile dalle famiglie.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rec76oVtLUTFsbRhy"
+    ]
+  },
+  {
+    "id": "corriere-covid-influenza-feste-20261226",
+    "categoria": "Welfare e cura",
+    "sezione": "notizie_utili",
+    "data_fonte": "2026-12-26",
+    "data_pubblicazione": "2026-12-26",
+    "titolo_originale": "Covid e influenza, l'esperto: Per proteggere anziani e fragili è importante fare il tampone anche con il raffreddore. Vaccinarsi ora, così rischi minori per Capodanno e la Befana",
+    "titolo_editoriale": "Covid e influenza durante le feste: come proteggere anziani e persone fragili",
+    "fonte": "Corriere della Sera",
+    "url_fonte": "https://www.corriere.it/cronache/26_dicembre_26/covid-influenza-tampone-intervista-91b85c18-a80d-4b23-8f74-ef5403f30xlk.shtml",
+    "sintesi_editoriale": "Anche con un lieve raffreddore, se puoi rimanda le visite a persone fragili. Se il contatto è necessario, indossa una mascherina ben aderente, arieggia la stanza e lavati le mani. Un tampone Covid può aiutare, ma un risultato negativo non esclude l’infezione, la possibilità di contagiare altri o la presenza di altri virus. Se hai sintomi o sei fragile, senti il medico di famiglia. Valuta con lui le vaccinazioni contro Covid e influenza. Per la protezione antinfluenzale occorrono circa due settimane. Approfondimenti su https://salutelazio.it/it/servizi/campagna-di-vaccinazione-antinfluenzale e https://salutelazio.it/it/servizi/campagna-di-vaccinazione-anti-covid",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "rec5K8VDgpJwXxETo"
     ]
   }
 ]
