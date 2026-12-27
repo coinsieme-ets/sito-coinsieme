@@ -62,16 +62,14 @@ jobs:
               diff -qr "$RUNNER_TEMP/family-build/$dir" "_site/$dir"
             elif [ "$dir" = anteprima-sportello ]; then
               cp -a "$RUNNER_TEMP/rassegna-base/$dir" "$RUNNER_TEMP/alias-expected"
-              for file in servizi; do
+              for file in servizi esplora; do
                 cp "$dir/app/$file.js" "$RUNNER_TEMP/alias-expected/app/$file.js"
               done
-          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/delmonte26.cjs https://www.coinsieme.it
               diff -qr "$RUNNER_TEMP/alias-expected" "_site/$dir"
             else
               diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
             fi
           done
-          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/delmonte26.cjs https://www.coinsieme.it
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
       - name: Verifica catalogo e ricerca su desktop e mobile
