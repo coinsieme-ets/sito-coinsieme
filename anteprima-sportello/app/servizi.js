@@ -201,7 +201,17 @@
       keywords:['psicoterapia','psicoterapeuta',zone,address,phone],links:[],phones:[{number:phone,label:'Contatto professionale'}],
       description:'Psicoterapia in studio a '+zone+'. Le prestazioni a domicilio non sono confermate.',
       services:['Psicoterapia in studio'],access:'Contattare lo studio per modalità, costi e accessibilità della sede.',
-      availability:'Su appuntamento, da concordare con il professionista.'
+      availability:'Su appuntamento, da concordare con il professionista.',
+      ...(name==='Catia Del Monte'?{
+        homePending:false,verifiedAt:'2026-12-26',
+        description:'Psicoterapia in studio e online per adolescenti, adulti e coppie. Non effettua visite a domicilio.',
+        declaredCoverage:'Municipi V, VI e VII · territorio indicato dalla professionista per le attività in studio e online, senza visite domiciliari.',
+        services:['Psicoterapia in studio','Psicoterapia online'],recipients:'Adolescenti, adulti e coppie',
+        access:'All’ingresso dello studio ci sono tre gradini. Contattare la professionista per appuntamenti e costi.',
+        notes:['Servizi, territorio, ingresso e telefono confermati dalla professionista il 26/12/2026. Indirizzo dello studio tratto dall’Albo.'],
+        sources:[{url:source,label:'Sito professionale',checkedAt:'2026-12-24'},
+          {url:'https://ordinepsicologilazio.it/albo/catiadelmonte',label:'Ordine degli Psicologi del Lazio · indirizzo e recapito',checkedAt:'2026-12-27'}]
+      }:{})
     });
   }
   const nursingResources=typeof module==='object'&&module.exports?require('./infermieri-data.js'):root.SportelloInfermieriData;

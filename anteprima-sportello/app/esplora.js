@@ -101,10 +101,11 @@
       }
       for(const resource of group.resources)destinations.set(resource.id,{target,group});
     }
-    const therapySection=r=>r.homePending?'Studi · Municipio '+r.seatMunicipio:'Anche a domicilio';
+    const inStudio=r=>r.studioOnly||r.homePending;
+    const therapySection=r=>inStudio(r)?'Studi · Municipio '+r.seatMunicipio:'Anche a domicilio';
     function therapyOrder(a,b){
-      const section=r=>r.homePending?['V','VI','VII'].indexOf(r.seatMunicipio)+1:0;
-      if(!a.homePending&&!b.homePending)return a.name.localeCompare(b.name,'it');
+      const section=r=>inStudio(r)?['V','VI','VII'].indexOf(r.seatMunicipio)+1:0;
+      if(!inStudio(a)&&!inStudio(b))return a.name.localeCompare(b.name,'it');
       return section(a)-section(b)||(a.surname||a.name.split(' ').at(-1)).localeCompare(b.surname||b.name.split(' ').at(-1),'it');
     }
     let previousTherapySection;
