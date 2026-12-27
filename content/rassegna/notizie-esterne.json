@@ -4742,13 +4742,35 @@
     "sintesi_editoriale": "In Italia i nonni sono aumentati da circa 11 milioni nel 1998 a quasi 11,6 milioni nel 2024. È scesa invece la loro quota tra le persone di almeno 35 anni, dal 33,4% al 29,4%. Tra i 18–49enni, la quota di chi ha almeno un nonno in vita è passata dal 35,4% al 39,8%. L’aiuto va in entrambe le direzioni. Nelle quattro settimane precedenti l’intervista oltre un milione di nipoti tra 18 e 49 anni ha aiutato almeno un nonno, anche con gli spostamenti o con l’uso di Internet. Dati ISTAT su https://www.istat.it/comunicato-stampa/nonni-e-nipoti-in-una-societa-piu-longeva/",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recThA0YXczE6pMK6"
+    ]
+  },
+  {
+    "id": "meta-muse-barriere-20261227",
+    "categoria": "Domotica & Tecnologia",
+    "sezione": "domotica_innovazione",
+    "data_fonte": "2026-12-16",
+    "data_pubblicazione": "2026-12-27",
+    "titolo_originale": "Tell Your Story With New Muse Image and Video Features",
+    "titolo_editoriale": "Muse di Meta: l’intelligenza artificiale può aiutarci a superare le barriere digitali?",
+    "fonte": "Meta",
+    "url_fonte": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "sintesi_editoriale": "Quante volte, davanti a uno smartphone o a un computer, rinunciamo a fare qualcosa perché non sappiamo quale applicazione aprire, dove cercare o come compilare un modulo?\n\nMuse, il nuovo assistente personale di Meta disponibile dal 7 dicembre anche in Italia, offre una possibilità diversa. Possiamo spiegargli quello che vogliamo fare con parole semplici, come faremmo chiedendo aiuto a una persona. Muse può cercare informazioni, leggere e spiegare documenti, organizzare appuntamenti, preparare messaggi, creare immagini e anche piccoli strumenti personalizzati. Può continuare a lavorare mentre ci occupiamo di altro.\n\nUn’altra possibilità interessante è creare piccoli video a partire dalle proprie fotografie, ad esempio un ricordo di famiglia o un messaggio di auguri, senza conoscere programmi di montaggio. Anche noi di COINSIEME abbiamo sperimentato Muse per realizzare il video natalizio della Fondazione.\n\nLa conversazione a voce, che Meta sta introducendo progressivamente, apre prospettive ancora più interessanti. Chi ha difficoltà a usare la tastiera potrebbe chiedere direttamente: «Mi aiuti a capire come prenotare una visita?», «Leggimi e spiegami questa comunicazione», «Preparami un messaggio da mandare a mio figlio». E poi ascoltare la risposta, chiedere spiegazioni o correggerla.\n\nPer le persone anziane e per molte persone con disabilità, poter esprimere un bisogno senza dover prima imparare a usare un programma può essere un passo importante verso una maggiore autonomia.\n\nÈ un approccio che può rendere l’intelligenza artificiale più accessibile a tutti, anche a chi non possiede competenze digitali.\n\nMuse è utilizzabile gratuitamente, entro alcuni limiti, su muse.ai. Si può scaricare l’app ufficiale da Google Play per Android e dall’App Store per iPhone e iPad. Muse è riservato ai maggiorenni; su iPhone e iPad serve iOS/iPadOS 18 o successivo. Si può provare anche via web. La modalità vocale va verificata sul proprio account: non è ancora garantita per tutti in Italia. L’accessibilità tecnica va verificata sul proprio dispositivo. È sempre necessario controllare le informazioni, proteggere i dati personali e mantenere il controllo sulle decisioni.\n\nÈ proprio questa duttilità, nel passare dall’aiuto pratico alla creatività e alla comunicazione, che fa di Muse un’applicazione di nuova generazione, con grandi potenzialità per accompagnare le persone nella vita quotidiana. Una tecnologia che deve diventare sempre più semplice da usare, senza lasciare indietro chi ne ha maggiormente bisogno.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recPc24ochN4IYUwa"
     ]
   }
 ]
