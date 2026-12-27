@@ -1267,5 +1267,21 @@
     ],
     "manifestChecksum": "a8ff5459278d4826025b74c71e4809d129b13307c90637ada07e20d093b65b9c",
     "status": "sent"
+  },
+  {
+    "timestamp": "2026-12-27T11:20:34.093Z",
+    "dateIso": "2026-12-27",
+    "dateStr": "27 dicembre 2026",
+    "recipient": "segreteria@coinsieme.it",
+    "subject": "Briefing notizie COINSIEME - 27 dicembre 2026",
+    "resendMessageId": "01a2b73b-1e2d-78aa-a772-6e9500978434",
+    "httpStatus": 200,
+    "sender": "onboarding@resend.dev",
+    "candidateCount": 1,
+    "recordIds": [
+      "recehuTcuGB1IxGse"
+    ],
+    "manifestChecksum": "84d8a5032a269ace38ae901fc78194711157553ef6c401659aa265a1cea60d83",
+    "status": "sent"
   }
 ]
