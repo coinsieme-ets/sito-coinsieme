@@ -22,7 +22,7 @@ const id='psicoterapia-catia-del-monte',origin=process.argv[2];
  for(const s of ['Catia Del Monte','Studi · Municipio VI','Via del Torraccio di Torrenova 198','tre gradini','336783131','Municipi V, VI e VII','in studio e online','adolescenti, adulti e coppie','Non effettua visite a domicilio','26/12/2026'])assert(text.includes(s),s);
  assert(!/Anche a domicilio|domicilio da confermare|domicilio non sono confermate/i.test(text));
  assert.equal(await card.locator('a[href="https://ordinepsicologilazio.it/albo/catiadelmonte"]').count(),1);
- assert.equal(await card.locator('a[href="tel:336783131"]').count(),1);
+ assert.deepEqual(await card.locator('a[href^="tel:"]').evaluateAll(els=>els.map(a=>a.getAttribute('href'))),['tel:336783131','tel:336783131']);
  const rows=await p.evaluate(()=>window.SportelloServizi.psychotherapy);
  const base=require(process.env.RUNNER_TEMP+'/rassegna-base/sportello/app/servizi.js').psychotherapy;
  assert.deepEqual(rows.filter(x=>x.id!==id),base.filter(x=>x.id!==id));
