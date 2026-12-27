@@ -18,7 +18,7 @@ function page(item,id){
    '<p>Rassegna stampa · '+escape(item.categoria)+'</p><h1><a href="'+escape(item.url_fonte)+'" target="_blank" rel="noopener noreferrer">'+escape(item.titolo_editoriale)+'</a></h1>'+
    newsImage(item)+'<p>Pubblicazione su COINSIEME: <time datetime="'+escape(item.data_pubblicazione)+'">'+escape(item.data_pubblicazione)+'</time>'+
    (item.data_fonte?' · Data della fonte: <time datetime="'+escape(item.data_fonte)+'">'+escape(item.data_fonte)+'</time>':'')+'</p>'+
-   '<p style="font-size:1.15rem;line-height:1.7;margin:24px 0">'+escape(item.sintesi_editoriale)+'</p>'+
+   '<p style="font-size:1.15rem;line-height:1.7;margin:24px 0">'+require('./muse27').body(item,escape)+'</p>'+
    '<p>Fonte: '+escape(item.fonte)+'</p><p><a href="'+escape(item.url_fonte)+'" target="_blank" rel="noopener noreferrer">Leggi l’articolo sulla fonte originale</a></p></article>');
 }
 function build(root=path.join(__dirname,'..')){
@@ -52,7 +52,7 @@ function build(root=path.join(__dirname,'..')){
   for(const id of [...new Set([...(item.segnalazioni||[]),...(item.notizie||[])])]){
    if(!/^rec[a-zA-Z0-9]{14}$/.test(id))throw new Error('ID segnalazione non valido nel dataset');
    fs.writeFileSync(path.join(dir,id+'.html'),page(item,id));
-   if(id===(item.segnalazioni?.[0]||item.notizie?.[0]))cards.push('<article class="rassegna-card" style="margin-bottom:24px">'+newsImage(item)+'<h2><a href="/rassegna/'+id+'.html">'+escape(item.titolo_editoriale)+'</a></h2><p>'+escape(item.sintesi_editoriale)+'</p><p>Fonte: '+escape(item.fonte)+'</p></article>');
+   if(id===(item.segnalazioni?.[0]||item.notizie?.[0]))cards.push('<article class="rassegna-card" style="margin-bottom:24px">'+newsImage(item)+'<h2><a href="/rassegna/'+id+'.html">'+escape(item.titolo_editoriale)+'</a></h2><p>'+escape(require('./muse27').match(item)?item.sintesi_editoriale.split('\n')[0]:item.sintesi_editoriale)+'</p><p>Fonte: '+escape(item.fonte)+'</p></article>');
   }
  }
  fs.writeFileSync(path.join(root,'rassegna.html'),shell('Rassegna stampa','https://www.coinsieme.it/rassegna.html','<h1>Rassegna stampa</h1><p>Le segnalazioni pubblicate da COINSIEME, con i collegamenti alle fonti.</p>'+cards.join('\n')));
