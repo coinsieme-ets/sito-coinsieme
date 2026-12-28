@@ -1,0 +1,32 @@
+name: Controllo HTTPS ISEE in sola lettura
+on:
+  push:
+    branches: [check/isee-live28]
+permissions: {}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import urllib.request as u, re,xml.etree.ElementTree as ET
+          origin='https://www.coinsieme.it/'
+          page='rassegna/reccchOPpMWCrZFm8.html'
+          def get(p):
+              with u.urlopen(u.Request(origin+p,headers={'Cache-Control':'no-cache'}),timeout=25) as r:
+                  assert r.status==200 and r.url==origin+p
+                  return r.read().decode()
+          h=get('')
+          b=h.split('aria-labelledby="section-news-utili"',1)[1].split('</section>',1)[0]
+          print(re.findall(r'rassegna/rec\w+.html',b)[:3])
+          assert re.search(r'rassegna/rec\w+.html',b)[0]==page and 'ikea-arredamento-accessibile-autonomia-in-casa' in h
+          assert 'recCEULJuSC23kYqJ' not in h and 'rec5b43aM2Mv6HkFU' in h
+          assert page in get('rassegna/notizie-utili/') and page in get('rassegna.html')
+          p=get(page)
+          assert 'ricalcolo della retta' in p and 'ISEE 2026' in p
+          def urls(s):return [n.text for n in ET.fromstring(get(s)).iterfind('.//{*}loc')]
+          assert urls('sitemap.xml').count(origin+page)==1
+          assert len(set(urls('sitemap-sportello.xml')))==28
+          assert '3930727024' in get('sportello/schede/podologia-finocchio/')
+          print('OK HTTPS prima News utili, IKEA, Mantova, archivio, sitemap, Sportello')
+          PY
