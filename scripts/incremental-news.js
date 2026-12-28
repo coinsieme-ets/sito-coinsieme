@@ -56,4 +56,8 @@ function add(root,dataset,ids,selection,allowed){
  }
  write('index.html',updated);
 }
-module.exports={add};
+function indexFor(column){
+ assert(Object.hasOwn(indexes,column),'Colonna non riconosciuta');
+ return indexes[column];
+}
+module.exports={add,indexFor};

@@ -141,7 +141,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[],snapsho
  if(removed.some(n=>!modern||!allowed.has(n)||!/^assets\/news\/(?:generated|source-cache)\/[a-f0-9]+\.(?:png|jpe?g|webp)$/i.test(n))||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
  if(plan){
   const page='rassegna/'+ids[0]+'.html';
-  const scope=new Set(['index.html','rassegna.html','sitemap.xml','rassegna/'+plan.column+'/index.html',page]);
+  const scope=new Set(['index.html','rassegna.html','sitemap.xml',require('./incremental-news').indexFor(plan.column),page]);
   if(removed.length||before[page]||!after[page]||changed.some(k=>!scope.has(k)&&
     (before[k]||!/^assets\/news\/generated\/[a-f0-9]+\.(?:png|jpe?g|webp)$/.test(k))))
    throw Error('Cambiamento estraneo alla singola notizia');

@@ -79,9 +79,37 @@ async function changed(api,{root=ROOT,fetcher=require('./verify-publication').fe
  if(feed.schema_version!==1||!Array.isArray(feed.articles))return true;
  return hash(expected.map(x=>[x.id,x.scheduled_at,x.title,x.description,x.cover_image_url]).sort())!==hash(feed.articles.map(x=>[x.id,x.scheduled_at,x.title,x.description,x.cover_image_url]).sort());
 }
+// A manual news release cannot confirm an article deferred by manual-news.project.
+function newsOnly(plan,diff){
+ if(!plan.manualNews)return false;
+ const assert=require('node:assert/strict');
+ assert.equal(plan.news.length,1);
+ assert.equal(plan.items.length,0);
+ const id=plan.news[0].recordId;
+ assert(/^rec[a-zA-Z0-9]{14}$/.test(id));
+ const page='rassegna/'+id+'.html';
+ const index=require('./incremental-news').indexFor(plan.manualNews.column);
+ const allowed=new Set(['index.html','sitemap.xml','rassegna.html',index,page]);
+ const {before,after}=diff;
+ assert(!before[page]&&after[page]&&after[index]&&after[index]!==before[index]);
+ for(const name of Object.keys(before))assert(Object.hasOwn(after,name));
+ for(const name of Object.keys(after)){
+  if(before[name]===after[name]||allowed.has(name))continue;
+  assert(!before[name]&&/^assets\/news\/generated\/[a-f0-9]+\.(png|jpe?g|webp)$/i.test(name),'Modifica estranea alla notizia');
+ }
+ return true;
+}
 async function confirm(api,{root=ROOT,fetcher=require('./verify-publication').fetchPublished,now=new Date()}={}){
  const editorial=require('./articles-editorial'),snapshot=editorial.readSnapshot();
  if(!snapshot)return;
+ const manifest=path.join(root,'scratch/publication-manifest.json');
+ if(process.env.GITHUB_ACTIONS==='true'&&fs.existsSync(manifest)){
+  const plan=JSON.parse(fs.readFileSync(manifest));
+  if(plan.manualNews&&newsOnly(plan,JSON.parse(fs.readFileSync(path.join(process.env.RUNNER_TEMP,'rassegna-diff.json'))))){
+   console.log('Verificata singola news, nessun articolo da confermare');
+   return;
+  }
+ }
  for(const a of editorial.inventory()){
   const f=snapshot.articles[a.name];if(!f?.visible||f.verificato_online_il)continue;
   const url=ORIGIN+'/articoli/'+a.slug+'/';const res=await fetcher(url);
@@ -93,6 +121,6 @@ async function confirm(api,{root=ROOT,fetcher=require('./verify-publication').fe
   await api(editorial.TABLE+'/'+f.recordId,'PATCH',{fields:{verificato_online_il:now.toISOString()}});
  }
 }
-module.exports={scheduled,materializeImages,privateArticles,cachePrivate,readPrivate,publicItem,build,changed,confirm,FEED};
+module.exports={newsOnly,scheduled,materializeImages,privateArticles,cachePrivate,readPrivate,publicItem,build,changed,confirm,FEED};
 if(require.main===module){const mode=process.argv[2],api=require('./publish-segnalazioni').createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN||'');
  (mode==='build'?build():mode==='confirm'?confirm(api):Promise.reject(Error('Modalita calendario non valida'))).catch(e=>{console.error(e.message);process.exitCode=1;});}
