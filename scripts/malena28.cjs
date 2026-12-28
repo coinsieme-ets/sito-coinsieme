@@ -32,5 +32,6 @@ const id='psicoterapia-antonio-malena',origin=process.argv[2];
  assert.equal(await p.locator('footer a[href="'+url+'"]').innerText(),'Albo ufficiale');
  assert(!(await p.content()).includes(old));
  console.log('OK',origin,width,id,url,'old absent, 11 unchanged');await p.close();
+ }
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
