@@ -31,6 +31,8 @@ function outputs(){
  for(const name of ['sportello/app/unico.js','sportello/app/redirect.js','sportello/styles/unico.css'])out.set(name,fs.readFileSync(path.join(source,name)));
  out.set('assets/rifiniture.css',fs.readFileSync(path.join(source,'content/sportello/rifiniture.css')));
  out.set('sostienici/index.html',Buffer.from(ref.rewrite(ref.support(),'sostienici/index.html')));
+ const pages=JSON.parse(require('node:child_process').execFileSync('python3',[path.join(__dirname,'sportello-schede.py')],{cwd:source,encoding:'utf8'}));
+ for(const [name,html] of Object.entries(pages))out.set(name,Buffer.from(html));
  for(const [name,bytes] of out)if(name.endsWith('.html'))out.set(name,Buffer.from(require('./measurement-build').rewrite(bytes.toString('utf8'),name)));
  for(const [name,bytes] of require('./measurement-build').outputs())out.set(name,bytes);
  return out;
@@ -38,7 +40,6 @@ function outputs(){
 function apply(root){
  for(const [name,bytes] of outputs()){fs.mkdirSync(path.dirname(path.join(root,name)),{recursive:true});fs.writeFileSync(path.join(root,name),bytes);}
  require('./public-refinements').apply(root);
- require('node:child_process').execFileSync('python3',[path.join(__dirname,'sportello-schede.py'),path.resolve(root)],{cwd:source});
  return {public:'/sportello/',redirect:'/anteprima-sportello/',anchorsPreserved:true};
 }
 module.exports={render,bridge,apply,outputs};
