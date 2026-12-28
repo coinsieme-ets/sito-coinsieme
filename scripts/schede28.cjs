@@ -19,7 +19,8 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  assert.equal((await p.goto(url)).status(),200);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  titles.add(await p.title());desc.add(await p.locator('[name=description]').getAttribute('content'));
- if(url!==base)assert.match(await p.locator('.cta').getAttribute('href'),/^(tel:|https:\/\/)/);
+ if(url!==base)assert.equal(await p.locator(".cta").count(),url.endsWith("/podologia-finocchio/")?2:1);
+ if(url!==base)for(const a of (await p.locator(".cta").all()))assert.match(await a.getAttribute("href"),/^(tel:|https:\/\/)/);
  }
  assert.equal(titles.size,28);assert.equal(desc.size,28);console.log('Schede OK',width);
  }

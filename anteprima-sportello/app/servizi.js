@@ -55,7 +55,7 @@
   resultGroups.push({id:'domicilio:podologia',category:'domicilio',label:'Podologi a domicilio e in studio'});
   const podiatry=[
     ['torrespaccata','Centro Medico Torrespaccata','Centro','VI','Torre Spaccata','Via Augusto Lupi 32–34','3518054271','https://www.centromedicotorrespaccata.com/services/podologo-roma-casilino/','Il centro indica il trattamento podologico anche a domicilio.'],
-    ['finocchio','Cura del Piede 2','Cura','VI','Finocchio','Via Casilina 2191/B','0689111599','https://www.curadelpiede2.it/','Lo studio di Cinzia Carloni ed Eleonora Ricci indica assistenza podologica domiciliare. Chiedere chi effettua la visita.'],
+    ['finocchio','Cura del Piede 2','Cura','VI','Finocchio','Via Casilina 2191/B','0689111599','https://www.curadelpiede2.it/','Visite in studio e a domicilio principalmente nel Municipio VI. Per i Municipi V e VII chiedi allo studio se raggiunge il tuo indirizzo. Conferma diretta dello studio del 28 dicembre 2026.'],
     ['fallo','Emanuele Fallo','Fallo','V','Centocelle','Via Tor de’ Schiavi 218/A','0664771459','https://podologodiroma.it/contatti','Prestazioni a domicilio per persone allettate o fisicamente impossibilitate a raggiungere lo studio.'],
     ['tuscolana','Podologia Tuscolana','Podologia','VII','Tuscolano','Via Tuscolana 695','0676964113','https://www.podologiatuscolana.it/podologo-a-domicilio-roma','Visita podologica a domicilio su appuntamento.'],
     ['palocci','Alberto Palocci','Palocci','V','Pigneto','Via Prenestina 94, ingresso da via Bartolomeo d’Alviano 2','06290502','https://www.romaquovadis.com/Dott._Alberto_Palocci/'],
@@ -72,6 +72,18 @@
     access:home?'Telefonare per verificare se il proprio indirizzo è coperto, quali prestazioni sono disponibili e il costo con trasferta. Il Municipio indica la sede dello studio.':'Telefonare per confermare sede, accessibilità, prestazioni e costi.',
     availability:'Da concordare con lo studio.'
   }));
+  {
+    const studio=podiatry.find(x=>x.id==='podologia-finocchio');
+    const prestazioni=['Visita podologica','Ipercheratosi','Onicopatie','Ricostruzione e rieducazione ungueale (ortonixia)','Onicocriptosi','Onicomicosi','Gestione e prevenzione del piede diabetico','Verruche plantari','Ortoplastia siliconica su misura','Assistenza domiciliare','Esame baropodometrico'];
+    studio.phones.push({number:'3930727024',label:'Cellulare dello studio'});
+    studio.keywords.push('3930727024',...prestazioni);
+    studio.coverageMunicipi=['VI'];
+    studio.verifiedAt='2026-12-28';
+    studio.access='Prenota per telefono indicando che chiedi una visita a domicilio e comunicando l’indirizzo. Il costo è maggiore rispetto alla visita in studio. Chiedi l’importo e quali prestazioni sono disponibili a casa.';
+    studio.availability='Lo studio dichiara di trovarsi al piano terra, senza barriere architettoniche, con un ampio parcheggio e due posti auto riservati davanti all’ingresso. COINSIEME non ha effettuato una verifica sul posto.';
+    studio.services=prestazioni;
+    studio.costs='Visita domiciliare con maggiorazione rispetto allo studio. Importo da chiedere al momento della prenotazione.';
+  }
   // La sede di ricevimento non prova la copertura domiciliare.
   for(const [key,name,zone,address,seatMunicipio,coverageMunicipi,phone,source,channel,description,extra] of [
     ['zappala','Gloria Zappalà','Casilina e Appio Latino','Via Casilina 1011 (Sanimed) e via Alfredo Baccarini 54, Roma',null,[],'0694358250','https://www.zappalapodologia.com/','Sanimed · centralino','Per chi non può raggiungere lo studio, la podologa indica la possibilità di richiedere telefonicamente una visita a casa. Chiedere al centro come contattarla.','https://www.sanimedroma.it/area-medica/podologia/'],
