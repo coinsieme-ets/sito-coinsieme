@@ -13,7 +13,7 @@ function render(){
   for(const c of [...(n.childNodes||[])])walk(c);
   if(n.tagName==='head')for(const c of parse5.parseFragment('<link rel="stylesheet" href="/sportello/styles/unico.css"><script src="/sportello/app/unico.js" defer></script>').childNodes){c.parentNode=n;n.childNodes.push(c);}
  }
- walk(doc);return require('./public-refinements').rewrite(parse5.serialize(doc),'sportello/index.html');
+ walk(doc);return require('./public-refinements').rewrite(parse5.serialize(doc).replace('</main>', '<p><a href="https://www.coinsieme.it/sportello/schede/">Podologia e psicoterapia a Roma Est · Consulta le schede</a></p></main>'),'sportello/index.html');
 }
 function bridge(tail=''){const target='/sportello/'+tail;return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sportello COINSIEME: nuovo indirizzo</title><link rel="canonical" href="https://www.coinsieme.it'+target+'"><meta name="robots" content="noindex,follow"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; object-src \'none\'; base-uri \'none\'"><script src="/sportello/app/redirect.js"></script><meta http-equiv="refresh" content="3;url='+target+'"></head><body><h1>Lo Sportello COINSIEME ha un indirizzo definitivo</h1><p><a href="'+target+'">Apri lo Sportello</a>. Se il passaggio non avviene automaticamente, usa questo collegamento.</p></body></html>\n';}
 function outputs(){
@@ -38,6 +38,7 @@ function outputs(){
 function apply(root){
  for(const [name,bytes] of outputs()){fs.mkdirSync(path.dirname(path.join(root,name)),{recursive:true});fs.writeFileSync(path.join(root,name),bytes);}
  require('./public-refinements').apply(root);
+ require('node:child_process').execFileSync('python3',[path.join(__dirname,'sportello-schede.py'),path.resolve(root)],{cwd:source});
  return {public:'/sportello/',redirect:'/anteprima-sportello/',anchorsPreserved:true};
 }
 module.exports={render,bridge,apply,outputs};
