@@ -101,5 +101,60 @@
     },
     "nido-vi-039": {},
     "nido-vi-041": {}
+  },
+  "VII": {
+    "nido-vii-001": {},
+    "nido-vii-002": {},
+    "nido-vii-003": {},
+    "nido-vii-004": {
+      "split": 9
+    },
+    "nido-vii-005": {},
+    "nido-vii-006": {},
+    "nido-vii-007": {},
+    "nido-vii-008": {
+      "nota": "Per questo micronido il prospetto esclude il bonus regionale e-family. Verifica gli aggiornamenti con il Municipio."
+    },
+    "nido-vii-009": {},
+    "nido-vii-010": {},
+    "nido-vii-011": {},
+    "nido-vii-012": {},
+    "nido-vii-013": {},
+    "nido-vii-014": {
+      "nota": "Per il 2026/27 erano richiesti 13 mesi compiuti entro il 31 agosto 2026."
+    },
+    "nido-vii-015": {},
+    "nido-vii-016": {},
+    "nido-vii-017": {
+      "nota": "Sede distinta dall’omonima in un altro Municipio."
+    },
+    "nido-vii-018": {},
+    "nido-vii-019": {},
+    "nido-vii-020": {},
+    "nido-vii-021": {},
+    "nido-vii-022": {},
+    "nido-vii-023": {},
+    "nido-vii-024": {},
+    "nido-vii-025": {},
+    "nido-vii-026": {},
+    "nido-vii-027": {},
+    "nido-vii-028": {},
+    "nido-vii-029": {},
+    "nido-vii-030": {
+      "nota": "Alcuni posti prevedono uscita entro le 14:30. Verifica la fascia assegnata."
+    },
+    "nido-vii-031": {},
+    "nido-vii-032": {},
+    "nido-vii-033": {},
+    "nido-vii-034": {},
+    "nido-vii-035": {},
+    "nido-vii-036": {},
+    "nido-vii-037": {
+      "nota": "Alcuni posti prevedono uscita entro le 14:30. Verifica la fascia assegnata."
+    },
+    "nido-vii-038": {},
+    "nido-vii-039": {},
+    "nido-vii-040": {},
+    "nido-vii-041": {}
   }
 }
