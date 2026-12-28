@@ -1,0 +1,40 @@
+name: Verifica HTTPS Segretariato VI senza distribuzione
+on:
+  push:
+    branches: [check/segvi28]
+permissions:
+  actions: read
+  contents: read
+  deployments: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 98aac0369d85b5bdc6be13430258b464485ddae6
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import json,os,hashlib
+          r=json.load(open(os.environ['RUNNER_TEMP']+'/rassegna-base.json'))
+          assert r['artifact']==18081382295 and r['base']['run']==52370849359
+          assert r['digest']=='sha256:1ae8f3b6f1962d905e3ad4d17d6c192a35dbfcda058da5e16187c2b5f55fe423'
+          assert hashlib.sha256(json.dumps(r['before'],sort_keys=True,separators=(',',':')).encode()).hexdigest()=='a21dad4897458c318f2cfcf68ee502d97035db5ee81d90c05c4755b9c5e82233'
+          PY
+          cp -a "$RUNNER_TEMP/rassegna-base" _site
+      - run: |
+          for route in "sportello/" "anteprima-sportello/"; do
+            curl --fail --retry 3 -sS -H 'Cache-Control: no-cache' "https://www.coinsieme.it/$route" | cmp - "_site/${route}index.html"
+          done
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/segvi28.cjs https://www.coinsieme.it
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/guide-wa-browser.cjs https://www.coinsieme.it
+          python3 scripts/segvi28.py "$RUNNER_TEMP" live
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/schede28.cjs https://www.coinsieme.it
