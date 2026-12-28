@@ -12,7 +12,8 @@ assert {x['id'] for x in data}=={"podologia-torrespaccata","podologia-finocchio"
 css="""*{box-sizing:border-box}body{margin:0;color:#163937;background:#f5f6ef;font:18px/1.53 system-ui;overflow-wrap:anywhere}main,header{max-width:1070px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd7ce}strong{letter-spacing:.04em}b{color:#ae3b11}small,.tag{font-size:15px;font-weight:650}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(32px,5vw,51px);margin:18px 0}h2{font-size:24px}a{color:#00635d;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:4px solid #b44108;outline-offset:4px}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin:26px 0}section,aside{border-radius:18px;background:white;padding:clamp(18px,3vw,34px);border:1px solid #d6dfd6}aside{background:#e2eee8}h2:first-child{margin-top:0}.cta{display:block;text-align:center;background:#005c55;color:white;padding:14px;border-radius:12px;font-weight:bold;text-decoration:none}.tag{color:#943711;text-transform:uppercase;letter-spacing:.09em;margin-top:30px}nav{margin-bottom:22px}summary,.row{cursor:pointer;display:block;padding:17px 4px;border-bottom:1px solid #bdcdc6;font-weight:bold}summary:before,.row:before{content:'→  ';color:#ac4116}summary:hover,.row:hover{background:#e2eee8}details[open]{background:#fff;padding:12px;border-radius:14px}footer{font-size:16px;border-top:1px solid #c6d1c7;padding:18px 0} @media(max-width:720px){.grid{display:flex;flex-direction:column}header{flex-wrap:wrap;gap:6px}main{padding:16px}body{font-size:17px}}"""
 def page(title,desc,slug,body):
  return f'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>{e(title)} | COINSIEME</title><link rel="canonical" href="{base+slug}"><meta name="description" content="{e(desc)}"><style>{css}</style></head><body><header><strong>CO<b>INSIEME</b></strong><small>Sportello · Roma Est</small></header><main>{body}</main></body></html>'
-intro='<div class="tag">Roma Est / Assistenza</div><h1>Podologia, psicoterapia e consultori familiari</h1><p>Scegli uno studio o un servizio. <a href="#Consultori">Vai ai consultori familiari</a> La zona della sede può essere diversa da quella delle visite a domicilio.</p>'
+intro='<div class="tag">Roma Est / Assistenza</div><h1>Podologia, psicoterapia, consultori familiari e nidi</h1><p>Scegli uno studio o un servizio. <a href="#Consultori">Vai ai consultori familiari</a> La zona della sede può essere diversa da quella delle visite a domicilio.</p>'
+intro+='<nav aria-label="Nidi per zona">'+ ' · '.join(f'<a href="#zona{z}">Nidi Municipio {z}</a>' for z in json.loads(Path('scripts/nidi-approvati.json').read_text()))+'</nav>'
 index='<nav><a href="/sportello/">← Sportello COINSIEME</a></nav>'+intro
 urls=[base]
 for kind in ['Podologia','Psicoterapia']:
@@ -78,7 +79,52 @@ for key,municipality,address,number in clinics:
  )
  files[str(out/slug/'index.html')]=page(
   f'{name} · Roma {municipality}',name+', Roma. Telefono e accoglienza del consultorio ASL Roma 2.',slug,content)
-assert len(urls)==len(set(urls))==34
-files[str(out/'index.html')]=(page('Podologia, psicoterapia e consultori familiari a Roma Est','Studi e servizi a Roma Est, contatti e modalità di accesso.','',index))
+approved=json.loads(Path('scripts/nidi-approvati.json').read_text())
+catalog=json.loads(Path('anteprima-sportello/app/nidi-data.js').read_text().split('=',1)[1].strip().rstrip(';'))
+records={r['id']:r for r in catalog}
+assert len(records)==len(catalog)
+index+='<section id="nidi"><h2>Nidi della rete capitolina 2026/27</h2><p>Verifica con il Municipio le modalità di accesso. La presenza in elenco non garantisce posti.</p>'
+index+='''<label hidden id="cerca">Cerca per nome o via <input type="search" style="font:inherit;max-width:95%;padding:.5em"></label><p role="status"></p>'''
+labels={'CAPITOLINA':'Nido capitolino','CAPITOLINA IN APPALTO':'Nido capitolino in appalto','PRIVATA':'Gestione privata nella rete capitolina','PRIVATA IN PROGETTO DI FINANZA':'Gestione privata in progetto di finanza'}
+for zone,group in approved.items():
+ index+=f'<h3 id="zona{zone}">Nidi · Municipio {zone}</h3>'
+ for key,options in group.items():
+  r=records[key]
+  assert r['municipio']==zone and key.startswith('nido-'+zone.lower()+'-')
+  slug=key+'/'
+  urls.append(base+slug)
+  name,address=r['name'],r['address']
+  index+=f'<a class="row" href="{slug}">{e(name)} · {e(address)}</a>'
+  content=f'<nav><a href="../#zona{zone}">← Nidi del Municipio {zone}</a></nav><div class="tag">{labels[r["management"]]}</div><h1>{e(name)} · Municipio {zone}</h1><p>{e(address)}, Roma</p>'
+  content+=f'<p>Fascia educativa indicata nel prospetto 2026/27 · <strong>{e(r["hours"])}</strong>. Verifica calendario e orario effettivo con la sede.</p>'
+  if options.get('nota'): content+='<p><strong>'+e(options['nota'])+'</strong></p>'
+  content+='<p>Per i posti della rete segui il bando di Roma Capitale. '
+  if r['management'].startswith('PRIVATA'): content+='Chiedi se la proposta riguarda un posto convenzionato o un contratto privato con retta distinta. '
+  content+='Iscrizioni ordinarie chiuse. Chiedi al Municipio se sono previste altre finestre.</p>'
+  digits=re.sub(r'\D','',r['phone'])
+  split=options.get('split',len(digits))
+  for number in filter(None,[digits[:split],digits[split:]]):
+   assert re.fullmatch(r'(06|3)\d{6,10}',number)
+   content+=f'<a class="row" href="tel:+39{number}">Telefono da elenco · {number}</a>'
+  content+='<p>Prima della visita chiedi conferma di ingresso, posti, costi, accessibilità e supporto educativo. Nessuna disponibilità garantita.</p>'
+  assert r['source'].startswith('https://www.comune.roma.it/') and r['source'].endswith('#page='+str(r['page']))
+  content+=f'<a class="row" href="{e(r["source"])}">Prospetto comunale · pagina {r["page"]}</a><a class="row" href="https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF40142">Aggiornamenti di Roma Capitale</a>'
+  files[str(out/slug/'index.html')]=page(f'Nido {name} · Roma {zone}',f'{name}, {address}, Municipio {zone}. Telefono e fascia educativa della rete capitolina 2026/27.',slug,content)
+index+='''</section><script>
+const label=document.querySelector('#cerca'),field=label.querySelector('input');
+label.hidden=false;
+field.addEventListener('input',()=>{
+ let count=0;
+ for(const row of document.querySelectorAll('#nidi .row')){
+  row.hidden=!row.textContent.toLowerCase().includes(field.value.trim().toLowerCase());
+  row.style.display=row.hidden?'none':'';
+  if(!row.hidden)count++;
+ }
+ document.querySelector('#nidi [role=status]').textContent='Nidi trovati: '+count;
+});
+</script>'''
+assert len(urls)==len(set(urls))==34+sum(map(len,approved.values()))
+
+files[str(out/'index.html')]=(page('Podologia, psicoterapia, consultori familiari e nidi a Roma Est','Studi e servizi a Roma Est, contatti e modalità di accesso.','',index))
 files[str(root/'sitemap-sportello.xml')]=('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
 print(json.dumps(files))
