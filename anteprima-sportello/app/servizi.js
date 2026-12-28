@@ -126,7 +126,7 @@
     "Centocelle",
     "Via Giuseppe Lusina 22",
     "3510259324",
-    "https://psicologiacentocelle.it/"
+    "https://ordinepsicologilazio.it/albo/antonio-malena"
   ],
   [
     "Oriana Perna",
@@ -197,7 +197,7 @@
       id:'psicoterapia-'+name.toLowerCase().replaceAll(' ','-'),name,surname,entity:name,
       seatMunicipio,zone,address:address+', Roma',coverageMunicipi:[],homePending:true,studioOnly:true,
       category:'domicilio',subcategory:'psicoterapia',homeKind:'psicoterapia',kind:'territoriale',providerType:'Studio privato',
-      status:'presenza_documentata',source,verifiedAt:'2026-12-24',sources:[{url:source,label:'Sito professionale',checkedAt:'2026-12-24'}],
+      status:'presenza_documentata',source,verifiedAt:'2026-12-24',sources:[{url:source,label:name==='Antonio Malena'?'Albo ufficiale':'Sito professionale',checkedAt:'2026-12-24'}],
       keywords:['psicoterapia','psicoterapeuta',zone,address,phone],links:[],phones:[{number:phone,label:'Contatto professionale'}],
       description:'Psicoterapia in studio a '+zone+'. Le prestazioni a domicilio non sono confermate.',
       services:['Psicoterapia in studio'],access:'Contattare lo studio per modalità, costi e accessibilità della sede.',
