@@ -32,7 +32,7 @@ function outputs(){
  out.set('assets/rifiniture.css',fs.readFileSync(path.join(source,'content/sportello/rifiniture.css')));
  out.set('sostienici/index.html',Buffer.from(ref.rewrite(ref.support(),'sostienici/index.html')));
  const pages=JSON.parse(require('node:child_process').execFileSync('python3',[path.join(__dirname,'sportello-schede.py')],{cwd:source,encoding:'utf8'}));
- for(const [name,html] of Object.entries(pages))out.set(name,Buffer.from(html));
+ for(const [name,html] of Object.entries(pages))out.set(name,Buffer.from(ref.rewrite(html,name)));
  for(const [name,bytes] of out)if(name.endsWith('.html'))out.set(name,Buffer.from(require('./measurement-build').rewrite(bytes.toString('utf8'),name)));
  for(const [name,bytes] of require('./measurement-build').outputs())out.set(name,bytes);
  return out;
