@@ -34,5 +34,72 @@
     "nido-v-031": {},
     "nido-v-032": {},
     "nido-v-033": {}
+  },
+  "VI": {
+    "nido-vi-001": {
+      "split": 10
+    },
+    "nido-vi-002": {},
+    "nido-vi-003": {},
+    "nido-vi-004": {
+      "split": 10
+    },
+    "nido-vi-005": {
+      "split": 10
+    },
+    "nido-vi-006": {
+      "split": 8
+    },
+    "nido-vi-007": {
+      "split": 10
+    },
+    "nido-vi-008": {},
+    "nido-vi-009": {},
+    "nido-vi-010": {},
+    "nido-vi-011": {
+      "split": 9
+    },
+    "nido-vi-012": {
+      "split": 10
+    },
+    "nido-vi-013": {},
+    "nido-vi-014": {},
+    "nido-vi-016": {
+      "split": 10
+    },
+    "nido-vi-017": {},
+    "nido-vi-018": {},
+    "nido-vi-019": {},
+    "nido-vi-020": {},
+    "nido-vi-021": {},
+    "nido-vi-022": {},
+    "nido-vi-023": {},
+    "nido-vi-024": {
+      "split": 10
+    },
+    "nido-vi-025": {},
+    "nido-vi-026": {},
+    "nido-vi-027": {
+      "split": 9
+    },
+    "nido-vi-028": {},
+    "nido-vi-029": {},
+    "nido-vi-030": {},
+    "nido-vi-031": {},
+    "nido-vi-032": {},
+    "nido-vi-033": {},
+    "nido-vi-034": {},
+    "nido-vi-035": {
+      "split": 9
+    },
+    "nido-vi-036": {},
+    "nido-vi-037": {
+      "split": 10
+    },
+    "nido-vi-038": {
+      "split": 8
+    },
+    "nido-vi-039": {},
+    "nido-vi-041": {}
   }
 }
