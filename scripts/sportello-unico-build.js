@@ -23,7 +23,7 @@ function outputs(){
   if(rel==='index.html'){out.set('sportello/index.html',Buffer.from(render()));out.set('anteprima-sportello/index.html',Buffer.from(bridge()));continue;}
   if(rel.endsWith('.html')){
    out.set('anteprima-sportello/'+rel,Buffer.from(bridge(rel.endsWith('/index.html')?rel.slice(0,-10):rel)));
-   bytes=Buffer.from(ref.rewrite(bytes.toString('utf8'),'sportello/'+rel));
+   bytes=Buffer.from(ref.rewrite(require('./segretariato-vi')(rel,bytes.toString('utf8')),'sportello/'+rel));
    if(rel.endsWith('facsimile.html')&&!bytes.toString('utf8').includes('noindex'))bytes=Buffer.from(bytes.toString('utf8').replace('</head>','<meta name="robots" content="noindex,nofollow"></head>'));
   }else if(rel.endsWith('.js')||rel.endsWith('.css'))bytes=Buffer.from(bytes.toString('utf8').replaceAll('/anteprima-sportello/','/sportello/'));
   out.set('sportello/'+rel,bytes);

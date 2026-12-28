@@ -59,9 +59,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/segvi28.py "$RUNNER_TEMP"
-          diff -qr "$RUNNER_TEMP/seg-build/sportello" _site/sportello
-          for dir in anteprima-sportello casa-che-si-prende-cura; do
-            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
+            expected="$RUNNER_TEMP/rassegna-base/$dir"
+            if [ "$dir" = sportello ]; then expected="$RUNNER_TEMP/seg-build/$dir"; fi
+            diff -qr "$expected" "_site/$dir"
           done
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
