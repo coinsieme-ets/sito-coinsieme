@@ -23,7 +23,7 @@ const id='psicoterapia-antonio-malena',origin=process.argv[2];
  assert.equal(await card.locator('a[href="'+url+'"]').count(),1);
  assert(!(await card.innerHTML()).includes(old));
  const rows=await p.evaluate(()=>window.SportelloServizi.psychotherapy);
- const base=require(process.env.RUNNER_TEMP+'/rassegna-base/sportello/app/servizi.js').psychotherapy;
+ const base=structuredClone(require(process.env.RUNNER_TEMP+'/rassegna-base/sportello/app/servizi.js').psychotherapy);
  const target=base.find(x=>x.id===id);
  assert.equal(target.source,old);
  target.source=url;target.sources[0].url=url;target.sources[0].label='Albo ufficiale';
