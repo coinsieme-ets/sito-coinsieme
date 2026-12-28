@@ -20,15 +20,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
+          persist-credentials: false
       - name: Verifica origine e quattro file del candidato
         run: |
           set -eu
-          git fetch --depth=3 origin "$GITHUB_SHA"
+          git fetch --depth=4 origin "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = 57980bf98eb17f7d44849546660a8aa8c04dbecc
-          test "$(git rev-parse "$GITHUB_SHA^")" = 276b625a103f5bc28ee4a50f9862e49f520ecede
-          test "$(git rev-parse "$GITHUB_SHA^^")" = "$(git rev-parse HEAD)"
-          git restore --source="$GITHUB_SHA^" --staged --worktree -- .
-          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^^{tree}")"
+          test "$(git rev-parse "$GITHUB_SHA^^")" = 276b625a103f5bc28ee4a50f9862e49f520ecede
+          test "$(git rev-parse "$GITHUB_SHA^^^")" = "$(git rev-parse HEAD)"
+          git restore --source="$GITHUB_SHA^^" --staged --worktree -- .
+          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^^^{tree}")"
           git diff --cached --stat
       - uses: actions/setup-node@v4
         with:
@@ -43,7 +44,28 @@ jobs:
         if: steps.entry.outputs.run == 'true'
       - name: Test regole di pubblicazione e isolamento RSS
         if: steps.entry.outputs.run == 'true'
-        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+        run: |
+          set -eu
+          test "$RASSEGNA_READ_ONLY" = 1
+          test -z "${AIRTABLE_PERSONAL_ACCESS_TOKEN:-}"
+          node -r ./scripts/test-support/offline.js <<'NODE'
+          const assert=require('node:assert/strict');
+          const api=require('./scripts/publish-segnalazioni').createApi('fixture');
+          (async()=>{
+            for(const method of ['POST','PATCH','DELETE'])
+              await assert.rejects(api('tblonsfQ2mnaelCAn',method,{}),/Scrittura vietata in collaudo/);
+            console.log('Client Airtable reale: POST PATCH DELETE rifiutati prima del trasporto');
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+          mkdir -p "$RUNNER_TEMP/fixture-home"
+          sudo unshare --net --setgid="$(id -g)" --setuid="$(id -u)" -- env -i PATH="$PATH" HOME="$RUNNER_TEMP/fixture-home" bash -eu <<'SH'
+          test -z "${AIRTABLE_PERSONAL_ACCESS_TOKEN:-}"
+          test -z "${GH_TOKEN:-}"
+          test -z "${GITHUB_TOKEN:-}"
+          test -z "$(ip route show)"
+          node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+          node -r ./scripts/test-support/offline.js --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+          SH
       - name: Registra codice e dati editoriali prima della preparazione
         if: steps.entry.outputs.run == 'true'
         env:
@@ -56,7 +78,7 @@ jobs:
           DEPLOY_SAFETY_OBSERVE: '1'
           RASSEGNA_TARGETED_BUILD: '1'
         run: |
-          node --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+          test "$RASSEGNA_READ_ONLY" = 1
           node -r ./scripts/deploy-safety.js <<'NODE'
           const fs=require('fs'),assert=require('assert/strict'),seg=require('./scripts/publish-segnalazioni');
           const id='rec5b43aM2Mv6HkFU',get=seg.createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN);
