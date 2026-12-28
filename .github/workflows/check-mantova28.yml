@@ -1,0 +1,141 @@
+name: Mantova - prova isolata senza distribuzione
+on:
+  push:
+    branches: [check/mantova28]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    environment: collaudo-rassegna
+    env:
+      RASSEGNA_READ_ONLY: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verifica origine e quattro file del candidato
+        run: |
+          set -eu
+          git fetch --depth=3 origin "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = 57980bf98eb17f7d44849546660a8aa8c04dbecc
+          test "$(git rev-parse "$GITHUB_SHA^")" = 276b625a103f5bc28ee4a50f9862e49f520ecede
+          test "$(git rev-parse "$GITHUB_SHA^^")" = "$(git rev-parse HEAD)"
+          git restore --source="$GITHUB_SHA^" --staged --worktree -- .
+          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^^{tree}")"
+          git diff --cached --stat
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Salta solo controlli periodici gia superati
+        id: entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/deploy-safety.js entry
+      - run: npm ci
+        if: steps.entry.outputs.run == 'true'
+      - name: Test regole di pubblicazione e isolamento RSS
+        if: steps.entry.outputs.run == 'true'
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Registra codice e dati editoriali prima della preparazione
+        if: steps.entry.outputs.run == 'true'
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          ORIGIN_REQUEST: ${{ inputs.origin_request || github.run_id }}
+        run: node scripts/deploy-safety.js capture
+      - name: Simula solo lo stato della notizia approvata in memoria
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          DEPLOY_SAFETY_OBSERVE: '1'
+          RASSEGNA_TARGETED_BUILD: '1'
+        run: |
+          node --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+          node -r ./scripts/deploy-safety.js <<'NODE'
+          const fs=require('fs'),assert=require('assert/strict'),seg=require('./scripts/publish-segnalazioni');
+          const id='rec5b43aM2Mv6HkFU',get=seg.createApi(process.env.AIRTABLE_PERSONAL_ACCESS_TOKEN);
+          const simulate=async(p,m='GET')=>{
+            assert.equal(m,'GET');
+            const r=await get(p);
+            if(!r.records)return r;
+            return {...r,records:r.records.map(x=>{
+              if(x.id!==id)return x;
+              assert.equal(x.fields.stato,'approvata');
+              assert.equal(x.fields.id,'asst-mantova-caa-228452453');
+              assert.equal(x.fields.sezione,'domotica_innovazione');
+              assert(!x.fields.data_pubblicazione);
+              return {...x,fields:{...x.fields,stato:'pubblica',data_pubblicazione:'2026-12-28'}};
+            })};
+          };
+          (async()=>{
+            assert.equal(require('./scripts/home-feature').todayRome(),'2026-12-28');
+            const mode=process.env.GITHUB_EVENT_NAME;
+            process.env.GITHUB_EVENT_NAME='workflow_dispatch';
+            const plan=await require('./scripts/publish-rassegna').prepare(simulate,{dynamicHome:true});
+            process.env.GITHUB_EVENT_NAME=mode;
+            assert.deepEqual(plan.news.map(x=>x.recordId),[id]);
+            assert(!plan.items.length&&!plan.newsErrors.length&&plan.manualNews);
+            assert.equal(plan.dynamicHome.selection.news.filter(x=>x.sezione==='domotica_innovazione')[0].id,'asst-mantova-caa-228452453');
+            fs.writeFileSync('scratch/publication-manifest.json',JSON.stringify(plan));
+            await require('./scripts/refresh-home-editorial')();
+            const file='scratch/home-editorial.json',overlay=JSON.parse(fs.readFileSync(file));
+            const row=overlay['asst-mantova-caa-228452453'];
+            assert.equal(row.stato,'approvata');
+            row.stato='pubblica';row.data_pubblicazione='2026-12-28';
+            fs.writeFileSync(file,JSON.stringify(overlay));
+          })().catch(e=>{console.error(e.message);process.exitCode=1});
+          NODE
+          NODE_OPTIONS='--require=./scripts/deploy-safety.js' node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+      - name: Acquisisci il pacchetto pubblico corrente e verifica tutti i file
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Verifica tutte le schede prima del deploy
+        run: node scripts/check-publication-build.js
+      - name: Blocca se la base autentica è cambiata
+        run: |
+          node -e "const r=require(process.env.RUNNER_TEMP+'/rassegna-base.json');require('assert')(r.artifact===18038992028&&r.base.run===52268168574&&r.digest==='sha256:b4c2303bf337292591145e2da7df59b5018ed96b2d9f3d1678f3b1cc1b0c8b37')"
+      - name: Prepara artefatto pubblico
+        run: |
+          node scripts/build-legacy-redirects.js
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+          node scripts/sportello-unico-build.js _site
+          python3 scripts/sitemap-public.py _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Isola le sole differenze news sul pacchetto pubblico verificato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          python3 scripts/check-signature-transition.py "$RUNNER_TEMP"
+          node scripts/home-image-dependencies.js _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Confronto TAR privato senza upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir _site-packed
+          tar -cf _site-packed/artifact.tar -C _site .
+          python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+      - name: Verifica freschezza
+        id: fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          SAFETY_DRY_RUN: 'true'
+        run: node scripts/deploy-safety.js verify
+      - run: test "${{ steps.fresh.outputs.fresh }}" = true
