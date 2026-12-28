@@ -4830,7 +4830,7 @@
     "sintesi_editoriale": "Luca Paiardi e Danilo Ragona, amici e viaggiatori in carrozzina, raccontano attraverso il progetto Viaggio Italia esperienze di viaggio, sport e incontri che aiutano a cambiare il modo di guardare alla disabilità. La loro storia, raccontata da Domani, mostra come gli ausili e l’innovazione possano ampliare le possibilità di scelta. Ma la tecnologia non basta: servono luoghi, trasporti e servizi accessibili, insieme a un cambiamento culturale. Viaggiare e partecipare alla vita sociale devono poter essere opportunità per tutti, non traguardi riservati a pochi.",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
@@ -4859,6 +4859,28 @@
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "rec5b43aM2Mv6HkFU"
+    ]
+  },
+  {
+    "id": "roma-nidi-ricalcolo-isee-2026-12-28",
+    "categoria": "Welfare e autonomia",
+    "sezione": "notizie_utili",
+    "data_fonte": "2026-02-24",
+    "data_pubblicazione": "2026-12-28",
+    "titolo_originale": "Avviso pubblico – Iscrizioni servizi educativi 0-3 di Roma Capitale, anno educativo 2026/27",
+    "titolo_editoriale": "Nidi di Roma: entro il 31 dicembre si può chiedere il ricalcolo della retta",
+    "fonte": "Roma Capitale",
+    "url_fonte": "https://www.comune.roma.it/web-resources/cms/documents/Avviso_Pubblico_202627_Iscrizioni_Servizi_educativi.pdf",
+    "sintesi_editoriale": "Se tuo figlio frequenta un nido della rete capitolina e in fase di domanda era stato acquisito un ISEE, puoi ripresentare entro il 31 dicembre 2026 un ISEE 2026 corrente o ordinario aggiornato per una variazione ammessa dalla normativa, per chiedere il ricalcolo della quota dell’anno educativo 2026/27. L’eventuale aggiornamento non è retroattivo. L’ISEE 2027 non cambierà la quota di quest’anno. Non si tratta di nuove iscrizioni né del bonus INPS.\n\nContatta subito l’ufficio nidi del tuo Municipio e chiedi con quale canale ripresentare l’ISEE entro il termine, senza mandare documenti personali allo Sportello COINSIEME.\n\nMunicipio V · 06 6960 7672 · asilinido.mun05@comune.roma.it\nhttps://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF511790\n\nMunicipio VI · 06 6960 8622 · gestioneasilinido.mun06@comune.roma.it\nhttps://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134330\n\nMunicipio VII · 06 6960 9621 · ufficionidi.mun07@comune.roma.it\nhttps://www.comune.roma.it/web/it/dettaglio.page?contentId=UFF507495\n\nConferma gli orari festivi e il canale di invio con l’ufficio. Se presenti ora la DSU, potresti non ricevere l’ISEE in tempo.\n\nFonti verificate il 28 dicembre 2026 · Roma Capitale, FAQ 24 e avviso pubblico a pagina 27\nhttps://www.comune.roma.it/web-resources/cms/documents/Avviso_Pubblico_202627_Iscrizioni_Servizi_educativi.pdf#page=27\nFAQ ufficiale, domanda 24: https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF658382\nAvviso pubblicato il 24 febbraio 2026: https://www.comune.roma.it/web/it/informazione-di-servizio.page?contentId=IDS1537870",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "alta",
+    "posizione_sito": "home_evidenza",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "2026-12-31",
+    "notizie": [
+      "reccchOPpMWCrZFm8"
     ]
   }
 ]
