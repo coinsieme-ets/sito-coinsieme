@@ -4,3 +4,4 @@ Disallow: /admin/
 Disallow: /scratch/
 
 Sitemap: https://www.coinsieme.it/sitemap.xml
+Sitemap: https://www.coinsieme.it/sitemap-sportello.xml
