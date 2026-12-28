@@ -1,0 +1,32 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const build = require('./sportello-unico-build');
+test('Sportello: i sei consultori persistono accanto ai 27 permalink pilota', () => {
+  const prefix = 'sportello/schede/';
+  const first = build.outputs();
+  assert.deepEqual(build.outputs(), first);
+  const index = first.get(prefix + 'index.html').toString();
+  const map = first.get('sitemap-sportello.xml').toString();
+  const urls = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+  assert.equal(urls.length, 34);
+  assert.equal(new Set(urls).size, 34);
+  assert.equal(urls.filter(u => /\/(podologia|psicoterapia)-/.test(u)).length, 27);
+  for (const [id, phone] of Object.entries({
+    'territorio-consultorio-condottieri':'0651008553',
+    'territorio-consultorio-spencer':'0651008804',
+    'vi-consultorio-cambellotti':'0641436130',
+    'vi-consultorio-canapiglie':'0641436121',
+    'vii-consultorio-monza':'0651006518',
+    'vii-consultorio-rizzieri':'0641434012'
+  })) {
+    const path = prefix + id + '/';
+    const url = 'https://www.coinsieme.it/' + path;
+    assert.ok(urls.includes(url));
+    assert.equal(index.split('href="' + id + '/"').length, 2);
+    const html = first.get(path + 'index.html').toString();
+    for (const token of ['href="tel:+39' + phone + '"', 'rel="canonical" href="' + url + '"',
+      'href="https://www.aslroma2.it/index.php/consultori-familiari"', 'content="index,follow"'])
+      assert.ok(html.includes(token), id + ' ' + token);
+  }
+});
