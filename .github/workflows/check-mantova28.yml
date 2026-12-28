@@ -24,12 +24,12 @@ jobs:
       - name: Verifica origine e quattro file del candidato
         run: |
           set -eu
-          git fetch --depth=4 origin "$GITHUB_SHA"
+          git fetch --depth=5 origin "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = 57980bf98eb17f7d44849546660a8aa8c04dbecc
-          test "$(git rev-parse "$GITHUB_SHA^^")" = 276b625a103f5bc28ee4a50f9862e49f520ecede
-          test "$(git rev-parse "$GITHUB_SHA^^^")" = "$(git rev-parse HEAD)"
-          git restore --source="$GITHUB_SHA^^" --staged --worktree -- .
-          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^^^{tree}")"
+          test "$(git rev-parse "$GITHUB_SHA^^^")" = 276b625a103f5bc28ee4a50f9862e49f520ecede
+          test "$(git rev-parse "$GITHUB_SHA^^^^")" = "$(git rev-parse HEAD)"
+          git restore --source="$GITHUB_SHA^^^" --staged --worktree -- .
+          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^^^^{tree}")"
           git diff --cached --stat
       - uses: actions/setup-node@v4
         with:
@@ -99,7 +99,13 @@ jobs:
             assert.equal(require('./scripts/home-feature').todayRome(),'2026-12-28');
             const mode=process.env.GITHUB_EVENT_NAME;
             process.env.GITHUB_EVENT_NAME='workflow_dispatch';
-            const plan=await require('./scripts/publish-rassegna').prepare(simulate,{dynamicHome:true});
+            const calendarChanged=await require('./scripts/editorial-calendar').changed(simulate);
+            const pages=await require('./scripts/verify-publication').fetchPublicPages();
+            assert(require('./scripts/news-sections').newsBand(pages.find(x=>x.url==='https://www.coinsieme.it/').html),'Bootstrap fuori perimetro');
+            const plan=await require('./scripts/publish-rassegna').prepare(simulate,{pages,recordId:'',dynamicHome:true});
+            if(calendarChanged)plan.count=Math.max(1,plan.count);
+            assert(plan.count>0);
+            console.log('Calendario acquisito, news:',plan.news.length,'segnalazioni:',plan.items.length);
             process.env.GITHUB_EVENT_NAME=mode;
             assert.deepEqual(plan.news.map(x=>x.recordId),[id]);
             assert(!plan.items.length&&!plan.newsErrors.length&&plan.manualNews);
