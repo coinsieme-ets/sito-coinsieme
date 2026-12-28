@@ -28,7 +28,10 @@ def validate(live):
   html=get(name)
   page=guard['Page'](html)
   assert not page.blocked and page.canonicals==[url] and html.count('<h1>')==1
-  if url==urls[0]: assert {origin+'sportello/schede/'+a for a in page.links if not a.startswith('/')}==set(urls[1:])
+  if url==urls[0]:
+   assert html.count('id="Consultori"')==1
+   expected_links=['/sportello/','#Consultori']+[u.removeprefix(urls[0]) for u in urls[1:]]
+   assert len(expected_links)==35 and sorted(page.links)==sorted(expected_links)
  print('Verifica 34 URL, robots, canonical e sitemap OK, HTTPS:',live)
  return paths
 if len(sys.argv)>2:
