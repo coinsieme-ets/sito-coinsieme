@@ -1,7 +1,7 @@
-name: Sportello - Nidi Municipio VI
+name: Sportello - Nidi Municipio VII
 on:
   push:
-    branches: [fix/nidivi28]
+    branches: [fix/nidivii28]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -54,7 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
-      - name: Isola solo Nidi Municipio VI
+      - name: Isola solo Nidi Municipio VII
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -94,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && 'cbaf2b48036960a1ed064a6e59ca799e8a839ed5' || github.sha }}"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && '72488c662f01bb5ea4d233a77ea0954b75be31ea' || github.sha }}"
           test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/${GITHUB_REF_NAME} --jq .object.sha)" = "$GITHUB_SHA"
       - name: Elimina dati temporanei del controllo
         if: always()
