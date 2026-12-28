@@ -274,6 +274,7 @@ function renderArticle(item, template, published = []) {
     .replace(/\{\{SCHEMA_DATA\}\}/g, require('./article-date').schemaDates(item));
 
   if (mobileCover) html = html.replace('</head>', infographic.stylesheet + '</head>');
+  html = require("./guide-whatsapp").enhance(html,item.slug);
   assert(!/\{\{[A-Z_]+\}\}/.test(html), `${item.slug}: segnaposto template residuo`);
   return html;
 }
