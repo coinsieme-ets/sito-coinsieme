@@ -98,7 +98,11 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[],snapsho
  const opening=require('./scheduled-opening').insert(prior,generated,output,allowed,manifest.dynamicHome.selection,snapshot,new Date());
  const initial=require('./scheduled-shoulder').insert(opening,generated,output,allowed,manifest.dynamicHome.selection ,scheduled);
  const modern=require('./news-sections').newsBand(read(generated,'index.html'))||require('./news-sections').newsBand(initial);
- const home=modern?initial.replace(meta(initial),require('./rassegna-opening').metadata(initial,meta(read(generated,'index.html')),manifest.dynamicHome)):patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
+ const plan=manifest.manualNews;
+ if(plan){
+  if(rows.length!==1||ids.length!==1||withdrawn.length||!modern||snapshot||scheduled.length||fs.existsSync(path.join(base,'articoli',plan.slug,'index.html')))throw Error('Transizione manuale incoerente');
+ }
+ const home=modern?initial.replace(meta(initial),plan?require('./manual-news').metadata(plan,initial,meta(read(generated,'index.html')),manifest.dynamicHome):require('./rassegna-opening').metadata(initial,meta(read(generated,'index.html')),manifest.dynamicHome)):patchHome(initial,read(generated,'index.html'),manifest.dynamicHome);
  fs.writeFileSync(path.join(output,'index.html'),home);
  require('./home-image-dependencies').repair(generated,output,allowed,manifest.dynamicHome.selection);
  fs.writeFileSync(path.join(output,'rassegna.html'),patchArchive(read(base,'rassegna.html'),read(generated,'rassegna.html'),ids,withdrawn));
@@ -116,6 +120,7 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[],snapsho
   require('./preserve-domotica').retain(base,output,dataset);
   require('./home-layout').apply(output,allowed);
   require('./check-news-rights').verify(output);
+  if(plan)require('./manual-news').invariant(read(base,'index.html'),read(output,'index.html'),plan.column);
   if(!require('./homepage-state').verify(read(output,'index.html'),manifest.dynamicHome))throw Error('Homepage a tre sezioni incoerente con lo snapshot');
  }
  if(fs.existsSync(path.join(output,'sitemap.xml'))){
@@ -134,6 +139,13 @@ function assemble(base,generated,output,manifest,dataset=[],scheduled=[],snapsho
  const removed=Object.keys(before).filter(n=>!after[n]);
  const changed=Object.keys(after).filter(n=>before[n]!==after[n]);
  if(removed.some(n=>!modern||!allowed.has(n)||!/^assets\/news\/(?:generated|source-cache)\/[a-f0-9]+\.(?:png|jpe?g|webp)$/i.test(n))||changed.some(n=>!allowed.has(n)))throw Error('Differenze fuori perimetro');
+ if(plan){
+  const page='rassegna/'+ids[0]+'.html';
+  const scope=new Set(['index.html','rassegna.html','sitemap.xml','rassegna/'+plan.column+'/index.html',page]);
+  if(removed.length||before[page]||!after[page]||changed.some(k=>!scope.has(k)&&
+    (before[k]||!/^assets\/news\/generated\/[a-f0-9]+\.(?:png|jpe?g|webp)$/.test(k))))
+   throw Error('Cambiamento estraneo alla singola notizia');
+ }
  return {before,after,changed,added:changed.filter(n=>!before[n]),removed,unchanged:Object.keys(before).filter(n=>before[n]===after[n]).length};
 }
 module.exports={patchHome,patchArchive,assemble,imageItems};

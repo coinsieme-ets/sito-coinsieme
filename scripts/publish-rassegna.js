@@ -14,6 +14,7 @@ async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,artic
  pages=pages||await fetchPublicPages();
  const submissions=await prepareSegments(api,{recordId,pages});
  const records=await all(api), dataset=read();
+ const existing=new Set(dataset.map(x=>x.id));
  const verified=new Set();
  const scope=newsRecordIds?new Set(newsRecordIds):null;
  if(scope&&(!Array.isArray(newsRecordIds)||!scope.size||[...scope].some(id=>!/^rec[A-Za-z0-9]{14}$/.test(id)||!records.some(r=>r.id===id))))throw Error('Perimetro record news non valido');
@@ -67,6 +68,10 @@ async function prepare(api,{recordId,newsRecordIds,pages,dynamicHome=false,artic
   const current=state.publicState(articles,home,today);
   const baseline=pages.find(p=>p.url==='https://www.coinsieme.it/')?.html||'';
   manifest.dynamicHome=require('./rassegna-opening').project(current,baseline);
+  if(process.env.GITHUB_EVENT_NAME==='workflow_dispatch'&&manifest.news.length===1&&!manifest.items.length&&
+     home.filter(x=>!existing.has(x.id)).length===1&&!manifest.newsErrors.length&&!editorialChanged){
+   require('./manual-news').project(manifest,articles,home,today,baseline,existing);
+  }
   manifest.homeChanged=!state.verify(baseline,manifest.dynamicHome);
   let pendingPagesChanged=false;
   if(!manifest.homeChanged)for(const item of [...manifest.items,...manifest.news]){
