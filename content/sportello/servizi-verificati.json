@@ -362,5 +362,280 @@
         ]
       }
     }
+  },
+  "farmacie": {
+    "label": "Farmacie e consegne",
+    "cards": {
+      "farmacap-casilino-23-isola-liri": {
+        "name": "Farmacia comunale Casilino 23 – Isola Liri",
+        "zone": "Municipio V",
+        "steps": [
+          "Via Francesco Ferraironi 25, 00177 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088360"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-casilino-23-isola-liri/"
+        ]
+      },
+      "farmacap-delle-palme": {
+        "name": "Farmacia comunale Delle Palme",
+        "zone": "Municipio V",
+        "steps": [
+          "Via delle Palme 195/A, 00171 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088460"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-delle-palme/"
+        ]
+      },
+      "farmacap-tor-sapienza-rucellai": {
+        "name": "Farmacia comunale Tor Sapienza – Rucellai",
+        "zone": "Municipio V",
+        "steps": [
+          "Viale Giorgio Morandi 163, 00155 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088690"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-tor-sapienza-rucellai/"
+        ]
+      },
+      "farmacap-tor-tre-teste": {
+        "name": "Farmacia comunale Tor Tre Teste",
+        "zone": "Municipio V",
+        "steps": [
+          "Via Roberto Lepetit 207/209, 00155 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088700"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-tor-tre-teste/"
+        ]
+      },
+      "farmacap-borghesiana-iii": {
+        "name": "Farmacia comunale Borghesiana III",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via Petralia Sottana 55/57, 00132 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088330"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-borghesiana-iii/"
+        ]
+      },
+      "farmacap-camocelli": {
+        "name": "Farmacia comunale Camocelli",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via Casilina 2023, 00132 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088350"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-camocelli/"
+        ]
+      },
+      "farmacap-prato-fiorito": {
+        "name": "Farmacia comunale Prato Fiorito",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via Andria 78/80, 00132 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088640"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-prato-fiorito/"
+        ]
+      },
+      "farmacap-tor-bella-monaca": {
+        "name": "Farmacia comunale Tor Bella Monaca",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via Giovanni Castano 23/25, 00133 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088680"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-tor-bella-monaca/"
+        ]
+      },
+      "farmacap-cinecitta-est": {
+        "name": "Farmacia comunale Cinecittà Est",
+        "zone": "Municipio VII",
+        "steps": [
+          "Viale Antonio Ciamarra 66, 00173 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088410"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-cinecitta-est/"
+        ]
+      },
+      "farmacap-gasperina": {
+        "name": "Farmacia comunale Gasperina",
+        "zone": "Municipio VII",
+        "steps": [
+          "Via di Gasperina 232/234/236, 00173 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088530"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-gasperina/"
+        ]
+      },
+      "farmacap-gregna-s-andrea": {
+        "name": "Farmacia comunale Gregna S. Andrea",
+        "zone": "Municipio VII",
+        "steps": [
+          "Via San Giorgio Morgeto 169/173, 00173 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+39067214826"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-gregna-s-andrea/"
+        ]
+      },
+      "farmacap-santa-maura": {
+        "name": "Farmacia comunale Santa Maura",
+        "zone": "Municipio VII",
+        "steps": [
+          "Via Pietro Marchisio 91/97, 00173 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088660"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-santa-maura/"
+        ]
+      },
+      "farmacap-feronia": {
+        "name": "Farmacia comunale Feronia",
+        "zone": "Municipio IV · zona limitrofa",
+        "steps": [
+          "Via del Peperino 38, 00158 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088500"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-feronia/"
+        ]
+      },
+      "farmacap-messi-doro": {
+        "name": "Farmacia comunale Messi d’Oro",
+        "zone": "Municipio IV · zona limitrofa",
+        "steps": [
+          "Via Egidio Galbani 69, 00156 Roma",
+          "Chiama la farmacia comunale prima di partire. Chiedi se il medicinale è disponibile e quali orari e turni festivi sono previsti.",
+          "Per la consegna di medicinali chiedi se il servizio è attivo al tuo indirizzo, con quali tempi e a quale costo."
+        ],
+        "phones": [
+          "+390657088580"
+        ],
+        "sources": [
+          "https://www.farmacap.info/farmacap-farmacia-comunale-messi-doro/"
+        ]
+      },
+      "farmacia-7camini": {
+        "name": "Farmacia 7 Camini",
+        "zone": "Municipio IV · zona limitrofa",
+        "steps": [
+          "Via Casal Bianco 147, Roma",
+          "H24 · anche di notte, secondo il gestore.",
+          "Sede nel Municipio IV. La consegna di medicinali nel tuo quartiere va verificata direttamente.",
+          "Verifica per telefono disponibilità del farmaco, orari e turni festivi prima di partire."
+        ],
+        "phones": [
+          "+39064190190"
+        ],
+        "sources": [
+          "https://www.farmacia7camini.it/"
+        ]
+      },
+      "farmacia-robinie": {
+        "name": "Farmacia delle Robinie",
+        "zone": "Municipio V",
+        "steps": [
+          "Via delle Robinie 81, Roma",
+          "H24 · anche di notte, secondo il gestore.",
+          "Il sito descrive anche prestazioni infermieristiche domiciliari. Per la consegna di medicinali chiedi separatamente al farmacista.",
+          "Verifica per telefono disponibilità del farmaco, orari e turni festivi prima di partire."
+        ],
+        "phones": [
+          "+39062313527"
+        ],
+        "sources": [
+          "https://farmaciadellerobinie.it/"
+        ]
+      },
+      "farmacia-madre-del-buon-consiglio": {
+        "name": "Farmacia Madre del Buon Consiglio",
+        "zone": "Municipio VII",
+        "steps": [
+          "Via Tuscolana 918/920. Prima di uscire chiama per verificare turno e disponibilità del medicinale. Chiedi separatamente se è prevista consegna, per quale zona e a quale costo. Apertura notturna non confermata."
+        ],
+        "phones": [
+          "0676961716"
+        ],
+        "sources": [
+          "https://gruppofarmacieitaliane.it/rete/farmacia-madre-del-buon-consiglio/"
+        ]
+      },
+      "farmacia-romaest": {
+        "name": "Farmacia Roma Est",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via di Torrenova 212, Roma",
+          "La farmacia indica consegna a domicilio. Chiedi se comprende il medicinale richiesto, quali zone copre, costi e tempi.",
+          "Verifica per telefono disponibilità del farmaco, orari e turni festivi prima di partire."
+        ],
+        "phones": [
+          "+39062014167"
+        ],
+        "sources": [
+          "https://www.farmaciaromaest.com/servizi/"
+        ]
+      }
+    }
   }
 }

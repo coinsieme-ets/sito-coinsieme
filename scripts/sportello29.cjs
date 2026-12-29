@@ -41,7 +41,15 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  await js.close();
  const titles=new Set(),desc=new Set();
  for(const url of [base,...rows]){
- assert.equal((await p.goto(url)).status(),200);
+ if(origin.startsWith('https:'))await p.waitForTimeout(170);
+ let response=await p.goto(url);
+ for(const ms of [3000,10000]){
+  if(![502,503,504].includes(response.status()))break;
+  console.log('Ripetizione GET',url,response.status());
+  await p.waitForTimeout(ms);
+  response=await p.goto(url);
+ }
+ assert.equal(response.status(),200,url);
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  titles.add(await p.title());desc.add(await p.locator('[name=description]').getAttribute('content'));
  const card=cards[url.split('/').at(-2)];
