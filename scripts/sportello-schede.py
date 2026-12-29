@@ -157,9 +157,15 @@ for key,group in groups.items():
    <a class="cta" href="tel:{green}">Telefono Verde ISS · 800 558822</a></section>
    <p>Email del SerD per informazioni generali: {e(item["email"])}. Non inviare dati sanitari o documenti a COINSIEME.</p>'''
   else:
-   for number in item['phones']:
+   for pos,number in enumerate(item['phones']):
     assert re.fullmatch(r'(?:\+39)?[0-9]{5,12}',number)
-    body+=f'<a class="cta" href="tel:{number}">Chiama {number.removeprefix("+39")}</a>'
+    prefix='Chiama' if 'phoneLabels' not in item else 'Chiama · '+e(item['phoneLabels'][pos])
+    body+=f'<a class="cta" href="tel:{number}">{prefix} {number.removeprefix("+39")}</a>'
+   if 'other' in item:
+    other=item['other']
+    related=next(g['cards'][other] for g in groups.values() if other in g['cards'])
+    assert related['other']==id_
+    body+=f'<p>Ti serve un altro percorso? <a href="../{e(other)}/">{e(related["name"])}</a></p>'
   body+='<p>Prima di spostarti verifica disponibilità, eventuali costi e accessibilità.</p><footer>Verifica documentale · 29 dicembre 2026'
   for src in item['sources']:
    assert src.startswith('https://')

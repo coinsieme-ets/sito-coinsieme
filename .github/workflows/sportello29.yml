@@ -1,7 +1,7 @@
-name: Sportello - Servizi SerD ISS
+name: Sportello - Anteo SAISH e Appia
 on:
   push:
-    branches: [fix/pub29iss]
+    branches: [fix/pub29anteo]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -54,7 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
-      - name: Isola solo Servizi SerD ISS
+      - name: Isola solo Anteo SAISH e Appia
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -72,6 +72,7 @@ jobs:
           python3 -m http.server 8883 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/segvi28.cjs http://127.0.0.1:8883
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/guide-wa-browser.cjs http://127.0.0.1:8883
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/anteo29.cjs http://127.0.0.1:8883
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/serd29.cjs http://127.0.0.1:8883
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/sportello29.cjs http://127.0.0.1:8883
       - uses: actions/upload-pages-artifact@v3
@@ -95,7 +96,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && 'fcbc423bbf4c49b69c0fe4893d238fd023da0d98' || github.sha }}"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && '713928cfa1b9ef5c592b86ff04384baad5851a20' || github.sha }}"
           test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/${GITHUB_REF_NAME} --jq .object.sha)" = "$GITHUB_SHA"
       - name: Elimina dati temporanei del controllo
         if: always()
@@ -115,6 +116,7 @@ jobs:
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/segvi28.cjs https://www.coinsieme.it
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/guide-wa-browser.cjs https://www.coinsieme.it
           python3 scripts/sportello29.py "$RUNNER_TEMP" live
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/anteo29.cjs https://www.coinsieme.it
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/serd29.cjs https://www.coinsieme.it
           NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/sportello29.cjs https://www.coinsieme.it
       - uses: actions/upload-artifact@v4
