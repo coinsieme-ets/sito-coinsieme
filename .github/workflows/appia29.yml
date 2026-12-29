@@ -62,6 +62,11 @@ jobs:
           for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
             expected="$RUNNER_TEMP/rassegna-base/$dir"
             if [ "$dir" = sportello ]; then expected="$RUNNER_TEMP/seg-build/$dir"; fi
+            if [ "$dir" = anteprima-sportello ]; then
+              cp -a "$expected" "$RUNNER_TEMP/alias-atteso"
+              expected="$RUNNER_TEMP/alias-atteso"
+              cp anteprima-sportello/app/servizi.js "$expected/app/servizi.js"
+            fi
             diff -qr "$expected" "_site/$dir"
           done
           node scripts/check-pages-sportello.js _site

@@ -1,6 +1,6 @@
 import hashlib,json,os,shutil,subprocess,sys,runpy,urllib.robotparser,urllib.request,xml.etree.ElementTree as ET
 from pathlib import Path
-cfg={'artifact': 18090694495, 'digest': 'sha256:523dc9d007589de740cdf46d63b4e6026d83c2b3a7596d68a94ec98b04be56c5', 'count': 1045, 'run': 52394269253, 'prior': 'e01b7970ada948c2aabae6de80ee287baa2e4805c8423bdef43d088eeee574bc', 'wanted': {'sportello/app/servizi.js': '6054785a38ba16c4900b0ce096ae5195ffdca01ebe172617806bc9c065054fbd', 'sportello/schede/index.html': '4d5da6cb83ac6d5ba0c128575a9e66ed2f6000d39397f600bd1b8c1cc14ca79b', 'sportello/schede/podologia-appia/index.html': 'ab6780673d72eb9e2c5585c912ae3655b8cb6bfe5f6f156add4dab9bf2c29574'}}
+cfg={'artifact': 18090694495, 'digest': 'sha256:523dc9d007589de740cdf46d63b4e6026d83c2b3a7596d68a94ec98b04be56c5', 'count': 1045, 'run': 52394269253, 'prior': 'e01b7970ada948c2aabae6de80ee287baa2e4805c8423bdef43d088eeee574bc', 'wanted': {'anteprima-sportello/app/servizi.js': '6054785a38ba16c4900b0ce096ae5195ffdca01ebe172617806bc9c065054fbd', 'sportello/app/servizi.js': '6054785a38ba16c4900b0ce096ae5195ffdca01ebe172617806bc9c065054fbd', 'sportello/schede/index.html': '4d5da6cb83ac6d5ba0c128575a9e66ed2f6000d39397f600bd1b8c1cc14ca79b', 'sportello/schede/podologia-appia/index.html': 'ab6780673d72eb9e2c5585c912ae3655b8cb6bfe5f6f156add4dab9bf2c29574'}}
 zones=json.loads(Path('scripts/nidi-approvati.json').read_text())
 total=34+sum(map(len,zones.values()))
 folder=Path(sys.argv[1])
@@ -51,12 +51,15 @@ wanted=cfg['wanted']
 build=folder/'seg-build'
 def generate():
  subprocess.run(['node','scripts/sportello-unico-build.js',str(build)],check=True)
+ legacy=Path('anteprima-sportello/app/servizi.js')
+ assert legacy.read_bytes()==(build/'sportello/app/servizi.js').read_bytes()
+ shutil.copyfile(legacy,build/legacy)
  return {str(p.relative_to(build)):sha(p.read_bytes()) for p in build.rglob('*') if p.is_file()}
 generated=generate()
 assert generated==generate()
-targets=['sportello/app/servizi.js', 'sportello/schede/index.html', 'sportello/schede/podologia-appia/index.html']
+targets=['anteprima-sportello/app/servizi.js', 'sportello/app/servizi.js', 'sportello/schede/index.html', 'sportello/schede/podologia-appia/index.html']
 assert set(wanted)==set(targets)
-assert {x:before[x] for x in targets}=={'sportello/app/servizi.js': '3a6e47e3ac2bc220f3d13b57d9dd25a708c50243fbde956941ba3cdf449785e2', 'sportello/schede/index.html': 'd200a086d8c48c1f9007fa91f11ada293b8a9caac12330ab0e17b1bac8478203', 'sportello/schede/podologia-appia/index.html': 'b3869a7b1f3712c1e049e9eca171282ad4e3b86175c59757c976a37abad7f33d'}
+assert {x:before[x] for x in targets}=={'anteprima-sportello/app/servizi.js': '3a6e47e3ac2bc220f3d13b57d9dd25a708c50243fbde956941ba3cdf449785e2', 'sportello/app/servizi.js': '3a6e47e3ac2bc220f3d13b57d9dd25a708c50243fbde956941ba3cdf449785e2', 'sportello/schede/index.html': 'd200a086d8c48c1f9007fa91f11ada293b8a9caac12330ab0e17b1bac8478203', 'sportello/schede/podologia-appia/index.html': 'b3869a7b1f3712c1e049e9eca171282ad4e3b86175c59757c976a37abad7f33d'}
 added=[]
 for name,h in wanted.items():
  assert generated[name]==h
@@ -77,4 +80,4 @@ for name in added: (rollback/name).unlink()
 for name in targets: shutil.copyfile(base/name,rollback/name)
 assert {p.relative_to(rollback).as_posix():sha(p.read_bytes()) for p in rollback.rglob('*') if p.is_file()}==before
 print('Rollback',len(before),' OK')
-print('APPIA29',digest,len(before)-3,'identici',targets,len(added))
+print('APPIA29',digest,len(before)-4,'identici',targets,len(added))
