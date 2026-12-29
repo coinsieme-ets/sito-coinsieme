@@ -126,7 +126,16 @@ jobs:
           b=t/'rassegna-base'
           slug='alzheimer-quando-la-strada-di-casa-non-si-riconosce-piu'
           assert not d['removed']
-          assert set(d['changed'])<={'index.html','articoli.html','sitemap.xml','articoli/'+slug+'/index.html','assets/editoriale/generated/'+slug+'.jpg'}
+          jpg='assets/editoriale/generated/'+slug+'.jpg'
+          thumb='assets/home-dinamica/media/'+d['after'][jpg][:16]+'-480.webp'
+          assert thumb=='assets/home-dinamica/media/9cb0163c2b8b9434-480.webp'
+          assert set(d['added'])=={thumb,jpg,'articoli/'+slug+'/index.html'}
+          import re
+          row,=[r for r in re.findall('<article class="editorial-row">.*?</article>',Path('_site/index.html').read_text(),re.S) if slug in r]
+          assert thumb in row
+          import subprocess
+          subprocess.run(['node','-e',"require('sharp')(process.argv[1]).rotate().resize({width:480,withoutEnlargement:true}).webp({quality:80}).toBuffer().then(b=>require('assert/strict').deepEqual(b,require('fs').readFileSync(process.argv[2])))",'_site/'+jpg,'_site/'+thumb],check=True)
+          assert set(d['changed'])=={thumb,'index.html','articoli.html','sitemap.xml','articoli/'+slug+'/index.html','assets/editoriale/generated/'+slug+'.jpg'}
           assert len(d['before'])==1045
           assert Path('_site/sitemap-sportello.xml').read_text().count('<loc>')==144
           r=t/'rollback'
