@@ -4896,13 +4896,35 @@
     "sintesi_editoriale": "La Stampa racconta «Un Amico per Te», il servizio di International Care Company (ICC) presentato nel 2026 e integrato nella suite AidaCare. Un volto digitale sullo schermo può conversare a voce, ricordare elementi del dialogo e, secondo il produttore, comprendere modi di dire e alcune varianti dialettali. L’obiettivo è offrire momenti di compagnia e stimolazione, soprattutto a chi vive solo. Il sistema è pensato per affiancare il lavoro di familiari e operatori: quando emerge un bisogno, conta poter raggiungere davvero una persona.\n\nLa tecnologia non è una cura contro la solitudine e non deve diventare un sostituto delle visite, degli incontri e del sostegno umano. La ricerca citata nell’articolo riguarda tecnologie conversazionali e robot sociali: non abbiamo trovato dati indipendenti sui risultati di questo specifico avatar né conferma di un progetto pilota a Torino. È utile distinguere le possibilità della tecnologia dalle prove del suo beneficio.\n\nIl sito del produttore presenta un pacchetto AidaCare Easy con tablet e servizi di assistenza a 99 euro al mese; non è il prezzo del solo avatar e la versione effettivamente disponibile, le modalità di utilizzo e l’accessibilità vanno confermate. Una domanda per Roma Est: potremmo sperimentare strumenti simili insieme alle reti di prossimità, verificando se facilitano davvero le relazioni e il contatto con le persone?\n\nInformazioni sul pacchetto: https://www.aidacare.it/AidaEasy\nRicerca indipendente su un diverso robot sociale: https://aging.jmir.org/2025/1/e74422/",
     "immagine_in_evidenza": "",
     "immagine_news": "",
-    "stato": "pubblica",
+    "stato": "pubblicata",
     "priorita": "media",
     "posizione_sito": "home_normale",
     "ordine_editoriale": 999,
     "mantieni_in_evidenza_fino_al": "",
     "notizie": [
       "recCEULJuSC23kYqJ"
+    ]
+  },
+  {
+    "id": "corriere-stefano-vella-servizio-civile-20261228",
+    "categoria": "Welfare e Terzo Settore",
+    "sezione": "rassegna",
+    "data_fonte": "2026-12-28",
+    "data_pubblicazione": "2026-12-29",
+    "titolo_originale": "Stefano, dalla laurea in Economia al lavoro con gli anziani: «Il servizio civile mi ha cambiato la vita»",
+    "titolo_editoriale": "Il servizio civile cambia la vita: da una laurea in Economia all’impegno con gli anziani",
+    "fonte": "Corriere della Sera – Buone Notizie",
+    "url_fonte": "https://www.corriere.it/buone-notizie/26_dicembre_28/stefano-vella-laurea-economia-servizio-civile-don-gnocchi-anziani-cambio-vita-4a5428c2-c377-4ad3-8b62-335577516xlk.shtml",
+    "sintesi_editoriale": "La storia di Stefano Vella, raccontata dal Corriere della Sera, mostra come il servizio civile possa aprire nuovi orizzonti professionali e personali. Dopo la laurea in Economia, Stefano ha scoperto il valore del lavoro con le persone anziane. La sua esperienza presso la Fondazione Don Gnocchi, iniziata con il progetto «Accanto a te», racconta quanto l’ascolto, la gentilezza e la vicinanza possano fare la differenza nella vita quotidiana. Un’occasione di crescita per i giovani e di incontro tra generazioni, che restituisce centralità alle persone e alle relazioni.",
+    "immagine_in_evidenza": "",
+    "immagine_news": "",
+    "stato": "pubblica",
+    "priorita": "media",
+    "posizione_sito": "home_normale",
+    "ordine_editoriale": 999,
+    "mantieni_in_evidenza_fino_al": "",
+    "notizie": [
+      "recJIp03F3PIqEsWc"
     ]
   }
 ]
