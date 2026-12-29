@@ -2,6 +2,10 @@ name: Sincronizzazione Rassegna News da Airtable
 on:
   workflow_dispatch:
     inputs:
+      recovery_run:
+        description: Esecuzione del recupero automatico, verificata via API
+        type: string
+        default: ''
       align_only:
         description: Verifica transizione della firma del 23 dicembre
         default: false

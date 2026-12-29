@@ -86,6 +86,6 @@ def main():
  check=subprocess.run(['node','scripts/pending-news.js'],stdout=subprocess.PIPE,check=True,timeout=120)
  pending=json.loads(check.stdout)['pending']
  if not pending:return report('no_pending','Nessuna notizia completa autorizzata in attesa')
- api('actions/workflows/sync-rassegna.yml/dispatches',{'ref':'main','inputs':{'dry_run':False,'origin_request':run_id}})
+ api('actions/workflows/sync-rassegna.yml/dispatches',{'ref':'main','inputs':{'dry_run':False,'origin_request':run_id,'recovery_run':os.environ['GITHUB_RUN_ID']}})
  report('fallback_accepted','Ripresa automatica dopo processo cloud; record in attesa: '+','.join(pending))
 if __name__=='__main__':main()

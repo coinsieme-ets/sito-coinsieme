@@ -152,7 +152,7 @@ module.exports={patchHome,patchArchive,assemble,imageItems};
 if(require.main===module){
  const [base,generated,output,receipt]=process.argv.slice(2);
  const manifest=JSON.parse(fs.readFileSync('scratch/publication-manifest.json','utf8'));
- const scheduled=process.env.GITHUB_EVENT_NAME==='schedule'
+ const scheduled=process.env.GITHUB_EVENT_NAME==='schedule'||require('./recovery-shoulder').automatic(manifest)
   ?require('./scheduled-shoulder').pending(require('./articles-editorial').readSnapshot(),manifest.dynamicHome.selection,new Date(),name=>fs.existsSync(path.join(base,name))):[];
  const result=assemble(base,generated,output,manifest,JSON.parse(fs.readFileSync('content/rassegna/notizie-esterne.json','utf8')),scheduled,process.env.GITHUB_EVENT_NAME==='schedule'?require('./articles-editorial').readSnapshot():null);
  fs.writeFileSync(receipt,JSON.stringify(result,null,2));

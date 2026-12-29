@@ -1,0 +1,233 @@
+name: Prova protetta recupero ordinario
+on:
+  push:
+    branches: [fix/recovery29]
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  publish:
+    name: Pubblica e verifica Notizie e Segnalazioni Maurizio
+    runs-on: ubuntu-latest
+    environment: collaudo-rassegna
+    env:
+      ALIGN_ONLY: 'false'
+      SEGNALAZIONE_RECORD_ID: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verifica base e soli file della prova
+        run: |
+          test "$(git rev-parse HEAD)" = 2a74193ab6ba5e75e2803aa621cade923e01e193
+          git fetch --depth=2 origin "$GITHUB_SHA"
+          git restore --source="$GITHUB_SHA" --staged --worktree -- .
+          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^{tree}")"
+      - name: Registra origine verificabile della richiesta
+        run: node scripts/publication-origin.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Salta solo controlli periodici gia superati
+        id: entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/deploy-safety.js entry
+      - run: npm ci
+        if: steps.entry.outputs.run == 'true'
+      - name: Test regole di pubblicazione e isolamento RSS
+        if: steps.entry.outputs.run == 'true'
+        run: node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+      - name: Registra codice e dati editoriali prima della preparazione
+        if: steps.entry.outputs.run == 'true'
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          ORIGIN_REQUEST: ${{ inputs.origin_request || github.run_id }}
+          RASSEGNA_READ_ONLY: '1'
+        run: node scripts/deploy-safety.js capture
+      - name: Prepara Notizie pubblica e Segnalazioni da_pubblicare
+        id: prepare
+        if: steps.entry.outputs.run == 'true'
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: '1'
+          DEPLOY_SAFETY_OBSERVE: '1'
+          NODE_OPTIONS: --require=./scripts/deploy-safety.js
+        run: node scripts/publish-rassegna.js prepare
+      - name: Compila sito e pagine permanenti della rassegna
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          RASSEGNA_TARGETED_BUILD: '1'
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: '1'
+          DEPLOY_SAFETY_OBSERVE: '1'
+        run: |
+          node --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+          NODE_OPTIONS='--require=./scripts/deploy-safety.js' node scripts/refresh-home-editorial.js
+          NODE_OPTIONS='--require=./scripts/deploy-safety.js' node scripts/build-cms.js
+          node scripts/build-hybrid-index.js
+      - name: Acquisisci il pacchetto pubblico corrente e verifica tutti i file
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - name: Verifica tutte le schede prima del deploy
+        if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
+        run: node scripts/check-publication-build.js
+      - name: Prepara artefatto pubblico
+        if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
+        run: |
+          node scripts/build-legacy-redirects.js
+          mkdir -p _site
+          cp *.html CNAME _site/
+          for dir in admin articoli pubblicazioni assets css js documenti rassegna progetti-e-servizi trasparenza domotica-assistiva archivio-storico galleria blog pubblicazioni-alcuni-eroi-del-nostro-tempo la-domotica-assistiva documenti-istituzionali servizi-della-fondazione privacy-skill-alexa sportello anteprima-sportello casa-che-si-prende-cura; do
+            if [ -d "$dir" ]; then cp -R "$dir" _site/; fi
+          done
+          cp robots.txt sitemap.xml favicon* _site/ 2>/dev/null || true
+          node scripts/sportello-unico-build.js _site
+          python3 scripts/sitemap-public.py _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Isola le sole differenze news sul pacchetto pubblico verificato
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'JS'
+          const fs=require('fs'),a=require('assert/strict'),path=require('path');
+          const m=require('./scratch/publication-manifest.json'),s=m.dynamicHome.selection;
+          const base=process.env.RUNNER_TEMP+'/rassegna-base/';
+          const items=require('./scripts/scheduled-shoulder').pending(require('./scripts/articles-editorial').readSnapshot(),s,new Date(),name=>fs.existsSync(base+name));
+          console.log('ROW29 dovuti',items.length,'news',m.news.length,'segnalazioni',m.items.length);
+          a.equal(m.news.length+m.items.length,0);a.equal(items.length,1);
+          const x=s.articles[items[0].n];
+          a.equal(x.id,'alzheimer-quando-la-strada-di-casa-non-si-riconosce-piu');
+          const rows=[...fs.readFileSync('_site/index.html','utf8').matchAll(/<article class="editorial-row">[\s\S]*?<\/article>/g)].filter(r=>r[0].includes(x.url));
+          a.equal(rows.length,1);
+          const row=rows[0][0],old=row.replace(/<p class="meta">[^<]+<\/p>/,'');
+          a(!old.includes(x.source)&&!old.includes(x.source.replaceAll('&','&amp;')));
+          a(old.includes('COINSIEME · '));
+          require('./scripts/scheduled-shoulder').verifyByline(row,x.source);
+          console.log('ROW29 spalla verificata',x.id,x.date,'firma presente nello snapshot, assente prima, corrispondente dopo');
+          const dir=process.env.RUNNER_TEMP,ev=dir+'/dispatch-example.json';
+          const inputs={origin_request:'52457114262',dry_run:'false',align_only:'false',record_id:'',safety_retry:'0'};
+          const env={...process.env,GITHUB_EVENT_PATH:ev,GITHUB_EVENT_NAME:'workflow_dispatch',GITHUB_ACTOR:'github-actions[bot]',GITHUB_TRIGGERING_ACTOR:'github-actions[bot]',GITHUB_REF:'refs/heads/main',GITHUB_RUN_ID:'52457224501',GITHUB_RUN_ATTEMPT:'1',GITHUB_SHA:'2a74193ab6ba5e75e2803aa621cade923e01e193'};
+          function replay(name,fields){
+           fs.writeFileSync(ev,JSON.stringify({inputs:fields}));
+           return require('child_process').spawnSync('node',['scripts/rassegna-overlay.js',base,'_site',dir+'/'+name,dir+'/'+name+'.json'],{env,encoding:'utf8'});
+          }
+          const oldRun=replay('previous',inputs);
+          a.notEqual(oldRun.status,0);
+          a.match(oldRun.stderr,/Homepage a tre sezioni incoerente con lo snapshot/);
+          const fixed=replay('recovery',{...inputs,recovery_run:'52457175069'});
+          if(fixed.status!==0)throw Error(fixed.stderr.slice(0,450));
+          const snap=require('./scripts/articles-editorial').readSnapshot();
+          const pending=require('./scripts/scheduled-shoulder').pending;
+          a.deepEqual(pending(snap,s,new Date(),n=>fs.existsSync(dir+'/recovery/'+n)),[]);
+          const when=Date.parse(snap.articles[x.id+'.json'].programmato_il);
+          a(!pending(snap,s,new Date(when-1),n=>fs.existsSync(base+n)).some(i=>i.slug===x.id));
+          console.log('REPLAY29 blocco precedente riprodotto, recupero verificato, nessun anticipo o duplicato');
+          JS
+          GITHUB_EVENT_NAME=schedule python3 scripts/pages-rassegna.py assemble "$RUNNER_TEMP"
+          diff -qr "$RUNNER_TEMP/recovery" _site
+          python3 scripts/check-signature-transition.py "$RUNNER_TEMP"
+          python3 - <<'PY'
+          import json,os,shutil,hashlib
+          from pathlib import Path
+          t=Path(os.environ['RUNNER_TEMP'])
+          d=json.loads((t/'rassegna-diff.json').read_text())
+          b=t/'rassegna-base'
+          slug='alzheimer-quando-la-strada-di-casa-non-si-riconosce-piu'
+          assert not d['removed']
+          jpg='assets/editoriale/generated/'+slug+'.jpg'
+          thumb='assets/home-dinamica/media/'+d['after'][jpg][:16]+'-480.webp'
+          assert thumb=='assets/home-dinamica/media/9cb0163c2b8b9434-480.webp'
+          assert set(d['added'])=={thumb,jpg,'articoli/'+slug+'/index.html'}
+          import re
+          row,=[r for r in re.findall('<article class="editorial-row">.*?</article>',Path('_site/index.html').read_text(),re.S) if slug in r]
+          assert thumb in row
+          import subprocess
+          subprocess.run(['node','-e',"require('sharp')(process.argv[1]).rotate().resize({width:480,withoutEnlargement:true}).webp({quality:80}).toBuffer().then(b=>require('assert/strict').deepEqual(b,require('fs').readFileSync(process.argv[2])))",'_site/'+jpg,'_site/'+thumb],check=True)
+          assert set(d['changed'])=={thumb,'index.html','articoli.html','sitemap.xml','articoli/'+slug+'/index.html','assets/editoriale/generated/'+slug+'.jpg'}
+          assert len(d['before'])==1045
+          assert Path('_site/sitemap-sportello.xml').read_text().count('<loc>')==144
+          r=t/'rollback'
+          shutil.copytree('_site',r)
+          for f in d['changed']:
+           if f in d['before']:shutil.copyfile(b/f,r/f)
+           else:(r/f).unlink()
+          assert {str(p.relative_to(r)):hashlib.sha256(p.read_bytes()).hexdigest() for p in r.rglob('*') if p.is_file()}==d['before']
+          print('ROW29 rollback OK',len(d['before']),d['unchanged'])
+          PY
+          node scripts/home-image-dependencies.js _site
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - uses: actions/upload-pages-artifact@v3
+        id: pages_package
+        if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
+        with:
+          path: _site
+          retention-days: 90
+      - name: Rileggi esattamente il pacchetto caricato su Pages
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.pages_package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Navigazione pubblica e confronto della spalla in anteprima
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          python3 -m http.server 8841 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/nidi28.cjs https://www.coinsieme.it
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node <<'JS'
+          const a=require('assert/strict'),{chromium}=require('playwright');
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome'});
+           try{
+            const slug='alzheimer-quando-la-strada-di-casa-non-si-riconosce-piu';
+            for(const width of [390,1280]){
+             const p=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:900}});
+             for(const origin of ['https://www.coinsieme.it','http://127.0.0.1:8841']){
+              a.equal((await p.goto(origin+'/')).status(),200);
+              a(await p.locator('[data-cover*="ikea"]').count());
+              const link=p.locator('.editorial-row h3 a[href$="/articoli/'+slug+'/"]');
+              if(origin.startsWith('https'))a.equal(await link.count(),0);
+              else{
+               const dest='https://www.coinsieme.it/articoli/'+slug+'/';
+               a.equal(await link.evaluate(el=>el.href),dest);
+               await p.route(dest,route=>route.fulfill({path:'_site/articoli/'+slug+'/index.html',contentType:'text/html'}));
+               a(await link.isVisible());await link.press('Enter');
+               await p.waitForURL(dest);
+               a(await p.locator('h1').isVisible());
+              }
+             }
+             console.log('ROW29 HTTPS IKEA, anteprima spalla e permalink',width);
+            }
+           }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+      - name: Verifica pacchetto, base online e distribuzioni concorrenti
+        if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+      - name: Escludi artefatti obsoleti e richiedi ricostruzione
+        id: freshness
+        if: steps.prepare.outputs.count != '0' && steps.entry.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          SAFETY_WORKFLOW: sync-rassegna.yml
+          SAFETY_DRY_RUN: 'true'
+          SAFETY_RETRY: ${{ inputs.safety_retry || '0' }}
+          ORIGIN_REQUEST: ${{ inputs.origin_request || github.run_id }}
+          RASSEGNA_READ_ONLY: '1'
+        run: node scripts/deploy-safety.js verify
+
+      - run: test "${{ steps.freshness.outputs.fresh }}" = true
