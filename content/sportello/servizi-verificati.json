@@ -1,0 +1,98 @@
+{
+  "sanita": {
+    "label": "Accesso ai servizi sanitari e ausili",
+    "cards": {
+      "territorio-pua-forteguerri": {
+        "name": "Punto unico di accesso · Via Niccolò Forteguerri 4",
+        "zone": "Municipio V",
+        "steps": [
+          "Via Niccolò Forteguerri 4, Roma. Prenota per chiedere quale servizio sociale o sanitario segue il tuo indirizzo e quali documenti portare."
+        ],
+        "phones": [
+          "+390651008525"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/index.php/servizi-5d/punto-unico-di-accesso-pua-2"
+        ]
+      },
+      "territorio-protesica-d5": {
+        "name": "Municipio V · UOS Assistenza Protesica · 5° Distretto",
+        "zone": "Municipio V",
+        "steps": [
+          "Via Casilina 395, Roma. Chiedi come presentare la prescrizione per il tuo ausilio e quali documenti occorrono in caso di delega."
+        ],
+        "phones": [
+          "+390651007731"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/index.php/servizi/medicina-legale/medicina-protesica?id=11&view=page"
+        ]
+      },
+      "vi-disabili-adulti": {
+        "name": "ASL Roma 2 — Disabili Adulti, Distretto 6",
+        "zone": "Municipio VI",
+        "steps": [
+          "Casa della Comunità Torrenova, via della Tenuta di Torrenova 138, primo piano. Chiedi un appuntamento e verifica competenza territoriale e documenti da portare."
+        ],
+        "phones": [
+          "0641436264"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/index.php/adulti-6d/uos-disabili-adulti-6d"
+        ]
+      },
+      "vi-protesica": {
+        "name": "Municipio VI · Assistenza protesica ASL Roma 2 · Distretto 6",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via Duilio Cambellotti 11, Roma. Chiedi alla protesica come presentare la prescrizione e quali originali occorrono. Il consultorio si trova invece al civico 7."
+        ],
+        "phones": [
+          "+390641436269"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/index.php/servizi/medicina-legale/medicina-protesica?id=11&view=page"
+        ]
+      },
+      "vi-pua-torrenova": {
+        "name": "Punto unico di accesso · Via della Tenuta di Torrenova 138",
+        "zone": "Municipio VI",
+        "steps": [
+          "Chiedi al PUA della ASL quale servizio segue il tuo indirizzo. Accesso diretto lunedì, mercoledì e venerdì dalle 8:30 alle 12:30. Per martedì e giovedì pomeriggio serve un appuntamento."
+        ],
+        "phones": [
+          "+390641434767"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/index.php/servizi-5d/punto-unico-di-accesso-pua-2"
+        ]
+      },
+      "vii-protesica": {
+        "name": "Municipio VII · Assistenza protesica ASL Roma 2 · Distretto 7",
+        "zone": "Municipio VII",
+        "steps": [
+          "Viale Bruno Rizzieri 226, Roma. Chiedi alla protesica come presentare la prescrizione per il tuo ausilio e come consegnare gli originali tramite delegato."
+        ],
+        "phones": [
+          "+390641434057"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/index.php/servizi/medicina-legale/medicina-protesica?id=11&view=page"
+        ]
+      },
+      "recup-lazio": {
+        "name": "ReCUP Lazio — Prenotare visite ed esami",
+        "zone": "Regione Lazio",
+        "steps": [
+          "Per prenotare una visita o un esame tieni a portata di mano prescrizione e tessera sanitaria. Chiedi le sedi disponibili e come disdire. Verifica ticket, esenzione e tariffa telefonica."
+        ],
+        "phones": [
+          "069939"
+        ],
+        "sources": [
+          "https://www.regione.lazio.it/cittadini/salute/recup"
+        ]
+      }
+    }
+  }
+}

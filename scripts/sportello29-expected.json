@@ -1,0 +1,19 @@
+{
+  "zone": "sanita",
+  "run": 52454167228,
+  "artifact": 18117400948,
+  "digest": "sha256:861ea37486d597e4697f85a4f9b94ee6518832c47627b45dd7e4ee930f8fc014",
+  "prior": "ca3f8af141872f884687787035d444f4561fa3657d32b07697233378cae4c710",
+  "count": 1045,
+  "wanted": {
+    "sportello/schede/index.html": "611b23eff32ac9682129177adecaf1245faa7e631e0bd4c5dc8e14cb83989ff8",
+    "sitemap-sportello.xml": "9abc7899983acbd201a72a77888cf8d6ea1fe4c3f896bf73304e96041397a66f",
+    "sportello/schede/territorio-pua-forteguerri/index.html": "e8ff0c1e3d59ee239f006ac8e9c01fef84e89586ae85eda1247026570fb13b37",
+    "sportello/schede/territorio-protesica-d5/index.html": "9c593ab36bb95e5d57df508379ba7e1ca1341d1d23ab7f702421c62340fd18d8",
+    "sportello/schede/vi-disabili-adulti/index.html": "d60ea94564756e8e2ef99a7966924cf0ae66e1583d11fa427a52656e01174fd6",
+    "sportello/schede/vi-protesica/index.html": "af4d4b643cdaafc1d92f7ddfc81d9e2a0c013b6926931944e4398abd0f99f6eb",
+    "sportello/schede/vi-pua-torrenova/index.html": "df559ac78e909ad5d1650e8e69978456b6cd2665f0f2af8524a0804ed911f445",
+    "sportello/schede/vii-protesica/index.html": "816830bd0ee19291af53b8524afec3640a62f90e91c612a950f65673af792766",
+    "sportello/schede/recup-lazio/index.html": "d89ef25235a5e46040a1ba32e696e7442d0a48165bcb4ab1b4ed802dbee1d78f"
+  }
+}
