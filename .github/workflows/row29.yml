@@ -24,10 +24,9 @@ jobs:
           ref: main
       - name: Verifica base e soli file della prova
         run: |
-          test "$(git rev-parse HEAD)" = f7e76403595a4548bf87d95c240c5d6bc864c2a9
+          test "$(git rev-parse HEAD)" = 2a74193ab6ba5e75e2803aa621cade923e01e193
           git fetch --depth=2 origin "$GITHUB_SHA"
-          git restore --source="$GITHUB_SHA" --staged --worktree -- .
-          test "$(git write-tree)" = "$(git rev-parse "$GITHUB_SHA^{tree}")"
+          git diff --exit-code HEAD "$GITHUB_SHA" -- . ":!.github/workflows/row29.yml"
       - name: Registra origine verificabile della richiesta
         run: node scripts/publication-origin.js
       - uses: actions/setup-node@v4
@@ -161,6 +160,35 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PAGES_ARTIFACT_ID: ${{ steps.pages_package.outputs.artifact_id }}
         run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Navigazione pubblica e confronto della spalla in anteprima
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          python3 -m http.server 8841 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/nidi28.cjs https://www.coinsieme.it
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node <<'JS'
+          const a=require('assert/strict'),{chromium}=require('playwright');
+          (async()=>{
+           const browser=await chromium.launch({channel:'chrome'});
+           try{
+            const slug='alzheimer-quando-la-strada-di-casa-non-si-riconosce-piu';
+            for(const width of [390,1280]){
+             const p=await browser.newPage({javaScriptEnabled:false,viewport:{width,height:900}});
+             for(const origin of ['https://www.coinsieme.it','http://127.0.0.1:8841']){
+              a.equal((await p.goto(origin+'/')).status(),200);
+              a(await p.locator('[data-cover*="ikea"]').count());
+              const link=p.locator('.editorial-row h3 a[href="/articoli/'+slug+'/"]');
+              if(origin.startsWith('https'))a.equal(await link.count(),0);
+              else{
+               a(await link.isVisible());await link.press('Enter');
+               await p.waitForURL(origin+'/articoli/'+slug+'/');
+               a(await p.locator('h1').isVisible());
+              }
+             }
+             console.log('ROW29 HTTPS IKEA, anteprima spalla e permalink',width);
+            }
+           }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
       - name: Verifica pacchetto, base online e distribuzioni concorrenti
         if: steps.entry.outputs.run == 'true' && steps.prepare.outputs.count != '0'
         env:
