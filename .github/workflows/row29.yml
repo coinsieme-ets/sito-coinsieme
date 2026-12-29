@@ -176,11 +176,14 @@ jobs:
              for(const origin of ['https://www.coinsieme.it','http://127.0.0.1:8841']){
               a.equal((await p.goto(origin+'/')).status(),200);
               a(await p.locator('[data-cover*="ikea"]').count());
-              const link=p.locator('.editorial-row h3 a[href="/articoli/'+slug+'/"]');
+              const link=p.locator('.editorial-row h3 a[href$="/articoli/'+slug+'/"]');
               if(origin.startsWith('https'))a.equal(await link.count(),0);
               else{
+               const dest='https://www.coinsieme.it/articoli/'+slug+'/';
+               a.equal(await link.evaluate(el=>el.href),dest);
+               await p.route(dest,route=>route.fulfill({path:'_site/articoli/'+slug+'/index.html',contentType:'text/html'}));
                a(await link.isVisible());await link.press('Enter');
-               await p.waitForURL(origin+'/articoli/'+slug+'/');
+               await p.waitForURL(dest);
                a(await p.locator('h1').isVisible());
               }
              }
