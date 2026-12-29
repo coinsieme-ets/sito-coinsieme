@@ -1247,5 +1247,32 @@
         ]
       }
     }
+  },
+  "assistenza-municipale": {
+    "label": "Assistenza domiciliare tramite il Municipio",
+    "cards": {
+      "medihospes-saish-saisa": {
+        "name": "Medihospes Cooperativa Sociale · SAISH e SAISA",
+        "zone": "Municipio VII · Assistenza domiciliare",
+        "steps": [
+          "Presenta la domanda al Municipio di residenza. Il SAISH è rivolto a minori e adulti con disabilità, il SAISA ad anziani non autosufficienti o parzialmente autosufficienti.",
+          "Il Municipio assegna l’assistenza. In alcuni casi puoi scegliere la cooperativa. Non si prenota direttamente con Medihospes. Chiedi al Municipio come accedere, quali documenti servono, i tempi e gli eventuali costi.",
+          "Per Roma Est il gestore indica solo il Municipio VII. Dichiara di operare su tutto il territorio dei Municipi VII, VIII, X e XII. La disponibilità per la singola richiesta va confermata.",
+          "L’assistenza a casa può essere svolta da un operatore sociosanitario (OSS) o da un educatore nella fascia 07:30–20:00. È la fascia di erogazione del servizio. Giorni e orari vanno concordati.",
+          "Per informazioni sul servizio chiama il referente dei Municipi VII, VIII e XII al 335 770 2826. Il recapito generale è 06 729961.",
+          "Via Francesco Antolisei 25, Roma, è la sede legale e amministrativa. Non è uno sportello di accesso. Informazioni confermate direttamente dalla cooperativa il 29 dicembre 2026."
+        ],
+        "phones": [
+          "+393357702826",
+          "+3906729961"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vii-uffici-e-contatti.page?contentId=UFF24563",
+          "https://www.comune.roma.it/web/it/municipio-vii-uffici-e-contatti.page?contentId=UFF24569",
+          "https://www.lacascina.it/medihospes/",
+          "https://www.lacascina.it/medihospes/contatti/"
+        ]
+      }
+    }
   }
 }
