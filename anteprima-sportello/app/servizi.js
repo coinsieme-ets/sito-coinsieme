@@ -92,7 +92,7 @@
     ['leoni','Edoardo Leoni','Tutta Roma',null,null,['IV','V','VI','VII'],null,'https://www.medelit.com/it/chi-siamo/professionisti/leoni/','Medelit','Il profilo indica visite e trattamenti podologici a domicilio in tutta Roma. Controllare la disponibilità per indirizzo su Medelit.'],
     ['colombo','Vincenzo Colombo','Roma',null,null,[],null,'https://www.medelit.com/it/chi-siamo/professionisti/colombo-podologo-roma/','Medelit','Il profilo indica assistenza podologica domiciliare a Roma. Controllare su Medelit se il proprio indirizzo è servito.'],
     ['papi','Giulia Papi','Roma · viale Palmiro Togliatti','Viale Palmiro Togliatti 1575, Roma',null,[],null,'https://www.doctolib.it/podologo/roma/giulia-papi-roma','Doctolib','Il profilo dello studio Siravo indica visite a domicilio. I quartieri raggiunti sono da confermare.'],
-    ['appia','PrivatAssistenza Appia Tuscolana','Prenestino Centocelle','Via Assisi 97, Roma','VII',['V'],'0676967914','https://www.privatassistenza.it/podologo-a-domicilio/roma/prenestino-centocelle/','Centro Appia Tuscolana','Il centro organizza interventi di podologia a domicilio anche a Prenestino Centocelle. Chiedere il nominativo del podologo.'],
+    ['appia','PrivatAssistenza Appia Tuscolana','Prenestino e Centocelle (Municipio V) · Appio Tuscolano (Municipio VII)','Sede amministrativa, non ambulatorio · Via Assisi 97, 00181 Roma','VII',['V','VII'],'0676967914','https://www.privatassistenza.it/roma/centro-roma-tuscolano/podologo-a-domicilio/','Centro Appia Tuscolana','Podologia esclusivamente a domicilio a Prenestino, Centocelle e Appio Tuscolano. Trattamenti delle unghie, delle lesioni del piede e trattamenti ortesici.'],
     ['cinecitta','PrivatAssistenza Cinecittà','Cinecittà, Don Bosco, Giardinetti e Morena','Viale Spartaco 87, Roma','VII',['VI','VII'],'0689938137','https://www.privatassistenza.it/roma/centro-roma-cinecitta/podologo-a-domicilio/','Centro Cinecittà','Il centro organizza servizi di podologia a domicilio nelle zone indicate. Chiedere il nominativo del podologo.','https://www.privatassistenza.it/podologo-a-domicilio/roma/roma-morena/']
   ]){
     podiatry.push({
@@ -104,6 +104,18 @@
       description,services:['Podologia a domicilio'],access:'Contattare il servizio tramite '+channel+' per confermare indirizzo, prestazione e costo comprensivo di trasferta.',
       availability:'Su richiesta, da concordare. La sede dello studio non determina la zona coperta.'
     });
+    if(key==='appia'){
+      const record=podiatry.at(-1);
+      const date='2026-12-29';
+      Object.assign(record,{
+        verifiedAt:date,verificationStatus:'conferma_diretta',
+        access:'Prenota al 06 7696 7914 o scrivi a centro@romatuscolano.privatassistenza.it. Il centro dichiara reperibilità 24 ore su 24, 7 giorni su 7. La prestazione non è garantita H24.',
+        availability:'Il centro dichiara di operare in tutta Roma, inclusi i Municipi V, VI e VII. Verifica per il tuo indirizzo la disponibilità del podologo, il nominativo del professionista, il costo e il supplemento di trasferta. Conferma diretta del centro del 29 dicembre 2026.',
+        sources:[{url:source,label:'Podologo a domicilio · Appia Tuscolana',checkedAt:date},
+          {url:'https://www.privatassistenza.it/roma/centro-roma-tuscolano/',label:'Centro Appia Tuscolana',checkedAt:date}]
+      });
+      record.keywords.push('unghie','lesioni del piede','ortesici','Appia Tuscolana');
+    }
   }
   resultGroups.push({id:'domicilio:psicoterapia',category:'domicilio',label:'Psicoterapeuti a domicilio e in studio'});
   const psychotherapy=[
