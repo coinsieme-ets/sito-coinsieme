@@ -1,7 +1,7 @@
-name: Sportello - Servizi socialita
+name: Sportello - Servizi partecipazione
 on:
   push:
-    branches: [fix/pub29f]
+    branches: [fix/pub29g]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -54,7 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
-      - name: Isola solo Servizi socialita
+      - name: Isola solo Servizi partecipazione
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -94,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && '15da4cbbf937ecd719e63339d6aeed0ec236d177' || github.sha }}"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && 'b124dd44281a8764dccde44082436d8d838115a5' || github.sha }}"
           test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/${GITHUB_REF_NAME} --jq .object.sha)" = "$GITHUB_SHA"
       - name: Elimina dati temporanei del controllo
         if: always()

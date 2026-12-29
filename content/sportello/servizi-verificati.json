@@ -1145,5 +1145,107 @@
         ]
       }
     }
+  },
+  "partecipazione": {
+    "label": "Cultura, sport e partecipazione",
+    "cards": {
+      "patrimonio-apr": {
+        "name": "Museo APR – Archeologia per Roma",
+        "zone": "Municipio VI · cultura",
+        "steps": [
+          "Villa Gentile, via Columbia, Roma",
+          "Ingresso gratuito secondo l’Università. Telefona prima per orari e percorso di accesso a Villa Gentile."
+        ],
+        "phones": [
+          "062024732"
+        ],
+        "sources": [
+          "https://web.uniroma2.it/it/percorso/campus/sezione/museo_apr_archeologia_per_roma-95593"
+        ]
+      },
+      "tor-vergata": {
+        "name": "Tor Vergata · Insieme Siamo Migliori",
+        "zone": "Roma · coabitazione",
+        "steps": [
+          "Per studenti e persone che possono ospitare a Roma. Prima di registrarti chiedi all’Università se sono attivi gli abbinamenti e come concordare contributo alle spese, durata e regole della casa. La proposta segue una valutazione. Non prevede assistenza personale."
+        ],
+        "phones": [
+          "0672592565"
+        ],
+        "sources": [
+          "https://web.uniroma2.it/it/percorso/utilitr_e_servizi/sezione/insieme-siamo-migliori"
+        ]
+      },
+      "patrimonio-monte-del-grano": {
+        "name": "Mausoleo di Monte del Grano",
+        "zone": "Municipio VII · cultura",
+        "steps": [
+          "Chiedi al servizio 060608 le date dedicate ai singoli e come prenotare. Per gruppi e associazioni serve una guida propria. Conferma punto di incontro, percorso, accessibilità e costi per la data scelta.",
+          "Informazioni culturali di Roma Capitale · numero comune"
+        ],
+        "phones": [
+          "060608"
+        ],
+        "sources": [
+          "https://www.turismoroma.it/it/luoghi/mausoleo-di-monte-del-grano"
+        ]
+      },
+      "social-volontariato-caritas": {
+        "name": "Caritas Roma — Offrire il proprio tempo",
+        "zone": "Roma · volontariato",
+        "steps": [
+          "Roma · orientamento cittadino",
+          "Chiama per conoscere le attività di volontariato e chiedi se è prevista formazione e in quali quartieri si svolge."
+        ],
+        "phones": [
+          "0688815150"
+        ],
+        "sources": [
+          "https://www.caritasroma.it/cosa-puoi-fare/aiutaci-come-volontario/"
+        ]
+      },
+      "social-palestra-fitness-dream": {
+        "name": "Fitness Dream",
+        "zone": "Municipio V · sport",
+        "steps": [
+          "Via Ausonia 9, Roma",
+          "Chiedi se puoi visitare la palestra di Centocelle e verificare spogliatoi e attrezzi prima di iscriverti."
+        ],
+        "phones": [
+          "0644235443"
+        ],
+        "sources": [
+          "https://www.fitnessdream.it/"
+        ]
+      },
+      "social-palestra-mandingo": {
+        "name": "Mandingo Sporting Club",
+        "zone": "Municipio V · sport",
+        "steps": [
+          "Via delle Robinie 69, Roma",
+          "Chiedi quali corsi sono aperti e se puoi conoscere l’istruttore prima della prova."
+        ],
+        "phones": [
+          "0669334941"
+        ],
+        "sources": [
+          "https://www.scmandingo.it/attivita/"
+        ]
+      },
+      "social-palestra-pro-fighting": {
+        "name": "Pro Fighting Roma",
+        "zone": "Municipio V · sport",
+        "steps": [
+          "Via Muzio Attendolo 75, Roma",
+          "Chiedi quali attività fitness si svolgono a Tor Pignattara e quali sono i costi della prova."
+        ],
+        "phones": [
+          "3661703884"
+        ],
+        "sources": [
+          "https://www.profightingroma.com/it/fitness-torpignattara/"
+        ]
+      }
+    }
   }
 }
