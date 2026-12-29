@@ -1,19 +1,13 @@
 {
-  "zone": "partecipazione",
-  "run": 52485876511,
-  "artifact": 18128883359,
-  "digest": "sha256:d8a25c2320f63fc8d28edef162e53d21793d67f26c27fa399bd93fc2dbff0ff6",
-  "prior": "e75e13ddca285acbb227d6da7dddeea28214eebeb8420f7857ea3d193fa37f94",
-  "count": 1125,
+  "zone": "assistenza-municipale",
+  "run": 52488631016,
+  "artifact": 18131211291,
+  "digest": "sha256:d9cbfe5dfcef0cf02b5b3ec8ae705e81528e66cf99218e331c5c269be35ea0cc",
+  "prior": "35bac6284bf7ff6ae87723bb584b4c8db416fb3864558fa47ef53eea2180100d",
+  "count": 1132,
   "wanted": {
-    "sportello/schede/index.html": "4976faa5058f8183da0a1233fa7f0947ed47794a5ea929d2ae3d2105d4a01e73",
-    "sitemap-sportello.xml": "bc9a0fe059167ae3498a1a020eb4b774db316421fdce0079023e56d663ea7eec",
-    "sportello/schede/patrimonio-apr/index.html": "b4f2f87d9d697144663b87704cf1c8004e4f75e85b5584471496d93124529881",
-    "sportello/schede/tor-vergata/index.html": "9397c9ba6a92d93892e987121550a1c0b8fc1ee1e9c87745eb5907dd20499e94",
-    "sportello/schede/patrimonio-monte-del-grano/index.html": "60b8e2ff54b40928055a5bb4f6e85c8afc8a0fe3f63fe7368f42a8b9e13ddfec",
-    "sportello/schede/social-volontariato-caritas/index.html": "eddd36f2be7f842ab37aa5e4325e87c1762cbcaa1e682e0175d3dfbce7d6042f",
-    "sportello/schede/social-palestra-fitness-dream/index.html": "d3c76d3e84cf33c6cde41f71213ab2cb703a54583173f2b7862fad9fa342f525",
-    "sportello/schede/social-palestra-mandingo/index.html": "f8fb5758a243f88b336e98d3fb611ad5a4d97446f3acdbb90229930c7f9d6ef5",
-    "sportello/schede/social-palestra-pro-fighting/index.html": "1a4eae7918f0357954c2348ec95d83c68ee315835cdd1ee4c3de9452400f12ec"
+    "sportello/schede/index.html": "53a3bf6393deafb3d6985f3ae4eb83cb5f664916e445568a2ff497ac7300a31f",
+    "sitemap-sportello.xml": "6789608b7b835c887b9f7757269ca748dfd9efd2586dcd1491fc0ad7eae73150",
+    "sportello/schede/medihospes-saish-saisa/index.html": "de321adb338e4db2393cc3ae3484db5455392154442018087922b083f1db8a91"
   }
 }
