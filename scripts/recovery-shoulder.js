@@ -12,7 +12,8 @@ function eligible(env,inputs,m,read){
     env.GITHUB_RUN_ATTEMPT!=='1'||env.SEGNALAZIONE_RECORD_ID||inputs.record_id||
     env.ALIGN_ONLY==='true'||inputs.align_only!=='false'||inputs.dry_run!=='false'||
     inputs.safety_retry!=='0'||m.manualNews||m.items.length||m.news.length||
-    m.newsErrors?.length||m.errors?.length||!m.homeChanged)return false;
+    m.newsErrors?.length||m.errors?.some(e=>e.status!=='needs_editorial_correction'||
+      e.error!=='Notizia sospesa o da verificare: nessuna promozione automatica'||!/^rec[A-Za-z0-9]{14}$/.test(e.recordId))||!m.homeChanged)return false;
  const ids=[env.GITHUB_RUN_ID,inputs.recovery_run,inputs.origin_request];
  assert(ids.every(id=>typeof id==='string'&&/^[1-9]\d*$/.test(id))&&new Set(ids).size===3);
  const [current,recovery,source]=ids.map(id=>{

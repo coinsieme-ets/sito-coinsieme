@@ -145,6 +145,8 @@ jobs:
           b=t/'rassegna-base'
           slug='alzheimer-quando-la-strada-di-casa-non-si-riconosce-piu'
           assert not d['removed']
+          for issue in json.loads(Path('scratch/publication-manifest.json').read_text())['errors']:
+           assert all(issue['recordId'].encode() not in (Path('_site')/f).read_bytes() for f in d['changed'])
           jpg='assets/editoriale/generated/'+slug+'.jpg'
           thumb='assets/home-dinamica/media/'+d['after'][jpg][:16]+'-480.webp'
           assert thumb=='assets/home-dinamica/media/9cb0163c2b8b9434-480.webp'
