@@ -21,6 +21,17 @@ function render(){
   const url='/sportello/schede/'+id+'/';
   html=html.replace(marker,'<h4>Servizi sociosanitari pubblici · ASL Roma 2</h4><p><a href="'+url+'">Aiuto per le dipendenze da droghe e alcol (SerD)</a></p><p><strong><a href="'+url+'#gioco">Aiuto per il gioco d’azzardo (ludopatia)</a></strong><br>Anche per i familiari</p>'+marker);
  }
+ const services=require('../content/sportello/servizi-verificati.json');
+ for(const [category,id,label] of [
+  ['assistenza-municipale','anteo-saish','Assistenza domiciliare per persone con disabilità · Anteo SAISH'],
+  ['sanita','appia-riabilitazione-capodarco','Riabilitazione in sede o a domicilio · Appia Riabilitazione Capodarco']
+ ]){
+  for(const zone of services[category].cards[id].zones){
+   const marker='<details><summary>Come contattare il servizio del Municipio '+zone+'</summary>';
+   if(html.split(marker).length!==2)throw Error('Zona Anteo non univoca');
+   html=html.replace(marker,'<p class="percorso-anteo"><a href="/sportello/schede/'+id+'/">'+label+'</a></p>'+marker);
+  }
+ }
  return require('./public-refinements').rewrite(html.replace('</main>', '<p><a href="https://www.coinsieme.it/sportello/schede/">Podologia e psicoterapia a Roma Est · Consulta le schede</a></p></main>'),'sportello/index.html');
 }
 function bridge(tail=''){const target='/sportello/'+tail;return '<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sportello COINSIEME: nuovo indirizzo</title><link rel="canonical" href="https://www.coinsieme.it'+target+'"><meta name="robots" content="noindex,follow"><meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\'; object-src \'none\'; base-uri \'none\'"><script src="/sportello/app/redirect.js"></script><meta http-equiv="refresh" content="3;url='+target+'"></head><body><h1>Lo Sportello COINSIEME ha un indirizzo definitivo</h1><p><a href="'+target+'">Apri lo Sportello</a>. Se il passaggio non avviene automaticamente, usa questo collegamento.</p></body></html>\n';}

@@ -62,16 +62,18 @@ def generate():
  return {str(p.relative_to(build)):sha(p.read_bytes()) for p in build.rglob('*') if p.is_file()}
 generated=generate()
 assert generated==generate()
-targets=['sportello/schede/serd-'+z+'/index.html' for z in ['v','vi','vii']]
-assert set(wanted)==set(targets) and set(targets)<=set(before)
-assert sorted(targets)==sorted('sportello/schede/'+k+'/index.html' for k in groups[cfg['zone']]['cards'])
+targets=['sitemap-sportello.xml','sportello/schede/index.html','sportello/index.html']
+added=sorted(set(wanted)-set(targets))
+assert added==['sportello/schede/anteo-saish/index.html','sportello/schede/appia-riabilitazione-capodarco/index.html'] and not set(added).intersection(before)
+import re,xml.etree.ElementTree as xml
+for name,rx,num in [('sportello/index.html',r'<p class="percorso-anteo"><a href="/sportello/schede/(?:anteo-saish|appia-riabilitazione-capodarco)/">[^<]+</a></p>',3),('sportello/schede/index.html',r'<a class="row" href="(?:anteo-saish|appia-riabilitazione-capodarco)/">[^<]+</a>',2)]:
+ clean,n=re.subn(rx,'',(build/name).read_text())
+ assert n==num and clean.encode()==(base/name).read_bytes(),(name,n)
+def urls29(root):return [a.text for a in xml.parse(root/targets[0]).findall('.//{*}loc')]
+new29={'https://www.coinsieme.it/'+n[:-10] for n in added}
+assert set(urls29(build))-set(urls29(base))==new29
+assert [x for x in urls29(build) if x not in new29]==urls29(base)
 assert 'podologo-roma-est-studio-domicilio' in (base/'index.html').read_text()
-for name in targets:
- old=(base/name).read_text()
- new=(build/name).read_text()
- assert old.count('tel:800558822')==new.count('tel:800558822')==new.count('tel:800940789')==1
- assert 'tel:800940789' not in old and new.split('<section id="gioco"')[1].split('</section>')[0]==old.split('<section id="gioco"')[1].split('</section>')[0]
-added=[]
 for name,h in wanted.items():
  assert generated[name]==h
  (site/name).parent.mkdir(parents=True,exist_ok=True)

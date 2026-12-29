@@ -80,6 +80,31 @@
           "https://www.aslroma2.it/index.php/servizi/medicina-legale/medicina-protesica?id=11&view=page"
         ]
       },
+      "appia-riabilitazione-capodarco": {
+        "name": "Appia Riabilitazione Capodarco · Anteo Impresa Cooperativa Sociale",
+        "zone": "Municipio VII",
+        "steps": [
+          "Chiama la segreteria allo 06 712901202. Specifica se cerchi riabilitazione in sede o a domicilio e se la richiesta riguarda un adulto o un minore. Chiedi quali documenti servono e come funziona la lista di attesa.",
+          "La sede è in via Lungro 1–3, Roma. Per la riabilitazione ambulatoriale di un adulto occorre la prescrizione di uno specialista di una struttura pubblica, ospedale o ASL, competente per la patologia.",
+          "Per la riabilitazione a domicilio di un adulto è necessaria la valutazione dei servizi della ASL di residenza, tramite il Centro di assistenza domiciliare (CAD). Verifica prima se il servizio può raggiungere il tuo indirizzo.",
+          "Per un minore chiedi quale prescrizione è richiesta. A seconda del percorso può servire quella del servizio per la tutela della salute mentale e la riabilitazione in età evolutiva (TSMREE) della ASL di residenza o di uno specialista pubblico. Per il domicilio rivolgiti al TSMREE.",
+          "Queste indicazioni riguardano la riabilitazione descritta nella Carta dei servizi. Per le terapie fisiche o altri regimi chiedi la procedura specifica. Sede e recapito confermati direttamente da Anteo il 29 dicembre 2026."
+        ],
+        "phones": [
+          "+3906712901202"
+        ],
+        "phoneLabels": [
+          "Segreteria riabilitazione"
+        ],
+        "sources": [
+          "https://www.capodarcoroma.it/riabilitazione/non-residenziale/",
+          "https://www.capodarcoroma.it/wp-content/uploads/2026/03/CdS-Appia-Riabilitazione-Capodarco-rev04-2026.pdf#page=39"
+        ],
+        "zones": [
+          "VII"
+        ],
+        "other": "anteo-saish"
+      },
       "recup-lazio": {
         "name": "ReCUP Lazio — Prenotare visite ed esami",
         "zone": "Regione Lazio",
@@ -1251,6 +1276,36 @@
   "assistenza-municipale": {
     "label": "Assistenza domiciliare tramite il Municipio",
     "cards": {
+      "anteo-saish": {
+        "name": "Anteo · Assistenza domiciliare SAISH per persone con disabilità",
+        "zone": "Municipi VI e VII",
+        "steps": [
+          "Per chiedere assistenza, contatta il Servizio sociale del Municipio in cui risiedi. Prima di presentare la domanda è previsto un colloquio con un assistente sociale della ASL o del Municipio.",
+          "Il Municipio valuta con te la situazione personale, familiare e sociale. Se ci sono le condizioni, si definisce un piano individualizzato con giorni e orari. Chiedi come avviene la scelta del gestore.",
+          "Anteo Impresa Cooperativa Sociale conferma il servizio SAISH nei Municipi IV, VI, VII e XI. Per Roma Est le zone indicate sono il VI e il VII. Non si presenta la domanda alla cooperativa e la disponibilità va verificata.",
+          "Per informazioni sul servizio puoi contattare la responsabile al 345 7494477. La sede operativa è in via Lungro 3 a Roma. La sede legale è in via Felice Piacenza 11 a Biella, telefono 015 813401.",
+          "Servizio, territori e recapiti confermati direttamente da Anteo il 29 dicembre 2026."
+        ],
+        "phones": [
+          "+393457494477",
+          "+39015813401"
+        ],
+        "phoneLabels": [
+          "Responsabile SAISH",
+          "Sede legale di Biella"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF40074&pagina=4",
+          "https://www.comune.roma.it/web-resources/cms/documents/DD_REP_CH_61825_AGGIORNAMENTO_RUC_1.pdf#page=2",
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF28713",
+          "https://www.comune.roma.it/web/it/municipio-vii-uffici-e-contatti.page?contentId=UFF24563"
+        ],
+        "zones": [
+          "VI",
+          "VII"
+        ],
+        "other": "appia-riabilitazione-capodarco"
+      },
       "medihospes-saish-saisa": {
         "name": "Medihospes Cooperativa Sociale · SAISH e SAISA",
         "zone": "Municipio VII · Assistenza domiciliare",

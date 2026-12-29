@@ -1,13 +1,15 @@
 {
-  "zone": "dipendenze",
-  "run": 52502385168,
-  "artifact": 18137530564,
-  "digest": "sha256:c4e03a29ba8bf323a45de5a633c72200f68ab60ad191de24afb7363727eb525a",
+  "zone": "anteo",
+  "run": 52525566117,
+  "artifact": 18145558498,
+  "digest": "sha256:86583f255f740917904ccd75e92996d0cdaca2fdf27315983092355af006c4b5",
   "count": 1140,
-  "prior": "802b9048a1b169ebcce9709bbf4011036f767c94b08af0cca11a6c782f883da8",
+  "prior": "a5dc89baa69f8447726ff93a9b20d7a9922fc5c2efa300e4afa6db98afb02adf",
   "wanted": {
-    "sportello/schede/serd-v/index.html": "12da7b6b450e283352d8596a4ac4a8e3823d5f19d2ea5f4308319e7eb5c945a2",
-    "sportello/schede/serd-vi/index.html": "3757953ed8bebecb4a294de040c32691e2264caaa0329c8b63b3891ba64d9934",
-    "sportello/schede/serd-vii/index.html": "be85e871aac5035b401654eedb1b40bc889b6d2519bc56aac840aaa488205577"
+    "sitemap-sportello.xml": "55ef4964dec5301a94b13f7b54c71da1faf36776a6f3f8bb0322d862c1b85037",
+    "sportello/index.html": "d2478b0288d2b37c257c9925af0af2395dc441165d8733d9d25e20ee2f9d695f",
+    "sportello/schede/index.html": "f484198e92d32b1e5e0953a2715477e704d0d009b587298bcd0a9d0df0e8d532",
+    "sportello/schede/appia-riabilitazione-capodarco/index.html": "d4b2b5c5c3ca3bf9db42ee05d9cf71d1bda05bc1bfe5cc09aa0bf64903e668fc",
+    "sportello/schede/anteo-saish/index.html": "aa6cdab5d54e0afed29a398676243f3f3965eeb1819366ea5e5fedc7f8e752aa"
   }
 }
