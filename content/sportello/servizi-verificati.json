@@ -964,5 +964,186 @@
         ]
       }
     }
+  },
+  "socialita": {
+    "label": "Case sociali e di quartiere",
+    "cards": {
+      "csaq-vi-ai-pini": {
+        "name": "CSAQ Ai Pini",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Vico Viganò 10, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Ai Pini e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-aristide-staroccia": {
+        "name": "CSAQ Aristide Staroccia",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Avella 31, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Aristide Staroccia e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-borghesiana": {
+        "name": "CSAQ Borghesiana",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Antonio Puccinelli 11, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Borghesiana e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-corcolle": {
+        "name": "CSAQ Corcolle",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Frontone 239, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Corcolle e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-giardinetti": {
+        "name": "CSAQ Giardinetti",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Casilina 1312, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Giardinetti e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-giovanni-xxiii": {
+        "name": "CSAQ Giovanni XXIII",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via di Torrenova 160/A, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Giovanni XXIII e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-nuova-ponte-di-nona": {
+        "name": "CSAQ Nuova Ponte di Nona",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Raoul Chiodelli 246, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Nuova Ponte di Nona e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-pierino-emili": {
+        "name": "CSAQ Pierino Emili",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Bompietro 16, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Pierino Emili e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-san-vittorino": {
+        "name": "CSAQ San Vittorino",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via di San Vittorino 305, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro San Vittorino e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-torrenova-tor-vergata": {
+        "name": "CSAQ Torrenova Tor Vergata",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via della Tenuta di Torrenova 124/126, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Torrenova Tor Vergata e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      },
+      "csaq-vi-villaggio-breda": {
+        "name": "CSAQ Villaggio Breda",
+        "zone": "Municipio VI · Casa sociale e di quartiere",
+        "steps": [
+          "Via Grotte Celoni 27, Roma",
+          "Il numero è quello dell’ufficio municipale comune ai centri del VI. Indica il centro Villaggio Breda e chiedi il contatto del gestore per attività e iscrizioni.",
+          "Verifica con il gestore le condizioni per la prima visita, i documenti richiesti e gli orari."
+        ],
+        "phones": [
+          "0669608649"
+        ],
+        "sources": [
+          "https://www.comune.roma.it/web/it/municipio-vi-uffici-e-contatti.page?contentId=UFF1134517",
+          "https://www.comune.roma.it/web/it/scheda-servizi.page?contentId=INF36003&pagina=5"
+        ]
+      }
+    }
   }
 }
