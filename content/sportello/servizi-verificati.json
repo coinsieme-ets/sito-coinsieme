@@ -637,5 +637,146 @@
         ]
       }
     }
+  },
+  "strutture": {
+    "label": "Residenze e poliambulatori",
+    "cards": {
+      "res-taylor": {
+        "name": "Casa di riposo G.B. Taylor",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via delle Spighe 8, Roma · Casa di riposo. Chiedi requisiti di ammissione, retta e assistenza inclusa."
+        ],
+        "phones": [
+          "062316093"
+        ],
+        "sources": [
+          "https://casadiriposotaylor.it/"
+        ]
+      },
+      "res-mendicini": {
+        "name": "Clinica Villa Mendicini — RSA",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via degli Olmi 55, Roma · RSA. Chiedi al distretto come avviare la valutazione. Alla struttura chiedi modalità di ingresso, lista di attesa e quota a carico della famiglia."
+        ],
+        "phones": [
+          "062307444"
+        ],
+        "sources": [
+          "https://www.villamendicini.it/",
+          "https://ammtrasp.aslroma2.it/index.php/19-01-strutture-sanitarie-private-accreditate/19-01-05-strutture-sanitarie-private-accreditate"
+        ]
+      },
+      "res-tulipano": {
+        "name": "Il Tulipano e L’Oleandro · due case famiglia",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via dei Colombi 190, Roma · Due case famiglia con lo stesso recapito. Per un adulto con disabilità verifica con il servizio sociale quale percorso di accesso seguire. Chiedi separatamente criteri e posti per ciascuna casa."
+        ],
+        "phones": [
+          "0686675867"
+        ],
+        "sources": [
+          "https://www.gmasociale.it/?disabili=il-tulipano-e-loleandro"
+        ]
+      },
+      "res-medica-group": {
+        "name": "Medica Group — RSA",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via Federico Calabresi 27, Roma · RSA. Chiedi al distretto come avviare la valutazione. Alla struttura chiedi modalità di ingresso, lista di attesa e quota a carico della famiglia."
+        ],
+        "phones": [
+          "06232598500"
+        ],
+        "sources": [
+          "https://sanraffaele.it/strutture/medica-group/",
+          "https://ammtrasp.aslroma2.it/index.php/19-01-strutture-sanitarie-private-accreditate/19-01-05-strutture-sanitarie-private-accreditate"
+        ]
+      },
+      "res-divino-amore": {
+        "name": "Opera Madonna del Divino Amore Seconda — RSA",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via Casilina 1835/F, Roma · RSA. Chiedi al distretto come avviare la valutazione. Alla struttura chiedi modalità di ingresso, lista di attesa e quota a carico della famiglia."
+        ],
+        "phones": [
+          "062077011"
+        ],
+        "sources": [
+          "https://www.casadicuramda.it/contatti.php",
+          "https://ammtrasp.aslroma2.it/index.php/19-01-strutture-sanitarie-private-accreditate/19-01-05-strutture-sanitarie-private-accreditate"
+        ]
+      },
+      "territorio-vannini": {
+        "name": "Ospedale Madre Giuseppina Vannini",
+        "zone": "Municipio V",
+        "steps": [
+          "Via di Acqua Bullicante 4. Il pulsante chiama il CUP. Per le prenotazioni private il numero distinto è 06 24291900. Prima di confermare chiedi se il percorso è SSN o privato, quali documenti servono e quale ticket o tariffa si applica."
+        ],
+        "phones": [
+          "0624291600"
+        ],
+        "sources": [
+          "https://roma.figliedisancamillo.it/dove-siamo/"
+        ]
+      },
+      "territorio-casilino": {
+        "name": "Policlinico Casilino · poliambulatori",
+        "zone": "Municipio V",
+        "steps": [
+          "Per i poliambulatori di via Casilina 1040 chiedi se devi raggiungere l’edificio D oppure E. Verifica dove effettuare l’accettazione. Prima di confermare chiedi se il percorso è SSN o privato, quali documenti servono e quale ticket o tariffa si applica."
+        ],
+        "phones": [
+          "06231881"
+        ],
+        "sources": [
+          "https://www.policlinicocasilino.it/la-struttura/"
+        ]
+      },
+      "res-magnolia": {
+        "name": "Residenza Magnolia",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via Monteprandone 65, Roma · RSA. Chiedi al distretto come avviare la valutazione. Alla struttura chiedi modalità di ingresso, lista di attesa e quota a carico della famiglia. Distingui la RSA dalla casa di riposo quando telefoni."
+        ],
+        "phones": [
+          "0622403207"
+        ],
+        "sources": [
+          "https://lusan.it/contatti/",
+          "https://ammtrasp.aslroma2.it/index.php/19-01-strutture-sanitarie-private-accreditate/19-01-05-strutture-sanitarie-private-accreditate"
+        ]
+      },
+      "res-alessandrino": {
+        "name": "RSA Alessandrino",
+        "zone": "Municipio V",
+        "steps": [
+          "Via delle Susine 87, Roma · RSA. Chiedi al distretto come avviare la valutazione. Alla struttura chiedi modalità di ingresso, lista di attesa e quota a carico della famiglia."
+        ],
+        "phones": [
+          "062312170"
+        ],
+        "sources": [
+          "https://www.siarservizisanitari.it/gestione-strutture-residenziali/",
+          "https://ammtrasp.aslroma2.it/index.php/19-01-strutture-sanitarie-private-accreditate/19-01-05-strutture-sanitarie-private-accreditate"
+        ]
+      },
+      "res-villa-lucia": {
+        "name": "RSA Villa Lucia",
+        "zone": "Roma · verifica il distretto competente",
+        "steps": [
+          "Via dei Pioppi 6, Roma · RSA. Chiedi al distretto come avviare la valutazione. Alla struttura chiedi modalità di ingresso, lista di attesa e quota a carico della famiglia."
+        ],
+        "phones": [
+          "062310727"
+        ],
+        "sources": [
+          "https://rsavillalucia.it/",
+          "https://ammtrasp.aslroma2.it/index.php/19-01-strutture-sanitarie-private-accreditate/19-01-05-strutture-sanitarie-private-accreditate"
+        ]
+      }
+    }
   }
 }
