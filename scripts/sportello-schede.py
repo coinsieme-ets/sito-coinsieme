@@ -131,6 +131,8 @@ assert jump in index
 for key,group in groups.items():
  assert re.fullmatch('[a-z-]+',key)
  index+=f'<h2 id="{key}">{e(group["label"])}</h2>'
+ if key=='dipendenze':
+  index+='''<p>SerD e SerT · Tossicodipendenze, alcol e gioco d’azzardo. Scegli il Municipio di residenza.</p><label hidden id="filtro-serd">Filtra per zona o servizio, senza dati personali <input autocomplete="off" style="font:inherit;max-width:95%" type="text" placeholder="Es. ludopatia o Roma VI"></label><p id="esito-serd" role="status"></p>'''
  for id_,item in group['cards'].items():
   assert re.fullmatch('[a-z0-9-]+',id_) and item['phones'] and item['sources'] and item['steps']
   slug=id_+'/'
@@ -139,15 +141,45 @@ for key,group in groups.items():
   index+=f'<a class="row" href="{slug}">{e(zone)} — {e(name)}</a>'
   body=f'<nav><a href="../#{key}">← {e(group["label"])}</a></nav><div class="tag">{e(zone)}</div><h1>{e(name)}</h1>'
   body+=''.join('<p>'+e(t)+'</p>' for t in item['steps'])
-  for number in item['phones']:
-   assert re.fullmatch(r'(?:\+39)?[0-9]{5,12}',number)
-   body+=f'<a class="cta" href="tel:{number}">Chiama {number.removeprefix("+39")}</a>'
+  if key=='dipendenze':
+   local,green=item['phones']
+   assert re.fullmatch(r'\+3906[0-9]{8}',local) and green=='800558822'
+   number=f'{local[3:5]} {local[5:9]} {local[9:]}'
+   body+=f'''<a class="cta" href="tel:{local}">Chiama il SerD · {number}</a>
+   <section id="gioco" tabindex="-1" style="background:#fff3d9;border-left:5px solid #a34410;padding:1em;margin:1em 0;scroll-margin-top:1em">
+   <h2>Aiuto per il gioco d’azzardo (ludopatia)</h2>
+   <p>Se il gioco crea difficoltà a te o a un familiare, l’ambulatorio dedicato della ASL offre sostegno anche ai familiari. Per prenotare telefona al SerD del Municipio in cui risiedi.</p>
+   <a class="cta" href="tel:{local}">Prenota per telefono · {number}</a>
+   <p>Per parlare con qualcuno in modo gratuito e anonimo, chiama il Telefono Verde nazionale dell’Istituto Superiore di Sanità, dal lunedì al venerdì dalle 10 alle 16.</p>
+   <a class="cta" href="tel:{green}">Telefono Verde ISS · 800 558822</a></section>
+   <p>Email del SerD per informazioni generali: {e(item["email"])}. Non inviare dati sanitari o documenti a COINSIEME.</p>'''
+  else:
+   for number in item['phones']:
+    assert re.fullmatch(r'(?:\+39)?[0-9]{5,12}',number)
+    body+=f'<a class="cta" href="tel:{number}">Chiama {number.removeprefix("+39")}</a>'
   body+='<p>Prima di spostarti verifica disponibilità, eventuali costi e accessibilità.</p><footer>Verifica documentale · 29 dicembre 2026'
   for src in item['sources']:
    assert src.startswith('https://')
    body+=f'<p><a href="{e(src)}">Fonte · {e(src.split("/")[2])}</a></p>'
   body+='</footer>'
   files[str(out/slug/'index.html')]=page(name+' · '+zone,name+' · '+zone+'. '+item['steps'][0],slug,body)
+index+='''<script>
+(()=>{
+ const label=document.getElementById('filtro-serd'),field=label.querySelector('input');
+ const rows=[...document.querySelectorAll('a.row[href^="serd-"]')];
+ const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().split(/ +/);
+ label.hidden=false;
+ field.addEventListener('input',()=>{
+ let n=0;
+ for(const row of rows){
+ const words=norm(row.textContent+' dipendenze ludopatia sert tossicodipendenze');
+ const show=norm(field.value).every(w=>!w||words.includes(w));
+ row.style.display=show?'':'none';if(show)n++;
+ }
+ document.getElementById('esito-serd').textContent='Sedi trovate: '+n;
+ });
+})();
+</script>'''
 assert len(urls)==len(set(urls))==34+sum(map(len,approved.values()))+sum(len(g['cards']) for g in groups.values())
 
 
