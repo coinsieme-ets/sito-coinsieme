@@ -12,7 +12,8 @@ const {chromium}=require('playwright'),a=require('node:assert/strict');
  for(const hash of ['','#gioco']){
  const url='/sportello/schede/serd-'+z+'/'+hash;
  const link=p.locator('#municipio-'+z+' a[href="'+url+'"]');
- a(await link.isVisible(),url);await link.focus();a(await link.evaluate(e=>document.activeElement===e));await p.keyboard.press('Enter');
+ await p.waitForLoadState("load");await p.waitForTimeout(350); // let native fragment navigation settle, even without scripts
+ a(await link.isVisible(),url);await link.focus();a(await link.evaluate(e=>document.activeElement===e),url);await p.keyboard.press('Enter');
  await p.waitForURL(origin+url);
  a.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://www.coinsieme.it'+url.split('#')[0]);
  a(await p.locator('#gioco').isVisible());a.equal(await p.locator('#gioco a[href="tel:800558822"]').count(),1);
