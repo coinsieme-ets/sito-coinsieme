@@ -52,7 +52,7 @@ test('rotazione effettiva senza perdere la news, archivio e retry',t=>{
  const gen=dir+'/gen',out=dir+'/out';
  fs.mkdirSync(gen+'/articoli/alzheimer',{recursive:true});fs.mkdirSync(out);
  const s=make(all,news).selection,before=make(old,news).selection;
- const row=x=>'<article class="editorial-row">'+links([x])+x.source+'</article>';
+ const row=x=>'<article class="editorial-row">'+links([x])+'<p class="meta">'+x.source+'</p></article>';
  const card=x=>'<a href="'+x.url+'" class="archivio-card archivio-card-link" data-title="'+x.title+'"></a>';
  const home='<article data-cover="ikea"></article><div class="articles-column"><h3>Le riflessioni di COINSIEME</h3>'+before.articles.map(row).join('')+'</div>'+links(before.news);
  fs.writeFileSync(gen+'/articoli/alzheimer/index.html','<link rel="canonical" href="https://www.coinsieme.it/articoli/alzheimer/"><h1>alzheimer</h1>');
@@ -67,4 +67,12 @@ test('rotazione effettiva senza perdere la news, archivio e retry',t=>{
  a(fs.readFileSync(out+'/articoli.html','utf8').includes('/memoria/'));
  a.deepEqual(pending(now),[]);
  a.equal(op.insert(result,gen,out,new Set(),s,pending(now)),result);
+});
+test('Firma spalla: confronto HTML esatto, anche per URL e caratteri riservati',()=>{
+ const {verifyByline}=require('./scheduled-shoulder');
+ const source='L’acqua & "L\'aria" <ETS> https://example.org/?a=1&b=2';
+ const line='<p class="meta">L’acqua &amp; &quot;L&#39;aria&quot; &lt;ETS&gt; https://example.org/?a=1&amp;b=2</p>';
+ verifyByline(line,source);
+ for(const bad of [line+line,line.replaceAll('&amp;','&amp;amp;'),line.replace('ETS','altro'),line.replace('meta','abstract'),'<a href="https://example.org/">Nome</a>'])a.throws(()=>verifyByline(bad,source));
+ a.throws(()=>verifyByline('<p class="meta"></p>',''));
 });

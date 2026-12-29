@@ -34,6 +34,13 @@ function pending(snapshot,selection,now,exists,dates=slots){
   return [{slug,n}];
  }).sort((a,b)=>b.n-a.n);
 }
+function verifyByline(row,source){
+ assert(typeof source==='string'&&source.trim().length>0,'Firma assente nello snapshot');
+ const doc=require('./news-sections');
+ const bylines=doc.all(doc.parse(row),x=>x.tagName==='p'&&x.attrs.some(a=>a.name==='class'&&a.value==='meta')&&x.childNodes.every(n=>n.nodeName==='#text'));
+ assert.equal(bylines.length,1,'Firma assente o duplicata nella spalla');
+ assert(bylines[0].childNodes.map(n=>n.value).join('')===source,'Firma della spalla diversa dallo snapshot');
+}
 function insert(home,generated,output,allowed,selection,items){
  const read=(dir,name)=>fs.readFileSync(path.join(dir,name),'utf8');
  const marker='<div class="articles-column"><h3>Le riflessioni di COINSIEME</h3>';
@@ -74,7 +81,7 @@ function insert(home,generated,output,allowed,selection,items){
   const row=rotating?rows[0][0]:rows[0][0].replace(/<img [^>]*src="[^"]+"[^>]*>/,'<img src="/'+image+'" loading="lazy" alt="">');
   if(rotating){
    assert(row.includes('datetime="'+selected.date+'"'));
-   assert(row.includes(selected.source)||row.includes(selected.source.replaceAll('&','&amp;')));
+   verifyByline(row,selected.source);
    assert.equal(/<img\b/.test(row),!!selected.image);
   }else assert.ok(row.includes('/'+image));
   const pattern=/<a href="\/articoli\/[^"]+\/" class="archivio-card archivio-card-link"[^>]*data-title="([^"]+)"[\s\S]*?<\/a>/g;
@@ -111,4 +118,4 @@ function insert(home,generated,output,allowed,selection,items){
  assert(chosen.length<=3&&chosen.length===Math.min(3,rows.length+items.length));
  return home.slice(0,start)+chosen.join('')+home.slice(start+old.length);
 }
-module.exports={pending,insert};
+module.exports={pending,insert,verifyByline};
