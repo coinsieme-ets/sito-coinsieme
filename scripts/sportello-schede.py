@@ -142,10 +142,13 @@ for key,group in groups.items():
   body=f'<nav><a href="../#{key}">← {e(group["label"])}</a></nav><div class="tag">{e(zone)}</div><h1>{e(name)}</h1>'
   body+=''.join('<p>'+e(t)+'</p>' for t in item['steps'])
   if key=='dipendenze':
-   local,green=item['phones']
-   assert re.fullmatch(r'\+3906[0-9]{8}',local) and green=='800558822'
+   local,green,general=item['phones']
+   assert re.fullmatch(r'\+3906[0-9]{8}',local) and green=='800558822' and general=='800940789'
    number=f'{local[3:5]} {local[5:9]} {local[9:]}'
    body+=f'''<a class="cta" href="tel:{local}">Chiama il SerD · {number}</a>
+   <h2>Orientamento per droghe e alcol</h2>
+   <p>Il Numero Verde Nazionale Dipendenze dell’ISS è gratuito e anonimo. Risponde dal lunedì al venerdì tra le 10 e le 19:30, con fasce diverse a seconda del tipo di dipendenza.</p>
+   <a class="cta" href="tel:{general}">Numero Verde Dipendenze · 800 940 789</a>
    <section id="gioco" tabindex="-1" style="background:#fff3d9;border-left:5px solid #a34410;padding:1em;margin:1em 0;scroll-margin-top:1em">
    <h2>Aiuto per il gioco d’azzardo (ludopatia)</h2>
    <p>Se il gioco crea difficoltà a te o a un familiare, l’ambulatorio dedicato della ASL offre sostegno anche ai familiari. Per prenotare telefona al SerD del Municipio in cui risiedi.</p>

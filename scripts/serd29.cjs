@@ -17,6 +17,8 @@ const {chromium}=require('playwright'),a=require('node:assert/strict');
  await p.waitForURL(origin+url);
  a.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://www.coinsieme.it'+url.split('#')[0]);
  a(await p.locator('#gioco').isVisible());a.equal(await p.locator('#gioco a[href="tel:800558822"]').count(),1);
+ a.equal(await p.locator('a[href="tel:800940789"]').count(),1);
+ a.equal(await p.locator('#gioco a[href="tel:800940789"]').count(),0);
  a.equal(await p.locator('#gioco a[href="tel:+39'+t+'"]').count(),1);
  a(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  if(!hash)await p.goto(origin+'/sportello/#municipio-'+z);

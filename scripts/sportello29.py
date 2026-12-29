@@ -62,15 +62,16 @@ def generate():
  return {str(p.relative_to(build)):sha(p.read_bytes()) for p in build.rglob('*') if p.is_file()}
 generated=generate()
 assert generated==generate()
-targets=['sitemap-sportello.xml','sportello/schede/index.html','sportello/index.html']
-import re
-old=(base/'sportello/index.html').read_bytes()
-new=(build/'sportello/index.html').read_bytes()
-clean,n=re.subn(r'<h4>Servizi sociosanitari pubblici · ASL Roma 2</h4><p><a href="/sportello/schede/serd-v(?:i{0,2})/">[^<]+</a></p><p><strong><a href="/sportello/schede/serd-v(?:i{0,2})/#gioco">[^<]+</a></strong><br>Anche per i familiari</p>', '', new.decode())
-assert n==3 and clean.encode()==old
+targets=['sportello/schede/serd-'+z+'/index.html' for z in ['v','vi','vii']]
+assert set(wanted)==set(targets) and set(targets)<=set(before)
+assert sorted(targets)==sorted('sportello/schede/'+k+'/index.html' for k in groups[cfg['zone']]['cards'])
 assert 'podologo-roma-est-studio-domicilio' in (base/'index.html').read_text()
-added=sorted(set(wanted)-set(targets))
-assert added==sorted('sportello/schede/'+k+'/index.html' for k in groups[cfg['zone']]['cards']) and not set(added).intersection(before)
+for name in targets:
+ old=(base/name).read_text()
+ new=(build/name).read_text()
+ assert old.count('tel:800558822')==new.count('tel:800558822')==new.count('tel:800940789')==1
+ assert 'tel:800940789' not in old and new.split('<section id="gioco"')[1].split('</section>')[0]==old.split('<section id="gioco"')[1].split('</section>')[0]
+added=[]
 for name,h in wanted.items():
  assert generated[name]==h
  (site/name).parent.mkdir(parents=True,exist_ok=True)
