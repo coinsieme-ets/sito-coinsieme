@@ -778,5 +778,191 @@
         ]
       }
     }
+  },
+  "mobilita": {
+    "label": "Mobilità, ausili e udito",
+    "cards": {
+      "mobilita-asl-dialisi": {
+        "name": "ASL Roma 2 · ambulanza per dialisi",
+        "zone": "ASL Roma 2 · trasporto per dialisi",
+        "steps": [
+          "Per chi effettua dialisi e necessita di trasporto in ambulanza. Chiama la segreteria per controllare i requisiti e il modulo di attivazione.",
+          "Le istruzioni ASL prevedono la richiesta anche tramite delegato. Verifica prima il canale di consegna e attendi conferma del servizio."
+        ],
+        "phones": [
+          "+390651005584"
+        ],
+        "sources": [
+          "https://www.aslroma2.it/attachements/j4/com_content.article/istruzioni-richiesta-trasporto-dializzati-ambulanza.pdf"
+        ]
+      },
+      "udito-quaglia": {
+        "name": "Amplifon · Tor Bella Monaca",
+        "zone": "Municipio VI",
+        "steps": [
+          "Municipio VI · Viale Paolo Ferdinando Quaglia 30. Numero generale della rete. Chiedi quali controlli e servizi audioprotesici sono disponibili in sede e quanto costano. Verifica prima con il distretto l’eventuale percorso pubblico."
+        ],
+        "phones": [
+          "800046385"
+        ],
+        "sources": [
+          "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-roma/amplifon-viale-paolo-ferdinando-quaglia-s651"
+        ]
+      },
+      "udito-tor-sapienza": {
+        "name": "Amplifon · Tor Sapienza",
+        "zone": "Municipio V",
+        "steps": [
+          "Municipio V · Via di Tor Sapienza 72/72A. Numero generale della rete. Chiedi quali controlli e servizi audioprotesici sono disponibili in sede e quanto costano. Verifica prima con il distretto l’eventuale percorso pubblico."
+        ],
+        "phones": [
+          "800046385"
+        ],
+        "sources": [
+          "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-roma/amplifon-via-di-tor-sapienza-s570"
+        ]
+      },
+      "udito-tuscolana": {
+        "name": "Amplifon · Tuscolana · Giulio Agricola",
+        "zone": "Municipio VII",
+        "steps": [
+          "Municipio VII · Via Tuscolana 1140. Numero generale della rete. Chiedi quali controlli e servizi audioprotesici sono disponibili in sede e quanto costano. Verifica prima con il distretto l’eventuale percorso pubblico."
+        ],
+        "phones": [
+          "800046385"
+        ],
+        "sources": [
+          "https://www.amplifon.com/it/cerca-centro-amplifon/apparecchi-acustici-roma/amplifon-via-tuscolana-s177"
+        ]
+      },
+      "udito-audika": {
+        "name": "Audika · Appio Claudio · Don Bosco",
+        "zone": "Municipio VII",
+        "steps": [
+          "Municipio VII · Via Tuscolana 951–953. Numero generale della rete. Chiedi quali controlli e servizi audioprotesici sono disponibili in sede e quanto costano. Verifica prima con il distretto l’eventuale percorso pubblico."
+        ],
+        "phones": [
+          "800240911"
+        ],
+        "sources": [
+          "https://www.audika.it/apparecchi-acustici-centri/lazio/roma-tuscolana"
+        ]
+      },
+      "ecomobyproject-assistenza-ausili": {
+        "name": "EcoMobyProject — Assistenza, manutenzione e riparazione ausili",
+        "zone": "Italia · ritiro a distanza",
+        "steps": [
+          "Servizio di ritiro nazionale, senza sede locale documentata.",
+          "Per riparare un ausilio chiedi un preventivo, tempi e costo di ritiro e riconsegna. Verifica a parte la disponibilità di un ausilio sostitutivo.",
+          "Conferma costi e tempi. Per un eventuale percorso pubblico chiedi al distretto prima di ordinare."
+        ],
+        "phones": [
+          "+393394040759"
+        ],
+        "sources": [
+          "https://www.ecomobyproject.com/assistenza"
+        ]
+      },
+      "mobilita-forlife": {
+        "name": "For Life Emergenza · ambulanza privata",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Per un trasferimento in ambulanza contatta la centrale e chiedi quali mezzi ed equipaggio siano disponibili per il tragitto.",
+          "Richiedi preventivo per andata e ritorno, eventuale attesa e assistenza sulle scale.",
+          "Trasporto programmato, non per emergenze. Chiedi il costo di andata, eventuale attesa e ritorno."
+        ],
+        "phones": [
+          "+390686976146"
+        ],
+        "sources": [
+          "https://www.emergenzaforlife.it/contatti/",
+          "https://www.emergenzaforlife.it/"
+        ]
+      },
+      "udito-romaest": {
+        "name": "GrandVision Romaest · Lunghezza",
+        "zone": "Municipio VI",
+        "steps": [
+          "Municipio VI · Via Collatina km 12,800. Chiedi se è possibile provare gli occhiali Nuance Audio in questa sede. Conferma costi e condizioni della prova."
+        ],
+        "phones": [
+          "0622510913"
+        ],
+        "sources": [
+          "https://www.grandvision.it/ottici/roma/ottica-grandvision-by-optissimo-romaest-roma"
+        ]
+      },
+      "udito-agricola": {
+        "name": "GrandVision Tuscolana · Tuscolana · Giulio Agricola",
+        "zone": "Municipio VII",
+        "steps": [
+          "Municipio VII · Via Tuscolana 1148–1150. Chiedi se è possibile provare gli occhiali Nuance Audio in questa sede. Conferma costi e condizioni della prova."
+        ],
+        "phones": [
+          "0686764028"
+        ],
+        "sources": [
+          "https://www.grandvision.it/ottici/roma/ottica-grandvision-by-optissimo-via-tuscolana-roma"
+        ]
+      },
+      "ortopedia24ore-noleggio-ausili": {
+        "name": "Ortopedia24ore — Noleggio ausili e presidi ortopedici con consegna a domicilio",
+        "zone": "Municipio V",
+        "steps": [
+          "Sede operativa: Via dei Castani 270/272, Roma — Centocelle.",
+          "Per noleggiare una carrozzina o un letto ospedaliero chiedi modello, misure, canone, cauzione e condizioni per consegna, montaggio e ritiro a Roma.",
+          "Conferma costi e tempi. Per un eventuale percorso pubblico chiedi al distretto prima di ordinare."
+        ],
+        "phones": [
+          "+393335015465"
+        ],
+        "sources": [
+          "https://www.ortopedia24ore.it/"
+        ]
+      },
+      "mobilita-romamedical": {
+        "name": "Roma Medical · ambulanza privata",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Contatta il gestore per organizzare il trasferimento. Verifica presa al piano, trasporto fino al reparto e chi può viaggiare con la persona.",
+          "Concorda i costi per tratta, gli eventuali supplementi e come prenotare il rientro.",
+          "Trasporto programmato, non per emergenze. Chiedi il costo di andata, eventuale attesa e ritorno."
+        ],
+        "phones": [
+          "+39062009270"
+        ],
+        "sources": [
+          "https://www.romamedicalambulanze.it/"
+        ]
+      },
+      "mobilita-samarcanda": {
+        "name": "Samarcanda · taxi con pedana",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Per la corsa ordinaria con pedana il gestore chiede di scrivere a info@samarcanda.it con almeno 24 ore lavorative di anticipo. Indica tragitto, data, ora, accompagnatori e bagagli. Per informazioni chiama la centrale.",
+          "Conferma la disponibilità di una vettura adatta, anche per il ritorno, e verifica la tariffa. La richiesta non garantisce la corsa."
+        ],
+        "phones": [
+          "+39065551"
+        ],
+        "sources": [
+          "https://065551.it/arrivano-i-taxi-della-mobilita-universale/"
+        ]
+      },
+      "udito-centocelle": {
+        "name": "Udisky · Centocelle",
+        "zone": "Municipio V",
+        "steps": [
+          "Municipio V · Via Filippo Smaldone 24. Chiedi quali controlli e servizi audioprotesici sono disponibili in sede e quanto costano. Verifica prima con il distretto l’eventuale percorso pubblico."
+        ],
+        "phones": [
+          "0623484670"
+        ],
+        "sources": [
+          "https://www.udisky.it/chi-siamo/",
+          "https://www.udisky.it/contatti/"
+        ]
+      }
+    }
   }
 }
