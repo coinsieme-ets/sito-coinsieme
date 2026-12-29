@@ -53,6 +53,7 @@ def generate():
  subprocess.run(['node','scripts/sportello-unico-build.js',str(build)],check=True)
  legacy=Path('anteprima-sportello/app/servizi.js')
  assert legacy.read_bytes()==(build/'sportello/app/servizi.js').read_bytes()
+ (build/legacy).parent.mkdir(parents=True,exist_ok=True)
  shutil.copyfile(legacy,build/legacy)
  return {str(p.relative_to(build)):sha(p.read_bytes()) for p in build.rglob('*') if p.is_file()}
 generated=generate()
