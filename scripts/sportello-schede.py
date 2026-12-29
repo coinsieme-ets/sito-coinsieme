@@ -12,7 +12,7 @@ assert {x['id'] for x in data}=={"podologia-torrespaccata","podologia-finocchio"
 css="""*{box-sizing:border-box}body{margin:0;color:#163937;background:#f5f6ef;font:18px/1.53 system-ui;overflow-wrap:anywhere}main,header{max-width:1070px;margin:auto;padding:20px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd7ce}strong{letter-spacing:.04em}b{color:#ae3b11}small,.tag{font-size:15px;font-weight:650}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(32px,5vw,51px);margin:18px 0}h2{font-size:24px}a{color:#00635d;text-underline-offset:4px}a:focus-visible,summary:focus-visible{outline:4px solid #b44108;outline-offset:4px}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin:26px 0}section,aside{border-radius:18px;background:white;padding:clamp(18px,3vw,34px);border:1px solid #d6dfd6}aside{background:#e2eee8}h2:first-child{margin-top:0}.cta{display:block;text-align:center;background:#005c55;color:white;padding:14px;border-radius:12px;font-weight:bold;text-decoration:none}.tag{color:#943711;text-transform:uppercase;letter-spacing:.09em;margin-top:30px}nav{margin-bottom:22px}summary,.row{cursor:pointer;display:block;padding:17px 4px;border-bottom:1px solid #bdcdc6;font-weight:bold}summary:before,.row:before{content:'→  ';color:#ac4116}summary:hover,.row:hover{background:#e2eee8}details[open]{background:#fff;padding:12px;border-radius:14px}footer{font-size:16px;border-top:1px solid #c6d1c7;padding:18px 0} @media(max-width:720px){.grid{display:flex;flex-direction:column}header{flex-wrap:wrap;gap:6px}main{padding:16px}body{font-size:17px}}"""
 def page(title,desc,slug,body):
  return f'<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="index,follow"><title>{e(title)} | COINSIEME</title><link rel="canonical" href="{base+slug}"><meta name="description" content="{e(desc)}"><style>{css}</style></head><body><header><strong>CO<b>INSIEME</b></strong><small>Sportello · Roma Est</small></header><main>{body}</main></body></html>'
-intro='<div class="tag">Roma Est / Assistenza</div><h1>Podologia, psicoterapia, consultori familiari e nidi</h1><p>Scegli uno studio o un servizio. <a href="#Consultori">Vai ai consultori familiari</a> La zona della sede può essere diversa da quella delle visite a domicilio.</p>'
+intro='<div class="tag">Roma Est / Assistenza</div><h1>Sportello · Servizi, salute e nidi</h1><p>Scegli uno studio o un servizio. <a href="#Consultori">Vai ai consultori familiari</a> La zona della sede può essere diversa da quella delle visite a domicilio.</p>'
 intro+='<nav aria-label="Nidi per zona">'+ ' · '.join(f'<a href="#zona{z}">Nidi Municipio {z}</a>' for z in json.loads(Path('scripts/nidi-approvati.json').read_text()))+'</nav>'
 index='<nav><a href="/sportello/">← Sportello COINSIEME</a></nav>'+intro
 urls=[base]
@@ -123,8 +123,34 @@ field.addEventListener('input',()=>{
  document.querySelector('#nidi [role=status]').textContent='Nidi trovati: '+count;
 });
 </script>'''
-assert len(urls)==len(set(urls))==34+sum(map(len,approved.values()))
+from hashlib import sha256
+groups=json.loads(Path('content/sportello/servizi-verificati.json').read_text())
+jump='<nav aria-label="Servizi per argomento">'+ ' · '.join(f'<a href="#{k}">{e(v["label"])}</a>' for k,v in groups.items())+'</nav>'
+index=index.replace('<h2 id="Podologia">',jump+'<h2 id="Podologia">',1)
+assert jump in index
+for key,group in groups.items():
+ assert re.fullmatch('[a-z-]+',key)
+ index+=f'<h2 id="{key}">{e(group["label"])}</h2>'
+ for id_,item in group['cards'].items():
+  assert re.fullmatch('[a-z0-9-]+',id_) and item['phones'] and item['sources'] and item['steps']
+  slug=id_+'/'
+  name,zone=item['name'],item['zone']
+  urls.append(base+slug)
+  index+=f'<a class="row" href="{slug}">{e(zone)} — {e(name)}</a>'
+  body=f'<nav><a href="../#{key}">← {e(group["label"])}</a></nav><div class="tag">{e(zone)}</div><h1>{e(name)}</h1>'
+  body+=''.join('<p>'+e(t)+'</p>' for t in item['steps'])
+  for number in item['phones']:
+   assert re.fullmatch(r'(?:\+39)?[0-9]{5,12}',number)
+   body+=f'<a class="cta" href="tel:{number}">Chiama {number.removeprefix("+39")}</a>'
+  body+='<p>Prima di spostarti verifica disponibilità, eventuali costi e accessibilità.</p><footer>Verifica documentale · 29 dicembre 2026'
+  for src in item['sources']:
+   assert src.startswith('https://')
+   body+=f'<p><a href="{e(src)}">Fonte · {e(src.split("/")[2])}</a></p>'
+  body+='</footer>'
+  files[str(out/slug/'index.html')]=page(name+' · '+zone,name+' · '+zone+'. '+item['steps'][0],slug,body)
+assert len(urls)==len(set(urls))==34+sum(map(len,approved.values()))+sum(len(g['cards']) for g in groups.values())
 
-files[str(out/'index.html')]=(page('Podologia, psicoterapia, consultori familiari e nidi a Roma Est','Studi e servizi a Roma Est, contatti e modalità di accesso.','',index))
+
+files[str(out/'index.html')]=(page('Sportello · Servizi, salute e nidi a Roma Est','Studi e servizi a Roma Est, contatti e modalità di accesso.','',index))
 files[str(root/'sitemap-sportello.xml')]=('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>'+u+'</loc></url>' for u in urls)+'</urlset>')
 print(json.dumps(files))
