@@ -1,7 +1,7 @@
-name: Sportello - Servizi SerD
+name: Sportello - Servizi SerD ISS
 on:
   push:
-    branches: [fix/pub29serd2]
+    branches: [fix/pub29iss]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -54,7 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
-      - name: Isola solo Servizi SerD
+      - name: Isola solo Servizi SerD ISS
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -95,7 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
-          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && '99dc5ea26ff4f3f4aacb56a8a0773c722a7c1f4a' || github.sha }}"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && 'fcbc423bbf4c49b69c0fe4893d238fd023da0d98' || github.sha }}"
           test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/${GITHUB_REF_NAME} --jq .object.sha)" = "$GITHUB_SHA"
       - name: Elimina dati temporanei del controllo
         if: always()

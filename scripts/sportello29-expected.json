@@ -1,16 +1,13 @@
 {
   "zone": "dipendenze",
-  "run": 52496661921,
-  "artifact": 18132814648,
-  "digest": "sha256:b0d729b5e9301b7573eea9a07a32cde8e407b4c16b4eeaab0ca22a6144aea21f",
-  "count": 1137,
-  "prior": "f741dda5c3cb0d66209d31a39216f4690bb304a72c534b9bc3cf23ccd75118e6",
+  "run": 52502385168,
+  "artifact": 18137530564,
+  "digest": "sha256:c4e03a29ba8bf323a45de5a633c72200f68ab60ad191de24afb7363727eb525a",
+  "count": 1140,
+  "prior": "802b9048a1b169ebcce9709bbf4011036f767c94b08af0cca11a6c782f883da8",
   "wanted": {
-    "sportello/index.html": "f354333287a7cfe22aa3ed10d0c75d932457db6b5776c7c0a73853e2955ae225",
-    "sitemap-sportello.xml": "1cc38f6da5d062fdea0613ce265a05364914046aaba3c5341ffc9d046f3cbb3c",
-    "sportello/schede/index.html": "3920a1e4770ff05bc8b0f58149c74f5709150d82eeeb578b1c4ad3f995c9695a",
-    "sportello/schede/serd-v/index.html": "95a1cdd01553acac74ca8d161235ad0a2280de8e6d555dd771e8e8da92f48498",
-    "sportello/schede/serd-vi/index.html": "98d6b719c53b7b54b5e79eaca1eb825d4f6e447e1bba7bef4a798dd34ac80146",
-    "sportello/schede/serd-vii/index.html": "014488791c0017dc3bbdafb82a169bd456502f434419d60c4a9d6862eddc4bfa"
+    "sportello/schede/serd-v/index.html": "12da7b6b450e283352d8596a4ac4a8e3823d5f19d2ea5f4308319e7eb5c945a2",
+    "sportello/schede/serd-vi/index.html": "3757953ed8bebecb4a294de040c32691e2264caaa0329c8b63b3891ba64d9934",
+    "sportello/schede/serd-vii/index.html": "be85e871aac5035b401654eedb1b40bc889b6d2519bc56aac840aaa488205577"
   }
 }
