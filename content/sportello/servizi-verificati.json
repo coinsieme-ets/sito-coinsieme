@@ -94,5 +94,273 @@
         ]
       }
     }
+  },
+  "domicilio": {
+    "label": "Assistenza a casa e orientamento",
+    "cards": {
+      "infermieri-aeva-xenior": {
+        "name": "AEVA / Xenior — Assistenza infermieristica privata",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Servizio privato di assistenza infermieristica domiciliare, distinto dai percorsi ADI dello stesso gruppo.",
+          "Roma e dintorni. Una comunicazione del gruppo cita Roma Est, La Rustica, Borghesiana e Tuscolana per le assistenze domiciliari; copertura del servizio privato da confermare.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+390665796125"
+        ],
+        "sources": [
+          "https://www.gruppoaeva.it/servizi/xenior/assistenza-infermieristica/"
+        ]
+      },
+      "avi-vita-indipendente-anemoni": {
+        "name": "Agenzia per la Vita Indipendente APS",
+        "zone": "Municipio V · associazione",
+        "steps": [
+          "Via degli Anemoni 19. Chiedi quale orientamento è disponibile per scegliere un assistente e quali costi o requisiti associativi sono previsti. Verifica a parte la gestione del contratto. Nessuna assegnazione automatica di personale."
+        ],
+        "phones": [
+          "0687930332"
+        ],
+        "sources": [
+          "https://vitaindipendente.org/"
+        ]
+      },
+      "operatore-badaitalia": {
+        "name": "Badaitalia",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Operatore privato che dichiara ricerca e selezione di badanti, colf e babysitter, in convivenza o a ore, per esigenze diurne e notturne. Offre supporto nella gestione del rapporto di lavoro domestico; non è una prestazione sanitaria.",
+          "Il gestore conferma il 12 novembre 2026 Centocelle, Villa De Sanctis, Tor Pignattara, tutti i Municipi di Roma e il Lazio. Dichiara attività anche in altre aree nazionali, non dettagliate.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+390689511630"
+        ],
+        "sources": [
+          "https://www.badaitalia.it/"
+        ]
+      },
+      "centro-fisioterapia-roma-domicilio": {
+        "name": "Centro Fisioterapia Roma · Servizio a domicilio",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Il centro presenta fisioterapia domiciliare, riabilitazione motoria e post-operatoria per persone con difficoltà a raggiungere lo studio.",
+          "Il gestore dichiara Roma entro e oltre il raccordo e cita anche Centocelle, Colli Aniene e Tuscolano. Concordare il singolo indirizzo: la dichiarazione non attesta disponibilità attuale.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+390666018356"
+        ],
+        "sources": [
+          "https://www.centrofisioterapiaroma.it/fisioterapia-a-domicilio-roma/"
+        ]
+      },
+      "infermieri-don-bosco": {
+        "name": "Don Bosco Home Care · infermiere e fisioterapista",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Per Roma e provincia indica il quartiere e chiarisci quale professionista cerchi. Chiedi due preventivi distinti se servono entrambe le prestazioni, inclusi spostamento e materiali. Verifica qualifica e disponibilità. Il servizio privato è distinto dall’ADI pubblica.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "0686851139"
+        ],
+        "sources": [
+          "https://donboscohomecare.it/servizi/servizi-infermieristici-a-domicilio/",
+          "https://www.donboscohomecare.it/servizi/fisioterapia-a-domicilio/"
+        ]
+      },
+      "ematolab": {
+        "name": "Ematolab",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Prelievi nel Comune di Roma. Prima di prenotare verifica con il servizio se esegue l’esame richiesto nel tuo quartiere, quali documenti servono, come ricevere il referto e quanto costa la trasferta. Copertura SSR da verificare.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "0624304591"
+        ],
+        "sources": [
+          "https://www.ematolab.com/prelievi-a-domicilio/"
+        ]
+      },
+      "infermieri-esa-life": {
+        "name": "Esa Life Medical — Assistenza infermieristica domiciliare",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Servizio domiciliare che comprende medicazioni, prelievi e assistenza alle terapie prescritte. La scheda riguarda l’infermieristica, non la prenotazione di un’ambulanza.",
+          "Roma e provincia dichiarate per i servizi sanitari. La pagina infermieristica indica Roma, senza un elenco dei quartieri: chiedere conferma per Roma Est.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+390664467467"
+        ],
+        "sources": [
+          "https://www.esa24.it/servizi/assistenza-infermieristica/"
+        ]
+      },
+      "fisio-home-marco-russo": {
+        "name": "Fisio Home · centro del Dott. Marco Russo",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Chiedi se il domicilio rientra nella zona servita da Fisio Home. Conferma qualifica, tempi, costo della seduta e supplemento per lo spostamento.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "0621128892"
+        ],
+        "sources": [
+          "https://www.fisioterapiaroma.eu/fisioterapia-domiciliare-a-roma/"
+        ]
+      },
+      "fisionoleggio-top-physio-domicilio": {
+        "name": "Fisionoleggio · Servizio domiciliare Top Physio",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "La presenza di una sede romana non garantisce il servizio nel tuo quartiere. Chiedi chi effettuerà la seduta. Conferma qualifica, tempi, costo della seduta e supplemento per lo spostamento.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "3351317516"
+        ],
+        "sources": [
+          "https://www.fisioterapiadomiciliare.com/"
+        ]
+      },
+      "fisiosalaria": {
+        "name": "FisioSalaria",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Il sito dichiara fisioterapia post-operatoria, mobilizzazioni ed esercizi personalizzati a domicilio, anche per persone con mobilità ridotta.",
+          "Tutta Roma è una dichiarazione dell’operatore. Servizio nella specifica zona e disponibilità del professionista vanno confermati; nessun Municipio viene presentato come copertura verificata individualmente.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+390685912646"
+        ],
+        "sources": [
+          "https://www.fisiosalaria.it/fisioterapia-domicilio-roma"
+        ]
+      },
+      "operatore-lab-care": {
+        "name": "Lab Care Cooperativa Sociale",
+        "zone": "Roma Est · servizio privato",
+        "steps": [
+          "Per assistenza familiare, OSS, infermieristica, fisioterapia o logopedia a casa nei Municipi V, VI e VII, chiama la segreteria. Non è previsto uno sportello fisico a Roma.",
+          "Chiedi una valutazione e un preventivo gratuito. Per notti e festivi occorre concordare il servizio. Conferma diretta del 22 dicembre 2026.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+39064872307"
+        ],
+        "sources": [
+          "https://www.lab.care/chi-siamo/"
+        ]
+      },
+      "luigi-litta-domicilio": {
+        "name": "Luigi Litta · Fisioterapia domiciliare nella provincia sud-est",
+        "zone": "Provincia di Roma · sud-est",
+        "steps": [
+          "Il profilo professionale pubblicato su AIFI descrive fisioterapia domiciliare in ambito ortopedico e neurologico.",
+          "Provincia sud-est di Roma, zone Prenestina, Casilina e Tuscolana, secondo il profilo AIFI. Non si equipara questa indicazione alla copertura di tutti i quartieri di Roma Est: concordare comune e indirizzo.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+393387679955"
+        ],
+        "sources": [
+          "https://fisioterapisti.aifi.net/luigi-litta/"
+        ]
+      },
+      "infermieri-pic-siam5": {
+        "name": "PIC Infermieri a casa · SIAM5",
+        "zone": "Roma Est · servizio privato",
+        "steps": [
+          "PIC mette in contatto con infermieri autonomi per prestazioni a domicilio. I professionisti fatturano le prestazioni. Per il percorso ASL rivolgiti al tuo distretto.",
+          "Il gestore ha indicato tutta Roma Est il 23 novembre 2026. Chiedi conferma per il tuo indirizzo, la prestazione, il costo complessivo e la disponibilità.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+393444489399"
+        ],
+        "sources": [
+          "https://www.infermieriacasa.com/contatti/"
+        ]
+      },
+      "operatore-domina": {
+        "name": "Punto DOMINA / In-Tray",
+        "zone": "Centocelle · Municipio V",
+        "steps": [
+          "Punto di supporto alle famiglie nella gestione del rapporto di lavoro domestico: consulenza, contratti e buste paga. Non è qui attestato un servizio di collocamento autorizzato.",
+          "Punto di Roma Centocelle, viale Agosta 43. Chiedi se occorre un appuntamento e quali documenti portare.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+390698264238"
+        ],
+        "sources": [
+          "https://associazionedomina.it/dove-siamo/lazio/roma-7/"
+        ]
+      },
+      "rxteam": {
+        "name": "RX Team — Poliambulatorio Leonardo",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Radiografie a casa. Prima di prenotare verifica con il servizio se esegue l’esame richiesto nel tuo quartiere, quali documenti servono, come ricevere il referto e quanto costa la trasferta. Copertura SSR da verificare.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "0695227210"
+        ],
+        "sources": [
+          "https://rxteam.it/diagnostica-domicilare/"
+        ]
+      },
+      "dambrosio": {
+        "name": "Studio Radiologico D’Ambrosio",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Radiografie ed ecografie a casa. Prima di prenotare verifica con il servizio se esegue l’esame richiesto nel tuo quartiere, quali documenti servono, come ricevere il referto e quanto costa la trasferta. Copertura SSR da verificare.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "0644202722"
+        ],
+        "sources": [
+          "https://www.radiologiadambrosio.it/it/radiologia-domiciliare/"
+        ]
+      },
+      "teresa-delle-fave": {
+        "name": "Teresa delle Fave · Fisioterapia a domicilio",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "La fisioterapista dichiara terapie manuali domiciliari, anche per mobilizzazione e riabilitazione motoria. Le terapie strumentali del suo sito sono indicate solo in ambulatorio, non a domicilio.",
+          "Zone dichiarate: Centocelle, Alessandrino, Tuscolana, Cinecittà, Anagnina, Romanina, Morena, Capannelle e Appio Claudio. Verificare il singolo indirizzo e l’appuntamento.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+393493947304"
+        ],
+        "sources": [
+          "https://www.teresadellefave.it/"
+        ]
+      },
+      "infermieri-victoria-life": {
+        "name": "Victoria Life — Assistenza infermieristica domiciliare",
+        "zone": "Roma · servizio privato",
+        "steps": [
+          "Assistenza infermieristica privata a domicilio, con medicazioni e supporto post-operatorio descritti nel sito dell’operatore.",
+          "Roma e tutto il Lazio dichiarati. Non è una sede a Roma Est; disponibilità e condizioni al singolo indirizzo restano da concordare.",
+          "Prima di confermare chiedi chi svolgerà il servizio, in quale zona, con quali tempi e a quale costo complessivo, inclusi eventuali supplementi."
+        ],
+        "phones": [
+          "+39065022788"
+        ],
+        "sources": [
+          "https://www.victorialiferoma.com/assistenza-infermieristica-domiciliare"
+        ]
+      }
+    }
   }
 }

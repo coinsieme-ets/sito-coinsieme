@@ -13,7 +13,16 @@ const assert=require('node:assert/strict'),{chromium}=require('playwright');
  const link=p.locator('a[href$="/sportello/schede/"]');
  assert(await link.isVisible());
  assert.equal(await link.getAttribute('href'),'https://www.coinsieme.it/sportello/schede/');
- if(origin.startsWith('https:'))await link.click();else await p.goto(base);
+ if(origin.startsWith('https:')){
+ await link.scrollIntoViewIfNeeded();
+ await link.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+ const pos=await link.evaluate(e=>{
+ const r=e.getClientRects()[0],x=r.left+r.width/2,y=r.top+r.height/2,b=e.getBoundingClientRect();
+ if(document.elementFromPoint(x,y)!==e)throw Error('Link non raggiungibile '+JSON.stringify({x,y}));
+ return {x:x-b.left,y:y-b.top};
+ });
+ await link.click({position:pos});
+ }else await p.goto(base);
  await p.waitForURL(base);
  const rows=await p.locator('.row').evaluateAll(a=>a.map(e=>e.href));
  assert.equal(new Set(rows).size,total-1);
