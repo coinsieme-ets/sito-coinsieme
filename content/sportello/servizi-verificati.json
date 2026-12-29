@@ -1274,5 +1274,70 @@
         ]
       }
     }
+  },
+  "dipendenze": {
+    "label": "Dipendenze e gioco d’azzardo (ludopatia)",
+    "cards": {
+      "serd-v": {
+        "name": "SerD Roma V · Gioco d’azzardo, droghe e alcol",
+        "zone": "Municipio V",
+        "steps": [
+          "Via Casilina 397, Roma. Prima di recarti in sede, chiama per fissare il primo colloquio e confermare gli orari.",
+          "Il servizio pubblico per le dipendenze (SerD, già SerT) è gratuito. Non serve l’impegnativa del medico. Visite e colloqui sono su appuntamento.",
+          "Puoi chiedere aiuto per problemi legati a droghe o alcol. Il servizio tutela la riservatezza e l’anonimato secondo la normativa vigente."
+        ],
+        "phones": [
+          "+390651007296",
+          "800558822"
+        ],
+        "email": "patologie.dipendenza.d5@aslroma2.it",
+        "sources": [
+          "https://www.aslroma2.it/index.php/adulti-7d/sert-tossicodipendenze-ed-alcoolismo",
+          "https://www.comune.roma.it/web-resources/cms/documents/Guida_servizi_dipendenze.pdf#page=5",
+          "https://usciredalgioco.iss.it/",
+          "https://www.epicentro.iss.it/politiche_sanitarie/pdf/25-3-2025/TOTEM_Convegno_ISS_Telefoni_Verdi.pdf"
+        ]
+      },
+      "serd-vi": {
+        "name": "SerD Roma VI · Gioco d’azzardo, droghe e alcol",
+        "zone": "Municipio VI",
+        "steps": [
+          "Via Casilina 1368, Roma. Prima di recarti in sede, chiama per fissare il primo colloquio e confermare gli orari.",
+          "Il servizio pubblico per le dipendenze (SerD, già SerT) è gratuito. Non serve l’impegnativa del medico. Visite e colloqui sono su appuntamento.",
+          "Puoi chiedere aiuto per problemi legati a droghe o alcol. Il servizio tutela la riservatezza e l’anonimato secondo la normativa vigente."
+        ],
+        "phones": [
+          "+390641436181",
+          "800558822"
+        ],
+        "email": "patologie.dipendenza.d6@aslroma2.it",
+        "sources": [
+          "https://www.aslroma2.it/index.php/adulti-7d/sert-tossicodipendenze-ed-alcoolismo",
+          "https://www.comune.roma.it/web-resources/cms/documents/Guida_servizi_dipendenze.pdf#page=5",
+          "https://usciredalgioco.iss.it/",
+          "https://www.epicentro.iss.it/politiche_sanitarie/pdf/25-3-2025/TOTEM_Convegno_ISS_Telefoni_Verdi.pdf"
+        ]
+      },
+      "serd-vii": {
+        "name": "SerD Roma VII · Gioco d’azzardo, droghe e alcol",
+        "zone": "Municipio VII",
+        "steps": [
+          "Via dei Sestili 7, Roma. Prima di recarti in sede, chiama per fissare il primo colloquio e confermare gli orari.",
+          "Il servizio pubblico per le dipendenze (SerD, già SerT) è gratuito. Non serve l’impegnativa del medico. Visite e colloqui sono su appuntamento.",
+          "Puoi chiedere aiuto per problemi legati a droghe o alcol. Il servizio tutela la riservatezza e l’anonimato secondo la normativa vigente."
+        ],
+        "phones": [
+          "+390641436542",
+          "800558822"
+        ],
+        "email": "patologie.dipendenza.d7@aslroma2.it",
+        "sources": [
+          "https://www.aslroma2.it/index.php/adulti-7d/sert-tossicodipendenze-ed-alcoolismo",
+          "https://www.comune.roma.it/web-resources/cms/documents/Guida_servizi_dipendenze.pdf#page=5",
+          "https://usciredalgioco.iss.it/",
+          "https://www.epicentro.iss.it/politiche_sanitarie/pdf/25-3-2025/TOTEM_Convegno_ISS_Telefoni_Verdi.pdf"
+        ]
+      }
+    }
   }
 }

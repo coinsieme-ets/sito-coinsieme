@@ -1,13 +1,16 @@
 {
-  "zone": "assistenza-municipale",
-  "run": 52488631016,
-  "artifact": 18131211291,
-  "digest": "sha256:d9cbfe5dfcef0cf02b5b3ec8ae705e81528e66cf99218e331c5c269be35ea0cc",
-  "prior": "35bac6284bf7ff6ae87723bb584b4c8db416fb3864558fa47ef53eea2180100d",
-  "count": 1132,
+  "zone": "dipendenze",
+  "run": 52496661921,
+  "artifact": 18132814648,
+  "digest": "sha256:b0d729b5e9301b7573eea9a07a32cde8e407b4c16b4eeaab0ca22a6144aea21f",
+  "count": 1137,
+  "prior": "f741dda5c3cb0d66209d31a39216f4690bb304a72c534b9bc3cf23ccd75118e6",
   "wanted": {
-    "sportello/schede/index.html": "53a3bf6393deafb3d6985f3ae4eb83cb5f664916e445568a2ff497ac7300a31f",
-    "sitemap-sportello.xml": "6789608b7b835c887b9f7757269ca748dfd9efd2586dcd1491fc0ad7eae73150",
-    "sportello/schede/medihospes-saish-saisa/index.html": "de321adb338e4db2393cc3ae3484db5455392154442018087922b083f1db8a91"
+    "sportello/index.html": "f354333287a7cfe22aa3ed10d0c75d932457db6b5776c7c0a73853e2955ae225",
+    "sitemap-sportello.xml": "1cc38f6da5d062fdea0613ce265a05364914046aaba3c5341ffc9d046f3cbb3c",
+    "sportello/schede/index.html": "3920a1e4770ff05bc8b0f58149c74f5709150d82eeeb578b1c4ad3f995c9695a",
+    "sportello/schede/serd-v/index.html": "95a1cdd01553acac74ca8d161235ad0a2280de8e6d555dd771e8e8da92f48498",
+    "sportello/schede/serd-vi/index.html": "98d6b719c53b7b54b5e79eaca1eb825d4f6e447e1bba7bef4a798dd34ac80146",
+    "sportello/schede/serd-vii/index.html": "014488791c0017dc3bbdafb82a169bd456502f434419d60c4a9d6862eddc4bfa"
   }
 }

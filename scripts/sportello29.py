@@ -62,7 +62,13 @@ def generate():
  return {str(p.relative_to(build)):sha(p.read_bytes()) for p in build.rglob('*') if p.is_file()}
 generated=generate()
 assert generated==generate()
-targets=['sitemap-sportello.xml','sportello/schede/index.html']
+targets=['sitemap-sportello.xml','sportello/schede/index.html','sportello/index.html']
+import re
+old=(base/'sportello/index.html').read_bytes()
+new=(build/'sportello/index.html').read_bytes()
+clean,n=re.subn(r'<h4>Servizi sociosanitari pubblici · ASL Roma 2</h4><p><a href="/sportello/schede/serd-v(?:i{0,2})/">[^<]+</a></p><p><strong><a href="/sportello/schede/serd-v(?:i{0,2})/#gioco">[^<]+</a></strong><br>Anche per i familiari</p>', '', new.decode())
+assert n==3 and clean.encode()==old
+assert 'podologo-roma-est-studio-domicilio' in (base/'index.html').read_text()
 added=sorted(set(wanted)-set(targets))
 assert added==sorted('sportello/schede/'+k+'/index.html' for k in groups[cfg['zone']]['cards']) and not set(added).intersection(before)
 for name,h in wanted.items():
@@ -84,4 +90,4 @@ for name in added: (rollback/name).unlink()
 for name in targets: shutil.copyfile(base/name,rollback/name)
 assert {p.relative_to(rollback).as_posix():sha(p.read_bytes()) for p in rollback.rglob('*') if p.is_file()}==before
 print('Rollback',len(before),' OK')
-print('SERVIZI29',digest,len(before)-2,'identici',targets,len(added))
+print('SERVIZI29',digest,len(before)-len(targets),'identici',targets,len(added))
