@@ -1,10 +1,10 @@
 {
   "zone": "domicilio",
-  "run": 52470218401,
-  "artifact": 18123107782,
-  "digest": "sha256:83a33d624ea089d81551027ad8a66b9f3b6be20e7fe6f396b7d3b43d35567b0a",
-  "prior": "efde6e3ed53018aa991c483bc49bfc582e891e2355b31f9c693446ffcd790260",
-  "count": 1052,
+  "run": 52475115991,
+  "artifact": 18125547253,
+  "digest": "sha256:ab441a3941d7cdcfba0b0feb004956c1614b00272b688e31459ab07932085699",
+  "prior": "000c078a6039afa7b95e5f6b76e0a03806fe0748058db4ac4b742307e9c63062",
+  "count": 1073,
   "wanted": {
     "sportello/schede/index.html": "8c7c92c8875573af4ab4d85172b40d08ca56f676926864f398edcc300e8ac35b",
     "sitemap-sportello.xml": "a7517884cd84782a6d5ce71d20df7ed52b01c7ba9a72fb8ce572c55574cf8e51",
