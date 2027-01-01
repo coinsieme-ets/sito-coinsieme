@@ -1334,5 +1334,21 @@
     ],
     "manifestChecksum": "e72fcfe1fb1c0dc54e3a04f052b4442f83cc78ea97e587d40444a1d1b1175575",
     "status": "sent"
+  },
+  {
+    "timestamp": "2027-01-01T13:02:55.589Z",
+    "dateIso": "2027-01-01",
+    "dateStr": "1 gennaio 2027",
+    "recipient": "segreteria@coinsieme.it",
+    "subject": "Briefing notizie COINSIEME - 1 gennaio 2027",
+    "resendMessageId": "01a2d158-9f89-7cda-a3c5-fa53a4c1c3fb",
+    "httpStatus": 200,
+    "sender": "onboarding@resend.dev",
+    "candidateCount": 1,
+    "recordIds": [
+      "recOeNJiJoV1JOFFP"
+    ],
+    "manifestChecksum": "c77a5f69fad48b2dba97180447b6bb4be54890485f15d6a59f4de2f0ab0013c4",
+    "status": "sent"
   }
 ]
