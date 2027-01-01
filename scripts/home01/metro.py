@@ -31,7 +31,8 @@ def urls(root):
  return [x.text for x in ET.parse(root/'sitemap.xml').findall('.//{*}loc')]
 assert urls(out)==urls(base) and urls(out).count('https://www.coinsieme.it/mobilita-fuori-casa/')==1
 assert len(ET.parse(out/'sitemap-sportello.xml').findall('.//{*}loc'))==234
-assert dest.read_text().count('temporaneamente sospeso')==7
+assert dest.read_text().count('temporaneamente sospeso')==8
+assert 'romamobilita.it/contatti' not in dest.read_text() and 'tel:+390657003' in dest.read_text()
 assert 'noindex' not in dest.read_text()
 subprocess.run(['node','scripts/home01/build.cjs'],check=True)
 assert manifest(out)==after
