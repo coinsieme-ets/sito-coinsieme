@@ -8,9 +8,9 @@ test('Rifiniture: footer unico, privacy e assenza di moduli newsletter pubblici'
  const before='<html><head></head><body><footer><a href="/privacy.html">Privacy</a></footer></body></html>';
  const out=r.rewrite(before);assert.equal(r.rewrite(out),out);assert.equal((out.match(/data-coinsieme-support-link/g)||[]).length,1);assert.match(out,/Privacy/);assert.doesNotMatch(out,/<form|type="email"/);
 });
-test('Rifiniture: tre porte senza toccare la selezione editoriale',()=>{
+test('Rifiniture: quattro porte senza toccare la selezione editoriale',()=>{
  const before='<html><head></head><body><section class="container community-tools"><p>Vecchi ingressi</p></section><article data-cover="immutato">Testo e firma</article></body></html>';
- const out=r.rewrite(before,'index.html');assert.match(out,/aria-label="Tre porte per orientarti"/);assert.equal((out.match(/<h2>/g)||[]).length,3);assert(out.endsWith('<article data-cover="immutato">Testo e firma</article></body></html>'));assert.equal(r.rewrite(out,'index.html'),out);
+ const out=r.rewrite(before,'index.html');assert.match(out,/aria-label="Quattro percorsi"/);assert.equal((out.match(/<h2>/g)||[]).length,1);assert.equal((out.match(/<svg/g)||[]).length,4);assert(out.includes("id=\"scelte-difficili\""));assert(out.endsWith('<article data-cover="immutato">Testo e firma</article></body></html>'));assert.equal(r.rewrite(out,'index.html'),out);
 });
 test('Rifiniture: Sostienici con CF confermato, senza attestare accreditamento o pagamenti',()=>{
  const page=r.support();assert.match(page,/08429760583/);assert.match(page,/Accreditamento annuale da verificare/);assert.match(page,/Agenzia delle Entrate/);assert.match(page,/Non è attivo un pagamento online/);assert.doesNotMatch(page,/<form|paypal|stripe|type="email"/);
