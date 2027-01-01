@@ -11,6 +11,10 @@ def check(url):
     if '#' in url:assert ('id="'+url.split('#')[1]+'"').encode() in b
    if 'tabella-retributiva/' in url:assert b'1.193,84' in b and b'8,30' in b
    if 'Itemid=1188' in url:assert b'431/2012' in b and b'COT-D' in b
+   if 'INF38612&pagina=' in url:
+    from html import unescape
+    t=' '.join(unescape(re.sub('<[^>]*>',' ',b.decode(errors='ignore'))).lower().split())
+    for key in {'4':['chius'],'5':['250','70'],'6':['buozzi','crocco','157','70']}.get(url[-1],[]):assert key in t,key
    print('OK',url,len(b),re.findall('<title[^>]*>(.*?)</title>',b.decode(errors='ignore'),re.S|re.I)[:1][0][:80] if b'<title' in b.lower() and b'</title>' in b.lower() else b[:4].hex(),flush=True)
    return True
  except Exception as e: print('CHECK',url,type(e).__name__,str(e)[:70],flush=True);return False
