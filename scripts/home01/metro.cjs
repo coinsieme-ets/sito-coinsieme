@@ -5,7 +5,7 @@ const {chromium}=require('playwright'),fs=require('fs'),a=require('node:assert/s
  const p=await b.newPage({viewport:{width,height:860},javaScriptEnabled:false});
  const r=await p.goto(origin+'/mobilita-fuori-casa/');
  a.equal(r.status(),200);a((await r.body()).equals(fs.readFileSync('_site/mobilita-fuori-casa/index.html')));
- await p.locator('a[href="#mezzi"]').focus();await p.keyboard.press('Enter');
+ await p.locator('.ways a[href="#mezzi"]').focus();await p.keyboard.press('Enter');
  a.equal(new URL(p.url()).hash,'#mezzi');
  for(const [line,count] of [['A',13],['C',24]]){
  const rows=p.locator('#line'+line+' summary');a.equal(await rows.count(),count);
