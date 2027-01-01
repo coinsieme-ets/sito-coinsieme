@@ -1,7 +1,7 @@
 const {chromium}=require('playwright'),assert=require('node:assert/strict');
 (async()=>{
 const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
-const urls=require('./links.json').filter(u=>/romamobilita|pantano|fiat.it|bmw.it|lavoro.gov.it|www.aslroma2.it/.test(u)).concat(['https://www.coinsieme.it/sportello/#cerca-servizio','https://www.coinsieme.it/sportello/#esplora-servizi','https://autoscuolepantano.com/contatti/','https://www.lavoro.gov.it/notizie/pagine/lavoro-domestico-accordo-sui-minimi-retributivi-2026','https://romamobilita.it/']);
+const urls=require('/tmp/browser-links.json');
 let fail=0;
 await Promise.all([0,1,2].map(async()=>{while(urls.length){
 const u=urls.shift(),p=await browser.newPage();

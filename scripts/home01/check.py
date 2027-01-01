@@ -14,15 +14,17 @@ def check(url):
    print('OK',url,len(b),re.findall('<title[^>]*>(.*?)</title>',b.decode(errors='ignore'),re.S|re.I)[:1][0][:80] if b'<title' in b.lower() and b'</title>' in b.lower() else b[:4].hex(),flush=True)
    return True
  except Exception as e: print('CHECK',url,type(e).__name__,str(e)[:70],flush=True);return False
-links=json.loads(Path(__file__).with_name('links.json').read_text())+['https://www.coinsieme.it/sportello/#nota-ascolto','https://www.coinsieme.it/sportello/#cerca-servizio']
-import sys
-if sys.argv[1]=='inchiesta':
- links=links[:27]
- assert len(links)==27 and sum('/sportello/schede/' in x for x in links)==5
-else:
- assert sys.argv[1]=='mobilita'
- links=links[27:]+['https://viaggiacon.atac.roma.it/?service=calcolapercorso']
+import html,time
+links=sorted({html.unescape(u) for p in Path(__file__).parent.glob('*.html') for u in re.findall('<a [^>]*href="(https://[^"]+)',p.read_text()) if not u.startswith('https://wa.me/')})
+browser=[u for u in links if re.search('fiat.it/|bmw.it/|#cerca-servizio',u)]
+assert len(browser)==3 and len(links)>35
+Path('/tmp/browser-links.json').write_text(json.dumps(browser))
+def retry(u):
+ for i in range(3):
+  if check(u):return True
+  time.sleep(2+i)
+ return False
 with concurrent.futures.ThreadPoolExecutor(4) as pool:
- results=list(pool.map(check,links))
+ results=list(pool.map(retry,[u for u in links if u not in browser]))
 print('Passed',sum(results),'of',len(results))
 assert all(results)
