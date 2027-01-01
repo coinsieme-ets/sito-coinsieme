@@ -1,0 +1,14 @@
+name: Controllo lettura collegamenti
+on:
+  push:
+    branches: [preview/home-scelte-01]
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/home01/check.py
