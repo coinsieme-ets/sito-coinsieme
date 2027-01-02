@@ -1,4 +1,4 @@
-name: Verifica ricerca e rubrica
+name: Ricerca e Scelte difficili
 on:
   push:
     branches: [preview/lotti02]
@@ -54,4 +54,73 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
-      - run: python3 scripts/lotti02/audit.py "$RUNNER_TEMP"
+      - name: Verifica indirizzi e costruisci i due lotti
+        run: |
+          python3 scripts/lotti02/audit.py "$RUNNER_TEMP"
+          python3 scripts/lotti02/check.py "$RUNNER_TEMP"
+          for dir in sportello/schede anteprima-sportello casa-che-si-prende-cura; do
+            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+          done
+          node scripts/check-pages-sportello.js _site
+          node scripts/check-editorial-privacy.js _site
+      - name: Verifica catalogo e ricerca su desktop e mobile
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.56.1
+          python3 -m http.server 8883 --bind 127.0.0.1 --directory _site >/dev/null 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/guide-wa-browser.cjs http://127.0.0.1:8883
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/lotti02/test.cjs http://127.0.0.1:8883
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/home01/site.cjs http://127.0.0.1:8883
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/home01/metro.cjs http://127.0.0.1:8883
+          python3 scripts/home01/check.py
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/home01/browser.cjs
+      - uses: actions/upload-pages-artifact@v3
+        id: package
+        with:
+          path: _site
+          retention-days: 90
+      - name: Rilettura pacchetto esatto
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        run: python3 scripts/pages-artifact-readback.py _site-packed
+      - name: Verifica editoriale in sola lettura check
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          umask 077
+          node scripts/family-pausa-snapshot.js check
+      - name: Ultimo controllo base pacchetto e autorizzazioni
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/pages-rassegna.py recheck "$RUNNER_TEMP"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/main --jq .object.sha)" = "${{ github.event_name == 'push' && 'abf43bb435380d20b3804c112fff66772f340965' || github.sha }}"
+          test "$(gh api repos/$GITHUB_REPOSITORY/git/ref/heads/${GITHUB_REF_NAME} --jq .object.sha)" = "$GITHUB_SHA"
+      - name: Elimina dati temporanei del controllo
+        if: always()
+        run: rm -f scratch/articles-editorial.json scratch/private-editorial-articles.json
+      - uses: actions/configure-pages@v5
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && github.ref == 'refs/heads/main' }}
+      - uses: actions/deploy-pages@v4
+        id: deployment
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run && github.ref == 'refs/heads/main' }}
+      - name: Verifica integrale sito online
+        if: steps.deployment.outcome == 'success'
+        run: |
+          python3 scripts/pages-rassegna.py post "$RUNNER_TEMP"
+          for route in "sportello/" "anteprima-sportello/"; do
+            curl --fail --retry 3 -sS -H 'Cache-Control: no-cache' "https://www.coinsieme.it/$route" | cmp - "_site/${route}index.html"
+          done
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/guide-wa-browser.cjs https://www.coinsieme.it
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/lotti02/test.cjs https://www.coinsieme.it
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/home01/site.cjs https://www.coinsieme.it
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/home01/metro.cjs https://www.coinsieme.it
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lotti02-verifica
+          retention-days: 90
+          path: |
+            _site-packed/readback.json
+            ${{ runner.temp }}/rassegna-base.json
+            ${{ runner.temp }}/rassegna-diff.json
