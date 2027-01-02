@@ -13,15 +13,16 @@ document.addEventListener("DOMContentLoaded",()=>{
    return template.content;
  }
  async function refresh(){
-  const [news,articles]=await Promise.all([archive('/rassegna.html'),archive('/articoli.html')]);
+  const [articles,...archives]=await Promise.all(['/articoli.html','/rassegna.html','/rassegna/notizie-utili/','/rassegna/attualita/','/rassegna/domotica-e-innovazione/'].map(archive));
   const rows=new Map();
   function insert(url,title,summary,type,source='',date=''){
     if(title&&!rows.has(url))rows.set(url,{url,title,type,summary:summary.slice(0,190),text:[type,source,summary].join(' '),source,date});
   }
-  for(const card of news.querySelectorAll('.rassegna-card')){
-    const link=card.querySelector('h2 a'),url=link?.getAttribute('href')||'';
+  for(const news of archives)for(const card of news.querySelectorAll('.rassegna-card')){
+    const link=card.querySelector('h2 a'),url=(link?.getAttribute('href')||'').replace(/^https:\/\/www\.coinsieme\.it\//,'/');
     const meta=text(card.querySelector('.info-meta'));
-    if(!/^\/rassegna\/rec[A-Za-z0-9]{14}\.html$/.test(url))continue;
+    if(!/^\/rassegna\/(?:rec[A-Za-z0-9]{14}|notizie-utili\/[a-z0-9-]+)\.html$/.test(url)
+       &&url!=='https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html')continue;
     const source=text(card.querySelector('.info-source a'));
     insert(url,text(link),text(card.querySelector('.info-summary')),'Notizia',source,meta.match(/Su COINSIEME dal (\d{4}-\d\d-\d\d)/)?.[1]||card.querySelector('time')?.dateTime||'');
   }

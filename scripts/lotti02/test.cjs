@@ -3,6 +3,16 @@ const origin=process.argv[2],care='/rassegna/recr5wsEGBsFHEzCd.html';
 (async()=>{
  const browser=await chromium.launch(process.env.LOCAL?{executablePath:'/usr/bin/chromium'}:{channel:'chrome'});
  try{
+ await require('../verify-publication').fetchPublicPages(async url=>({ok:true,text:async()=>fs.readFileSync('_site/'+(url.endsWith('/')?'index.html':'articoli.html'),'utf8')}));
+ const probe=await browser.newPage({javaScriptEnabled:false});
+ await probe.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
+ for(const [from,to] of Object.entries(require('./aliases.json'))){
+   if(!/caregiver|scelte-difficili|badante-o-casa/.test(from))continue;
+   await probe.goto(origin+from,{waitUntil:'commit'});await probe.waitForURL(origin+to,{waitUntil:'domcontentloaded'});
+   a.equal(await probe.locator('link[rel=canonical]').getAttribute('href'),'https://www.coinsieme.it'+to);
+   console.log('Redirect OK',from);
+ }
+ await probe.close();
  for(const width of [390,320,1280])for(const javaScriptEnabled of [true,false]){
  const p=await browser.newPage({viewport:{width,height:850},javaScriptEnabled});p.setDefaultTimeout(7500);
  const errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -19,9 +29,20 @@ const origin=process.argv[2],care='/rassegna/recr5wsEGBsFHEzCd.html';
  const input=p.locator('#site-search-input');await input.focus();
  await p.waitForFunction(()=>window.CoinsiemeSearchIndex.some(e=>e.type==='Rubrica'));
  const paths=await p.evaluate(()=>window.CoinsiemeSearchIndex.filter(e=>e.type==='Notizia').map(e=>e.url));
- const links=new Set([...fs.readFileSync('_site/rassegna.html','utf8').matchAll(/href="(\/rassegna\/rec\w{14}\.html)"/g)].map(m=>m[1]));
- console.log('News',paths.length,links.size);a(links.size>=228);a.deepEqual(new Set(paths),links);
- for(const u of paths)a(fs.existsSync('_site'+u));
+ const links=new Set(),general=new Set();
+ for(const file of ['rassegna.html','rassegna/notizie-utili/index.html','rassegna/attualita/index.html','rassegna/domotica-e-innovazione/index.html']){
+  const html=fs.readFileSync('_site/'+file,'utf8');
+  const cards=[...html.matchAll(/<article class="rassegna-card">[\s\S]*?<\/article>/g)];
+  a(cards.length>0);
+  for(const [card] of cards){
+   const u=card.match(/<h2><a href="([^"]+)"/)[1].replace(/^https:\/\/www\.coinsieme\.it\//,'/');
+   links.add(u);if(file==='rassegna.html')general.add(u);
+  }
+  console.log(file,cards.length,links.size);
+ }
+ console.log('News',paths.length,links.size,'solo categoria',[...links].filter(u=>!general.has(u)));
+ a(general.size>=230);a(links.size>=228);a.equal(paths.length,links.size);a.deepEqual(new Set(paths),links);
+ for(const u of paths)if(u.startsWith('/'))a(fs.existsSync('_site'+u));else a.equal(u,'https://www.pmi.it/economia/lavoro/445134/documenti-legge-104.html');
  for(const [q,u] of [['caregiver',care],['INPS',care],['Scelte difficili','/scelte-difficili/'],['Badante o casa di riposo','/articoli/badante-o-casa-di-riposo/']]){
  await input.fill(q);await input.press('Enter');const link=await p.locator('#site-search ol a').first().getAttribute('href');console.log(q,link);a.equal(link,u)}
  }
