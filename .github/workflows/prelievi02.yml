@@ -9,4 +9,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/prelievi-links.py
+      - run: npm install --prefix /tmp/pp playwright@1.56.1 && NODE_PATH=/tmp/pp/node_modules node scripts/fonti02.cjs
