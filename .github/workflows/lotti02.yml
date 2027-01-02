@@ -58,8 +58,9 @@ jobs:
         run: |
           python3 scripts/lotti02/audit.py "$RUNNER_TEMP"
           python3 scripts/lotti02/check.py "$RUNNER_TEMP"
-          for dir in sportello/schede anteprima-sportello casa-che-si-prende-cura; do
-            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"
+          for dir in sportello anteprima-sportello casa-che-si-prende-cura; do
+            diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "$RUNNER_TEMP/rollback-lotti/$dir"
+            if [ "$dir" != sportello ]; then diff -qr "$RUNNER_TEMP/rassegna-base/$dir" "_site/$dir"; fi
           done
           node scripts/check-pages-sportello.js _site
           node scripts/check-editorial-privacy.js _site
