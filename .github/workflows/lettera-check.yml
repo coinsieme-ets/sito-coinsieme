@@ -19,6 +19,10 @@ jobs:
             console.log('Mittente istituzionale configurato',match((process.env.SENDER||'').split('@').pop().replace(/>$/,'')));
             const r=await fetch('https://api.resend.com/domains',{redirect:'error',headers:{Authorization:'Bearer '+process.env.RESEND_API_KEY}});
             console.log('Verifica domini HTTP',r.status);
+            if(!r.ok){
+              const data=await r.json();const m=String(data.message||'');
+              console.log('Verifica domini - sola spedizione',/send(ing)? (access|emails)|restricted|only send|send.only/i.test(m),'chiave invalida',/invalid api key|api key is invalid/i.test(m),'presente',!!process.env.RESEND_API_KEY);
+            }
             if(r.ok){const d=await r.json();console.log('Dominio istituzionale verificato',d.data.some(x=>match(x.name)&&x.status==='verified'),'ulteriori pagine',!!d.has_more)}
           })()
           JS
@@ -36,6 +40,6 @@ jobs:
            try:
             r=u.urlopen(url+suffix)
             s=html.unescape(re.sub('<[^>]*>',' ',r.read().decode())).lower()
-            print('Informativa',suffix,r.status,len(s),{k:k in s for k in ['coinsieme','newsletter','mailing list','resend','iscrizione','posta elettronica','conservazione']})
+            print('Informativa',suffix,r.status,len(s),{k:k in s for k in ['coinsieme','newsletter','mailing list','resend','iscrizione','posta elettronica','conservazione','segreteria@coinsieme.it','fondazione coinsieme','invio di comunicazioni','marketing','gestione indirizzi']})
            except Exception as e:print(type(e).__name__,getattr(e,'code',0))
           PY
