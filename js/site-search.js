@@ -12,9 +12,9 @@
       const title=fold(e.title),body=fold(e.text||e.summary),all=title+' '+body;
       const direct=tokens.every(t=>all.split(' ').some(w=>w.startsWith(t)));
       const related=groups.some(group=>group.some(term=>title.includes(term)));
-      const score=direct?(title===q?150:title.includes(q)?110:70)+tokens.filter(t=>title.includes(t)).length*6:related?85:0;
+      const score=direct?(title===q?150:(title.includes(q)||fold(e.source)===q)?110:70)+Math.max(tokens.filter(t=>title.includes(t)).length*6,fold(e.source)===q?6:0):related?85:0;
       return {entry:e,score};
-    }).filter(x=>x.score).sort((a,b)=>b.score-a.score||a.entry.title.localeCompare(b.entry.title,'it')).map(x=>x.entry);
+    }).filter(x=>x.score).sort((a,b)=>b.score-a.score||String(b.entry.date||'').localeCompare(a.entry.date||'')||a.entry.title.localeCompare(b.entry.title,'it')).map(x=>x.entry);
   }
   const api={fold,slug,search};
   if(typeof module==='object'&&module.exports){module.exports=api;return;}

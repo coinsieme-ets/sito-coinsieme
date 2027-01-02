@@ -48,6 +48,7 @@ function outputs(){
   out.set('sportello/'+rel,bytes);
  }
  for(const name of ['sportello/app/unico.js','sportello/app/redirect.js','sportello/styles/unico.css'])out.set(name,fs.readFileSync(path.join(source,name)));
+ out.set('assets/lotti02/menu.css',fs.readFileSync(path.join(source,'scripts/lotti02/menu.css')));
  out.set('assets/rifiniture.css',fs.readFileSync(path.join(source,'content/sportello/rifiniture.css')));
  out.set('sostienici/index.html',Buffer.from(ref.rewrite(ref.support(),'sostienici/index.html')));
  const pages=JSON.parse(require('node:child_process').execFileSync('python3',[path.join(__dirname,'sportello-schede.py')],{cwd:source,encoding:'utf8'}));

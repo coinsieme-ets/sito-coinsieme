@@ -19,6 +19,7 @@ test('Sportello unico: assemblaggio deterministico e protezione da corruzione',t
  for(const m of fs.readFileSync(path.join(root,'content/sportello/catalogo-unico.html'),'utf8').matchAll(/(?:src|href)="(\/[^"#]+)"/g)){
   const name=m[1].split(/[?#]/)[0],p=path.join(root,name);if(!fs.existsSync(p))continue;fs.mkdirSync(path.dirname(path.join(site,name)),{recursive:true});fs.cpSync(p,path.join(site,name),{recursive:true});
  }
+ require('./test-support/lotti02.cjs')(site);
  build.apply(site);const one=fs.readFileSync(path.join(site,'sportello/index.html'));build.apply(site);assert(one.equals(fs.readFileSync(path.join(site,'sportello/index.html'))));
  require('./check-pages-sportello').check(root,site);
  fs.appendFileSync(path.join(site,'sportello/app/redirect.js'),'/* corruzione */');assert.throws(()=>require('./check-pages-sportello').check(root,site),/alterato/);
