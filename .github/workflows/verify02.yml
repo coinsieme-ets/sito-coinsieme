@@ -21,3 +21,34 @@ jobs:
           cmp /tmp/home "$RUNNER_TEMP/rassegna-base/index.html"
         env:
           GH_TOKEN: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - name: Test completi
+        run: |
+          node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+          node -r ./scripts/test-support/offline.js --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+      - name: Verifica esatta pagina e inventario
+        run: |
+          node - <<'JS'
+          const fs=require('fs'),assert=require('assert/strict');
+          require('./scripts/verify-publication').fetchPublicPages().then(pages=>{
+            for(const [i,name] of ['index.html','articoli.html'].entries())assert(pages[i].html===fs.readFileSync(process.env.RUNNER_TEMP+'/rassegna-base/'+name,'utf8'));
+            console.log('HTTPS OK');
+          })
+          JS
+          python -c "import json,os;print('Inventory',len(json.load(open(os.environ['RUNNER_TEMP']+'/rassegna-base.json'))['before']))"
+          node scripts/check-pages-sportello.js "$RUNNER_TEMP/rassegna-base"
+          node scripts/check-editorial-privacy.js "$RUNNER_TEMP/rassegna-base"
+      - name: Prepara in sola lettura senza distribuzione
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: '1'
+          DEPLOY_SAFETY_OBSERVE: '1'
+          ORIGIN_REQUEST: ${{ github.run_id }}
+        run: |
+          test "$(git rev-parse "HEAD^{tree}")" != ''
+          node scripts/deploy-safety.js capture
+          NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/publish-rassegna.js prepare
+          node -e "let m=require('./scratch/publication-manifest.json');console.log({count:m.count,news:m.news.length,items:m.items.length,homeChanged:m.homeChanged})"

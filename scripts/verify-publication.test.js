@@ -145,3 +145,21 @@ test('single publication normalizes the Airtable fields envelope correctly', () 
   assert.equal(item.titolo_editoriale,'Sport e inclusione');
   assert.equal(item.airtableRecordId,'recTarget');
 });
+
+test('Home pubblica dopo le rifiniture: quattro percorsi autentici, rubrica e struttura completa',async()=>{
+ const f=await require('./test-support/homepage-fixture').productionFixture();
+ try{
+  const html=require('./public-refinements').rewrite(f.html,'index.html');
+  const check=home=>fetchPublicPages(async url=>({ok:true,status:200,text:async()=>url.endsWith('articoli.html')?'<html>COINSIEME archivio</html>':home}));
+  assert(!html.includes('<nav class="needs"'));
+  assert.equal((await check(html)).length,2);
+  const four=require('node:fs').readFileSync(require('node:path').join(__dirname,'home01/four.html'),'utf8');
+  for(const marker of ['id="community-editorial-title"','id="community-foundation-title"','id="coinsieme-benvenuto"','id="main-content"','name="coinsieme-public-state"','id="titolo"','class="community-home"','id="scelte-difficili"','rel="canonical"','/articoli/badante-o-casa-di-riposo/',...Array.from(four.matchAll(/href="([^"]+)"/g),m=>m[1])]){
+   assert(html.includes(marker),marker);
+   await assert.rejects(check(html.replaceAll(marker,'invalid')),/Struttura sito inattesa/,marker);
+  }
+  for(const replacement of ['<!--'+four+'-->','<template>'+four+'</template>',four+four,'<div hidden>'+four+'</div>',four+'<h1>Duplicato</h1>',four.replace('https://www.coinsieme.it','https://example.org')]){
+   await assert.rejects(check(html.replace(four,()=>replacement)),/Struttura sito inattesa/);
+  }
+ }finally{f.cleanup()}
+});
