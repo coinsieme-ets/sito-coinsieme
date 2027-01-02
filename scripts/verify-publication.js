@@ -30,6 +30,37 @@ function inspectPage(html, source, expectedTitle) {
   }
   return false;
 }
+// Check the actual component placed by public-refinements, not a loose set of URLs.
+function fourPaths(html) {
+  const source=require('node:fs').readFileSync(require('node:path').join(__dirname,'home01/four.html'),'utf8');
+  if(!html.includes(source))return false;
+  const nodes=[];
+  function visit(n) {
+    if(n.tagName) nodes.push(n);
+    for(const child of n.childNodes||[])visit(child);
+  }
+  visit(require('parse5').parse(html,{sourceCodeLocationInfo:true}));
+  const attr=(n,k)=>n.attrs.find(a=>a.name===k)?.value;
+  const byId=id=>nodes.filter(n=>attr(n,'id')===id);
+  const canonical=nodes.filter(n=>n.tagName==='link'&&attr(n,'rel')==='canonical');
+  if(canonical.length!==1||attr(canonical[0],'href')!==PAGES[0])return false;
+  const ids=['coinsieme-benvenuto','four','scelte-difficili','community-editorial-title','community-foundation-title'];
+  const main=byId('main-content');
+  if(main.length!==1||main[0].tagName!=='main')return false;
+  let previous=-1;
+  for(const id of ids){
+    const matches=byId(id);
+    if(matches.length!==1||nodes.indexOf(matches[0])<=previous)return false;
+    previous=nodes.indexOf(matches[0]);
+    let n=matches[0];
+    for(;n&&n!==main[0];n=n.parentNode){
+      if(!n.attrs||attr(n,'hidden')!==undefined||attr(n,'aria-hidden')==='true')return false;
+    }
+    if(!n)return false;
+  }
+  const loc=byId('four')[0].sourceCodeLocation;
+  return !!loc?.endTag&&html.slice(loc.startOffset,loc.endOffset)===source.trim();
+}
 async function fetchPublicPages(fetcher = fetchPublished) {
   const pages = [];
   for (const url of PAGES) {
@@ -37,8 +68,9 @@ async function fetchPublicPages(fetcher = fetchPublished) {
     if (!res.ok) throw new Error('Verifica sito inconclusiva: HTTP ' + res.status + ' ' + url);
     const html = await res.text();
     const visible = visibleHtml(html);
+    const community=['class="community-home"','id="coinsieme-benvenuto"','id="community-editorial-title"','id="community-foundation-title"'].every(marker=>visible.includes(marker));
     const layoutPresent = ['id="updates-title"','id="projects-title"'].every(marker=>visible.includes(marker)) ||
-      ['class="community-home"','id="coinsieme-benvenuto"','<nav class="needs" aria-labelledby="scelte">','id="community-editorial-title"','id="community-foundation-title"'].every(marker=>visible.includes(marker));
+      (community && (visible.includes('<nav class="needs" aria-labelledby="scelte">') || fourPaths(visible)));
     const dynamicHome = layoutPresent && /<meta\b[^>]*name="coinsieme-public-state"[^>]*content="[a-f0-9]{64}"/.test(visible) &&
       (visible.match(/<h1\b/gi)||[]).length===1 && /<h1 id="titolo">Di quale aiuto hai bisogno\?<\/h1>/.test(visible) &&
       ['id="main-content"',
