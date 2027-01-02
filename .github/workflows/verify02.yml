@@ -45,7 +45,9 @@ jobs:
           JS
           python -c "import json,os;print('Inventory',len(json.load(open(os.environ['RUNNER_TEMP']+'/rassegna-base.json'))['before']))"
           node scripts/check-pages-sportello.js "$RUNNER_TEMP/rassegna-base"
-          node scripts/check-editorial-privacy.js "$RUNNER_TEMP/rassegna-base"
+          cp -a "$RUNNER_TEMP/rassegna-base" _site
+          node scripts/check-editorial-privacy.js _site
+          diff -qr "$RUNNER_TEMP/rassegna-base" _site
       - name: Prepara in sola lettura senza distribuzione
         env:
           AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
