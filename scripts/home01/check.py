@@ -20,8 +20,8 @@ def check(url):
  except Exception as e: print('CHECK',url,type(e).__name__,str(e)[:70],flush=True);return False
 import html,time
 links=sorted({html.unescape(u) for p in Path(__file__).parent.glob('*.html') for u in re.findall('<a [^>]*href="(https://[^"]+)',p.read_text()) if not u.startswith('https://wa.me/')})
-browser=[u for u in links if re.search('fiat.it/|bmw.it/|#cerca-servizio',u)]
-assert len(browser)==3 and len(links)>35
+browser=[u for u in links if re.search('fiat.it/|bmw.it/|#cerca-servizio|^https://www[.]prenatal[.]com/store/',u)]
+assert len(browser)==5 and len([u for u in browser if u.startswith("https://www.prenatal.com/store/")])==2 and len(links)>35
 Path('/tmp/browser-links.json').write_text(json.dumps(browser))
 def retry(u):
  for i in range(3):
