@@ -13,12 +13,17 @@ def check(u):
      import fitz; t='\n'.join(page.get_text(sort=True) for page in fitz.open(stream=b,filetype='pdf'))
      print(len(t),t[:130]);
      for l in t.splitlines():
-      if re.search('PRELIEVO DI SANGUE VENOSO|EMOCROMO:|90.27.1 |90.14.1 |90.09.2 |GLUCOSIO |CREATININA |COLESTEROLO TOTALE|90.62.2 |91.49.2 |21 settembre 2026',l,re.I):print(l[:175],l[-12:])
+      if re.search('PRELIEVO DI SANGUE VENOSO|EMOCROMO:|90.27.1 |90.16.3 |90.14.1 |90.09.2 |GLUCOSIO |CREATININA |COLESTEROLO TOTALE|90.62.2 |91.49.2 |21 settembre 2026',l,re.I):print(l[:175],l[-12:])
    else:
     t=' '.join(html.unescape(re.sub('<[^>]*>',' ',b.decode(errors='ignore'))).split())
     assert len(t)>400 and 'checking your browser' not in t.lower()
    print('OK',u,len(b))
    return True
  except Exception as e:print('FAIL',u,str(e)[:100]);return False
-with ThreadPoolExecutor(4) as pool:results=list(pool.map(check,urls))
+def retry(u):
+ for i in range(3):
+  if check(u): return True
+  import time; time.sleep(3+i)
+ return False
+with ThreadPoolExecutor(4) as pool:results=list(pool.map(retry,urls))
 assert all(results)
