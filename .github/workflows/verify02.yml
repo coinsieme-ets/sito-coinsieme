@@ -1,0 +1,23 @@
+name: Verifica HTTPS e struttura home
+on:
+  push:
+    branches: [preview/rassegna02]
+permissions:
+  contents: read
+  deployments: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          curl -fsS https://www.coinsieme.it/ > /tmp/home
+          grep -oE '<(body|main|h1|meta name="coinsieme-public-state"|link rel="canonical")[^>]*>|href="[^"]*(sportello/|casa-che-si-prende-cura/)[^"]*"|id="(four|coinsieme-benvenuto|community-editorial-title|community-foundation-title|scelte-difficili)"' /tmp/home
+          python -c "print('four',open('/tmp/home').read().count(open('scripts/home01/four.html').read()))"
+          python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+          cmp /tmp/home "$RUNNER_TEMP/rassegna-base/index.html"
+        env:
+          GH_TOKEN: ${{ github.token }}
