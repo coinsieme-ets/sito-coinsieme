@@ -10,7 +10,7 @@ def check(u):
    if '.pdf' in u or 'downloadPdf' in u:
     assert b.startswith(b'%PDF'),b[:40]
     if 'downloadPdf' in u:
-     t=subprocess.check_output(['pdftotext','-layout','-','-'],input=b).decode()
+     import fitz; t='\n'.join(page.get_text(sort=True) for page in fitz.open(stream=b,filetype='pdf'))
      for l in t.splitlines():
       if re.search('PRELIEVO DI SANGUE VENOSO|EMOCROMO:|90.27.1 |90.14.1 |90.09.2 |90.62.2 |91.49.2 |21 settembre 2026',l,re.I):print(l[:175],l[-12:])
    else:
