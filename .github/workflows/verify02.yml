@@ -29,6 +29,11 @@ jobs:
         run: |
           node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
           node -r ./scripts/test-support/offline.js --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+      - name: Snapshot riservato in sola lettura
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+          RASSEGNA_READ_ONLY: '1'
+        run: node scripts/family-pausa-snapshot.js capture
       - name: Verifica esatta pagina e inventario
         run: |
           node - <<'JS'
@@ -48,7 +53,10 @@ jobs:
           DEPLOY_SAFETY_OBSERVE: '1'
           ORIGIN_REQUEST: ${{ github.run_id }}
         run: |
-          test "$(git rev-parse "HEAD^{tree}")" != ''
+          node scripts/publication-origin.js
           node scripts/deploy-safety.js capture
           NODE_OPTIONS=--require=./scripts/deploy-safety.js node scripts/publish-rassegna.js prepare
           node -e "let m=require('./scratch/publication-manifest.json');console.log({count:m.count,news:m.news.length,items:m.items.length,homeChanged:m.homeChanged})"
+          node scripts/family-pausa-snapshot.js check
+      - if: always()
+        run: rm -f scratch/articles-editorial.json scratch/private-editorial-articles.json scratch/publication-manifest.json
