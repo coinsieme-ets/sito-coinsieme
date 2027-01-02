@@ -1,0 +1,57 @@
+name: Verifica ricerca e rubrica
+on:
+  push:
+    branches: [preview/lotti02]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        default: true
+      expected:
+        description: SHA256 del manifesto approvato nel collaudo
+        type: string
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  queue: max
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPECTED: ${{ inputs.expected }}
+    environment:
+      name: ${{ (github.event_name == 'push' || inputs.dry_run) && 'collaudo-metro01' || 'github-pages' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Consenti pubblicazione solo da main con pacchetto collaudato
+        if: ${{ github.event_name == 'workflow_dispatch' && !inputs.dry_run }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Suite completa
+        run: |
+          node -r ./scripts/test-support/offline.js --test scripts/*.test.js preview/home-dinamica/selection.test.js
+          node -r ./scripts/test-support/offline.js --test scripts/home-feature.test.js scripts/article-home.test.js scripts/news-images.test.js
+      - name: Verifica editoriale in sola lettura capture
+        env:
+          AIRTABLE_PERSONAL_ACCESS_TOKEN: ${{ secrets.AIRTABLE_PERSONAL_ACCESS_TOKEN }}
+        run: |
+          umask 077
+          node scripts/family-pausa-snapshot.js capture
+      - name: Verifica integrale base pubblica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/pages-rassegna.py capture "$RUNNER_TEMP"
+      - run: python3 scripts/lotti02/audit.py "$RUNNER_TEMP"
